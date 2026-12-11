@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowRight, BookOpen, Flame, Info, Sparkles, Swords } from "lucide-react";
+import { ArrowRight, BookOpen, FileText, Flame, Info, Sparkles, Swords } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { MathText } from "@/components/math/MathText";
 import { StatusBadge } from "@/components/ui/PillPrimitives";
@@ -264,6 +264,27 @@ export default function ExamPredictorPage() {
                   );
                 })}
               </div>
+            </div>
+
+            <div className="rounded-[24px] border border-black/[0.07] bg-surface p-5">
+              <div className="flex items-center gap-2">
+                <FileText className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                <h3 className="text-sm font-semibold text-ink">
+                  Paper structure &amp; syllabus
+                </h3>
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                {subjectFilter === "all"
+                  ? "Open any subject to see its paper breakdown, mark weightings, assessment objectives and the past-paper bank the forecast is weighted from."
+                  : `${SUBJECT_META[subjectFilter]?.shortName ?? subjectFilter} — paper breakdown, weightings, assessment objectives and the past-paper bank behind every forecast.`}
+              </p>
+              <Link
+                href="/syllabus"
+                className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-black/[0.1] bg-surface-subtle px-3.5 py-2 text-xs font-medium text-ink transition hover:border-ink"
+              >
+                View syllabus &amp; papers
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
             </div>
 
             <div className="rounded-[24px] border border-black/[0.07] bg-surface p-5">

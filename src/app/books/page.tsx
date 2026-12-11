@@ -1,29 +1,52 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowRight, BookOpen, Library, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  ClipboardList,
+  Library,
+  Sparkles,
+  Swords,
+} from "lucide-react";
 import Link from "next/link";
 import { AppShell } from "@/components/shell/AppShell";
 import BookCoverCard from "@/components/books/BookCoverCard";
-import { SearchCommandPill, StatusBadge } from "@/components/ui/PillPrimitives";
+import {
+  SearchCommandPill,
+  StatusBadge,
+  type StatusTone,
+} from "@/components/ui/PillPrimitives";
 import { G9_BOOKS_CATALOG } from "@/lib/data/g9-british-sem1/books-catalog";
+import { getLessonEnhancement } from "@/lib/data/g9-british-sem1/lesson-enhancements";
 import { SUBJECT_META } from "@/lib/data/alhussan-seed";
 import { useCryonexStore } from "@/lib/data/store";
-import type { SubjectCategory } from "@/lib/types/cryonex";
+import type { MasteryState, SubjectCategory } from "@/lib/types/cryonex";
 import { cn } from "@/lib/utils";
 
 type CategoryFilter = "all" | SubjectCategory;
+type BooksViewMode = "bookshelf" | "study_list";
 
 const CATEGORY_TABS: { id: CategoryFilter; label: string }[] = [
-  { id: "all", label: "All 12 Books" },
+  { id: "all", label: "All 12" },
   { id: "core", label: "Core" },
   { id: "sciences", label: "Sciences" },
   { id: "languages", label: "Languages" },
   { id: "tech_business", label: "ICT & Business" },
 ];
 
+const MASTERY_BADGE: Record<MasteryState, { status: StatusTone; label: string }> = {
+  exam_ready: { status: "pass", label: "Exam-Ready" },
+  shaky: { status: "warn", label: "Shaky" },
+  leech: { status: "fail", label: "Leech" },
+  untested: { status: "neutral", label: "Untested" },
+};
+
 export default function BookshelfPage() {
   const { objectives, completedExercises, readLessons } = useCryonexStore();
+  const [viewMode, setViewMode] = useState<BooksViewMode>("bookshelf");
   const [category, setCategory] = useState<CategoryFilter>("all");
   const [query, setQuery] = useState("");
 
@@ -42,10 +65,15 @@ export default function BookshelfPage() {
         book.title.toLowerCase().includes(q) ||
         book.badgeCode.toLowerCase().includes(q) ||
         book.authorOrPublisher.toLowerCase().includes(q) ||
-        book.chapters.some((c) => c.title.toLowerCase().includes(q))
+        book.chapters.some((c) => c.title.toLowerCase().includes(q)) ||
+        book.chapters.some((c) =>
+          c.objectiveIds.some((id) =>
+            (objectiveById.get(id)?.title ?? "").toLowerCase().includes(q),
+          ),
+        )
       );
     });
-  }, [category, query]);
+  }, [category, query, objectiveById]);
 
   const completedCount = Object.values(completedExercises).filter(Boolean).length;
   const lessonsReadCount = Object.values(readLessons).filter(Boolean).length;
@@ -63,7 +91,7 @@ export default function BookshelfPage() {
               Choose your textbook &amp; lessons
             </h1>
             <p className="mt-1.5 max-w-2xl text-sm text-ink-muted">
-              Open any of the 12 Grade 9 Semester 1 references for full lesson explanations, interactive diagrams, worked examples, private local PDF reading, and active recall drills.
+              Every single lesson maps directly from Al-Hussan Study List AH-AC-FM-081 across all 12 Grade 9 British Semester 1 subjects.
             </p>
           </div>
 
@@ -71,7 +99,7 @@ export default function BookshelfPage() {
             <SearchCommandPill
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter books, chapters, codes…"
+              placeholder="Filter books, lessons, codes…"
             />
             <Link
               href="/predict"
@@ -125,56 +153,229 @@ export default function BookshelfPage() {
           </Link>
         </section>
 
-        {/* Category Filter Strip */}
+        {/* View Toggle + Category Filter Strip */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            {CATEGORY_TABS.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setCategory(tab.id)}
-                className={cn(
-                  "rounded-full border px-4 py-1.5 text-xs font-medium transition",
-                  category === tab.id
-                    ? "border-ink bg-ink text-surface"
-                    : "border-black/[0.08] bg-surface text-ink-muted hover:text-ink",
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-2.5">
+            {/* Framer Motion View Switcher */}
+            <div
+              role="tablist"
+              aria-label="Library view mode"
+              className="inline-flex rounded-full border border-black/[0.08] bg-surface p-1"
+            >
+              {(
+                [
+                  { id: "bookshelf", label: "Bookshelf (12 Books)", Icon: Library },
+                  {
+                    id: "study_list",
+                    label: "Official Study List (AH-AC-FM-081)",
+                    Icon: ClipboardList,
+                  },
+                ] as const
+              ).map((tab) => {
+                const active = viewMode === tab.id;
+                const Icon = tab.Icon;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setViewMode(tab.id)}
+                    className={cn(
+                      "relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
+                      active ? "text-surface" : "text-ink-muted hover:text-ink",
+                    )}
+                  >
+                    {active ? (
+                      <motion.span
+                        layoutId="books-view-pill"
+                        className="absolute inset-0 rounded-full bg-ink"
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      />
+                    ) : null}
+                    <Icon className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              {CATEGORY_TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setCategory(tab.id)}
+                  className={cn(
+                    "rounded-full border px-3.5 py-1.5 text-xs font-medium transition",
+                    category === tab.id
+                      ? "border-ink bg-ink text-surface"
+                      : "border-black/[0.08] bg-surface text-ink-muted hover:text-ink",
+                  )}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <p className="flex items-center gap-1.5 text-xs text-ink-muted">
-            <Library className="h-3.5 w-3.5" aria-hidden="true" />
-            Showing {filteredBooks.length} of {G9_BOOKS_CATALOG.length} Semester 1 references
+          <p className="text-xs text-ink-muted">
+            Showing {filteredBooks.length} of {G9_BOOKS_CATALOG.length} Semester 1 subjects
           </p>
         </div>
 
-        {/* Visual Bookshelf Grid */}
-        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filteredBooks.map((book) => {
-            const objIds = book.chapters.flatMap((c) => c.objectiveIds);
-            const mastered = objIds.filter(
-              (id) => objectiveById.get(id)?.mastery === "exam_ready",
-            ).length;
-            const readCount = objIds.filter((id) => Boolean(readLessons[id])).length;
-            return (
-              <BookCoverCard
-                key={book.id}
-                book={book}
-                masteredCount={mastered}
-                readCount={readCount}
-                totalCount={objIds.length}
-              />
-            );
-          })}
-        </section>
+        {/* View 1: Tactile Bookshelf Grid */}
+        {viewMode === "bookshelf" ? (
+          <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {filteredBooks.map((book) => {
+              const objIds = book.chapters.flatMap((c) => c.objectiveIds);
+              const mastered = objIds.filter(
+                (id) => objectiveById.get(id)?.mastery === "exam_ready",
+              ).length;
+              const readCount = objIds.filter((id) => Boolean(readLessons[id])).length;
+              return (
+                <BookCoverCard
+                  key={book.id}
+                  book={book}
+                  masteredCount={mastered}
+                  readCount={readCount}
+                  totalCount={objIds.length}
+                />
+              );
+            })}
+          </section>
+        ) : (
+          /* View 2: Complete AH-AC-FM-081 Official Study List Syllabus Map */
+          <section className="space-y-4">
+            {filteredBooks.map((book, bookIdx) => {
+              const meta = SUBJECT_META[book.subjectCode];
+              const bookObjIds = book.chapters.flatMap((c) => c.objectiveIds);
+              const bookObjs = bookObjIds
+                .map((id) => objectiveById.get(id))
+                .filter((o): o is NonNullable<typeof o> => Boolean(o));
+
+              return (
+                <article
+                  key={book.id}
+                  className="overflow-hidden rounded-[24px] border border-black/[0.07] bg-surface"
+                >
+                  <div
+                    className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.07] px-5 py-4 sm:px-6"
+                    style={{ backgroundColor: book.coverBg }}
+                  >
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className="rounded-full border border-black/[0.08] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-ink"
+                          style={{ backgroundColor: book.coverAccent }}
+                        >
+                          Subject {bookIdx + 1} · {book.badgeCode}
+                        </span>
+                        <span className="text-xs text-ink-muted">
+                          {meta?.label ?? book.title}
+                        </span>
+                      </div>
+                      <h2
+                        dir={book.rtl ? "rtl" : "ltr"}
+                        className="mt-1 text-base font-bold tracking-tight text-ink sm:text-lg"
+                      >
+                        {book.title}
+                      </h2>
+                    </div>
+
+                    <Link
+                      href={`/books/${book.id}`}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-medium text-surface transition hover:bg-ink/90"
+                    >
+                      <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                      Open Book Studio
+                    </Link>
+                  </div>
+
+                  <ul className="divide-y divide-black/[0.06] px-5 sm:px-6">
+                    {bookObjs.map((obj, idx) => {
+                      const enh = getLessonEnhancement(obj.id);
+                      const badge = MASTERY_BADGE[obj.mastery];
+                      const isRead = Boolean(readLessons[obj.id]);
+
+                      return (
+                        <li
+                          key={obj.id}
+                          className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="font-mono text-[11px] font-semibold text-ink-muted">
+                                #{idx + 1} · {obj.syllabusCode}
+                              </span>
+                              {obj.pages ? (
+                                <span className="rounded-full border border-black/[0.07] bg-surface-subtle px-2.5 py-0.5 font-mono text-[11px] text-ink-muted">
+                                  {obj.pages}
+                                </span>
+                              ) : null}
+                              {isRead ? (
+                                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-status-pass">
+                                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                                  Understood
+                                </span>
+                              ) : null}
+                            </div>
+
+                            <p
+                              dir={obj.rtl ? "rtl" : "ltr"}
+                              className="mt-1 text-[15px] font-semibold text-ink"
+                            >
+                              {obj.title}
+                            </p>
+
+                            {enh ? (
+                              <div
+                                dir={obj.rtl ? "rtl" : "ltr"}
+                                className="mt-1.5 flex flex-wrap gap-1.5"
+                              >
+                                {enh.subTopics.map((sub) => (
+                                  <span
+                                    key={sub}
+                                    className="rounded-full bg-surface-subtle px-2.5 py-0.5 text-[11px] text-ink-muted"
+                                  >
+                                    {sub}
+                                  </span>
+                                ))}
+                              </div>
+                            ) : null}
+                          </div>
+
+                          <div className="flex shrink-0 flex-wrap items-center gap-2">
+                            <StatusBadge status={badge.status} label={badge.label} />
+                            <Link
+                              href={`/books/${book.id}?lesson=${obj.id}`}
+                              className="inline-flex items-center gap-1 rounded-full border border-black/[0.08] bg-surface px-3.5 py-1.5 text-xs font-medium text-ink transition hover:border-ink"
+                            >
+                              Open Lesson
+                              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            </Link>
+                            <Link
+                              href={`/arena/${obj.id}`}
+                              className="inline-flex items-center gap-1 rounded-full bg-ink px-3.5 py-1.5 text-xs font-medium text-surface transition hover:bg-ink/90"
+                            >
+                              <Swords className="h-3 w-3" aria-hidden="true" />
+                              Drill
+                            </Link>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </article>
+              );
+            })}
+          </section>
+        )}
 
         {filteredBooks.length === 0 ? (
           <div className="rounded-[24px] border border-black/[0.07] bg-surface p-10 text-center">
             <BookOpen className="mx-auto h-7 w-7 text-ink-subtle" aria-hidden="true" />
-            <p className="mt-2 text-sm font-medium text-ink">No matching textbook found.</p>
+            <p className="mt-2 text-sm font-medium text-ink">No matching textbook or lesson found.</p>
             <button
               type="button"
               onClick={() => {

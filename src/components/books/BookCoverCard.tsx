@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { BookOpen, ArrowUpRight, CheckCircle2, FileText } from "lucide-react";
 import type { BookCatalogEntry } from "@/lib/types/cryonex";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +12,7 @@ export interface BookCoverCardProps {
   totalCount?: number;
   href?: string;
   compact?: boolean;
+  hasPdf?: boolean;
   onSelect?: () => void;
   className?: string;
 }
@@ -23,6 +24,7 @@ export default function BookCoverCard({
   totalCount = book.chapters.reduce((sum, ch) => sum + ch.objectiveIds.length, 0),
   href = `/books/${book.id}`,
   compact = false,
+  hasPdf = false,
   onSelect,
   className,
 }: BookCoverCardProps) {
@@ -64,11 +66,22 @@ export default function BookCoverCard({
 
       <div className="relative pl-4">
         <div className="flex items-center justify-between gap-2">
-          <span
-            className="inline-flex items-center rounded-full border border-black/[0.08] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-ink"
-            style={{ backgroundColor: book.coverAccent }}
-          >
-            {book.badgeCode}
+          <span className="inline-flex items-center gap-1.5">
+            <span
+              className="inline-flex items-center rounded-full border border-black/[0.08] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-ink"
+              style={{ backgroundColor: book.coverAccent }}
+            >
+              {book.badgeCode}
+            </span>
+            {hasPdf ? (
+              <span
+                className="inline-flex items-center gap-1 rounded-full border border-black/[0.14] bg-white/70 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.06em] text-ink"
+                title="Full textbook PDF bundled — opens in the Book Studio reader"
+              >
+                <FileText className="h-2.5 w-2.5" aria-hidden="true" />
+                PDF
+              </span>
+            ) : null}
           </span>
           <span className="font-mono text-[11px] font-medium text-ink-muted tabular-nums">
             {totalCount} {totalCount === 1 ? "lesson" : "lessons"}

@@ -8,6 +8,7 @@ import {
   Brain,
   CalendarDays,
   Compass,
+  FileText,
   GraduationCap,
   Library,
   NotebookPen,
@@ -35,6 +36,7 @@ interface NavItem {
 const NAV_ITEMS: readonly NavItem[] = [
   { href: "/books", label: "Books & Lessons", Icon: Library },
   { href: "/dashboard", label: "Study Lists", Icon: BookOpen },
+  { href: "/syllabus", label: "Syllabus & Papers", Icon: FileText },
   { href: "/predict", label: "Exam Predictor", Icon: Sparkles },
   { href: "/arena", label: "Recall Arena", Icon: Swords },
   { href: "/schedule", label: "Schedule", Icon: CalendarDays },

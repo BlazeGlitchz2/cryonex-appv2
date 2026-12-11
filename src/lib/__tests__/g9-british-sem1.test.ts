@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import { SEED_OBJECTIVES, SUBJECT_META } from "@/lib/data/alhussan-seed";
+import { BOOK_WALKTHROUGHS } from "@/lib/data/g9-british-sem1/book-walkthroughs";
 import { G9_BOOKS_CATALOG, bookPdfPath } from "@/lib/data/g9-british-sem1/books-catalog";
 import { G9_EXAM_PREDICTIONS } from "@/lib/data/g9-british-sem1/exam-predictions";
 import { EXPLANATION_ENRICHMENT } from "@/lib/data/g9-british-sem1/explanation-enrichment";
+import { LESSON_ENHANCEMENTS } from "@/lib/data/g9-british-sem1/lesson-enhancements";
+import { hasLessonDiagram } from "@/components/study/LessonDiagram";
 import type { SubjectCode } from "@/lib/types/cryonex";
 
 // AH-AC-FM-081 REV. 01 — Grade 9 British Semester 1 study list (02 Aug 2026).
@@ -118,5 +121,63 @@ describe("Grade 9 British Semester 1 import (AH-AC-FM-081)", () => {
       expect(pred.predictedPromptMd.length, pred.id).toBeGreaterThan(40);
       expect(pred.pastPaperPattern.length, pred.id).toBeGreaterThan(40);
     }
+  });
+
+  it("ships complete studyListRef, flashcards, and 2 quick checks for every objective and fixes all AH-AC-FM-081 facts", () => {
+    const ids = SEED_OBJECTIVES.map((o) => o.id);
+    expect(Object.keys(LESSON_ENHANCEMENTS).sort()).toEqual([...ids].sort());
+
+    for (const id of ids) {
+      const enh = LESSON_ENHANCEMENTS[id]!;
+      expect(enh.studyListRef.length, id).toBeGreaterThan(10);
+      expect(enh.readingMinutes, id).toBeGreaterThanOrEqual(3);
+      expect(enh.subTopics.length, id).toBeGreaterThanOrEqual(2);
+      expect(enh.keyTerms.length, id).toBeGreaterThanOrEqual(3);
+      expect(enh.doVsDont.length, id).toBeGreaterThanOrEqual(2);
+      expect(enh.quickCheck.options).toHaveLength(4);
+      expect(enh.secondCheck.options).toHaveLength(4);
+      expect(hasLessonDiagram(id), `diagram:${id}`).toBe(true);
+    }
+
+    const arSalman = JSON.stringify(LESSON_ENHANCEMENTS["ar-reading-salman"]);
+    expect(arSalman).toContain("الملك سلمان");
+    expect(arSalman).not.toContain("سلمان الفارسي");
+    expect(JSON.stringify(G9_EXAM_PREDICTIONS)).not.toContain("سلمان الفارسي");
+
+    const combChem = JSON.stringify(LESSON_ENHANCEMENTS["comb-c34-chem"]).toLowerCase();
+    expect(combChem).toContain("electrochemistry");
+    expect(combChem).toContain("electrolysis");
+
+    const engGrammar = JSON.stringify(LESSON_ENHANCEMENTS["eng-grammar"]).toLowerCase();
+    expect(engGrammar).toContain("colon");
+    expect(engGrammar).toContain("semicolon");
+    expect(engGrammar).toContain("modifier");
+  });
+
+  it("provides section-by-section textbook walkthroughs for all 43 objectives and exact 5 Arabic verses", () => {
+    const ids = SEED_OBJECTIVES.map((o) => o.id);
+    expect(Object.keys(BOOK_WALKTHROUGHS).sort()).toEqual([...ids].sort());
+
+    for (const id of ids) {
+      const wt = BOOK_WALKTHROUGHS[id]!;
+      expect(wt.bookTitle.trim().length, id).toBeGreaterThan(5);
+      expect(wt.chapterLabel.trim().length, id).toBeGreaterThan(5);
+      expect(wt.sections.length, id).toBeGreaterThanOrEqual(2);
+      for (const sec of wt.sections) {
+        expect(sec.section.trim().length, `${id}:${sec.section}`).toBeGreaterThan(2);
+        expect(sec.summary.trim().length, `${id}:${sec.section}`).toBeGreaterThan(30);
+      }
+    }
+
+    const arSalmanWt = BOOK_WALKTHROUGHS["ar-reading-salman"]!;
+    expect(arSalmanWt.memorizeVerses).toHaveLength(5);
+    expect(arSalmanWt.memorizeVerses![0]!.hemistich1).toContain("يُعَاتِبُني فِي الدَّيْنِ قَوْمِي");
+
+    const physMatterText = BOOK_WALKTHROUGHS["phys-ch5-matter"]!.sections
+      .map((s) => s.summary)
+      .join(" ")
+      .toLowerCase();
+    expect(physMatterText).toContain("5.4");
+    expect(physMatterText).toContain("excluded");
   });
 });

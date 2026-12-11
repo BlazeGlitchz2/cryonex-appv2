@@ -152,12 +152,34 @@ export interface RubricCriterion {
   errorIfMissed: ErrorTag;
 }
 
+export type CommandWord =
+  | "CALCULATE"
+  | "EXPLAIN"
+  | "STATE"
+  | "DESCRIBE"
+  | "SHOW"
+  | "WRITE"
+  | "COMPLETE"
+  | "REWRITE"
+  | "DISCUSS"
+  | "TRANSLATE"
+  | "ANALYSE"
+  | "SELECT"
+  | "COMPARE"
+  | "EVALUATE"
+  | "IDENTIFY"
+  | "SUGGEST"
+  | "JUSTIFY"
+  | "DEDUCE"
+  | "DRAW"
+  | "SOLVE";
+
 export interface QuestionVariant {
   id: string;
   objectiveId: string;
   difficulty: "core" | "extended" | "challenge";
   marks: number;
-  commandWord: "CALCULATE" | "EXPLAIN" | "STATE" | "DESCRIBE" | "SHOW" | "WRITE";
+  commandWord: CommandWord;
   promptMd: string;
   diagramSvg?: string;
   scalpelHint: string;

@@ -875,7 +875,7 @@ export default function OnboardingPage() {
               <div className="flex items-start gap-2.5 text-xs text-ink-muted">
                 <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink" aria-hidden="true" />
                 <span>
-                  <strong className="text-ink">Book-First Studio:</strong> Interactive diagrams, step-by-step worked examples, and private local PDF view.
+                  <strong className="text-ink">Book-First Studio:</strong> Interactive diagrams, step-by-step worked examples, and the full textbook PDF.
                 </span>
               </div>
               <div className="flex items-start gap-2.5 text-xs text-ink-muted">

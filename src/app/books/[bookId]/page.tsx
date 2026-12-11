@@ -13,6 +13,8 @@ import {
   ExternalLink,
   FileUp,
   HelpCircle,
+  Maximize2,
+  Minimize2,
   Sparkles,
   Swords,
 } from "lucide-react";
@@ -23,6 +25,7 @@ import { StatusBadge, type StatusTone } from "@/components/ui/PillPrimitives";
 import { useToast } from "@/components/ui/ToastProvider";
 import { G9_BOOKS_CATALOG, bookPdfPath } from "@/lib/data/g9-british-sem1/books-catalog";
 import { G9_EXAM_PREDICTIONS } from "@/lib/data/g9-british-sem1/exam-predictions";
+import { getLessonEnhancement } from "@/lib/data/g9-british-sem1/lesson-enhancements";
 import { useCryonexStore } from "@/lib/data/store";
 import type { MasteryState, StudyObjective } from "@/lib/types/cryonex";
 import { cn } from "@/lib/utils";
@@ -89,6 +92,7 @@ export default function BookStudioPage() {
   );
   const [activeTab, setActiveTab] = useState<StudioTab>("explanation");
   const [splitPdf, setSplitPdf] = useState(false);
+  const [focusMode, setFocusMode] = useState(false);
   const [revealedHints, setRevealedHints] = useState<Record<string, boolean>>({});
   const [localPdfUrl, setLocalPdfUrl] = useState<string | null>(null);
   const [localPdfName, setLocalPdfName] = useState<string>("");
@@ -144,10 +148,13 @@ export default function BookStudioPage() {
   const prevLesson = activeIndex > 0 ? lessonList[activeIndex - 1] : null;
   const nextLesson = activeIndex < lessonList.length - 1 ? lessonList[activeIndex + 1] : null;
 
-  const goToLesson = useCallback((id: string) => {
-    setSelectedObjectiveId(id);
-    if (activeTab === "pdf" && !splitPdf) setActiveTab("explanation");
-  }, [activeTab, splitPdf]);
+  const goToLesson = useCallback(
+    (id: string) => {
+      setSelectedObjectiveId(id);
+      if (activeTab === "pdf" && !splitPdf) setActiveTab("explanation");
+    },
+    [activeTab, splitPdf],
+  );
 
   // Alt+Left / Alt+Right keyboard navigation between lessons
   useEffect(() => {
@@ -191,8 +198,9 @@ export default function BookStudioPage() {
     lessonList.length === 0 ? 0 : Math.round((bookReadCount / lessonList.length) * 100);
 
   return (
-    <AppShell>
+    <AppShell compact={focusMode}>
       <div className="mx-auto max-w-[1360px] space-y-5">
+        {/* Top Utility Navigation */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5">
             <Link
@@ -206,6 +214,29 @@ export default function BookStudioPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setFocusMode((prev) => !prev)}
+              className={cn(
+                "hidden items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition lg:inline-flex",
+                focusMode
+                  ? "border-ink bg-ink text-surface"
+                  : "border-black/[0.08] bg-surface text-ink hover:bg-surface-subtle",
+              )}
+            >
+              {focusMode ? (
+                <>
+                  <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  Show Outline
+                </>
+              ) : (
+                <>
+                  <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  Focus Mode
+                </>
+              )}
+            </button>
+
             {pdfUrl ? (
               <button
                 type="button"
@@ -221,7 +252,7 @@ export default function BookStudioPage() {
                 )}
               >
                 <Columns2 className="h-3.5 w-3.5" aria-hidden="true" />
-                {splitPdf ? "Exit Split PDF" : "Split PDF Side-by-Side"}
+                {splitPdf ? "Exit Split PDF" : "Split PDF"}
               </button>
             ) : null}
 
@@ -232,8 +263,8 @@ export default function BookStudioPage() {
               className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-surface px-3.5 py-1.5 text-xs font-medium text-ink-muted transition hover:text-ink"
             >
               {book.subjectCode === "arabic_sa"
-                ? "Official Saudi Portal"
-                : "Official Cambridge Syllabus"}
+                ? "Saudi Portal"
+                : "Official Syllabus"}
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
 
@@ -250,173 +281,211 @@ export default function BookStudioPage() {
           </div>
         </div>
 
-        {/* 34% / 66% Asymmetric Book & Lesson Studio */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left Rail: Book Cover + PDF Companion + Lesson List */}
-          <aside className="space-y-4 lg:col-span-4">
-            {/* Tactile Book Cover Card */}
-            <div
-              className="book-spine-shadow relative overflow-hidden rounded-[24px] border border-black/[0.09] p-5"
-              style={{ backgroundColor: book.coverBg }}
-            >
-              <span
-                aria-hidden="true"
-                className="absolute inset-y-0 left-0 w-4 border-r border-black/[0.1]"
-                style={{ backgroundColor: book.spineColor }}
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-4 w-px bg-white/60"
-              />
-              <div className="pl-4">
+        {/* Sleek Top Book Strip (keeps Lessons first without burying them) */}
+        <section
+          className="book-spine-shadow relative overflow-hidden rounded-[22px] border border-black/[0.08] px-5 py-4 sm:px-6"
+          style={{ backgroundColor: book.coverBg }}
+        >
+          <span
+            aria-hidden="true"
+            className="absolute inset-y-0 left-0 w-3.5 border-r border-black/[0.1]"
+            style={{ backgroundColor: book.spineColor }}
+          />
+          <div className="flex flex-col gap-4 pl-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
                 <span
                   className="inline-flex rounded-full border border-black/[0.08] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-ink"
                   style={{ backgroundColor: book.coverAccent }}
                 >
                   {book.badgeCode}
                 </span>
-                <h1
-                  dir={book.rtl ? "rtl" : "ltr"}
-                  className="mt-2.5 text-xl font-bold leading-snug tracking-tight text-ink"
-                >
-                  {book.title}
-                </h1>
-                <p className="mt-1 text-xs text-ink-muted">
-                  {book.authorOrPublisher}
-                  {book.edition ? ` · ${book.edition}` : ""}
-                </p>
-
-                {/* Local PDF Companion Upload */}
-                <div className="mt-4 rounded-[16px] border border-black/[0.08] bg-surface/90 p-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-ink">
-                      Your Textbook PDF
-                    </span>
-                    {pdfUrl ? (
-                      <button
-                        type="button"
-                        onClick={() => setActiveTab("pdf")}
-                        className="rounded-full bg-ink px-2.5 py-1 text-[11px] font-medium text-surface"
-                      >
-                        View PDF
-                      </button>
-                    ) : null}
-                  </div>
-                  <label className="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-full border border-dashed border-black/20 bg-surface-subtle px-3 py-2 text-xs font-medium text-ink transition hover:border-ink">
-                    <FileUp className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span className="truncate">
-                      {pdfName || "Open Your Local PDF (Browser-Only)"}
-                    </span>
-                    <input
-                      type="file"
-                      accept="application/pdf"
-                      onChange={handlePdfUpload}
-                      className="sr-only"
-                    />
-                  </label>
-                  <p className="mt-1.5 text-[11px] text-ink-muted">
-                    {hasBundledPdf
-                      ? `Loaded from public/books/${book.id}.pdf`
-                      : "Stays 100% local in your browser tab — never uploaded."}
-                  </p>
-                </div>
-
-                {/* Official free syllabus / past-paper resources */}
-                {book.freeResources && book.freeResources.length > 0 ? (
-                  <div className="mt-3 rounded-[16px] border border-black/[0.08] bg-surface/90 p-3">
-                    <p className="text-xs font-semibold text-ink">
-                      Official Free Resources
-                    </p>
-                    <div className="mt-2 space-y-1.5">
-                      {book.freeResources.map((res) => (
-                        <a
-                          key={res.url}
-                          href={res.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="flex items-center justify-between gap-2 rounded-full border border-black/[0.08] bg-surface px-3 py-1.5 text-[11px] font-medium text-ink transition hover:border-ink"
-                        >
-                          <span className="truncate">{res.label}</span>
-                          <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                ) : null}
-              </div>
-            </div>
-
-            {/* Lessons / Chapters Selector + Progress Bar */}
-            <div className="rounded-[24px] border border-black/[0.07] bg-surface p-4">
-              <div className="flex items-center justify-between px-1">
-                <h2 className="text-sm font-semibold text-ink">
-                  Lessons in this book
-                </h2>
-                <span className="font-mono text-xs text-ink-muted tabular-nums">
-                  {bookReadCount}/{lessonList.length} read
+                <span className="font-mono text-[11px] font-medium text-ink-muted tabular-nums">
+                  {bookReadCount} / {lessonList.length} lessons understood ({bookReadPct}%)
                 </span>
               </div>
-
-              <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.06]">
-                <div
-                  className="h-full rounded-full bg-ink transition-all duration-300"
-                  style={{ width: `${bookReadPct}%` }}
-                />
-              </div>
-
-              <div className="mt-3.5 space-y-2">
-                {lessonList.map((item, idx) => {
-                  const selected = item.objective.id === activeObj?.id;
-                  const tone = MASTERY_TONE[item.objective.mastery];
-                  const understood = Boolean(readLessons[item.objective.id]);
-                  return (
-                    <button
-                      key={item.objective.id}
-                      type="button"
-                      onClick={() => goToLesson(item.objective.id)}
-                      dir={item.objective.rtl ? "rtl" : "ltr"}
-                      className={cn(
-                        "w-full rounded-[16px] border p-3 text-left transition",
-                        selected
-                          ? "border-ink bg-ink text-surface"
-                          : "border-black/[0.07] bg-surface-subtle text-ink hover:border-black/20",
-                      )}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={cn(
-                            "inline-flex items-center gap-1.5 font-mono text-[11px] font-medium",
-                            selected ? "text-surface/80" : "text-ink-muted",
-                          )}
-                        >
-                          {understood ? (
-                            <CheckCircle2
-                              className={cn(
-                                "h-3.5 w-3.5 shrink-0",
-                                selected ? "text-status-synced" : "text-status-pass",
-                              )}
-                              aria-label="Lesson understood"
-                            />
-                          ) : null}
-                          {idx + 1}. {item.objective.syllabusCode}
-                          {item.objective.pages ? ` · ${item.objective.pages}` : ""}
-                        </span>
-                        {!selected ? (
-                          <StatusBadge status={tone.tone} label={tone.label} />
-                        ) : null}
-                      </div>
-                      <p className="mt-1 text-sm font-semibold leading-snug">
-                        {item.objective.title}
-                      </p>
-                    </button>
-                  );
-                })}
-              </div>
+              <h1
+                dir={book.rtl ? "rtl" : "ltr"}
+                className="mt-1.5 text-lg font-bold leading-snug tracking-tight text-ink sm:text-xl"
+              >
+                {book.title}
+              </h1>
+              <p className="mt-0.5 text-xs text-ink-muted">
+                {book.authorOrPublisher}
+                {book.edition ? ` · ${book.edition}` : ""}
+              </p>
             </div>
-          </aside>
 
-          {/* Right Stage: Full Explanation + Practice Questions + PDF Reader */}
-          <main className="space-y-4 lg:col-span-8">
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-black/[0.12] bg-surface/90 px-3.5 py-2 text-xs font-medium text-ink transition hover:border-ink">
+                <FileUp className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="max-w-[180px] truncate">
+                  {pdfName || "Attach Local PDF"}
+                </span>
+                <input
+                  type="file"
+                  accept="application/pdf"
+                  onChange={handlePdfUpload}
+                  className="sr-only"
+                />
+              </label>
+              {pdfUrl ? (
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("pdf")}
+                  className="rounded-full bg-ink px-3.5 py-2 text-xs font-medium text-surface"
+                >
+                  Open PDF Reader
+                </button>
+              ) : null}
+              {book.freeResources?.slice(0, 1).map((res) => (
+                <a
+                  key={res.url}
+                  href={res.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full border border-black/[0.08] bg-surface/80 px-3.5 py-2 text-xs font-medium text-ink-muted transition hover:text-ink"
+                >
+                  <span className="max-w-[180px] truncate">{res.label}</span>
+                  <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Mobile Quick Lesson Switcher Strip */}
+        <div className="flex gap-2 overflow-x-auto pb-1 lg:hidden">
+          {lessonList.map((item, idx) => {
+            const selected = item.objective.id === activeObj?.id;
+            const understood = Boolean(readLessons[item.objective.id]);
+            return (
+              <button
+                key={item.objective.id}
+                type="button"
+                onClick={() => goToLesson(item.objective.id)}
+                className={cn(
+                  "flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition",
+                  selected
+                    ? "border-ink bg-ink text-surface"
+                    : "border-black/[0.08] bg-surface text-ink",
+                )}
+              >
+                {understood ? (
+                  <CheckCircle2
+                    className={cn(
+                      "h-3.5 w-3.5 shrink-0",
+                      selected ? "text-status-synced" : "text-status-pass",
+                    )}
+                    aria-hidden="true"
+                  />
+                ) : null}
+                <span className="font-mono text-[11px]">{idx + 1}.</span>
+                <span className="max-w-[165px] truncate">{item.objective.title}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Lesson-First Studio Grid */}
+        <div
+          className={cn(
+            "grid grid-cols-1 gap-6",
+            focusMode ? "" : "lg:grid-cols-12",
+          )}
+        >
+          {/* Left Sticky Lesson Outline Rail (hidden in Focus Mode) */}
+          {!focusMode ? (
+            <aside className="hidden lg:col-span-4 lg:block">
+              <div className="sticky top-6 rounded-[24px] border border-black/[0.07] bg-surface p-4">
+                <div className="flex items-center justify-between px-1">
+                  <h2 className="text-sm font-semibold text-ink">
+                    Lessons in this book
+                  </h2>
+                  <span className="font-mono text-xs text-ink-muted tabular-nums">
+                    {bookReadCount}/{lessonList.length} read
+                  </span>
+                </div>
+
+                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.06]">
+                  <div
+                    className="h-full rounded-full bg-ink transition-all duration-300"
+                    style={{ width: `${bookReadPct}%` }}
+                  />
+                </div>
+
+                <div className="mt-3.5 space-y-2">
+                  {lessonList.map((item, idx) => {
+                    const selected = item.objective.id === activeObj?.id;
+                    const tone = MASTERY_TONE[item.objective.mastery];
+                    const understood = Boolean(readLessons[item.objective.id]);
+                    const enh = getLessonEnhancement(item.objective.id);
+
+                    return (
+                      <button
+                        key={item.objective.id}
+                        type="button"
+                        onClick={() => goToLesson(item.objective.id)}
+                        dir={item.objective.rtl ? "rtl" : "ltr"}
+                        className={cn(
+                          "w-full rounded-[16px] border p-3 text-left transition",
+                          selected
+                            ? "border-ink bg-ink text-surface"
+                            : "border-black/[0.07] bg-surface-subtle text-ink hover:border-black/20",
+                        )}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={cn(
+                              "inline-flex items-center gap-1.5 font-mono text-[11px] font-medium",
+                              selected ? "text-surface/80" : "text-ink-muted",
+                            )}
+                          >
+                            {understood ? (
+                              <CheckCircle2
+                                className={cn(
+                                  "h-3.5 w-3.5 shrink-0",
+                                  selected ? "text-status-synced" : "text-status-pass",
+                                )}
+                                aria-label="Lesson understood"
+                              />
+                            ) : null}
+                            {idx + 1}. {item.objective.syllabusCode}
+                            {item.objective.pages ? ` · ${item.objective.pages}` : ""}
+                          </span>
+                          {!selected ? (
+                            <StatusBadge status={tone.tone} label={tone.label} />
+                          ) : null}
+                        </div>
+                        <p className="mt-1 text-sm font-semibold leading-snug">
+                          {item.objective.title}
+                        </p>
+                        {enh ? (
+                          <p
+                            dir="ltr"
+                            className={cn(
+                              "mt-1 font-mono text-[10.5px]",
+                              selected ? "text-surface/70" : "text-ink-subtle",
+                            )}
+                          >
+                            ~{enh.readingMinutes} min study · 2 quick checks
+                          </p>
+                        ) : null}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </aside>
+          ) : null}
+
+          {/* Main Interactive Lesson & Practice Stage */}
+          <main
+            className={cn(
+              "space-y-4",
+              focusMode ? "mx-auto w-full max-w-4xl" : "lg:col-span-8",
+            )}
+          >
             {activeObj ? (
               <div className="rounded-[26px] border border-black/[0.07] bg-surface p-5 sm:p-8">
                 {/* Lesson Header + 3-way pill bar */}
@@ -454,7 +523,7 @@ export default function BookStudioPage() {
                   <div className="inline-flex shrink-0 items-center gap-1 rounded-full border border-black/[0.08] bg-surface-subtle p-1">
                     {(
                       [
-                        { id: "explanation", label: "Full Explanation" },
+                        { id: "explanation", label: "Lesson Guide" },
                         { id: "practice", label: "Practice Questions" },
                         { id: "pdf", label: "PDF Reader" },
                       ] as const
@@ -494,7 +563,7 @@ export default function BookStudioPage() {
                   )}
                 >
                   <div>
-                    {/* Tab 1: Interactive Full Explanation */}
+                    {/* Tab 1: Guided 4-Stage Interactive Explanation */}
                     {activeTab === "explanation" ? (
                       <InteractiveLessonView
                         objective={activeObj}
@@ -661,8 +730,8 @@ export default function BookStudioPage() {
                               Open your own textbook PDF side-by-side
                             </h3>
                             <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-ink-muted">
-                              Cryonex never hosts or redistributes copyrighted textbook PDFs. Attach your personal copy of{" "}
-                              <strong>{book.title}</strong> here to read it inside your browser tab alongside the explanations and exercises. Or copy your PDF to{" "}
+                              Cryonex never hosts copyrighted textbook PDFs. Attach your personal copy of{" "}
+                              <strong>{book.title}</strong> here to read alongside your synced lessons, or place your PDF at{" "}
                               <code className="font-mono">public/books/{book.id}.pdf</code> and reload.
                             </p>
                             <label className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-medium text-surface transition hover:bg-ink/90">

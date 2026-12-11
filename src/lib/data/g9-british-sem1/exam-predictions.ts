@@ -524,18 +524,18 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
     id: "pred-ar-salman-1",
     subjectCode: "arabic_sa",
     objectiveId: "ar-reading-salman",
-    title: "فهم المقروء: سلمان الفارسي",
-    likelihood: "High",
-    probabilityPct: 86,
+    title: "الفهم القرائي: الملك سلمان ملك الحزم والعزم + دين الكريم",
+    likelihood: "Very High",
+    probabilityPct: 92,
     pastPaperPattern:
-      "اختبار الفترة الأولى يشمل نصاً من الوحدة الأولى ثم أسئلة استنتاجية عن الشخصية والأحداث. 6 درجات، تكررت في نماذج 2024–2026.",
-    marks: 6,
+      "اختبار لغتي الجميلة يشمل نص خادم الحرمين الشريفين الملك سلمان بن عبد العزيز (ص 122–132)، نصاً خارجياً للاستيعاب، وتسميع أول خمسة أبيات من قصيدة (دين الكريم).",
+    marks: 8,
     commandWord: "EXPLAIN",
     predictedPromptMd:
-      "اقرأ النص، ثم **اشرح** سبب رحلة سلمان الفارسي واذكر قيمتين استفدتهما من شخصيته.",
+      "أكمل الأبيات المحفوظة من قصيدة **(دين الكريم)** (الأبيات الخمسة الأولى)، ثم **اشرح** مظهرين من مظاهر الحزم والعزم في نص الملك سلمان.",
     examinerStrategy:
-      "إجابتان من النص مباشرة، ثم قيمتان بصياغتك. لا تنسَ الإشارة إلى السطر أو الفقرة عند الاستشهاد.",
-    bookPages: "ص. 18–40",
+      "تأكد من ضبط أواخر الكلمات وإملائها في الأبيات الخمسة الأولى، واستخرج مظهرين مباشرين من النص مع ربطهما بمعاني المفردات.",
+    bookPages: "ص. 122–132 + نص خارجي",
     rtl: true,
   },
   {
@@ -544,34 +544,34 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
     objectiveId: "ar-hal-tamyeez",
     title: "الحال والتمييز: إعراب وتحديد",
     likelihood: "High",
-    probabilityPct: 82,
+    probabilityPct: 86,
     pastPaperPattern:
-      "سؤال نحوي ثابت: استخرج الحال أو التمييز من جمل، ثم أعربه. 5 درجات، يظهر في كل اختبار فصلي.",
+      "سؤال نحوي ثابت في لغتي: استخرج الحال (ص 72–78) أو التمييز (ص 170–175) من جمل، ثم أعرب الكلمة المنصوبة.",
     marks: 5,
     commandWord: "SHOW",
     predictedPromptMd:
-      "**بيّن** الحال والتمييز فيما يأتي، وأعرب كل منهما: (1) عاد الطالب مسروراً. (2) اشتريت رطلاً تمراً.",
+      "**بيّن** الحال والتمييز فيما يأتي، وأعرب كل منهما: (1) دخل المعلم الصفَّ **نشيطاً**. (2) ازدادت المدينةُ **جمالاً**.",
     examinerStrategy:
-      "الحال منصوب يبين هيئة صاحبه، والتمييز يرفع الإبهام عن مقدار. الإعراب كامل: منصوب وعلامة نصبه الفتحة.",
-    bookPages: "ص. 41–58",
+      "الحال يبين هيئة معرفة (كيف؟) والتمييز يرفع الإبهام عن اسم أو نسبة. الإعراب الكامل: منصوب وعلامة نصبه الفتحة الظاهرة.",
+    bookPages: "ص. 72–78 و 170–175",
     rtl: true,
   },
   {
     id: "pred-ar-tabeer-1",
     subjectCode: "arabic_sa",
     objectiveId: "ar-tabeer",
-    title: "التعبير الكتابي: موضوع وجداني",
-    likelihood: "High",
-    probabilityPct: 85,
+    title: "التعبير الكتابي: قصة قصيرة أو حوار أو مقال (150–200 كلمة)",
+    likelihood: "Very High",
+    probabilityPct: 90,
     pastPaperPattern:
-      "سؤال التعبير في الاختبار الفصلي: موضوع وجداني أو وصفي من 80–100 كلمة، 12 درجة. ثابت في كل الأعوام.",
+      "سؤال التعبير الإلزامي (150–200 كلمة) يطلب كتابة قصة قصيرة أو حوار أو مقال مستوفٍ للعناصر الفنية وعلامات الترقيم.",
     marks: 12,
     commandWord: "WRITE",
     predictedPromptMd:
-      "**اكتب** فقرة من 80 إلى 100 كلمة عن 'أثر القراءة في حياتي'، مراعياً المقدمة والخاتمة وعلامات الترقيم.",
+      "**اكتب** قصة قصيرة أو مقالاً (150–200 كلمة) عن أهمية الأمانة والإتقان، مراعياً العناصر الفنية وعلامات الترقيم.",
     examinerStrategy:
-      "ثلاث فقرات: مقدمة، عرض بخبرة شخصية، خاتمة. استخدم أسلوباً واضحاً وجملاً متنوعة، وأضف تشبيهًا واحدًا.",
-    bookPages: "ص. 91–108",
+      "التزم بالعناصر الفنية (للـقصة: شخصيات/زمان/مكان/عقدة/حل؛ للمقال: مقدمة/عرض/خاتمة) وحافظ على مدى 150–200 كلمة.",
+    bookPages: "التعبير الكتابي",
     rtl: true,
   },
 
@@ -580,36 +580,193 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
     id: "pred-asl-lesson9-1",
     subjectCode: "asl_ar",
     objectiveId: "asl-lesson9",
-    title: "الدرس التاسع: فهم النص والمفردات",
-    likelihood: "High",
-    probabilityPct: 80,
+    title: "درس 9: عادات صحية مفيدة — الفهم والمفردات",
+    likelihood: "Very High",
+    probabilityPct: 88,
     pastPaperPattern:
-      "ASL 4 اختبار الفصل: نص من الدرس التاسع ثم أسئلة مفردات واستنتاج. 6 درجات، تكرر النمط في آخر ثلاث دورات.",
+      "اختبار العربية لغة الغد 4 يركّز على فقرة من درس 9 (عادات صحية مفيدة ص 70–77) مع أسئلة مفردات وتكوين جمل عن التغذية والرياضة والنوم.",
     marks: 6,
     commandWord: "EXPLAIN",
     predictedPromptMd:
-      "اقرأ نص الدرس التاسع، ثم **اشرح** الفكرة الرئيسة واذكر معنى كلمتين من سياق النص.",
+      "اقرأ فقرة **عادات صحية مفيدة**، ثم **اشرح** ثلاث عادات صحية يومية ووظّف كلمة (متوازن) في جملة مفيدة.",
     examinerStrategy:
-      "الفكرة الرئيسة بجملة واحدة، ثم المعنى من السياق لا من القاموس. درجة لكل معنى صحيح.",
-    bookPages: "ص. 96–118",
+      "اكتب جملاً عربية تامة تبدأ بفعل مضارع واضح (أمارس الرياضة، أنام مبكراً) ولا تكتفِ بكلمة مفردة.",
+    bookPages: "p. 70–77",
     rtl: true,
   },
   {
     id: "pred-asl-lesson10-1",
     subjectCode: "asl_ar",
     objectiveId: "asl-lesson10",
-    title: "الدرس العاشر: تعبير كتابي قصير",
-    likelihood: "Medium",
-    probabilityPct: 78,
+    title: "درس 10: أميرة البحار السبعة — الاستيعاب القصصي",
+    likelihood: "High",
+    probabilityPct: 84,
     pastPaperPattern:
-      "ASL 4: تعبير من 60–80 كلمة مرتبط بموضوع الدرس العاشر، 10 درجات. يظهر في نهاية كل فصل دراسي.",
-    marks: 10,
+      "أسئلة قصصية من درس 10 (أميرة البحار السبعة ص 78–85) تطلب تحديد الشخصيات، فهم المفردات البحرية، واستخلاص العبرة في فقرة قصيرة.",
+    marks: 8,
     commandWord: "WRITE",
     predictedPromptMd:
-      "**اكتب** 60–80 كلمة عن موضوع الدرس العاشر، مستخدمًا خمس كلمات جديدة من مفردات الدرس.",
+      "**اكتب** 4–5 أسطر تلخص فيها أهم أحداث قصة **أميرة البحار السبعة** وما القيمة التي تعلمتها من بطلة القصة.",
     examinerStrategy:
-      "غطِّ الموضوع كاملاً، واستخدم المفردات الجديدة في سياق صحيح. الترقيم والوضوح يضيفان درجات.",
-    bookPages: "ص. 119–140",
+      "اذكر الشخصية الرئيسة والمكان (البحر/السفينة) والحدث الرئيس ثم اختم بالعبرة مثل الشجاعة والتعاون.",
+    bookPages: "p. 78–85",
+    rtl: true,
+  },
+
+  // ------------------------------------------- Backfilled study-list items
+  {
+    id: "pred-eng-vocab-1",
+    subjectCode: "english_0500",
+    objectiveId: "eng-vocab",
+    title: "Word-choice gap fill with synonym and antonym control",
+    likelihood: "High",
+    probabilityPct: 84,
+    pastPaperPattern:
+      "Every 0500 Paper 1 carries a vocabulary block: four one-word gaps in a short paragraph, plus one 'give a word which means the same as…' item. The format has not changed since 2022.",
+    marks: 6,
+    commandWord: "COMPLETE",
+    predictedPromptMd:
+      "Complete the gaps in the paragraph using one word from the box. Each word may be used once only. Then give a word from the passage which means the same as **'reluctantly'**.",
+    examinerStrategy:
+      "Read the whole sentence before choosing; grammar (verb vs noun vs adjective) often eliminates three options. For the synonym item, return to the passage and copy the exact word — do not paraphrase.",
+    bookPages: "Vocabulary practice worksheets (Unseen)",
+  },
+  {
+    id: "pred-eng-grammar-1",
+    subjectCode: "english_0500",
+    objectiveId: "eng-grammar",
+    title: "Punctuation repair: colons, semicolons and dangling modifiers",
+    likelihood: "Very High",
+    probabilityPct: 88,
+    pastPaperPattern:
+      "Punctuation is folded into the Paper 1 language tasks and the Paper 2 directed writing band descriptors. Semicolon joins and colon introductions have appeared in 6 of the last 7 series.",
+    marks: 8,
+    commandWord: "REWRITE",
+    predictedPromptMd:
+      "**Rewrite** the sentence below as two sentences, using a semicolon and a colon correctly. Then rewrite the dangling-modifier sentence so the subject is clear: *Walking through the market, the smell of spices filled the air.*",
+    examinerStrategy:
+      "A semicolon joins two independent clauses that are closely related; a colon introduces an explanation or list after a complete clause. For the modifier, name the doer immediately after the comma.",
+    bookPages: "Grammar worksheets — external resources",
+  },
+  {
+    id: "pred-math-angles-1",
+    subjectCode: "math_0580",
+    objectiveId: "math-ch3-angles",
+    title: "Angle properties in a polygon with an algebraic exterior angle",
+    likelihood: "Very High",
+    probabilityPct: 93,
+    pastPaperPattern:
+      "Paper 2 or Paper 4 opens the geometry section with a multi-step angle chase worth 4–6 marks. Alternate interior angles, co-interior angles and the exterior-angle sum recur every series.",
+    marks: 6,
+    commandWord: "CALCULATE",
+    predictedPromptMd:
+      "In the diagram, ABCDE is a pentagon. AB is parallel to DC. Angle ABC = $(2x+15)°$ and angle BCD = $(3x-10)°$. **Calculate** the value of $x$ and hence find angle ABC.",
+    examinerStrategy:
+      "Co-interior angles between parallel lines sum to 180°. Set the sum equal to 180, solve for $x$, then substitute back. State the geometric reason for each step — Cambridge awards a method mark for the named reason.",
+    bookPages: "Ch.3 Ex 3.1 p.77–78 · Ex 3.2 p.79 · Ex 3.3 pp.82–83 · Ex 3.4 pp.84–85",
+  },
+  {
+    id: "pred-phys-energy-1",
+    subjectCode: "physics_0625",
+    objectiveId: "phys-ch6-energy",
+    title: "Energy store transfer chains and Sankey efficiency",
+    likelihood: "Very High",
+    probabilityPct: 91,
+    pastPaperPattern:
+      "A Sankey diagram or efficiency calculation sits at Q2 or Q3 of Paper 4 in 9 of the last 10 series, worth 4–6 marks. The wasted-energy percentage is the recurring final part.",
+    marks: 6,
+    commandWord: "CALCULATE",
+    predictedPromptMd:
+      "An electric motor lifts a load. It takes 2400 J of electrical energy from the supply and transfers 1500 J to the gravitational potential energy store of the load. **Calculate** the efficiency and state the energy store that receives the wasted energy.",
+    examinerStrategy:
+      "Efficiency = useful output ÷ total input × 100. Name the store explicitly — 'thermal energy store of the surroundings' — not just 'heat'. The percentage carries 2 of the 6 marks.",
+    bookPages: "Ch.6 Energy stores and transfers, pp.104–124",
+  },
+  {
+    id: "pred-phys-resources-1",
+    subjectCode: "physics_0625",
+    objectiveId: "phys-ch7-resources",
+    title: "Renewable versus non-renewable comparison with a judgement",
+    likelihood: "High",
+    probabilityPct: 86,
+    pastPaperPattern:
+      "Every series contains one 5–6 mark extended-response energy-resources question. The command is almost always 'discuss' or 'compare', and the mark scheme wants both advantage and limitation for each source named.",
+    marks: 6,
+    commandWord: "DISCUSS",
+    predictedPromptMd:
+      "A country plans to replace a coal-fired power station with a wind farm. **Discuss** the advantages and disadvantages of this change, and give a reasoned conclusion.",
+    examinerStrategy:
+      "Two advantages, two disadvantages, one conclusion. Reliability (intermittent output) and capital cost are the pair examiners expect. Finish with a judgement — an answer with no conclusion caps at 4 marks.",
+    bookPages: "Ch.7 Energy resources, pp.125–140",
+  },
+  {
+    id: "pred-bio-molecules-1",
+    subjectCode: "biology_0610",
+    objectiveId: "bio-ch4-molecules",
+    title: "Food-test table for starch, reducing sugar, protein and lipid",
+    likelihood: "Very High",
+    probabilityPct: 94,
+    pastPaperPattern:
+      "The four-reagent table (iodine, Benedict's, Biuret, ethanol emulsion) appears in Papers 4 and 6 in every series since 2021, worth 5–7 marks. Result wording is marked exactly.",
+    marks: 7,
+    commandWord: "COMPLETE",
+    predictedPromptMd:
+      "Complete the table to show the test used, the expected result for a positive test, and the conclusion for each food sample. One row has already been done for you.",
+    examinerStrategy:
+      "Write the colour change, not the colour: 'blue to brick red' for Benedict's, 'blue-black' for iodine, 'purple' for Biuret, 'white emulsion' for the ethanol test. A missing 'from' loses the mark.",
+    bookPages: "Ch.4 Biological molecules, pp.68–77",
+  },
+  {
+    id: "pred-fr-food-1",
+    subjectCode: "french_0520",
+    objectiveId: "fr-aliments-corps",
+    title: "Food, body and illness vocabulary in a gap-fill and translation",
+    likelihood: "High",
+    probabilityPct: 85,
+    pastPaperPattern:
+      "Paper 2 Reading and Paper 4 Writing both draw on the food-and-health lexicon. The 'avoir mal à' + contracted article task has appeared as a 4-mark translation block in three of the last four series.",
+    marks: 8,
+    commandWord: "TRANSLATE",
+    predictedPromptMd:
+      "Translate into French: *My stomach hurts and my teeth hurt. I do not eat meat, but I drink milk every morning. At the market I buy some apples and a kilo of cheese.*",
+    examinerStrategy:
+      "Watch the four-way 'avoir mal' contraction: au / à la / à l' / aux. Then the partitive collapse after a negative: 'je ne mange pas de viande'. Six content marks, two accuracy marks.",
+    bookPages: "Items 3–5 · Les aliments, les parties du corps, avoir mal à",
+  },
+  {
+    id: "pred-ar-shart-tafdeel-1",
+    subjectCode: "arabic_sa",
+    objectiveId: "ar-shart-tafdeel",
+    title: "الشرط الجازم والتفضيل: إعراب وحكم",
+    likelihood: "Very High",
+    probabilityPct: 90,
+    pastPaperPattern:
+      "أسلوب الشرط وأسلوب التفضيل يُسألان معًا في ورقة القواعد كل فصل: خمس درجات للشرط (أداة + فعل الشرط + جوابه) وخمس للتفضيل (الحالة + المطابقة). تكرر النمط في آخر أربع دورات.",
+    marks: 10,
+    commandWord: "ANALYSE",
+    predictedPromptMd:
+      "**أعرب** ما تحته خط: «مَنْ يجتهدْ ينلْ ما يريد». ثم **حدد** حالة اسم التفضيل في: «هي أفضل الطالبات» و«هذا أحسن من ذاك»، مع بيان سبب المطابقة أو عدمها.",
+    examinerStrategy:
+      "في الشرط: سمِّ الأداة، واذكر علامة الجزم (سكون / حذف نون / حذف حرف علة). وفي التفضيل: مع «أل» والإضافة يطابق، ومع «من» يبقى مفردًا مذكرًا. سبب المطابقة هو نصف الدرجة.",
+    bookPages: "ص. 167–169 · ص. 251–254",
+    rtl: true,
+  },
+  {
+    id: "pred-ar-alif-1",
+    subjectCode: "arabic_sa",
+    objectiveId: "ar-alif-layyinah",
+    title: "رسم الألف اللينة في الأفعال غير الثلاثية",
+    likelihood: "High",
+    probabilityPct: 82,
+    pastPaperPattern:
+      "سؤال الإملاء ثابت في نهاية ورقة القواعد: خمس كلمات يُختار لها الرسم الصحيح (مقصورة أو ممدودة)، بخمس درجات. الكلمات المختارة من الأفعال غير الثلاثية غالبًا.",
+    marks: 5,
+    commandWord: "SELECT",
+    predictedPromptMd:
+      "**اختر** الرسم الصحيح: استحى / استحيا · اهتدى / اهتدا · أعطى / أعطا · ارتقى / ارتقا · ابتغى / ابتغا. ثم علِّل رسم واحدة منها.",
+    examinerStrategy:
+      "القاعدة المدرسية: إن سبقت الألف ياء كُتبت مقصورة (ى)، وإلا كُتبت ممدودة (ا). والتعليل يذكر السبب لا الجواب: «سُبقت الألف بياء» أو «أصل الألف واو».",
+    bookPages: "ص. 153–158",
     rtl: true,
   },
 ];

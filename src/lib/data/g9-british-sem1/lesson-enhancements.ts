@@ -1,8 +1,12 @@
-import { SCIENCE_ENHANCEMENTS, type LessonEnhancement } from "./lesson-enhancements-sciences";
+import {
+  SCIENCE_ENHANCEMENTS,
+  type LessonEnhancement,
+  type QuickCheckQuestion,
+} from "./lesson-enhancements-sciences";
 import { CORE_ENHANCEMENTS } from "./lesson-enhancements-core";
 import { LANGUAGE_ENHANCEMENTS } from "./lesson-enhancements-languages";
 
-export type { LessonEnhancement };
+export type { LessonEnhancement, QuickCheckQuestion };
 
 export const LESSON_ENHANCEMENTS: Record<string, LessonEnhancement> = {
   ...SCIENCE_ENHANCEMENTS,
