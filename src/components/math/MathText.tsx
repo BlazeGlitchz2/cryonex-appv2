@@ -49,6 +49,31 @@ function renderMath(value: string, displayMode: boolean): string {
   });
 }
 
+function renderInlineFormatting(value: string) {
+  // Support **bold** and `code` inside non-math segments without raw markdown leaks.
+  const parts = value.split(/(\*\*[^*\n]+?\*\*|`[^`\n]+?`)/g);
+  return parts.map((part, idx) => {
+    if (part.length > 4 && part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <strong key={idx} className="font-semibold text-ink">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.length > 2 && part.startsWith("`") && part.endsWith("`")) {
+      return (
+        <code
+          key={idx}
+          className="rounded-md bg-black/[0.05] px-1.5 py-0.5 font-mono text-[0.9em] text-ink"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <span key={idx}>{part}</span>;
+  });
+}
+
 export function MathText({ text, className }: MathTextProps) {
   const blocks = useMemo(() => {
     return parseSegments(text).map((segment, index) => {
@@ -68,7 +93,7 @@ export function MathText({ text, className }: MathTextProps) {
     <span className={cn("whitespace-pre-wrap break-words", className)}>
       {blocks.map((block) => {
         if (block.kind === "text") {
-          return <span key={block.key}>{block.value}</span>;
+          return <span key={block.key}>{renderInlineFormatting(block.value)}</span>;
         }
 
         if (block.kind === "block") {

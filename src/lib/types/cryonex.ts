@@ -102,6 +102,11 @@ export interface BookChapterMap {
   objectiveIds: string[];
 }
 
+export interface BookFreeResource {
+  label: string;
+  url: string;
+}
+
 export interface BookCatalogEntry {
   id: string;
   subjectCode: SubjectCode;
@@ -116,6 +121,7 @@ export interface BookCatalogEntry {
   badgeCode: string;
   rtl?: boolean;
   notes?: string;
+  freeResources?: BookFreeResource[];
   chapters: BookChapterMap[];
 }
 
@@ -277,4 +283,6 @@ export interface StudentProfile {
   guardianEmail?: string;
   guardianConsentGiven: boolean;
   onboarded: boolean;
+  targetGrade?: "A*" | "A" | "B";
+  dailyMinutesGoal?: number;
 }

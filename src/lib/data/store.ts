@@ -48,6 +48,8 @@ export interface CryonexState {
   scheduleBlocks: ScheduleBlock[];
   syncSubmissions: SyncScopeSubmission[];
   completedExercises: Record<string, boolean>;
+  readLessons: Record<string, boolean>;
+  tourSeen: boolean;
 }
 
 export interface AttemptResultParams {
@@ -82,6 +84,9 @@ export interface CryonexStore extends CryonexState {
   publishRepSyncObjectives: (payload: RepSyncPayload) => SyncScopeSubmission;
   addScheduleBlock: (block: NewScheduleBlock) => ScheduleBlock;
   toggleExercise: (key: string) => void;
+  toggleLessonRead: (objectiveId: string) => void;
+  markTourSeen: () => void;
+  reopenTour: () => void;
   resetDemoData: () => void;
 }
 
@@ -100,6 +105,8 @@ function buildSeedState(): CryonexState {
     scheduleBlocks: SEED_SCHEDULE,
     syncSubmissions: [],
     completedExercises: {},
+    readLessons: {},
+    tourSeen: false,
   };
 }
 
@@ -141,8 +148,30 @@ function readPersistedState(): CryonexState | null {
     if (!isPersistedState(parsed)) {
       return null;
     }
-    // Fill any keys added after the state was saved from the seed.
-    return { ...buildSeedState(), ...parsed };
+    // Fill any keys added after the state was saved from the seed, and refresh
+    // objective content (explanations, pages) from the seed while preserving
+    // the student's mastery and last score per objective id.
+    const seed = buildSeedState();
+    const savedObjectives = parsed.objectives ?? [];
+    const persistedById = new Map(savedObjectives.map((o) => [o.id, o]));
+    const seedIds = new Set(seed.objectives.map((o) => o.id));
+    const objectives = [
+      ...seed.objectives.map((fresh) => {
+        const saved = persistedById.get(fresh.id);
+        return saved
+          ? { ...fresh, mastery: saved.mastery, lastScore: saved.lastScore }
+          : fresh;
+      }),
+      // Keep any rep-synced objectives that are not part of the seed.
+      ...savedObjectives.filter((o) => !seedIds.has(o.id)),
+    ];
+    return {
+      ...seed,
+      ...parsed,
+      readLessons: parsed.readLessons ?? {},
+      tourSeen: parsed.tourSeen ?? false,
+      objectives,
+    };
   } catch {
     return null;
   }
@@ -422,6 +451,24 @@ export function CryonexProvider({ children }: { children: ReactNode }) {
     }));
   }, []);
 
+  const toggleLessonRead = useCallback((objectiveId: string) => {
+    setState((prev) => ({
+      ...prev,
+      readLessons: {
+        ...prev.readLessons,
+        [objectiveId]: !prev.readLessons[objectiveId],
+      },
+    }));
+  }, []);
+
+  const markTourSeen = useCallback(() => {
+    setState((prev) => (prev.tourSeen ? prev : { ...prev, tourSeen: true }));
+  }, []);
+
+  const reopenTour = useCallback(() => {
+    setState((prev) => ({ ...prev, tourSeen: false }));
+  }, []);
+
   const resetDemoData = useCallback(() => {
     try {
       window.localStorage.removeItem(STORAGE_KEY);
@@ -442,6 +489,9 @@ export function CryonexProvider({ children }: { children: ReactNode }) {
       publishRepSyncObjectives,
       addScheduleBlock,
       toggleExercise,
+      toggleLessonRead,
+      markTourSeen,
+      reopenTour,
       resetDemoData,
     }),
     [
@@ -454,6 +504,9 @@ export function CryonexProvider({ children }: { children: ReactNode }) {
       publishRepSyncObjectives,
       addScheduleBlock,
       toggleExercise,
+      toggleLessonRead,
+      markTourSeen,
+      reopenTour,
       resetDemoData,
     ],
   );

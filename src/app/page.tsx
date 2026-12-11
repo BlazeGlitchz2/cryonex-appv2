@@ -45,40 +45,40 @@ const PREVIEW_HIT_LIST = [
 
 const BENTO_STRIPS = [
   {
-    code: "0625 · PHYSICS",
-    title: "Forces, Motion & Pressure",
-    summary: "Resultant force, F = ma, density traps, and p = ρgh with SI unit checks.",
-    readyLabel: "4 Synced Objectives",
+    code: "0625 · Physics",
+    title: "Moments, Hooke's Law & Energy",
+    summary: "Interactive pivot beams, load–extension graphs, work/power, and exact SI unit checks.",
+    readyLabel: "5 Synced Lessons",
     gradient: "linear-gradient(135deg, #E6E8FB 0%, #EFF0FD 100%)",
     border: "#D4D7F5",
     accent: "#7E84E4",
     image: "/assets/3d/physics-saturn.png",
-    href: "/arena/phys-ch4-moments",
-    cta: "Try Physics Drill",
+    href: "/books/physics-david-sang-3e",
+    cta: "Open Physics Book",
   },
   {
-    code: "0580 · MATHEMATICS",
-    title: "Number, Algebra & Geometry",
-    summary: "Percentage change base errors, bracket expansion, ratio, and Pythagoras.",
-    readyLabel: "4 Synced Objectives",
+    code: "0580 · Mathematics",
+    title: "Angles, Circles & Standard Form",
+    summary: "Interactive Z/F/C angle explorer, sector perimeters, reverse percentages, and bounds.",
+    readyLabel: "4 Synced Lessons",
     gradient: "linear-gradient(135deg, #FCE6DF 0%, #FEF1ED 100%)",
     border: "#F4D2C7",
     accent: "#DF8976",
     image: "/assets/3d/math-torus.png",
-    href: "/onboarding",
-    cta: "Sync Math Portion",
+    href: "/books/math-core-extended",
+    cta: "Open Math Book",
   },
   {
-    code: "0500 · ENGLISH",
-    title: "Language, Structure & Summary",
-    summary: "Command-word discipline, PEEL analysis, and concise mark-scheme keywords.",
-    readyLabel: "4 Synced Objectives",
+    code: "0500 · English",
+    title: "Comprehension, Effect & Directed Writing",
+    summary: "Own-word summaries, imagery connotations, SPaG accuracy, and persona adaptation.",
+    readyLabel: "5 Synced Lessons",
     gradient: "linear-gradient(135deg, #DFEEE6 0%, #ECF5F0 100%)",
     border: "#C7DFD3",
     accent: "#69AE8E",
     image: "/assets/3d/english-prism.png",
-    href: "/onboarding",
-    cta: "Sync English Portion",
+    href: "/books/eng-0500-bundle",
+    cta: "Open English Pack",
   },
 ];
 
@@ -145,7 +145,7 @@ export default function HomePage() {
         <section className="mx-auto max-w-3xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.07] bg-surface px-3.5 py-1.5 text-xs font-medium text-ink-muted">
             <span className="h-2 w-2 rounded-full bg-status-synced" aria-hidden="true" />
-            <span>Live for Al-Hussan Jubail · Cambridge &amp; Edexcel</span>
+            <span>Synced for Al-Hussan G9 British Sem 1 · AH-AC-FM-081</span>
           </div>
 
           <h1 className="mt-6 text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-ink sm:text-6xl">
@@ -153,16 +153,21 @@ export default function HomePage() {
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-[18px]">
-            Pre-loaded Al-Hussan exam portions, cold-attempt locked recall, and strict
-            [M1][A1][B1] mark-scheme autopsies that quarantine repeated errors before exam day.
+            12 synced textbooks, 43 interactive lesson explanations with diagrams, past-paper exam predictions, and strict [M1][A1][B1] cold-attempt recall.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-ink-muted">
+            <span className="rounded-full border border-black/[0.07] bg-surface px-3 py-1">12 Textbooks</span>
+            <span className="rounded-full border border-black/[0.07] bg-surface px-3 py-1">43 Interactive Lessons</span>
+            <span className="rounded-full border border-black/[0.07] bg-surface px-3 py-1">Past-Paper Predictor</span>
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <PillButton href="/books" size="lg">
               Choose Your Textbook (12 Subjects) →
             </PillButton>
-            <PillButton href="/arena/phys-ch4-moments" variant="secondary" size="lg">
-              Try 1 Cold Question
+            <PillButton href="/onboarding" variant="secondary" size="lg">
+              Personalize Setup (30s)
             </PillButton>
           </div>
         </section>
@@ -174,11 +179,11 @@ export default function HomePage() {
             <div className="rounded-[28px] border border-black/[0.07] bg-surface p-5 sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.07] pb-4">
                 <div>
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-subtle">
-                    Physics 0625 · 2.1.3 · Forces &amp; Motion
+                  <p className="font-mono text-xs font-medium text-ink-muted">
+                    Physics 0625 · Ch. 4 · Turning Effect of Forces
                   </p>
                   <h2 className="mt-1 text-lg font-semibold tracking-tight text-ink">
-                    Resultant Force &amp; Driving Force
+                    Principle of Moments &amp; Equilibrium
                   </h2>
                 </div>
                 <div
@@ -210,8 +215,8 @@ export default function HomePage() {
 
               <div className="mt-5 rounded-[20px] border border-[#D4D7F5] bg-[#EFF0FD]/65 p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-ink px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-surface">
-                    CALCULATE · 4 MARKS
+                  <span className="rounded-full bg-ink px-2.5 py-0.5 font-mono text-[11px] font-medium text-surface">
+                    Calculate · 4 Marks
                   </span>
                   <span className="text-xs font-medium text-ink-muted">
                     Cold-Attempt Gate Active
@@ -229,9 +234,9 @@ export default function HomePage() {
                 <div className="mt-4 space-y-3">
                   <label
                     htmlFor="hero-preview-work"
-                    className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-subtle"
+                    className="block text-xs font-semibold text-ink-muted"
                   >
-                    Your Working (Required Before Mark Scheme Unlocks)
+                    Your working (required before mark scheme unlocks)
                   </label>
                   <textarea
                     id="hero-preview-work"
@@ -301,7 +306,7 @@ export default function HomePage() {
               {activeTab === "sniper" ? (
                 <div className="mt-4 space-y-3">
                   <div className="rounded-[18px] border border-black/[0.07] bg-surface-subtle p-4">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-ink-subtle">
+                    <p className="text-xs font-semibold text-ink-muted">
                       Exact Formula &amp; SI Units
                     </p>
                     <p className="mt-1.5 font-mono text-sm font-medium text-ink">
@@ -312,7 +317,7 @@ export default function HomePage() {
                     </p>
                   </div>
                   <div className="rounded-[18px] border border-[#EEDCB4] bg-[#FDF7EA] p-4">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-status-warn">
+                    <p className="text-xs font-semibold text-status-warn">
                       1 Common Examiner Trap
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-[#7C4A0A]">
@@ -328,27 +333,27 @@ export default function HomePage() {
               <div className="rounded-[24px] border border-black/[0.07] bg-canvas p-4 sm:p-5">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-subtle">
+                    <p className="text-xs font-medium text-ink-muted">
                       Al-Hussan Jubail · G9-O
                     </p>
                     <h3 className="mt-0.5 text-base font-bold tracking-tight text-ink">
                       Al-Hussan Study List
                     </h3>
                   </div>
-                  <StatusBadge status="synced" label="Term 2" />
+                  <StatusBadge status="synced" label="Sem 1 Finals" />
                 </div>
 
                 <div className="mt-4 rounded-[18px] border border-[#D4D7F5] bg-[#E6E8FB] p-3.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink/70">
-                      Physics 0625 Midterm
+                    <span className="font-mono text-xs font-semibold text-ink/75">
+                      Physics 0625 Sem 1
                     </span>
                     <span className="rounded-full bg-surface px-2 py-0.5 font-mono text-[10px] font-semibold text-ink">
-                      3 Days Left
+                      Ch. 4–8
                     </span>
                   </div>
                   <p className="mt-1.5 text-sm font-semibold text-ink">
-                    Forces, Motion &amp; Pressure
+                    Moments, Matter &amp; Energy
                   </p>
                 </div>
 
@@ -385,11 +390,11 @@ export default function HomePage() {
         <section id="school-sync" className="mt-16 scroll-mt-24">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-ink-subtle">
+              <p className="text-xs font-medium text-ink-muted">
                 3-Layer School Sync
               </p>
               <h2 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                Pre-loaded for Term 2 Midterms.
+                Pre-loaded for Grade 9 Semester 1 Finals.
               </h2>
             </div>
             <Link
@@ -419,10 +424,10 @@ export default function HomePage() {
                 />
 
                 <div className="relative z-10 max-w-[78%]">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/60">
+                  <p className="font-mono text-xs font-semibold text-ink/65">
                     {card.code}
                   </p>
-                  <h3 className="mt-2 text-xl font-bold tracking-tight text-ink">
+                  <h3 className="mt-1.5 text-xl font-bold tracking-tight text-ink">
                     {card.title}
                   </h3>
                   <p className="mt-2 text-[13.5px] leading-relaxed text-ink/75">

@@ -250,6 +250,7 @@ export interface SearchCommandPillProps
   className?: string;
   containerClassName?: string;
   shortcutLabel?: string;
+  bindShortcut?: boolean;
   onEnter?: (value: string) => void;
   icon?: React.ReactNode;
 }
@@ -257,7 +258,8 @@ export interface SearchCommandPillProps
 export function SearchCommandPill({
   className,
   containerClassName,
-  shortcutLabel = "⌘K",
+  shortcutLabel = "",
+  bindShortcut = false,
   onEnter,
   icon,
   placeholder = "Search study lists, objectives, mistakes…",
@@ -266,6 +268,7 @@ export function SearchCommandPill({
   const inputRef = React.useRef<HTMLInputElement>(null);
 
   React.useEffect(() => {
+    if (!bindShortcut) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -274,7 +277,7 @@ export function SearchCommandPill({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [bindShortcut]);
 
   return (
     <form

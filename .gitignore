@@ -11,3 +11,5 @@ next-env.d.ts
 .env.*.local
 .vercel
 coverage
+# Personal textbook copies in public/books — never commit or redistribute
+public/books/*.pdf

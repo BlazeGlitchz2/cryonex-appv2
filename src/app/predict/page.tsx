@@ -186,33 +186,33 @@ export default function ExamPredictorPage() {
                     {item.title}
                   </h2>
 
-                  <div className="mt-3 rounded-[18px] border border-black/[0.07] bg-surface-subtle p-4 text-sm leading-relaxed text-ink">
+                  <div className="mt-3 rounded-[16px] border-l-[3px] border-l-ink bg-surface-subtle px-4 py-3.5 text-sm leading-relaxed text-ink">
                     <MathText text={item.predictedPromptMd} />
                   </div>
 
-                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-black/[0.06] bg-surface-subtle/60 p-3 text-xs">
-                      <p className="font-semibold text-ink">Why Past Papers Flag This</p>
+                  <div className="mt-4 grid gap-4 border-t border-black/[0.07] pt-3.5 sm:grid-cols-2">
+                    <div className="text-xs">
+                      <p className="font-semibold text-ink">Why past papers flag this</p>
                       <p className="mt-1 leading-relaxed text-ink-muted">
                         {item.pastPaperPattern}
                       </p>
                     </div>
-                    <div className="rounded-2xl border border-black/[0.06] bg-surface-subtle/60 p-3 text-xs">
-                      <p className="font-semibold text-ink">Examiner Strategy</p>
+                    <div className="border-t border-black/[0.06] pt-3 text-xs sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">
+                      <p className="font-semibold text-ink">Examiner strategy</p>
                       <p className="mt-1 leading-relaxed text-ink-muted">
                         {item.examinerStrategy}
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-3.5">
                     {meta ? (
                       <Link
-                        href={`/books/${meta.bookId}`}
+                        href={`/books/${meta.bookId}?lesson=${item.objectiveId}`}
                         className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-surface px-3.5 py-1.5 text-xs font-medium text-ink transition hover:bg-surface-subtle"
                       >
                         <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                        Review Lesson First
+                        Review lesson &amp; diagram first
                       </Link>
                     ) : <span />}
 
@@ -220,7 +220,7 @@ export default function ExamPredictorPage() {
                       href={`/arena/${item.objectiveId}`}
                       className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-medium text-surface transition hover:bg-ink/90"
                     >
-                      Drill This Prediction
+                      Drill this prediction
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                   </div>

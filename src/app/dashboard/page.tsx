@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   BookOpen,
+  CheckCircle2,
   Clock,
   Library,
   Play,
@@ -15,6 +16,7 @@ import { useCryonexStore } from "@/lib/data/store";
 import { SUBJECT_META } from "@/lib/data/alhussan-seed";
 import { G9_BOOKS_CATALOG } from "@/lib/data/g9-british-sem1/books-catalog";
 import { getDueRedos, computeReadinessPercent } from "@/lib/fsrs/scheduler";
+import { useToast } from "@/components/ui/ToastProvider";
 import type {
   ErrorTag,
   MasteryState,
@@ -66,6 +68,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const INITIAL_NOW_MS = Date.parse("2026-12-11T10:30:00.000Z");
 
 export default function DashboardPage() {
+  const { toast } = useToast();
   const {
     profile,
     campuses,
@@ -76,6 +79,8 @@ export default function DashboardPage() {
     scheduleBlocks,
     completedExercises,
     toggleExercise,
+    readLessons,
+    toggleLessonRead,
     applyTriageResults,
   } = useCryonexStore();
 
@@ -204,8 +209,22 @@ export default function DashboardPage() {
     }));
   }, [mistakes]);
 
+  const overallReadiness = useMemo(
+    () => computeReadinessPercent(activeObjectives),
+    [activeObjectives],
+  );
+  const lessonsReadCount = useMemo(
+    () => activeObjectives.filter((o) => Boolean(readLessons[o.id])).length,
+    [activeObjectives, readLessons],
+  );
+
   const daysUntil = (isoDate: string) =>
     Math.max(0, Math.ceil((Date.parse(isoDate) - nowMs) / DAY_MS));
+
+  const greetingTitle =
+    profile.onboarded && profile.name && profile.name !== "Demo Student"
+      ? `Welcome back, ${profile.name.split(" ")[0]}`
+      : "Al-Hussan Study List";
 
   return (
     <AppShell>
@@ -215,16 +234,21 @@ export default function DashboardPage() {
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                Al-Hussan Study List
+                {greetingTitle}
               </h1>
               <StatusBadge
                 status="synced"
                 label={`AH-AC-FM-081 · Sem 1 · ${profile.activeSubjects.length} Subjects`}
               />
+              {profile.targetGrade ? (
+                <span className="rounded-full border border-black/[0.08] bg-surface px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink">
+                  Goal: {profile.targetGrade}
+                </span>
+              ) : null}
             </div>
             <p className="mt-1 text-sm text-ink-muted">
               Semester 1 Finals · {currentCampus?.name ?? "Jubail International School"} ·{" "}
-              {profile.grade}–{profile.section} ({profile.track})
+              Grade {profile.grade.replace(/^Grade\s+/i, "")}–{profile.section} ({profile.track})
             </p>
           </div>
 
@@ -247,15 +271,51 @@ export default function DashboardPage() {
           </div>
         </header>
 
+        {/* Compact 3-Metric Readiness Summary Strip */}
+        <section className="flex flex-wrap items-center justify-between gap-4 rounded-[22px] border border-black/[0.07] bg-surface px-5 py-3.5">
+          <div className="flex flex-wrap items-center gap-6 sm:gap-9">
+            <div>
+              <p className="font-mono text-xl font-bold tabular-nums text-ink">
+                {overallReadiness}%
+              </p>
+              <p className="text-xs text-ink-muted">Overall exam readiness</p>
+            </div>
+            <div className="h-7 w-px bg-black/[0.07]" aria-hidden="true" />
+            <div>
+              <p className="font-mono text-xl font-bold tabular-nums text-ink">
+                {lessonsReadCount}{" "}
+                <span className="text-xs font-normal text-ink-subtle">
+                  / {activeObjectives.length}
+                </span>
+              </p>
+              <p className="text-xs text-ink-muted">Lessons understood</p>
+            </div>
+            <div className="h-7 w-px bg-black/[0.07]" aria-hidden="true" />
+            <div>
+              <p className="font-mono text-xl font-bold tabular-nums text-ink">
+                {dueRedos.length}
+              </p>
+              <p className="text-xs text-ink-muted">FSRS redos due now</p>
+            </div>
+          </div>
+
+          <Link
+            href="/onboarding"
+            className="text-xs font-medium text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+          >
+            Update campus, subjects or goal →
+          </Link>
+        </section>
+
         {/* Start With a Book Horizontal Bookshelf Strip */}
         <section aria-label="Start with a book" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold tracking-tight text-ink">
-                Start With a Book (12 Grade 9 British Textbooks)
+                Start with a book ({visibleBooks.length} synced textbooks)
               </h2>
               <p className="text-xs text-ink-muted">
-                Open a book cover to view its PDF companion, chapter explanations, worked examples, and practice questions.
+                Open a textbook cover for diagrams, step-by-step explanations, worked examples, and practice questions.
               </p>
             </div>
             <Link
@@ -273,11 +333,13 @@ export default function DashboardPage() {
               const mastered = objIds.filter(
                 (id) => objectives.find((o) => o.id === id)?.mastery === "exam_ready",
               ).length;
+              const readCount = objIds.filter((id) => Boolean(readLessons[id])).length;
               return (
                 <BookCoverCard
                   key={book.id}
                   book={book}
                   masteredCount={mastered}
+                  readCount={readCount}
                   totalCount={objIds.length}
                   compact
                 />
@@ -374,12 +436,12 @@ export default function DashboardPage() {
                 )}
               >
                 <div className="min-w-0">
-                  <p className="truncate font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-subtle">
-                    {meta.shortName} · {days} {days === 1 ? "DAY" : "DAYS"}
+                  <p className="font-mono text-xs font-medium text-ink-muted">
+                    {meta.shortName} · {days} {days === 1 ? "day" : "days"} left
                   </p>
-                  <p className="mt-0.5 truncate text-sm font-semibold text-ink">{win.title}</p>
+                  <p className="mt-0.5 text-sm font-semibold leading-snug text-ink">{win.title}</p>
                   <p className="mt-0.5 text-xs text-ink-muted">
-                    {readiness}% exam-ready · {subjectObjectives.length} objectives
+                    {readiness}% ready · {subjectObjectives.length} objectives
                   </p>
                 </div>
                 <ReadinessRing
@@ -526,14 +588,20 @@ export default function DashboardPage() {
                             {subj.shortName} · {obj.syllabusCode}
                           </span>
                           {obj.pages ? (
-                            <span className="rounded-full border border-black/[0.07] bg-surface-subtle px-2 py-0.5 font-mono text-[10.5px] text-ink-muted">
+                            <span className="font-mono text-[11px] text-ink-muted">
                               {obj.pages}
                             </span>
                           ) : null}
                           {obj.pastPaperFrequency ? (
-                            <span className="font-mono text-[10.5px] font-semibold text-status-fail">
+                            <span className="font-mono text-[11px] font-semibold text-status-fail">
                               {obj.pastPaperFrequency.pct}% Likely
                             </span>
+                          ) : null}
+                          {readLessons[obj.id] ? (
+                            <CheckCircle2
+                              className="h-3.5 w-3.5 text-status-pass"
+                              aria-label="Lesson understood"
+                            />
                           ) : null}
                         </div>
                         <p className="mt-1 truncate text-[15px] font-semibold text-ink">
@@ -542,9 +610,11 @@ export default function DashboardPage() {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-1.5 sm:shrink-0">
-                        <span className="rounded-full border border-black/[0.07] bg-surface-subtle px-2.5 py-1 font-mono text-[11px] font-medium text-ink-muted">
-                          {scoreText}
-                        </span>
+                        {obj.lastScore ? (
+                          <span className="rounded-full border border-black/[0.07] bg-surface-subtle px-2.5 py-1 font-mono text-[11px] font-medium text-ink-muted">
+                            {scoreText}
+                          </span>
+                        ) : null}
                         <StatusBadge status={badge.status} label={badge.label} />
                         <button
                           type="button"
@@ -581,7 +651,7 @@ export default function DashboardPage() {
             <section className="rounded-[24px] border border-black/[0.07] bg-surface p-5">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-subtle">
+                  <p className="text-xs font-medium text-ink-muted">
                     Today&apos;s 90-Min Plan
                   </p>
                   <h2 className="mt-0.5 text-base font-bold text-ink">
@@ -643,7 +713,7 @@ export default function DashboardPage() {
             </section>
 
             <section className="rounded-[24px] border border-black/[0.07] bg-surface p-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-subtle">
+              <p className="text-xs font-medium text-ink-muted">
                 Mistake Ledger Telemetry
               </p>
               <h2 className="mt-0.5 text-base font-bold text-ink">
@@ -699,7 +769,17 @@ export default function DashboardPage() {
         open={explainerObjective !== null}
         objective={explainerObjective}
         completedExercises={completedExercises}
-        onToggleExercise={toggleExercise}
+        onToggleExercise={(key) => {
+          const wasDone = Boolean(completedExercises[key]);
+          toggleExercise(key);
+          toast(wasDone ? "Exercise unchecked" : "Textbook exercise checked off", wasDone ? "default" : "pass");
+        }}
+        isRead={explainerObjective ? Boolean(readLessons[explainerObjective.id]) : false}
+        onToggleRead={(id) => {
+          const wasRead = Boolean(readLessons[id]);
+          toggleLessonRead(id);
+          toast(wasRead ? "Marked as unread" : "Lesson marked understood", wasRead ? "default" : "pass");
+        }}
         onClose={() => setExplainerObjective(null)}
       />
 

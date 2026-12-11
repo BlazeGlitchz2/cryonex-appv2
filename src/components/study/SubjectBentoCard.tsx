@@ -65,20 +65,20 @@ export default function SubjectBentoCard({
       />
 
       <div className="relative z-10 max-w-[72%]">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/55">
+        <p className="font-mono text-xs font-medium text-ink/60">
           {subject.boardCode} · {subject.shortName}
         </p>
-        <h3 className="mt-1.5 truncate text-[16px] font-semibold leading-snug tracking-[-0.01em] text-ink">
+        <h3 className="mt-1 line-clamp-2 text-[16px] font-semibold leading-snug tracking-[-0.01em] text-ink">
           {unitName}
         </h3>
       </div>
 
       <div className="relative z-10 mt-4 flex items-end gap-3.5">
         <div>
-          <p className="text-[26px] font-semibold leading-none tracking-[-0.02em] text-ink">
+          <p className="text-[26px] font-semibold leading-none tracking-[-0.02em] text-ink tabular-nums">
             {percent}%
           </p>
-          <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink/50">
+          <p className="mt-1 text-xs font-medium text-ink/55">
             Ready
           </p>
         </div>
@@ -87,11 +87,11 @@ export default function SubjectBentoCard({
           style={{ backgroundColor: subject.borderHex }}
         />
         <div>
-          <p className="text-[14px] font-semibold leading-tight text-ink">
+          <p className="text-[14px] font-semibold leading-tight text-ink tabular-nums">
             {daysLeftLabel}
           </p>
-          <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink/50">
-            {daysLeft === undefined ? "In Portion" : "Until Exam"}
+          <p className="mt-1 text-xs font-medium text-ink/55">
+            {daysLeft === undefined ? "In portion" : "Until exam"}
           </p>
         </div>
       </div>

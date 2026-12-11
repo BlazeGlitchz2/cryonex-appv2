@@ -52,6 +52,7 @@
   /* Typography */
   --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: var(--font-jetbrains), monospace;
+  --font-arabic-stack: var(--font-arabic), var(--font-jakarta), "Geeza Pro", "SF Arabic", sans-serif;
 }
 
 @layer base {
@@ -60,6 +61,54 @@
     background-color: #F4F3EF;
     color: #121212;
   }
+
+  [dir="rtl"] {
+    font-family: var(--font-arabic-stack);
+    line-height: 1.75;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(18, 18, 18, 0.35);
+    outline-offset: 2px;
+  }
+}
+
+/* Warm stone browser chrome polish */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(18, 18, 18, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(18, 18, 18, 0.28);
+}
+
+/* KaTeX alignment & mobile safety */
+.katex {
+  font-size: 1.02em;
+}
+
+.katex-display {
+  margin: 0.65em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
+
+/* Subtle inset bevel for matte hardcover books */
+.book-spine-shadow {
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .dot-grid-paper {
