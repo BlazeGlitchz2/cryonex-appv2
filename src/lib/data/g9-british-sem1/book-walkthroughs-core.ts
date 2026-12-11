@@ -216,7 +216,7 @@ export const CORE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         keyIdeas: [
           "Basic line rules: angles on a straight line sum to $180^{\\circ}$; around a point sum to $360^{\\circ}$; vertically opposite angles are equal.",
           "**Alternate angles (Z-shape):** lie on opposite sides of the transversal between parallel lines and are **equal**.",
-          "**Corresponding angles (F-shape):** occupy matching corners and are **equal**. **Co-interior / Allied angles (C/U-shape):** lie inside between parallel lines and **sum to $180^{\\circ}$**.",
+          "**Corresponding angles (F-shape):** occupy matching corners and are **equal**. **Co-interior / Allied angles (C/U-shape):** lie inside between parallel lines and sum to $180^{\\circ}$.",
         ],
         commonMistake:
           "Writing 'Z angles' or 'F angles' on an exam script — examiners strictly reject letter nicknames; write **alternate** or **corresponding**.",
@@ -354,7 +354,7 @@ export const CORE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         summary:
           "Standard form packs astronomical or microscopic numbers into $A \\times 10^n$. The lead coefficient $A$ is strictly trapped between $1$ and $10$, and $n$ counts decimal shifts from that anchor.",
         keyIdeas: [
-          "Strict rule: $A \\times 10^n$ where **$1 \\le A < 10$** and **$n$ is an integer**.",
+          "Strict rule: $A \\times 10^n$ where $1 \\le A < 10$ and $n$ is an integer.",
           "Large numbers ($\ge 10$) have **positive** $n$ (e.g. $450\\,000 = 4.5 \\times 10^5$); small decimals ($0 < x < 1$) have **negative** $n$ (e.g. $0.00072 = 7.2 \\times 10^{-4}$).",
           "To compare/order standard-form numbers rapidly, rank powers of $10$ first ($10^{-3} > 10^{-4}$!), then compare $A$ only on ties.",
         ],
@@ -555,7 +555,7 @@ export const CORE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           question:
             "Rewrite the vague aim 'We want better café sales' into a valid SMART objective.",
           solution:
-            "'Increase monthly coffee sales revenue at our Jubail branch by **$12\\%$** within the **next 6 months** by launching a morning commuter bundle.' (Specific metric, Measurable $+12\\%$, Achievable/Realistic via bundle, Time-bound 6 months).",
+            "'Increase monthly coffee sales revenue at our Jubail branch by $12\\%$ within the **next 6 months** by launching a morning commuter bundle.' (Specific metric, Measurable $+12\\%$, Achievable/Realistic via bundle, Time-bound 6 months).",
         },
         commonMistake:
           "Leaving out the **deadline** or **percentage/number** — `'increase profit soon'` is neither Measurable nor Time-bound.",

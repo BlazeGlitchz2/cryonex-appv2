@@ -21,6 +21,7 @@ import {
 import { AppShell } from "@/components/shell/AppShell";
 import { MathText } from "@/components/math/MathText";
 import InteractiveLessonView from "@/components/study/InteractiveLessonView";
+import { PhysicsCramSheet } from "@/components/study/PhysicsCramSheet";
 import { StatusBadge, type StatusTone } from "@/components/ui/PillPrimitives";
 import { useToast } from "@/components/ui/ToastProvider";
 import { G9_BOOKS_CATALOG, bookPdfPath } from "@/lib/data/g9-british-sem1/books-catalog";
@@ -353,6 +354,8 @@ export default function BookStudioPage() {
             </div>
           </div>
         </section>
+
+        {book.subjectCode === "physics_0625" ? <PhysicsCramSheet /> : null}
 
         {/* Mobile Quick Lesson Switcher Strip */}
         <div className="flex gap-2 overflow-x-auto pb-1 lg:hidden">

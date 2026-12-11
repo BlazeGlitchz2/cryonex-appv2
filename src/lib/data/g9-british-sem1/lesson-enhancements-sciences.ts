@@ -165,7 +165,7 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
         "$\\text{KE} = \\frac{1}{2}(2.0)(6.0)^2 = 36\\text{ J}$ (4 times the original $9.0\\text{ J}$!).",
     },
     examTip:
-      "When equating falling height to speed ($\frac{1}{2}mv^2 = mgh$), mass $m$ cancels out completely — giving $v = \\sqrt{2gh}$.",
+      "When equating falling height to speed ($\\frac{1}{2}mv^2 = mgh$), mass $m$ cancels out completely — giving $v = \\sqrt{2gh}$.",
   },
   "phys-ch7-resources": {
     studyListRef: "Subject 6 · Physics 0625 · Item 4 · p. 125–140",
@@ -248,8 +248,8 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       },
       {
         dont: "Use mass in kg directly as Force in $W = Fd$",
-        doInstead: "Compute weight $W = mg$ first ($g \\approx 9.8$ or $10\\text{ N/kg}$)",
-        why: "Lifting a 20 kg crate vertically requires ~$200\\text{ N}$, not $20\\text{ N}$.",
+        doInstead: "Compute weight $W = mg$ first ($g = 9.8\\text{ N/kg}$ on 2026 papers)",
+        why: "Lifting a 20 kg crate vertically requires $20 \\times 9.8 = 196\\text{ N}$, not $20\\text{ N}$.",
       },
     ],
     quickCheck: {

@@ -187,5 +187,24 @@ describe("Grade 9 British Semester 1 import (AH-AC-FM-081)", () => {
       .toLowerCase();
     expect(physMatterText).toContain("5.4");
     expect(physMatterText).toContain("excluded");
+
+    const physEnergyWt = BOOK_WALKTHROUGHS["phys-ch6-energy"]!;
+    expect(physEnergyWt.sections[0]!.keyIdeas.join(" ").toLowerCase()).not.toContain("magnetic");
+    expect(physEnergyWt.sections[0]!.summary.toLowerCase()).toContain("seven");
+
+    const physPreds = G9_EXAM_PREDICTIONS.filter((p) => p.subjectCode === "physics_0625");
+    const predObjectives = new Set(physPreds.map((p) => p.objectiveId));
+    for (const id of [
+      "phys-ch4-moments",
+      "phys-ch5-matter",
+      "phys-ch6-energy",
+      "phys-ch7-resources",
+      "phys-ch8-workpower",
+    ]) {
+      expect(predObjectives.has(id), `pred:${id}`).toBe(true);
+    }
+    const allPredText = JSON.stringify(G9_EXAM_PREDICTIONS).toLowerCase();
+    expect(allPredText).not.toContain("g = 10");
+    expect(allPredText).not.toContain("specific heat capacity");
   });
 });

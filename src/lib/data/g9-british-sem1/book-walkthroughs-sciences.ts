@@ -31,10 +31,10 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
   /* ---------------- PHYSICS 0625 ---------------- */
   "phys-ch4-moments": {
     bookTitle: "Physics for Cambridge IGCSE (3rd Ed) — David Sang, Mike Follows & Sheila Tarpey",
-    chapterLabel: "Ch. 4 Turning effects (p. 68–85)",
+    chapterLabel: "Ch. 4 Turning effects · 0625 [1.5.2] (p. 68–85)",
     sections: [
       {
-        section: "4.1 The moment of a force",
+        section: "4.1 The moment of a force (Core)",
         pages: "p. 68–72",
         summary:
           "A force applied away from a fixed pivot creates a turning effect called a moment. Pushing with the same force further from the hinge produces a larger turning effect, which is why door handles and long spanners sit far from the pivot.",
@@ -53,7 +53,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Writing $M = \\text{force} \\times \\text{distance}$ without the word 'perpendicular' loses the [B1] definition mark.",
       },
       {
-        section: "4.2 Calculating moments & equilibrium",
+        section: "4.2 Calculating moments & equilibrium (Core & Extended)",
         pages: "p. 73–79",
         summary:
           "To balance a beam horizontally, two opposing moments must cancel out around any chosen pivot, and the upward pivot reaction must balance all downward weights. This is the Principle of Moments.",
@@ -72,7 +72,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Measuring beam weight distance from the ruler end instead of from the pivot, or forgetting the beam's own weight when pivoted off-centre.",
       },
       {
-        section: "4.3 Stability and centre of gravity",
+        section: "4.3 Stability and centre of gravity (Core & Extended)",
         pages: "p. 80–85",
         summary:
           "The centre of gravity (CoG) is the single point where the total weight of an object may be considered to act. Its position relative to the support base determines whether a tilted object falls back upright or topples over.",
@@ -81,6 +81,12 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "An object is more stable when it has a **wider base** and a **lower centre of gravity** (e.g. racing cars, Bunsen burner weighted base).",
           "Toppling condition: an object topples when the **vertical line downward from its centre of gravity falls outside its base**.",
         ],
+        miniExample: {
+          question:
+            "Explain why passengers are forbidden to stand on the upper deck of a double-decker bus during a steep tilt test.",
+          solution:
+            "Standing passengers on the top deck raise the bus's **centre of gravity**. When tilted sideways, the vertical line through the raised CoG is more likely to fall **outside the wheel base**, creating a net toppling moment so the bus overturns at a smaller tilt angle.",
+        },
         commonMistake:
           "Explaining toppling by saying 'it gets too heavy' instead of tracking the vertical line through the CoG relative to the pivot edge of the base.",
       },
@@ -91,10 +97,10 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
 
   "phys-ch5-matter": {
     bookTitle: "Physics for Cambridge IGCSE (3rd Ed) — David Sang, Mike Follows & Sheila Tarpey",
-    chapterLabel: "Ch. 5 Forces and matter (excl. pressure · p. 86–92)",
+    chapterLabel: "Ch. 5 Forces and matter (excl. pressure) · 0625 [1.5.1] (p. 86–92)",
     sections: [
       {
-        section: "5.1 Forces acting on solids",
+        section: "5.1 Forces acting on solids (Core)",
         pages: "p. 86–87",
         summary:
           "Forces do more than accelerate objects — opposing pairs of forces can stretch (tensile), squash (compressive), or bend a solid. Whether a material recovers depends on how far it was deformed.",
@@ -103,11 +109,17 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "**Elastic deformation:** the object returns completely to its original shape and length once the load is removed.",
           "**Plastic deformation:** intermolecular bonds slip permanently so the object remains bent or stretched after unloading.",
         ],
+        miniExample: {
+          question:
+            "A student loads a copper wire from $0\\text{ N}$ to $25\\text{ N}$, then removes the masses and finds its final length is $2.4\\text{ cm}$ longer than $L_0$. Classify the deformation and justify.",
+          solution:
+            "The wire underwent **plastic deformation** because it did **not** return to its original length $L_0$ after removing the deforming load (elastic limit was exceeded).",
+        },
         commonMistake:
           "Confusing 'doesn't bounce back' with stiffness — stiffness is spring constant $k$, whereas returning to original length is elasticity.",
       },
       {
-        section: "5.2 Stretching springs (Extension lab)",
+        section: "5.2 Stretching springs (Core practical)",
         pages: "p. 88–89",
         summary:
           "To investigate how load affects a spring accurately, you measure the change in length — not the ruler reading alone — while eliminating parallax errors at eye level.",
@@ -126,7 +138,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Forgetting to add $L_0$ back at the end when the question asks for total length, OR failing to subtract $L_0$ at the start.",
       },
       {
-        section: "5.3 The limit of proportionality and the spring constant",
+        section: "5.3 Limit of proportionality & spring constant k (Extended)",
         pages: "p. 90–92",
         summary:
           "In the straight-line region from the origin of a load–extension graph, extension is directly proportional to stretching force (Hooke's Law). Past the limit of proportionality, the graph curves as extra load produces disproportionately large stretch.",
@@ -135,6 +147,12 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Limit of proportionality: exact point where the $F$–$x$ graph ceases to be a straight line through the origin.",
           "Stiffer springs have a steeper $F$–$x$ gradient (higher $k$); two springs in parallel halve extension for the same load, whereas in series they double extension.",
         ],
+        miniExample: {
+          question:
+            "On a load–extension graph, the straight section through $(0, 0)$ ends at $(x = 4.0\\text{ cm}, F = 12.0\\text{ N})$ and curves above $12.0\\text{ N}$. Calculate $k$ in $\\text{N/m}$ and state the limit of proportionality.",
+          solution:
+            "Convert extension: $x = 4.0\\text{ cm} = 0.040\\text{ m}$. Spring constant $k = \\frac{F}{x} = \\frac{12.0}{0.040} = 300\\text{ N/m}$. The limit of proportionality occurs at $F = 12.0\\text{ N}$ (extension $4.0\\text{ cm}$), where proportionality breaks down.",
+        },
         commonMistake:
           "On a graph with extension $x$ plotted on the $y$-axis and load $F$ on the $x$-axis, gradient equals $1/k$, NOT $k$. Always read axis labels.",
       },
@@ -155,36 +173,48 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
 
   "phys-ch6-energy": {
     bookTitle: "Physics for Cambridge IGCSE (3rd Ed) — David Sang, Mike Follows & Sheila Tarpey",
-    chapterLabel: "Ch. 6 Energy stores and transfers (p. 103–122)",
+    chapterLabel: "Ch. 6 Energy stores and transfers · 0625 [1.7.1] (p. 103–122)",
     sections: [
       {
-        section: "6.1 Energy stores",
+        section: "6.1 Energy stores (Core — exact 7 syllabus stores)",
         pages: "p. 103–107",
         summary:
-          "Cambridge 0625 classifies energy by named physical stores inside systems rather than vague labels. Knowing the exact eight syllabus stores prevents lost keyword marks.",
+          "The 2026–2028 Cambridge 0625 syllabus classifies all stored energy into **exactly seven named stores** rather than vague labels. Using the exact syllabus wording protects every [B1] energy-chain mark.",
         keyIdeas: [
-          "Mechanical & positional stores: **kinetic** (moving objects), **gravitational potential** (height above Earth), **elastic (strain)** (stretched/compressed springs or bands).",
-          "Matter & field stores: **chemical** (fuels, food, batteries), **internal (thermal)** (temperature/particles), **nuclear** (atomic nuclei), **electrostatic** (separated charges), and **magnetic**.",
-          "Sound and light are **not** stores — they are waves transferring energy by radiation or mechanical vibration.",
+          "Motion & position stores (3): **kinetic** (moving mass), **gravitational potential** (raised height), **elastic (strain)** (stretched/compressed object).",
+          "Matter & field stores (4): **chemical** (fuels, food, cells), **internal (thermal)** (temperature/particles), **nuclear** (atomic nuclei), and **electrostatic** (separated electric charges).",
+          "Sound and light are **NOT** stores — they are wave radiation/mechanical pathways transferring energy between stores.",
         ],
+        miniExample: {
+          question:
+            "State the useful energy store and transfer pathway change when a battery powers an electric scooter accelerating up a ramp.",
+          solution:
+            "Energy transfers from the battery's **chemical** store via **electrical working** (and **mechanical working** in the motor) into the **kinetic** store and **gravitational potential** store of the scooter, while friction heats the **internal (thermal)** store of bearings and air.",
+        },
         commonMistake:
-          "Writing 'heat energy' or 'light energy store' on 2023+ syllabus scripts; always write **internal (thermal) store** and **transferred by light/heating**.",
+          "Listing 'magnetic', 'light', or 'heat' energy stores on 2026 scripts — Cambridge 0625 specifies **7 stores** (`internal (thermal)` instead of heat; waves are transfers, not stores).",
       },
       {
-        section: "6.2 Energy transfers & 6.3 Conservation of energy",
+        section: "6.2 Energy transfers & 6.3 Conservation of energy (Core & Extended)",
         pages: "p. 108–116",
         summary:
           "Energy is never created or destroyed — it moves between stores along four transfer pathways while keeping total system energy strictly constant. Sankey diagrams visually track where every joule goes.",
         keyIdeas: [
           "Four transfer pathways: **mechanical working** (forces), **electrical working** (electric current), **heating** (conduction/convection/IR), and **radiation** (EM waves / sound).",
           "In a **Sankey diagram**, arrow width is drawn strictly to scale proportional to energy/power; useful output stays horizontal while wasted energy (usually warming surroundings) branches downward.",
-          "Friction always dissipates kinetic energy into the **thermal (internal) store of the surroundings**, lowering mechanical efficiency.",
+          "Friction always dissipates kinetic energy into the **internal (thermal) store of the surroundings**, lowering mechanical efficiency.",
         ],
+        miniExample: {
+          question:
+            "An LED streetlamp receives $400\\text{ J}$ via electrical working each second and transfers $140\\text{ J}$ usefully by visible light radiation. Calculate wasted thermal energy per second and efficiency.",
+          solution:
+            "By conservation of energy: wasted internal (thermal) energy $= 400 - 140 = 260\\text{ J}$ per second. Efficiency $= \\frac{140}{400} \\times 100\\% = 35\\%$.",
+        },
         commonMistake:
           "Drawing Sankey diagram arrows with arbitrary widths instead of counting grid squares to match the joule ratio.",
       },
       {
-        section: "6.4 Energy calculations & efficiency",
+        section: "6.4 Energy calculations & efficiency (Extended)",
         pages: "p. 117–122",
         summary:
           "Conservation lets you equate lost gravitational potential energy directly to gained kinetic energy when air resistance is negligible, and compute percentage efficiency from useful versus total input.",
@@ -209,10 +239,10 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
 
   "phys-ch7-resources": {
     bookTitle: "Physics for Cambridge IGCSE (3rd Ed) — David Sang, Mike Follows & Sheila Tarpey",
-    chapterLabel: "Ch. 7 Energy resources (p. 123–140)",
+    chapterLabel: "Ch. 7 Energy resources · 0625 [1.7.3] (p. 123–140)",
     sections: [
       {
-        section: "7.1 The energy we use (Renewables vs Non-renewables)",
+        section: "7.1 The energy we use (Core)",
         pages: "p. 123–134",
         summary:
           "Power grids balance dependable dispatchable fuel against low-carbon renewables that often vary with weather. Almost every electricity station converts thermal or fluid energy into kinetic rotation of a turbine driving a generator.",
@@ -231,7 +261,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Writing 'nuclear power stations burn uranium and emit $\\text{CO}_2$' — nuclear fission releases NO combustion gases at all.",
       },
       {
-        section: "7.2 Energy from the Sun",
+        section: "7.2 Energy from the Sun (Core & Extended)",
         pages: "p. 135–140",
         summary:
           "The Sun radiates energy produced by **nuclear fusion** (light hydrogen nuclei fusing into helium), driving Earth's weather, water cycle, photosynthesis, and ancient fossil fuels. Only three energy resources on Earth do not originate from the Sun.",
@@ -240,6 +270,12 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "**Three non-solar exceptions:** **Nuclear** (heavy nuclei formed before Sun existed), **Geothermal** (radioactive decay inside Earth's crust/mantle), and **Tidal** (gravitational pull of the Moon and Sun).",
           "Fusion conditions in the Sun's core require extreme temperature and pressure to overcome electrostatic repulsion between protons.",
         ],
+        miniExample: {
+          question:
+            "State the nuclear process that releases energy inside the Sun, and name the **three** Earth energy resources whose energy does NOT come from the Sun.",
+          solution:
+            "Energy in the Sun is released by **nuclear fusion** (hydrogen nuclei fusing to helium). The three non-solar resources are **nuclear**, **geothermal**, and **tidal**.",
+        },
         commonMistake:
           "Counting fossil fuels as 'non-solar' just because they are non-renewable — coal, oil, and gas came from ancient solar photosynthesis.",
       },
@@ -250,10 +286,10 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
 
   "phys-ch8-workpower": {
     bookTitle: "Physics for Cambridge IGCSE (3rd Ed) — David Sang, Mike Follows & Sheila Tarpey",
-    chapterLabel: "Ch. 8 Work and power (p. 141–154)",
+    chapterLabel: "Ch. 8 Work and power · 0625 [1.7.2 & 1.7.4] (p. 141–154)",
     sections: [
       {
-        section: "8.1 Doing work & 8.2 Calculating work done",
+        section: "8.1 Doing work & 8.2 Calculating work done (Core)",
         pages: "p. 141–147",
         summary:
           "In physics, holding a heavy suitcase still or carrying it sideways on a flat floor does zero mechanical work against gravity because there is no vertical movement in the direction of the lifting force. Mechanical work equals total energy transferred.",
@@ -272,7 +308,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Using mass in $\\text{kg}$ directly as $F$ in $W = Fd$ without multiplying by $g$ to convert mass to weight in newtons.",
       },
       {
-        section: "8.3 Power & 8.4 Calculating power",
+        section: "8.3 Power & 8.4 Calculating power (Core)",
         pages: "p. 148–154",
         summary:
           "Two motors lifting the same crate to the same height do identical total work, yet the faster motor has greater power because power measures the **rate** of doing work or transferring energy every second.",
@@ -429,7 +465,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           question:
             "A pondweed lamp experiment levels off at $32\\text{ bubbles/min}$ at $20\\,^{\\circ}\\text{C}$, then jumps to $48\\text{ bubbles/min}$ when $\\text{NaHCO}_3$ is added. Identify what limited the first plateau.",
           solution:
-            "Adding $\\text{NaHCO}_3$ raised dissolved **carbon dioxide concentration** and lifted the rate, proving **$\text{CO}_2$ concentration** was the limiting factor on the $32\\text{ bubbles/min}$ plateau.",
+            "Adding $\\text{NaHCO}_3$ raised dissolved **carbon dioxide concentration** and lifted the rate, proving $\\text{CO}_2$ **concentration** was the limiting factor on the $32\\text{ bubbles/min}$ plateau.",
         },
         commonMistake:
           "Claiming light intensity is still limiting on a flat horizontal plateau — a flat line explicitly shows increasing the $x$-axis factor no longer helps.",
@@ -674,7 +710,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         summary:
           "Combined Science P-2 merges core mechanical energy calculations into one clean toolkit: work transfers energy along the force direction, changing speed ($E_k$) or vertical altitude ($\\Delta E_p$).",
         keyIdeas: [
-          "Work done $W = Fd$ ($\\text{J}$), where weight $= mg$ ($g = 9.8\\text{ or }10\\text{ N/kg}$ as given on the front cover).",
+          "Work done $W = Fd$ ($\\text{J}$), where weight $= mg$ using the **2026 Cambridge standard** $g = 9.8\\text{ N/kg}$.",
           "Kinetic energy $E_k = \\frac{1}{2}mv^2$ and change in GPE $\\Delta E_p = mg\\Delta h$.",
           "Conservation: when friction is ignored, GPE lost equals KE gained; with friction, extra mechanical energy dissipates thermally.",
         ],
@@ -702,7 +738,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
       },
     ],
     examinerNote:
-      "Check the front of the Combined Science paper for whether $g$ is stated as $9.8$ or $10\\text{ N/kg}$ before plugging into $mg\\Delta h$.",
+      "Use the 2025–2027 Combined Science standard $g = 9.8\\text{ N/kg}$ (unless an older past-paper question explicitly prints $10\\text{ N/kg}$).",
   },
 
   "comb-b45-bio": {

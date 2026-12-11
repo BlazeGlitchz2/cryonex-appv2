@@ -125,8 +125,8 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
     predictedPromptMd:
       "A pump lifts 240 kg of water through a height of 15 m in 40 s. **Calculate** the work done by the pump, the power output, and the efficiency if the input power is 1.2 kW.",
     examinerStrategy:
-      "Use g = 10 N/kg unless told otherwise. Keep units on every line: J, W, %. Efficiency is output/input × 100, never the reverse.",
-    bookPages: "pp. 118–142",
+      "Use the 2026 standard g = 9.8 N/kg. Keep units on every line: J, W, %. Efficiency is useful output/input × 100, never the reverse.",
+    bookPages: "p. 556–580",
   },
   {
     id: "pred-comb-bio-1",
@@ -285,7 +285,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "A uniform metre rule of weight 1.5 N is supported at the 30 cm mark and carries a 4.0 N weight at the 80 cm mark. **Calculate** the distance from the 30 cm pivot to the rule's centre of mass and the moment of the 4.0 N weight about that pivot.",
     examinerStrategy:
       "Take moments about the pivot, not the centre. Uniform rule's weight acts at 50 cm, so its moment arm is 20 cm. Clockwise = anticlockwise for balance.",
-    bookPages: "pp. 62–80",
+    bookPages: "p. 68–85",
   },
   {
     id: "pred-phys-workpower-1",
@@ -295,31 +295,65 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
     likelihood: "High",
     probabilityPct: 85,
     pastPaperPattern:
-      "0625 Paper 4 energy block: work done by a motor, useful power output, then efficiency percentage. The same three-step block has run in 4 consecutive series.",
+      "0625 Paper 4 energy block: work done by a motor, useful power output, then efficiency percentage. Uses 2026–2028 standard g = 9.8 N/kg.",
     marks: 4,
     commandWord: "CALCULATE",
     predictedPromptMd:
-      "A winch pulls a 35 kg crate up a vertical height of 12 m in 8.0 s. **Calculate** the work done against gravity and the useful output power of the winch. Use g = 10 N/kg.",
+      "A winch pulls a 35 kg crate up a vertical height of 12 m in 8.0 s. **Calculate** the work done against gravity and the useful output power of the winch. Take g = 9.8 N/kg.",
     examinerStrategy:
-      "W = mgh first, then P = W/t. Carry the number forward even if part (a) is wrong — error-carried-forward is granted. Units J and W required.",
-    bookPages: "pp. 143–162",
+      "W = mgh first (35 × 9.8 × 12 = 4116 J), then P = W/t (514.5 W ≈ 510 W). Carry numbers forward cleanly for error-carried-forward marks. Units J and W required.",
+    bookPages: "p. 141–154",
   },
   {
     id: "pred-phys-matter-1",
     subjectCode: "physics_0625",
     objectiveId: "phys-ch5-matter",
-    title: "Specific heat capacity experiment explain",
+    title: "Hooke's law, spring constant k and limit of proportionality",
     likelihood: "High",
-    probabilityPct: 83,
+    probabilityPct: 84,
     pastPaperPattern:
-      "0625 Paper 4 thermal question: describe the c = Q/mΔθ method and explain one source of error. The 'why use a lid / insulation' part appears in 75% of series.",
-    marks: 6,
+      "0625 [1.5.1] Paper 4 spring question: subtract original length L0 before plugging x into F = kx, compute k in N/m, and mark the limit of proportionality where the graph curves. Note: Pressure (5.4–5.5) is excluded.",
+    marks: 5,
+    commandWord: "CALCULATE",
+    predictedPromptMd:
+      "An unstretched spring measures 14.0 cm. When a load of 6.0 N hangs from it, the total length becomes 18.0 cm (within the straight-line region). **Calculate** the spring constant k in N/m, and **state** what happens on the load–extension graph beyond the limit of proportionality.",
+    examinerStrategy:
+      "Subtract L0 first: x = 18.0 − 14.0 = 4.0 cm = 0.040 m. Then k = F / x = 6.0 / 0.040 = 150 N/m. Past the limit of proportionality the line curves and extension is no longer proportional to load.",
+    bookPages: "p. 86–92",
+  },
+  {
+    id: "pred-phys-energy-1",
+    subjectCode: "physics_0625",
+    objectiveId: "phys-ch6-energy",
+    title: "GPE to KE conservation & Sankey efficiency",
+    likelihood: "Very High",
+    probabilityPct: 86,
+    pastPaperPattern:
+      "0625 [1.7.1] Paper 4 staples combine mgh = 1/2 mv² with the 7 official 2026 energy stores (kinetic, gravitational potential, chemical, elastic, nuclear, electrostatic, internal thermal) and Sankey percentage efficiency.",
+    marks: 5,
+    commandWord: "CALCULATE",
+    predictedPromptMd:
+      "A 1.5 kg ball falls from rest through a vertical height of 10 m where g = 9.8 N/kg. Neglecting air resistance, **calculate** the loss in gravitational potential energy and the speed just before hitting the ground, then **state** the main wasted energy store if air resistance acts.",
+    examinerStrategy:
+      "ΔEp = 1.5 × 9.8 × 10 = 147 J. Set ½mv² = 147 → v = √(294/1.5) = 14 m/s. With drag, kinetic energy is dissipated into the internal (thermal) store of the surroundings.",
+    bookPages: "p. 103–122",
+  },
+  {
+    id: "pred-phys-resources-1",
+    subjectCode: "physics_0625",
+    objectiveId: "phys-ch7-resources",
+    title: "Solar vs non-solar resources & reliability comparison",
+    likelihood: "High",
+    probabilityPct: 80,
+    pastPaperPattern:
+      "0625 [1.7.3] Paper 2/4 routinely tests the 3 resources NOT powered by the Sun (nuclear, geothermal, tidal), fusion in the Sun, and a 2-sided reliability vs carbon emissions comparison.",
+    marks: 4,
     commandWord: "EXPLAIN",
     predictedPromptMd:
-      "A student heats a 0.50 kg aluminium block with a 40 W heater for 120 s and records a temperature rise of 25 °C. **Explain** how to obtain a reliable value for the specific heat capacity, including one precaution and its effect on the result.",
+      "**Name** the process that releases energy in the Sun and **identify** the three Earth energy resources whose energy does NOT originate from solar radiation. **Give** one advantage and one disadvantage of wind turbines compared with a natural gas power station.",
     examinerStrategy:
-      "Q = Pt, then c = Q/(mΔθ). Precaution: insulate or use a lid to reduce heat loss, which would otherwise make c too high. State direction of error for the final mark.",
-    bookPages: "pp. 81–104",
+      "State 'nuclear fusion' for the Sun; list geothermal, nuclear, and tidal (never fossil fuels!). Pair zero CO₂ / renewable advantage of wind against weather intermittency.",
+    bookPages: "p. 123–140",
   },
 
   // -------------------------------------------------------------- Chemistry
