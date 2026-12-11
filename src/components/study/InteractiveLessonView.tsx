@@ -168,16 +168,24 @@ export default function InteractiveLessonView({
   const totalSteps = exp?.workedExample.steps.length ?? 0;
   const [revealedSteps, setRevealedSteps] = useState<number>(compact ? totalSteps : 1);
   const [flippedTerms, setFlippedTerms] = useState<Record<number, boolean>>({});
-  const [openSections, setOpenSections] = useState<Record<number, boolean>>({ 0: true });
+  const buildAllOpenMap = (count: number) => {
+    const next: Record<number, boolean> = {};
+    for (let i = 0; i < count; i += 1) next[i] = true;
+    return next;
+  };
+  const [openSections, setOpenSections] = useState<Record<number, boolean>>(() =>
+    buildAllOpenMap(walkthrough?.sections.length ?? 0),
+  );
   const [checkOne, setCheckOne] = useState<number | null>(null);
   const [checkTwo, setCheckTwo] = useState<number | null>(null);
 
   useEffect(() => {
     const stepsLen = objective.explanation?.workedExample.steps.length ?? 0;
+    const sectionsLen = getBookWalkthrough(objective.id)?.sections.length ?? 0;
     setStage("learn");
     setRevealedSteps(compact ? stepsLen : Math.min(1, stepsLen));
     setFlippedTerms({});
-    setOpenSections({ 0: true });
+    setOpenSections(buildAllOpenMap(sectionsLen));
     setCheckOne(null);
     setCheckTwo(null);
   }, [objective.id, objective.explanation?.workedExample.steps.length, compact]);
@@ -407,9 +415,56 @@ export default function InteractiveLessonView({
                           {isOpen ? (
                             <div
                               dir={contentDir}
-                              className="border-t border-black/[0.06] px-4 py-3 text-xs leading-relaxed text-ink sm:text-[13.5px]"
+                              className="space-y-3 border-t border-black/[0.06] px-4 py-3.5 text-xs leading-relaxed text-ink sm:text-[13.5px]"
                             >
-                              <MathText text={sec.summary} />
+                              <div className="leading-relaxed text-ink">
+                                <MathText text={sec.summary} />
+                              </div>
+
+                              {sec.keyIdeas.length > 0 ? (
+                                <ul className="space-y-1.5 border-t border-black/[0.05] pt-2.5">
+                                  {sec.keyIdeas.map((idea, ideaIdx) => (
+                                    <li
+                                      key={ideaIdx}
+                                      className="flex items-start gap-2.5 text-xs leading-relaxed text-ink sm:text-[13px]"
+                                    >
+                                      <span
+                                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink/55"
+                                        aria-hidden="true"
+                                      />
+                                      <span className="min-w-0 flex-1">
+                                        <MathText text={idea} />
+                                      </span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              ) : null}
+
+                              {sec.miniExample ? (
+                                <div className="space-y-1.5 rounded-[12px] border border-black/[0.07] bg-surface p-3 text-xs leading-relaxed">
+                                  <p className="font-semibold text-ink">
+                                    {objective.rtl ? "مثال كتابي محلول:" : "Textbook example:"}
+                                  </p>
+                                  <div className="text-ink-muted">
+                                    <MathText text={sec.miniExample.question} />
+                                  </div>
+                                  <div className="border-t border-black/[0.06] pt-1.5 text-ink">
+                                    <strong className="font-semibold">
+                                      {objective.rtl ? "الحل: " : "Worked solution: "}
+                                    </strong>
+                                    <MathText text={sec.miniExample.solution} />
+                                  </div>
+                                </div>
+                              ) : null}
+
+                              {sec.commonMistake ? (
+                                <p className="rounded-[10px] bg-status-warn-bg/75 px-3 py-2 text-xs leading-relaxed text-ink">
+                                  <strong className="font-semibold">
+                                    {objective.rtl ? "انتبه: " : "Watch out: "}
+                                  </strong>
+                                  <MathText text={sec.commonMistake} />
+                                </p>
+                              ) : null}
                             </div>
                           ) : null}
                         </div>

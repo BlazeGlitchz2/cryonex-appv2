@@ -163,10 +163,18 @@ describe("Grade 9 British Semester 1 import (AH-AC-FM-081)", () => {
       expect(wt.bookTitle.trim().length, id).toBeGreaterThan(5);
       expect(wt.chapterLabel.trim().length, id).toBeGreaterThan(5);
       expect(wt.sections.length, id).toBeGreaterThanOrEqual(2);
+      let miniCount = 0;
       for (const sec of wt.sections) {
         expect(sec.section.trim().length, `${id}:${sec.section}`).toBeGreaterThan(2);
-        expect(sec.summary.trim().length, `${id}:${sec.section}`).toBeGreaterThan(30);
+        expect(sec.summary.trim().length, `${id}:${sec.section}`).toBeGreaterThanOrEqual(80);
+        expect(sec.keyIdeas.length, `${id}:${sec.section}`).toBeGreaterThanOrEqual(3);
+        if (sec.miniExample) {
+          expect(sec.miniExample.question.trim().length, `${id}:${sec.section}:q`).toBeGreaterThan(10);
+          expect(sec.miniExample.solution.trim().length, `${id}:${sec.section}:s`).toBeGreaterThan(10);
+          miniCount += 1;
+        }
       }
+      expect(miniCount, `${id}:miniExample`).toBeGreaterThanOrEqual(1);
     }
 
     const arSalmanWt = BOOK_WALKTHROUGHS["ar-reading-salman"]!;
