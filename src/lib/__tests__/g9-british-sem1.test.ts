@@ -202,6 +202,12 @@ describe("Grade 9 British Semester 1 import (AH-AC-FM-081)", () => {
       "phys-ch8-workpower",
     ]) {
       expect(predObjectives.has(id), `pred:${id}`).toBe(true);
+      const ztm = BOOK_WALKTHROUGHS[id]?.zeroToMastery;
+      expect(ztm, `ztm:${id}`).toBeDefined();
+      expect(ztm!.bigPicture.trim().length, `ztm:bigPicture:${id}`).toBeGreaterThanOrEqual(60);
+      expect(ztm!.stepByStep.length, `ztm:steps:${id}`).toBeGreaterThanOrEqual(4);
+      expect(ztm!.formulaDecoder?.length ?? 0, `ztm:decoder:${id}`).toBeGreaterThanOrEqual(3);
+      expect(ztm!.howToSolveSteps.length, `ztm:solve:${id}`).toBeGreaterThanOrEqual(4);
     }
     const allPredText = JSON.stringify(G9_EXAM_PREDICTIONS).toLowerCase();
     expect(allPredText).not.toContain("g = 10");

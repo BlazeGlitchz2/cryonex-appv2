@@ -219,7 +219,7 @@ export default function BookStudioPage() {
               type="button"
               onClick={() => setFocusMode((prev) => !prev)}
               className={cn(
-                "hidden items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition lg:inline-flex",
+                "hidden items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors lg:inline-flex",
                 focusMode
                   ? "border-ink bg-ink text-surface"
                   : "border-black/[0.08] bg-surface text-ink hover:bg-surface-subtle",
@@ -228,12 +228,12 @@ export default function BookStudioPage() {
               {focusMode ? (
                 <>
                   <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  Show Outline
+                  Show outline
                 </>
               ) : (
                 <>
                   <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  Focus Mode
+                  Focus mode
                 </>
               )}
             </button>
@@ -246,14 +246,14 @@ export default function BookStudioPage() {
                   if (activeTab === "pdf") setActiveTab("explanation");
                 }}
                 className={cn(
-                  "hidden items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition lg:inline-flex",
+                  "hidden items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors lg:inline-flex",
                   splitPdf
                     ? "border-ink bg-ink text-surface"
                     : "border-black/[0.08] bg-surface text-ink hover:bg-surface-subtle",
                 )}
               >
                 <Columns2 className="h-3.5 w-3.5" aria-hidden="true" />
-                {splitPdf ? "Exit Split PDF" : "Split PDF"}
+                {splitPdf ? "Exit split PDF" : "Split PDF"}
               </button>
             ) : null}
 
@@ -261,53 +261,46 @@ export default function BookStudioPage() {
               href={book.officialSyllabusUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-surface px-3.5 py-1.5 text-xs font-medium text-ink-muted transition hover:text-ink"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.08] bg-surface px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:text-ink"
             >
               {book.subjectCode === "arabic_sa"
                 ? "Saudi Portal"
-                : "Official Syllabus"}
+                : "Official syllabus"}
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
 
             {activeObj ? (
               <Link
                 href={`/arena/${activeObj.id}`}
-                className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-medium text-surface transition hover:bg-ink/90"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-1.5 text-xs font-medium text-surface transition-colors hover:bg-ink/90"
               >
                 <Swords className="h-3.5 w-3.5" aria-hidden="true" />
-                Begin Active Drill
+                Begin drill
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             ) : null}
           </div>
         </div>
 
-        {/* Sleek Top Book Strip (keeps Lessons first without burying them) */}
-        <section
-          className="book-spine-shadow relative overflow-hidden rounded-[22px] border border-black/[0.08] px-5 py-4 sm:px-6"
-          style={{ backgroundColor: book.coverBg }}
-        >
+        {/* Quiet Editorial Book Header (subtle spine strip accent, calm white sheet) */}
+        <section className="relative overflow-hidden rounded-2xl border border-black/[0.08] bg-surface px-4 py-4 sm:px-6">
           <span
             aria-hidden="true"
-            className="absolute inset-y-0 left-0 w-3.5 border-r border-black/[0.1]"
+            className="absolute inset-y-0 left-0 w-1.5"
             style={{ backgroundColor: book.spineColor }}
           />
-          <div className="flex flex-col gap-4 pl-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-4 pl-2 lg:flex-row lg:items-center lg:justify-between">
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className="inline-flex rounded-full border border-black/[0.08] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-ink"
-                  style={{ backgroundColor: book.coverAccent }}
-                >
-                  {book.badgeCode}
-                </span>
-                <span className="font-mono text-[11px] font-medium text-ink-muted tabular-nums">
-                  {bookReadCount} / {lessonList.length} lessons understood ({bookReadPct}%)
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-ink-muted tabular-nums">
+                <span className="font-semibold text-ink">{book.badgeCode}</span>
+                <span>·</span>
+                <span>
+                  {bookReadCount} / {lessonList.length} lessons read ({bookReadPct}%)
                 </span>
               </div>
               <h1
                 dir={book.rtl ? "rtl" : "ltr"}
-                className="mt-1.5 text-lg font-bold leading-snug tracking-tight text-ink sm:text-xl"
+                className="mt-1 text-lg font-semibold leading-snug tracking-tight text-ink sm:text-xl"
               >
                 {book.title}
               </h1>
@@ -318,10 +311,10 @@ export default function BookStudioPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-black/[0.12] bg-surface/90 px-3.5 py-2 text-xs font-medium text-ink transition hover:border-ink">
-                <FileUp className="h-3.5 w-3.5" aria-hidden="true" />
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-black/[0.08] bg-surface-subtle px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-black/20">
+                <FileUp className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
                 <span className="max-w-[180px] truncate">
-                  {pdfName || "Attach Local PDF"}
+                  {pdfName || "Attach local PDF"}
                 </span>
                 <input
                   type="file"
@@ -334,9 +327,9 @@ export default function BookStudioPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("pdf")}
-                  className="rounded-full bg-ink px-3.5 py-2 text-xs font-medium text-surface"
+                  className="rounded-lg bg-ink px-3 py-1.5 text-xs font-medium text-surface"
                 >
-                  Open PDF Reader
+                  Open PDF reader
                 </button>
               ) : null}
               {book.freeResources?.slice(0, 1).map((res) => (
@@ -345,7 +338,7 @@ export default function BookStudioPage() {
                   href={res.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-black/[0.08] bg-surface/80 px-3.5 py-2 text-xs font-medium text-ink-muted transition hover:text-ink"
+                  className="inline-flex items-center gap-1 rounded-lg border border-black/[0.08] bg-surface px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:text-ink"
                 >
                   <span className="max-w-[180px] truncate">{res.label}</span>
                   <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -368,7 +361,7 @@ export default function BookStudioPage() {
                 type="button"
                 onClick={() => goToLesson(item.objective.id)}
                 className={cn(
-                  "flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition",
+                  "flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors",
                   selected
                     ? "border-ink bg-ink text-surface"
                     : "border-black/[0.08] bg-surface text-ink",
@@ -383,7 +376,7 @@ export default function BookStudioPage() {
                     aria-hidden="true"
                   />
                 ) : null}
-                <span className="font-mono text-[11px]">{idx + 1}.</span>
+                <span className="font-mono text-[11px] tabular-nums">{idx + 1}.</span>
                 <span className="max-w-[165px] truncate">{item.objective.title}</span>
               </button>
             );
@@ -400,9 +393,9 @@ export default function BookStudioPage() {
           {/* Left Sticky Lesson Outline Rail (hidden in Focus Mode) */}
           {!focusMode ? (
             <aside className="hidden lg:col-span-4 lg:block">
-              <div className="sticky top-6 rounded-[24px] border border-black/[0.07] bg-surface p-4">
+              <div className="sticky top-6 rounded-2xl border border-black/[0.08] bg-surface p-4">
                 <div className="flex items-center justify-between px-1">
-                  <h2 className="text-sm font-semibold text-ink">
+                  <h2 className="text-sm font-medium text-ink">
                     Lessons in this book
                   </h2>
                   <span className="font-mono text-xs text-ink-muted tabular-nums">
@@ -410,14 +403,14 @@ export default function BookStudioPage() {
                   </span>
                 </div>
 
-                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.06]">
+                <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-black/[0.06]">
                   <div
-                    className="h-full rounded-full bg-ink transition-all duration-300"
+                    className="h-full rounded-full bg-ink transition-[width] duration-200 ease-out"
                     style={{ width: `${bookReadPct}%` }}
                   />
                 </div>
 
-                <div className="mt-3.5 space-y-2">
+                <div className="mt-4 space-y-1">
                   {lessonList.map((item, idx) => {
                     const selected = item.objective.id === activeObj?.id;
                     const tone = MASTERY_TONE[item.objective.mastery];
@@ -431,17 +424,17 @@ export default function BookStudioPage() {
                         onClick={() => goToLesson(item.objective.id)}
                         dir={item.objective.rtl ? "rtl" : "ltr"}
                         className={cn(
-                          "w-full rounded-[16px] border p-3 text-left transition",
+                          "w-full rounded-xl px-3 py-2.5 text-left transition-colors",
                           selected
-                            ? "border-ink bg-ink text-surface"
-                            : "border-black/[0.07] bg-surface-subtle text-ink hover:border-black/20",
+                            ? "bg-ink text-surface"
+                            : "bg-transparent text-ink hover:bg-surface-subtle",
                         )}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span
                             className={cn(
-                              "inline-flex items-center gap-1.5 font-mono text-[11px] font-medium",
-                              selected ? "text-surface/80" : "text-ink-muted",
+                              "inline-flex items-center gap-1.5 font-mono text-[11px] tabular-nums",
+                              selected ? "text-surface/75" : "text-ink-muted",
                             )}
                           >
                             {understood ? (
@@ -453,22 +446,27 @@ export default function BookStudioPage() {
                                 aria-label="Lesson understood"
                               />
                             ) : null}
-                            {idx + 1}. {item.objective.syllabusCode}
+                            {String(idx + 1).padStart(2, "0")} · {item.objective.syllabusCode}
                             {item.objective.pages ? ` · ${item.objective.pages}` : ""}
                           </span>
-                          {!selected ? (
-                            <StatusBadge status={tone.tone} label={tone.label} />
-                          ) : null}
+                          <span
+                            className={cn(
+                              "font-mono text-[10.5px]",
+                              selected ? "text-surface/70" : "text-ink-subtle",
+                            )}
+                          >
+                            {tone.label}
+                          </span>
                         </div>
-                        <p className="mt-1 text-sm font-semibold leading-snug">
+                        <p className="mt-1 text-sm font-medium leading-snug">
                           {item.objective.title}
                         </p>
                         {enh ? (
                           <p
                             dir="ltr"
                             className={cn(
-                              "mt-1 font-mono text-[10.5px]",
-                              selected ? "text-surface/70" : "text-ink-subtle",
+                              "mt-0.5 font-mono text-[10.5px] tabular-nums",
+                              selected ? "text-surface/65" : "text-ink-subtle",
                             )}
                           >
                             ~{enh.readingMinutes} min study · 2 quick checks
@@ -490,31 +488,18 @@ export default function BookStudioPage() {
             )}
           >
             {activeObj ? (
-              <div className="rounded-[26px] border border-black/[0.07] bg-surface p-5 sm:p-8">
-                {/* Lesson Header + 3-way pill bar */}
+              <div className="rounded-2xl border border-black/[0.08] bg-surface p-5 sm:p-8">
+                {/* Lesson Header + 3-way tab switcher */}
                 <div className="flex flex-col gap-4 border-b border-black/[0.07] pb-5 sm:flex-row sm:items-start sm:justify-between">
                   <div dir={activeObj.rtl ? "rtl" : "ltr"} className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full border border-black/[0.08] bg-surface-subtle px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink">
-                        {activeObj.syllabusCode}
-                      </span>
-                      {activeObj.pages ? (
-                        <span className="rounded-full border border-black/[0.08] bg-surface-subtle px-2.5 py-0.5 font-mono text-[11px] text-ink-muted">
-                          {activeObj.pages}
-                        </span>
-                      ) : null}
-                      {activeObj.pastPaperFrequency ? (
-                        <StatusBadge
-                          status={
-                            activeObj.pastPaperFrequency.rating === "Very High"
-                              ? "fail"
-                              : "warn"
-                          }
-                          label={`${activeObj.pastPaperFrequency.pct}% Exam Frequency`}
-                        />
-                      ) : null}
-                    </div>
-                    <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-ink sm:text-[26px]">
+                    <p className="font-mono text-[11px] text-ink-muted tabular-nums">
+                      {activeObj.syllabusCode}
+                      {activeObj.pages ? ` · ${activeObj.pages}` : ""}
+                      {activeObj.pastPaperFrequency
+                        ? ` · ${activeObj.pastPaperFrequency.pct}% exam frequency`
+                        : ""}
+                    </p>
+                    <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-ink sm:text-[26px]">
                       {activeObj.title}
                     </h2>
                     <p className="mt-1 text-xs text-ink-muted">
@@ -522,13 +507,13 @@ export default function BookStudioPage() {
                     </p>
                   </div>
 
-                  {/* Framer Motion 3-Way Studio Switcher */}
-                  <div className="inline-flex shrink-0 items-center gap-1 rounded-full border border-black/[0.08] bg-surface-subtle p-1">
+                  {/* Segmented 3-Way Studio Switcher */}
+                  <div className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-black/[0.08] bg-surface-subtle p-1">
                     {(
                       [
-                        { id: "explanation", label: "Lesson Guide" },
-                        { id: "practice", label: "Practice Questions" },
-                        { id: "pdf", label: "PDF Reader" },
+                        { id: "explanation", label: "Lesson guide" },
+                        { id: "practice", label: "Practice" },
+                        { id: "pdf", label: "PDF reader" },
                       ] as const
                     ).map((tab) => {
                       const active = activeTab === tab.id;
@@ -538,15 +523,15 @@ export default function BookStudioPage() {
                           type="button"
                           onClick={() => setActiveTab(tab.id)}
                           className={cn(
-                            "relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
+                            "relative rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
                             active ? "text-surface" : "text-ink-muted hover:text-ink",
                           )}
                         >
                           {active ? (
                             <motion.span
                               layoutId="book-studio-tab"
-                              className="absolute inset-0 rounded-full bg-ink"
-                              transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                              className="absolute inset-0 rounded-lg bg-ink"
+                              transition={{ duration: 0.16, ease: "easeOut" }}
                             />
                           ) : null}
                           <span className="relative z-10">{tab.label}</span>

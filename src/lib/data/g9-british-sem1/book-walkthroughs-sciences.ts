@@ -19,12 +19,33 @@ export interface MemorizeVerse {
   vocab: string;
 }
 
+export interface StepByStepLesson {
+  stepTitle: string;
+  plainExplain: string;
+  checkYourself?: string;
+}
+
+export interface FormulaDecoderItem {
+  symbol: string;
+  standsFor: string;
+  unit: string;
+  plainMeaning: string;
+}
+
+export interface ZeroToMasteryGuide {
+  bigPicture: string;
+  stepByStep: StepByStepLesson[];
+  formulaDecoder?: FormulaDecoderItem[];
+  howToSolveSteps: string[];
+}
+
 export interface BookWalkthrough {
   bookTitle: string;
   chapterLabel: string;
   sections: BookSectionNote[];
   examinerNote?: string;
   memorizeVerses?: MemorizeVerse[];
+  zeroToMastery?: ZeroToMasteryGuide;
 }
 
 export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
@@ -93,6 +114,75 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
     ],
     examinerNote:
       "Never forget the beam's own weight when the pivot is off-centre, and always state 'perpendicular distance from the pivot' in definitions.",
+    zeroToMastery: {
+      bigPicture:
+        "Push a heavy door right beside its hinges and it barely budges. Push the handle at the far edge and it swings effortlessly with the exact same push. That turning power of a force around a hinge or see-saw pivot is called a moment — and once you learn how moments cancel out, balancing beams, cranes, and toppling buses all work on one simple rule.",
+      stepByStep: [
+        {
+          stepTitle: "1. What is a pivot and a turning effect?",
+          plainExplain:
+            "Every time an object twists or swings around a fixed point, that point is the **pivot** (fulcrum). The turning effect produced by a push or pull is the **moment** of that force. Bigger force OR bigger distance from the pivot gives a bigger turning effect.",
+          checkYourself:
+            "Why do mechanics use a long spanner on a rusted nut? Larger distance $d$ multiplies the same hand push $F$ into a much bigger moment.",
+        },
+        {
+          stepTitle: "2. Clockwise vs Anticlockwise — made foolproof",
+          plainExplain:
+            "Put your finger directly on the pivot dot in your mind. Follow the force arrow and see which way the beam would spin around your finger: turning the same way a clock hand moves is **clockwise (CW)**; turning the opposite way is **anticlockwise (ACW)**. Note: pushing **down** on the right side turns CW, while pushing **down** on the left side turns ACW!",
+        },
+        {
+          stepTitle: "3. Calculating & rearranging M = F × d",
+          plainExplain:
+            "Multiply the force $F$ by the **perpendicular ($90^{\\circ}$) distance** $d$ from the pivot to the line of action of the force: $M = F \\times d$. If distance is given in $\\text{cm}$, divide by $100$ to get metres for $\\text{N m}$ (or keep $\\text{cm}$ only if working in $\\text{N cm}$ consistently). Rearrange to find missing force $F = \\frac{M}{d}$ or missing distance $d = \\frac{M}{F}$.",
+          checkYourself:
+            "A $20\\text{ N}$ force acts $25\\text{ cm}$ ($0.25\\text{ m}$) from a nut: $M = 20 \\times 0.25 = 5.0\\text{ N m}$.",
+        },
+        {
+          stepTitle: "4. Balancing beams, the hidden beam weight & pivot reaction R",
+          plainExplain:
+            "When a beam balances level (in **equilibrium**), two rules hold simultaneously: (1) total clockwise moments equal total anticlockwise moments ($\\sum M_{\\text{cw}} = \\sum M_{\\text{acw}}$), AND (2) upward forces equal downward forces ($F_{\\text{net}} = 0$). Whenever a beam is **uniform**, its own weight pulls vertically downward at its exact geometric centre ($50\\text{ cm}$ on a $100\\text{ cm}$ metre rule) — ALWAYS measure $d$ from the **pivot**, not from $0\\text{ cm}$!",
+          checkYourself:
+            "If a $2.0\\text{ N}$ ruler holds a $3.0\\text{ N}$ block horizontally, the pivot pushes upward with reaction $R = 2.0 + 3.0 = 5.0\\text{ N}$.",
+        },
+        {
+          stepTitle: "5. Centre of gravity & why objects topple",
+          plainExplain:
+            "Imagine concentrating an object's whole weight at one single balance point — that point is its **centre of gravity (CoG)**. A wide base and low CoG keep objects rock-steady. When an object tilts, draw a vertical arrow straight down from its CoG: as soon as that vertical line falls **outside the base**, weight creates an unopposed toppling moment and it tips over.",
+        },
+      ],
+      formulaDecoder: [
+        {
+          symbol: "$M$",
+          standsFor: "Moment of a force",
+          unit: "$\\text{N m}$ (or $\\text{N cm}$)",
+          plainMeaning: "How strongly a force twists an object about a chosen pivot.",
+        },
+        {
+          symbol: "$F$",
+          standsFor: "Applied force",
+          unit: "$\\text{N}$ (newton)",
+          plainMeaning: "Size of the push, pull, or weight acting on the object.",
+        },
+        {
+          symbol: "$d$",
+          standsFor: "Perpendicular distance",
+          unit: "$\\text{m}$ (convert $\\text{cm} \\div 100$)",
+          plainMeaning: "Shortest $90^{\\circ}$ gap from the pivot to the force arrow.",
+        },
+        {
+          symbol: "$R$",
+          standsFor: "Pivot reaction force",
+          unit: "$\\text{N}$",
+          plainMeaning: "Upward support force from the fulcrum (= sum of all downward loads).",
+        },
+      ],
+      howToSolveSteps: [
+        "Sketch a clean straight beam line, mark the **pivot triangle**, and draw ALL downward arrows — including the uniform beam's weight at its midpoint if the pivot is off-centre.",
+        "Calculate every **distance from the pivot** ($|x_{\\text{force}} - x_{\\text{pivot}}|$) and tag each force arrow **CW** or **ACW**.",
+        "Set Total CW moments = Total ACW moments, substitute numbers, and solve for the unknown force or distance.",
+        "If asked for the support force at the pivot, simply balance vertical forces: total upward $R$ = total downward weights.",
+      ],
+    },
   },
 
   "phys-ch5-matter": {
@@ -169,6 +259,77 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
     ],
     examinerNote:
       "Subtract $L_0$ before using $F = kx$ — plugging total stretched length $L$ instead of extension $x$ is the #1 Ch. 5 mark killer.",
+    zeroToMastery: {
+      bigPicture:
+        "Imagine stretching a rubber band versus bending a metal paperclip. One snaps straight back; the other stays permanently crooked. Chapter 5 teaches how forces stretch and squash solids, why springs act like precision force gauges up to an exact limit, and why subtracting original length before calculating $F = kx$ is the one habit that saves almost every mark.",
+      stepByStep: [
+        {
+          stepTitle: "1. Why stretching needs TWO forces — Elastic vs Plastic",
+          plainExplain:
+            "If you pull a loose spring lying on a table with a single force, it just slides across the table! To change an object's **shape or length**, at least **two opposing forces** must pull or push against each other (your hanging mass pulls down while the clamp holds the top). Solids that snap back to original length are **elastic**; solids that stay permanently deformed are **plastic**.",
+        },
+        {
+          stepTitle: "2. Original length L0, total length L, and Extension x",
+          plainExplain:
+            "Before hanging weights, a spring already has a resting length — say $L_0 = 10.0\\text{ cm}$. When you hang a weight, it stretches to $L = 14.0\\text{ cm}$. Notice the spring did NOT stretch $14\\text{ cm}$ — it only grew by $x = L - L_0 = 14.0 - 10.0 = 4.0\\text{ cm}$. That change in length ($x$) is called **extension**.",
+          checkYourself:
+            "If a $15\\text{ cm}$ spring reaches $21\\text{ cm}$ under load, what goes into Hooke's Law? Only extension $x = 21 - 15 = 6\\text{ cm}$!",
+        },
+        {
+          stepTitle: "3. What Hooke's Law (F = kx) means in plain English",
+          plainExplain:
+            "**Directly proportional** means if you hang $2\\times$ as much load, the extension $x$ doubles; hang $3\\times$ load and $x$ triples. Zero load gives zero extension, so on a graph of Load $F$ vs Extension $x$, Hooke's Law appears as a **straight line passing right through the origin** $(0, 0)$.",
+        },
+        {
+          stepTitle: "4. What spring constant k tells you & how to rearrange",
+          plainExplain:
+            "The spring constant $k$ tells you how stiff a spring is — specifically **how many newtons of force are needed to stretch it by $1\\text{ metre}$ (or $1\\text{ cm}$)**. A massive car-suspension spring has a huge $k$, whereas a clickable pen spring has a tiny $k$. Use $k = \\frac{F}{x}$ and $x = \\frac{F}{k}$ (divide extension in $\\text{cm}$ by $100$ first if $\\text{N/m}$ is required).",
+        },
+        {
+          stepTitle: "5. Limit of proportionality + official 2026 Scope Note",
+          plainExplain:
+            "Keep adding weights and eventually the metal coils begin unbending permanently. At that exact bend on the load–extension graph — the **limit of proportionality** — the line stops being straight and curves upward/sideways as extension grows faster per extra newton. **Note for this Semester 1 exam:** Sections 5.4 and 5.5 (Pressure) are **excluded** per AH-AC-FM-081.",
+        },
+      ],
+      formulaDecoder: [
+        {
+          symbol: "$L_0$",
+          standsFor: "Original unstretched length",
+          unit: "$\\text{cm}$ or $\\text{m}$",
+          plainMeaning: "Resting ruler length measured with zero load hanging.",
+        },
+        {
+          symbol: "$L$",
+          standsFor: "Loaded total length",
+          unit: "$\\text{cm}$ or $\\text{m}$",
+          plainMeaning: "New overall spring length while weight hangs on it.",
+        },
+        {
+          symbol: "$x$",
+          standsFor: "Extension ($L - L_0$)",
+          unit: "$\\text{m}$ (or $\\text{cm}$)",
+          plainMeaning: "Extra stretch added — ALWAYS plug this (never $L$) into Hooke's Law.",
+        },
+        {
+          symbol: "$F$",
+          standsFor: "Stretching load (force)",
+          unit: "$\\text{N}$",
+          plainMeaning: "Downward pull weight ($W = m \\times 9.8$) attached to the spring.",
+        },
+        {
+          symbol: "$k$",
+          standsFor: "Spring constant",
+          unit: "$\\text{N/m}$ or $\\text{N/cm}$",
+          plainMeaning: "Stiffness gradient equal to force required per unit extension.",
+        },
+      ],
+      howToSolveSteps: [
+        "Find $L_0$ (the length when $F = 0\\text{ N}$) in the question text or data table.",
+        "Subtract $L_0$ from every loaded length: $x = L - L_0$ (convert $\\text{cm} \\div 100 \\to \\text{m}$ if $\\text{N/m}$ is asked).",
+        "Use a clean point ON the straight-line region from $(0,0)$ to calculate $k = \\frac{F}{x}$.",
+        "To predict a new total length under another load $F_2$: calculate $x_2 = \\frac{F_2}{k}$, then **add $L_0$ back** ($L_{\\text{new}} = L_0 + x_2$).",
+      ],
+    },
   },
 
   "phys-ch6-energy": {
@@ -235,6 +396,77 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
     ],
     examinerNote:
       "Notice mass cancels in $mgh = \\frac{1}{2}mv^2 \\implies v = \\sqrt{2gh}$, so falling speed without drag is independent of mass.",
+    zeroToMastery: {
+      bigPicture:
+        "Think of energy like money that never gets created or destroyed — it simply moves from one bank account to another. Cambridge 0625 (2026) recognises **7 official bank accounts (stores)** and **4 couriers (transfer pathways)** that move money between them. When energy spreads out to warm the surrounding air, we call it wasted thermal energy — and Sankey diagrams show that split visually.",
+      stepByStep: [
+        {
+          stepTitle: "1. The exact 7 official 2026 Energy Stores ('bank accounts')",
+          plainExplain:
+            "Every form of stored energy fits into one of these 7 names: (1) **Kinetic** — anything moving; (2) **Gravitational potential (GPE)** — anything lifted high; (3) **Chemical** — food, petrol, batteries; (4) **Elastic (strain)** — stretched spring or bow; (5) **Nuclear** — energy locked inside atomic nuclei; (6) **Electrostatic** — separated +/- charges; (7) **Internal (thermal)** — hotter vibrating particles. Do NOT write 'heat' or 'magnetic' as a store!",
+        },
+        {
+          stepTitle: "2. The 4 Energy Transfer Pathways ('couriers')",
+          plainExplain:
+            "How does energy move between stores? Only along 4 pathways: (1) **Mechanical working** (a force pushing/lifting over distance); (2) **Electrical working** (current flowing in a circuit); (3) **Heating** (flowing from hotter to cooler object); (4) **Radiation** (light, infrared, or sound waves). Why aren't light or sound stores? Because waves travel across a room to carry energy from A to B — they cannot sit in a jar.",
+        },
+        {
+          stepTitle: "3. Conservation of energy & Sankey diagrams",
+          plainExplain:
+            "Energy can change stores and spread out, yet **Total energy in = Total energy out** always. A **Sankey diagram** draws an input arrow whose thickness matches total energy. Useful output stays straight; wasted energy (almost always going to the **internal (thermal) store of the surroundings**) bends down. Count grid squares across arrow thickness to read energy ratios cleanly.",
+        },
+        {
+          stepTitle: "4. Step-by-step calculations: GPE = mgΔh and KE = ½mv²",
+          plainExplain:
+            "GPE gained or lost when height changes by $\\Delta h$: multiply mass $\\times$ gravitational strength ($9.8\\text{ N/kg}$) $\\times$ vertical height change ($\\Delta E_p = mg\\Delta h$). Kinetic energy of a moving mass: square ONLY speed $v$ first, then multiply by $\\frac{1}{2}m$ ($E_k = \\frac{1}{2}mv^2$). On frictionless drops, all lost GPE converts to KE, letting you rearrange $v = \\sqrt{\\frac{2E_k}{m}}$.",
+          checkYourself:
+            "A $2\\text{ kg}$ cart rolls at $5\\text{ m/s}$: square $5^2 = 25$ FIRST, then $\\frac{1}{2} \\times 2 \\times 25 = 25\\text{ J}$ (not $(0.5\\times 2\\times 5)^2$!).",
+        },
+        {
+          stepTitle: "5. Efficiency — how little gets wasted",
+          plainExplain:
+            "Efficiency measures what percentage of your paid input turned into useful output rather than unwanted heat: $\\text{eff} = \\frac{\\text{useful output}}{\\text{total input}} \\times 100\\%$. Efficiency can never beat $100\\%$ because you cannot get out more energy than you put in.",
+        },
+      ],
+      formulaDecoder: [
+        {
+          symbol: "$E_k$",
+          standsFor: "Kinetic energy store",
+          unit: "$\\text{J}$ (joule)",
+          plainMeaning: "Motion energy stored in any moving mass.",
+        },
+        {
+          symbol: "$v$",
+          standsFor: "Speed",
+          unit: "$\\text{m/s}$",
+          plainMeaning: "Squared in $\\frac{1}{2}mv^2$: doubling speed multiplies $E_k$ by $4$.",
+        },
+        {
+          symbol: "$\\Delta E_p$",
+          standsFor: "Change in GPE",
+          unit: "$\\text{J}$",
+          plainMeaning: "Energy gained on lifting or released on falling through height $\\Delta h$.",
+        },
+        {
+          symbol: "$g$",
+          standsFor: "Gravitational field strength",
+          unit: "$9.8\\text{ N/kg}$ (2026 Earth)",
+          plainMeaning: "Gravitational pull per kilogram near Earth's surface.",
+        },
+        {
+          symbol: "$\\text{eff}$",
+          standsFor: "Percentage efficiency",
+          unit: "$\\%$ (no units)",
+          plainMeaning: "Useful share of input energy (always $\\le 100\\%$).",
+        },
+      ],
+      howToSolveSteps: [
+        "Keep mass in $\\text{kg}$ (divide $\\text{g}$ by $1000$), height in $\\text{m}$, speed in $\\text{m/s}$, and use $g = 9.8\\text{ N/kg}$.",
+        "Write whether the question starts with height ($\\Delta E_p = mg\\Delta h$) or speed ($E_k = \\frac{1}{2}mv^2$).",
+        "If an object falls without air resistance, equate $\\text{GPE lost} = \\text{KE gained}$ and solve for $v = \\sqrt{2gh}$ (or $\\sqrt{2E_k/m}$).",
+        "For efficiency, divide ONLY the **useful** output by total input and multiply by $100\\%$; wasted energy $= \\text{Total in} - \\text{Useful out}$.",
+      ],
+    },
   },
 
   "phys-ch7-resources": {
@@ -282,6 +514,65 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
     ],
     examinerNote:
       "Solar cells generate DC electricity directly from light without any boiler, steam, turbine, or rotating generator.",
+    zeroToMastery: {
+      bigPicture:
+        "Almost every power station on Earth works like a giant bicycle dynamo: something spins a **turbine**, which spins a **generator**, which sends electricity down the grid. Chapter 7 sorts out the energy sources that spin those turbines, traces nearly all of them back to the Sun's nuclear fusion, and teaches the exact 3 exceptions that appear on almost every Cambridge exam.",
+      stepByStep: [
+        {
+          stepTitle: "1. How electricity is made in most power stations",
+          plainExplain:
+            "Fossil fuel (coal/oil/gas), nuclear, biofuel, and geothermal plants boil water into high-pressure steam to spin a turbine + generator. Hydroelectric, wind, wave, and tidal stations spin turbines directly with moving water or air. **Solar PV cells** are the big exception — light knocks electrons directly inside silicon with zero moving parts.",
+        },
+        {
+          stepTitle: "2. Renewable vs Non-renewable sorted cleanly",
+          plainExplain:
+            "**Non-renewable** sources take millions of years to form (coal, oil, natural gas) or exist in fixed mines (uranium for nuclear fission) — once burned/split, they are gone. **Renewable** sources are naturally topped up as fast as we use them: solar, wind, hydro, wave, tidal, geothermal, and replanted biofuels.",
+        },
+        {
+          stepTitle: "3. Why the Sun drives almost every resource",
+          plainExplain:
+            "Deep inside the Sun, extreme heat and pressure slam light hydrogen nuclei together into helium — a reaction called **nuclear fusion**. Sunlight shines on solar panels, heats air unevenly to make **wind**, creates ocean **waves**, evaporates rain for **hydroelectric dams**, grows crops for **biofuels**, and grew ancient plants/animals that compressed into **fossil fuels**.",
+          checkYourself:
+            "Careful! Even though coal and oil are non-renewable, their energy STILL originally came from ancient sunlight.",
+        },
+        {
+          stepTitle: "4. Memorise the ONLY 3 non-solar exceptions",
+          plainExplain:
+            "Only three Earth resources do NOT originate from the Sun: (1) **Nuclear** — heavy uranium nuclei formed in ancient exploding stars before our Sun; (2) **Geothermal** — radioactive decay heating rocks deep underground; (3) **Tidal** — gravitational pull from the orbiting Moon (and Sun) dragging ocean bulges twice a day.",
+        },
+        {
+          stepTitle: "5. How to score full marks on 4-mark comparison questions",
+          plainExplain:
+            "Examiners never award points for vague statements like `'wind is better for nature'`. Score 4/4 by comparing four concrete checklists: (1) **Renewable?** (2) **Reliable 24/7 or weather-dependent?** (3) $\\text{CO}_2$ **emissions vs radioactive waste?** (4) **Start-up speed, land flooding, or visual/noise impact?**",
+        },
+      ],
+      formulaDecoder: [
+        {
+          symbol: "Nuclear Fusion",
+          standsFor: "Energy source inside the Sun",
+          unit: "Sun's core",
+          plainMeaning: "Joining light hydrogen nuclei into helium at extreme temperature & pressure.",
+        },
+        {
+          symbol: "Nuclear Fission",
+          standsFor: "Earth nuclear power plants",
+          unit: "Non-renewable",
+          plainMeaning: "Splitting heavy uranium nuclei; zero $\\text{CO}_2$ gas, produces radioactive waste.",
+        },
+        {
+          symbol: "3 Non-Solar",
+          standsFor: "Nuclear, Geothermal, Tidal",
+          unit: "Exam checklist",
+          plainMeaning: "The ONLY three energy resources whose energy never came from sunlight.",
+        },
+      ],
+      howToSolveSteps: [
+        "Check if the question asks **Renewable vs Non-renewable** OR **Solar vs Non-solar** — never mix those two classifications.",
+        "If asked what powers the Sun, write **nuclear fusion** (never combustion or fission).",
+        "If asked for energy flow inside a thermal power station, trace: chemical/nuclear store $\\to$ internal thermal (steam) $\\to$ kinetic (turbine + generator) $\\to$ electrical working.",
+        "On comparison questions, always write at least one **advantage** AND one **disadvantage** referencing reliability, emissions/waste, or scale.",
+      ],
+    },
   },
 
   "phys-ch8-workpower": {
@@ -294,7 +585,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         summary:
           "In physics, holding a heavy suitcase still or carrying it sideways on a flat floor does zero mechanical work against gravity because there is no vertical movement in the direction of the lifting force. Mechanical work equals total energy transferred.",
         keyIdeas: [
-          "Equation: $W = F \\times d = \\Delta E$, measured in joules ($1\\text{ J} = 1\\text{ N m}$), where $d$ is distance moved **in the direction of the force $F$**.",
+          "Equation: $W = F \\times d = \\Delta E$, measured in joules ($1\\text{ J} = 1\\text{ N m}$), where $d$ is distance moved **in the direction of force** $F$.",
           "Lifting an object vertically through height $\\Delta h$: work done equals weight $\\times$ height $= mgh$.",
           "Pushing a crate up a rough ramp does MORE work than $mgh$ because extra work goes against friction into thermal energy.",
         ],
@@ -329,6 +620,72 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
     ],
     examinerNote:
       "Always write $W = Fd$ then $P = W/t$ explicitly so method marks [M1] stay protected even if rounding slips.",
+    zeroToMastery: {
+      bigPicture:
+        "In everyday English, standing still holding heavy shopping bags feels like hard 'work'. In physics, **work done is strictly** $0\\text{ J}$ unless a force actually moves something along the line you push or lift. Meanwhile, **power** simply measures **how fast** that work happens — sprinting vs walking up the same stairs transfers equal energy, yet sprinting develops way more power.",
+      stepByStep: [
+        {
+          stepTitle: "1. When is mechanical work done — and when is it ZERO?",
+          plainExplain:
+            "Mechanical work happens ONLY when an object **moves in the direction of the applied force**: $W = F \\times d$. If you push against a brick wall that does not budge ($d = 0$), work $= 0\\text{ J}$. If you carry a box **horizontally** at steady height, your upward hand force is at $90^{\\circ}$ to horizontal motion, so vertical work against gravity $= 0\\text{ J}$!",
+        },
+        {
+          stepTitle: "2. Computing Work Done (W = Fd) & vertical lifting (W = mgh)",
+          plainExplain:
+            "Work done equals energy transferred, measured in **joules ($\\text{J}$)**: $1\\text{ J} = 1\\text{ N m}$. When lifting an object vertically by height $h$, the force needed equals its **weight** ($F = mg$, using $g = 9.8\\text{ N/kg}$). Remember to multiply mass in $\\text{kg}$ by $9.8$ BEFORE multiplying by height — never plug kilograms straight in as force.",
+          checkYourself:
+            "Lifting a $10\\text{ kg}$ crate up $2.0\\text{ m}$: first weight $F = 10 \\times 9.8 = 98\\text{ N}$, then $W = 98 \\times 2.0 = 196\\text{ J}$.",
+        },
+        {
+          stepTitle: "3. What Power really measures (rate of energy transfer)",
+          plainExplain:
+            "Two identical twins both climb the same $4\\text{ m}$ flight of stairs. Both do identical gravitational work $mgh$. Twin A walks in $10\\text{ s}$; Twin B sprints in $2.5\\text{ s}$. Twin B produces $4\\times$ **higher power** because she transferred the same joules in a quarter of the time.",
+        },
+        {
+          stepTitle: "4. Calculating & rearranging Power (P = W/t = ΔE/t)",
+          plainExplain:
+            "Power equals energy transferred (or work done) divided by time taken: $P = \\frac{W}{t} = \\frac{\\Delta E}{t}$, measured in **watts ($\\text{W}$)** where $1\\text{ W} = 1\\text{ J/s}$ ($1\\text{ kW} = 1000\\text{ W}$). Convert minutes to **seconds** ($\\times 60$) before dividing! Rearrange cleanly for energy $W = P \\times t$ or time $t = \\frac{W}{P}$.",
+        },
+      ],
+      formulaDecoder: [
+        {
+          symbol: "$W$",
+          standsFor: "Mechanical work done / $\\Delta E$",
+          unit: "$\\text{J}$ (joule)",
+          plainMeaning: "Total energy transferred by a force moving through distance $d$.",
+        },
+        {
+          symbol: "$F$",
+          standsFor: "Force (or weight $mg$)",
+          unit: "$\\text{N}$",
+          plainMeaning: "Steady push or weight along the motion direction ($1\\text{ kg}$ weighs $9.8\\text{ N}$).",
+        },
+        {
+          symbol: "$d$",
+          standsFor: "Distance moved along force",
+          unit: "$\\text{m}$",
+          plainMeaning: "Vertical height $h$ when lifting, or distance along ramp/floor if pushing.",
+        },
+        {
+          symbol: "$P$",
+          standsFor: "Power",
+          unit: "$\\text{W}$ ($= \\text{J/s}$)",
+          plainMeaning: "Number of joules transferred every second.",
+        },
+        {
+          symbol: "$t$",
+          standsFor: "Time taken",
+          unit: "$\\text{s}$ (convert min $\\times 60$)",
+          plainMeaning: "Always convert minutes or hours to seconds first.",
+        },
+      ],
+      howToSolveSteps: [
+        "Check if mass ($\\text{kg}$) or weight ($\\text{N}$) is given — if $\\text{kg}$ is given for a vertical lift, multiply by $9.8\\text{ N/kg}$ first.",
+        "Multiply force by distance **in the force direction** ($W = Fd$ or $W = mgh$) to get work in $\\text{J}$.",
+        "Convert time to **seconds** ($\\text{min} \\times 60$, $\\text{h} \\times 3600$) and kilowatts to **watts** ($\\text{kW} \\times 1000$).",
+        "Divide $P = \\frac{W}{t}$ for output power in $\\text{W}$, or if efficiency is asked: $\\frac{\\text{useful power output}}{\\text{total electrical input power}} \\times 100\\%$.",
+      ],
+    },
   },
 
   /* ---------------- BIOLOGY 0610 ---------------- */
@@ -806,7 +1163,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         keyIdeas: [
           "**PANIC:** **P**ositive **A**node, **N**egative **I**s **C**athode. **OILRIG:** **O**xidation **I**s **L**oss of $e^-$ (at anode); **R**eduction **I**s **G**ain of $e^-$ (at cathode).",
           "**Molten $\\text{PbBr}_2$:** silvery **lead** drops at cathode ($\\text{Pb}^{2+} + 2e^- \\to \\text{Pb}$); toxic **brown bromine gas** bubbles at anode ($2\\text{Br}^- \\to \\text{Br}_2 + 2e^-$).",
-          "**Aqueous brine ($\text{NaCl}(aq)$):** **hydrogen** forms at cathode (since $\\text{H}^+$ is discharged preferentially over reactive $\\text{Na}^+$), **chlorine** at anode, leaving alkaline $\\text{NaOH}(aq)$.",
+          "**Aqueous brine** ($\\text{NaCl}(aq)$): **hydrogen** forms at cathode (since $\\text{H}^+$ is discharged preferentially over reactive $\\text{Na}^+$), **chlorine** at anode, leaving alkaline $\\text{NaOH}(aq)$.",
         ],
         miniExample: {
           question:

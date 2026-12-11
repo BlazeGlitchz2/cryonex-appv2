@@ -176,6 +176,7 @@ export default function InteractiveLessonView({
   const [openSections, setOpenSections] = useState<Record<number, boolean>>(() =>
     buildAllOpenMap(walkthrough?.sections.length ?? 0),
   );
+  const [showBeginnerGuide, setShowBeginnerGuide] = useState(true);
   const [checkOne, setCheckOne] = useState<number | null>(null);
   const [checkTwo, setCheckTwo] = useState<number | null>(null);
 
@@ -186,6 +187,7 @@ export default function InteractiveLessonView({
     setRevealedSteps(compact ? stepsLen : Math.min(1, stepsLen));
     setFlippedTerms({});
     setOpenSections(buildAllOpenMap(sectionsLen));
+    setShowBeginnerGuide(true);
     setCheckOne(null);
     setCheckTwo(null);
   }, [objective.id, objective.explanation?.workedExample.steps.length, compact]);
@@ -223,7 +225,7 @@ export default function InteractiveLessonView({
               <div
                 role="tablist"
                 aria-label="Lesson stages"
-                className="flex flex-wrap items-center gap-1 rounded-full border border-black/[0.08] bg-surface-subtle p-1"
+                className="flex flex-wrap items-center gap-1 rounded-xl border border-black/[0.08] bg-surface-subtle p-1"
               >
                 {STAGES.map((s) => {
                   const active = stage === s.id;
@@ -235,18 +237,18 @@ export default function InteractiveLessonView({
                       aria-selected={active}
                       onClick={() => setStage(s.id)}
                       className={cn(
-                        "relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors",
+                        "relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
                         active ? "text-surface" : "text-ink-muted hover:text-ink",
                       )}
                     >
                       {active ? (
                         <motion.span
                           layoutId="lesson-stage-pill"
-                          className="absolute inset-0 rounded-full bg-ink"
-                          transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                          className="absolute inset-0 rounded-lg bg-ink"
+                          transition={{ duration: 0.16, ease: "easeOut" }}
                         />
                       ) : null}
-                      <span className="relative z-10 font-mono text-[10px] opacity-75">
+                      <span className="relative z-10 font-mono text-[11px] opacity-75">
                         {s.step}.
                       </span>
                       <span className="relative z-10">{s.label}</span>
@@ -256,30 +258,30 @@ export default function InteractiveLessonView({
               </div>
             ) : (
               <span className="text-xs font-medium text-ink-muted">
-                Viewing complete lesson page
+                Full lesson page
               </span>
             )}
 
             <button
               type="button"
               onClick={() => setGuidedMode((prev) => !prev)}
-              className="rounded-full border border-black/[0.08] bg-surface px-3 py-1.5 text-xs font-medium text-ink-muted transition hover:border-ink hover:text-ink"
+              className="rounded-lg border border-black/[0.08] bg-surface px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:border-black/20 hover:text-ink"
             >
               {guidedMode ? "Show all on one page" : "Guided 4-step view"}
             </button>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-black/[0.06]">
+            <div className="h-1 flex-1 overflow-hidden rounded-full bg-black/[0.06]">
               <motion.div
                 className="h-full rounded-full bg-ink"
                 initial={false}
                 animate={{ width: `${masteryProgressPct}%` }}
-                transition={{ duration: 0.25 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
               />
             </div>
-            <span className="font-mono text-[11px] font-medium text-ink-muted tabular-nums">
-              {masteryProgressPct}% Lesson Engagement
+            <span className="font-mono text-[11px] text-ink-muted tabular-nums">
+              {masteryProgressPct}% complete
             </span>
           </div>
         </div>
@@ -297,39 +299,156 @@ export default function InteractiveLessonView({
           {/* STAGE 1: LEARN */}
           {showLearn ? (
             <div className="space-y-6">
-              {/* Official Study List Scope Strip */}
+              {/* Official Study List Scope Strip — quiet editorial metadata */}
               {enhancement ? (
-                <div className="rounded-[18px] border border-black/[0.07] bg-surface-subtle p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1.5 font-medium text-ink">
-                      <BookOpen className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
+                <div className="space-y-1.5 border-b border-black/[0.07] pb-4 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 font-medium text-ink">
+                      <BookOpen className="h-4 w-4 text-ink-muted" aria-hidden="true" />
                       <span>{enhancement.studyListRef}</span>
                     </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-ink-muted">
-                      <Clock className="h-3 w-3" aria-hidden="true" />
-                      ~{enhancement.readingMinutes} min study
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-ink-muted tabular-nums">
+                      <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                      ~{enhancement.readingMinutes} min
                     </span>
                   </div>
-                  <div dir={contentDir} className="mt-2.5 flex flex-wrap gap-1.5">
-                    {enhancement.subTopics.map((topic) => (
-                      <span
-                        key={topic}
-                        className="rounded-full border border-black/[0.07] bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink-muted"
-                      >
-                        {topic}
-                      </span>
-                    ))}
-                  </div>
+                  <p dir={contentDir} className="leading-relaxed text-ink-muted">
+                    {enhancement.subTopics.join(" · ")}
+                  </p>
                 </div>
               ) : null}
 
-              {/* Plain-English Intuition */}
-              {enhancement ? (
-                <section className="rounded-[18px] border-l-[3px] border-l-ink bg-surface-subtle px-4 py-3.5 sm:px-5">
-                  <p className="text-xs font-semibold text-ink">Think of it this way</p>
+              {/* Ground-Up Beginner Guide OR Short Plain-English Intuition */}
+              {walkthrough?.zeroToMastery ? (
+                <section className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h3 className="text-base font-medium text-ink">
+                        Start from scratch
+                      </h3>
+                      <p className="mt-0.5 text-xs text-ink-muted">
+                        Every concept, symbol, unit, and solving step from zero
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowBeginnerGuide((prev) => !prev)}
+                      aria-expanded={showBeginnerGuide}
+                      className="rounded-lg border border-black/[0.08] bg-surface-subtle px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:border-black/20 hover:text-ink"
+                    >
+                      {showBeginnerGuide ? "Hide" : "Show"}
+                    </button>
+                  </div>
+
+                  {showBeginnerGuide ? (
+                    <div className="space-y-6">
+                      {/* Big Picture */}
+                      <div className="border-l-2 border-ink/80 pl-4">
+                        <p className="text-xs font-medium text-ink">The big picture</p>
+                        <div
+                          dir={contentDir}
+                          className="mt-1 text-sm leading-relaxed text-ink-muted"
+                        >
+                          <MathText text={walkthrough.zeroToMastery.bigPicture} />
+                        </div>
+                      </div>
+
+                      {/* Progressive Zero-to-Mastery Steps — hairline dividers, no card-in-card clutter */}
+                      <ol className="divide-y divide-black/[0.07] border-y border-black/[0.07]">
+                        {walkthrough.zeroToMastery.stepByStep.map((item, idx) => (
+                          <li key={item.stepTitle} className="py-4">
+                            <div className="flex items-start gap-3">
+                              <span className="mt-0.5 w-7 shrink-0 font-mono text-xs font-medium text-ink-subtle tabular-nums">
+                                {String(idx + 1).padStart(2, "0")}
+                              </span>
+                              <div className="min-w-0 flex-1 space-y-1.5">
+                                <p className="text-sm font-medium text-ink">
+                                  {item.stepTitle.replace(/^\d+\.\s*/, "")}
+                                </p>
+                                <div
+                                  dir={contentDir}
+                                  className="text-sm leading-relaxed text-ink-muted"
+                                >
+                                  <MathText text={item.plainExplain} />
+                                </div>
+                                {item.checkYourself ? (
+                                  <div
+                                    dir={contentDir}
+                                    className="mt-2 border-l-2 border-physics-accent/60 pl-3 text-xs leading-relaxed text-ink-muted"
+                                  >
+                                    <strong className="font-medium text-ink">
+                                      Pause and picture:{" "}
+                                    </strong>
+                                    <MathText text={item.checkYourself} />
+                                  </div>
+                                ) : null}
+                              </div>
+                            </div>
+                          </li>
+                        ))}
+                      </ol>
+
+                      {/* Every Symbol & Formula Decoded — clean hairline table */}
+                      {walkthrough.zeroToMastery.formulaDecoder &&
+                      walkthrough.zeroToMastery.formulaDecoder.length > 0 ? (
+                        <div className="space-y-2">
+                          <h4 className="text-sm font-medium text-ink">
+                            Every symbol decoded
+                          </h4>
+                          <div className="overflow-hidden rounded-xl border border-black/[0.08] divide-y divide-black/[0.07]">
+                            {walkthrough.zeroToMastery.formulaDecoder.map((sym) => (
+                              <div
+                                key={sym.symbol}
+                                className="grid gap-1.5 px-3.5 py-2.5 text-xs sm:grid-cols-12 sm:items-center sm:gap-3"
+                              >
+                                <span className="text-sm font-medium text-ink sm:col-span-2">
+                                  <MathText text={sym.symbol} />
+                                </span>
+                                <span className="font-medium text-ink sm:col-span-3">
+                                  <MathText text={sym.standsFor} />
+                                </span>
+                                <span className="font-mono text-[11px] text-ink-muted tabular-nums sm:col-span-3">
+                                  <MathText text={sym.unit} />
+                                </span>
+                                <span className="leading-relaxed text-ink-muted sm:col-span-4">
+                                  <MathText text={sym.plainMeaning} />
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
+
+                      {/* 4-Step Exam Recipe */}
+                      <div className="space-y-2.5 border-b border-black/[0.07] pb-5">
+                        <h4 className="text-sm font-medium text-ink">
+                          Solve any exam question on this topic
+                        </h4>
+                        <ol className="space-y-2">
+                          {walkthrough.zeroToMastery.howToSolveSteps.map((solveStep, i) => (
+                            <li
+                              key={i}
+                              className="flex items-start gap-3 text-sm leading-relaxed text-ink-muted"
+                            >
+                              <span className="mt-0.5 w-6 shrink-0 font-mono text-xs text-ink-subtle tabular-nums">
+                                {String(i + 1).padStart(2, "0")}
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <MathText text={solveStep} />
+                              </span>
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    </div>
+                  ) : null}
+                </section>
+              ) : enhancement ? (
+                <section className="border-l-2 border-ink/80 pl-4">
+                  <p className="text-xs font-medium text-ink">Think of it this way</p>
                   <div
                     dir={contentDir}
-                    className="mt-1 text-sm leading-relaxed text-ink-muted sm:text-[15px]"
+                    className="mt-1 text-sm leading-relaxed text-ink-muted"
                   >
                     <MathText text={enhancement.intuition} />
                   </div>
@@ -339,14 +458,14 @@ export default function InteractiveLessonView({
               {/* Animated Visual Diagram Centerpiece */}
               <LessonDiagram objectiveId={objective.id} />
 
-              {/* Actual Textbook Section-by-Section Walkthrough */}
+              {/* Actual Textbook Section-by-Section Walkthrough — single clean hairline accordion */}
               {walkthrough ? (
-                <section className="space-y-3 border-t border-black/[0.07] pt-5">
+                <section className="space-y-3 border-t border-black/[0.07] pt-6">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-ink">
+                      <h3 className="text-base font-medium text-ink">
                         From the actual textbook
-                      </p>
+                      </h3>
                       <p className="mt-0.5 text-xs text-ink-muted">
                         {walkthrough.bookTitle} · {walkthrough.chapterLabel}
                       </p>
@@ -362,7 +481,7 @@ export default function InteractiveLessonView({
                           });
                           setOpenSections(next);
                         }}
-                        className="shrink-0 rounded-full border border-black/[0.08] bg-surface-subtle px-3 py-1 text-xs font-medium text-ink-muted transition hover:border-ink hover:text-ink"
+                        className="shrink-0 rounded-lg border border-black/[0.08] bg-surface-subtle px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:border-black/20 hover:text-ink"
                       >
                         {walkthrough.sections.every((_, i) => openSections[i])
                           ? "Collapse all"
@@ -371,35 +490,32 @@ export default function InteractiveLessonView({
                     ) : null}
                   </div>
 
-                  <div className="space-y-2">
+                  <div className="overflow-hidden rounded-xl border border-black/[0.08] divide-y divide-black/[0.07] bg-surface">
                     {walkthrough.sections.map((sec, idx) => {
                       const isOpen = Boolean(openSections[idx]);
                       return (
-                        <div
-                          key={sec.section}
-                          className="rounded-[16px] border border-black/[0.07] bg-surface-subtle"
-                        >
+                        <div key={sec.section}>
                           <button
                             type="button"
                             aria-expanded={isOpen}
                             onClick={() =>
                               setOpenSections((prev) => ({ ...prev, [idx]: !prev[idx] }))
                             }
-                            className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
+                            className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-surface-subtle/60"
                           >
                             <div
                               dir={contentDir}
                               className="flex min-w-0 flex-1 flex-wrap items-center gap-2"
                             >
-                              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-surface font-mono text-[11px] font-semibold text-ink">
-                                {idx + 1}
+                              <span className="w-6 shrink-0 font-mono text-xs font-medium text-ink-subtle tabular-nums">
+                                {String(idx + 1).padStart(2, "0")}
                               </span>
-                              <span className="text-xs font-semibold text-ink sm:text-[13px]">
+                              <span className="text-sm font-medium text-ink">
                                 {sec.section}
                               </span>
                               {sec.pages ? (
-                                <span className="rounded-full border border-black/[0.07] bg-surface px-2 py-0.5 font-mono text-[10px] text-ink-muted">
-                                  {sec.pages}
+                                <span className="font-mono text-[11px] text-ink-muted tabular-nums">
+                                  · {sec.pages}
                                 </span>
                               ) : null}
                             </div>
@@ -415,21 +531,21 @@ export default function InteractiveLessonView({
                           {isOpen ? (
                             <div
                               dir={contentDir}
-                              className="space-y-3 border-t border-black/[0.06] px-4 py-3.5 text-xs leading-relaxed text-ink sm:text-[13.5px]"
+                              className="space-y-3 border-t border-black/[0.06] bg-surface-subtle/40 px-4 py-4 text-sm leading-relaxed text-ink"
                             >
-                              <div className="leading-relaxed text-ink">
+                              <div className="leading-relaxed text-ink-muted">
                                 <MathText text={sec.summary} />
                               </div>
 
                               {sec.keyIdeas.length > 0 ? (
-                                <ul className="space-y-1.5 border-t border-black/[0.05] pt-2.5">
+                                <ul className="space-y-1.5 border-t border-black/[0.06] pt-3">
                                   {sec.keyIdeas.map((idea, ideaIdx) => (
                                     <li
                                       key={ideaIdx}
                                       className="flex items-start gap-2.5 text-xs leading-relaxed text-ink sm:text-[13px]"
                                     >
                                       <span
-                                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink/55"
+                                        className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink-subtle"
                                         aria-hidden="true"
                                       />
                                       <span className="min-w-0 flex-1">
@@ -441,15 +557,15 @@ export default function InteractiveLessonView({
                               ) : null}
 
                               {sec.miniExample ? (
-                                <div className="space-y-1.5 rounded-[12px] border border-black/[0.07] bg-surface p-3 text-xs leading-relaxed">
-                                  <p className="font-semibold text-ink">
-                                    {objective.rtl ? "مثال كتابي محلول:" : "Textbook example:"}
+                                <div className="space-y-1.5 rounded-lg border border-black/[0.07] bg-surface p-3 text-xs leading-relaxed">
+                                  <p className="font-medium text-ink">
+                                    {objective.rtl ? "مثال كتابي محلول" : "Textbook example"}
                                   </p>
                                   <div className="text-ink-muted">
                                     <MathText text={sec.miniExample.question} />
                                   </div>
-                                  <div className="border-t border-black/[0.06] pt-1.5 text-ink">
-                                    <strong className="font-semibold">
+                                  <div className="border-t border-black/[0.06] pt-2 text-ink">
+                                    <strong className="font-medium">
                                       {objective.rtl ? "الحل: " : "Worked solution: "}
                                     </strong>
                                     <MathText text={sec.miniExample.solution} />
@@ -458,8 +574,8 @@ export default function InteractiveLessonView({
                               ) : null}
 
                               {sec.commonMistake ? (
-                                <p className="rounded-[10px] bg-status-warn-bg/75 px-3 py-2 text-xs leading-relaxed text-ink">
-                                  <strong className="font-semibold">
+                                <p className="border-l-2 border-status-warn pl-3 text-xs leading-relaxed text-ink-muted">
+                                  <strong className="font-medium text-ink">
                                     {objective.rtl ? "انتبه: " : "Watch out: "}
                                   </strong>
                                   <MathText text={sec.commonMistake} />
@@ -475,9 +591,9 @@ export default function InteractiveLessonView({
                   {walkthrough.examinerNote ? (
                     <p
                       dir={contentDir}
-                      className="rounded-[14px] border border-physics-border/70 bg-physics-bg/35 px-3.5 py-2.5 text-xs leading-relaxed text-ink"
+                      className="border-l-2 border-ink/40 pl-3 text-xs leading-relaxed text-ink-muted"
                     >
-                      <strong className="font-semibold">Book checkpoint: </strong>
+                      <strong className="font-medium text-ink">Book checkpoint: </strong>
                       <MathText text={walkthrough.examinerNote} />
                     </p>
                   ) : null}
@@ -638,7 +754,7 @@ export default function InteractiveLessonView({
                 {totalSteps > 0 ? (
                   <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-black/[0.08]">
                     <div
-                      className="h-full rounded-full bg-ink transition-all duration-300"
+                      className="h-full rounded-full bg-ink transition-[width] duration-200 ease-out"
                       style={{ width: `${Math.round((revealedSteps / totalSteps) * 100)}%` }}
                     />
                   </div>
