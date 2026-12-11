@@ -1,0 +1,455 @@
+"use client";
+
+import {
+  createContext,
+  createElement,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+
+import {
+  ALHUSSAN_CAMPUSES,
+  SEED_EXAM_WINDOWS,
+  SEED_FSRS_CARDS,
+  SEED_MISTAKES,
+  SEED_OBJECTIVES,
+  SEED_PROFILE,
+  SEED_SCHEDULE,
+} from "@/lib/data/alhussan-seed";
+import type {
+  AutopsyResult,
+  Campus,
+  ExamWindow,
+  FeynmanDiffResult,
+  FsrsCardState,
+  MistakeEntry,
+  ScheduleBlock,
+  StudentProfile,
+  StudyObjective,
+  SubjectCode,
+  SyncScopeSubmission,
+} from "@/lib/types/cryonex";
+
+const STORAGE_KEY = "cryonex_v2_state_v1";
+const LEECH_LAPSES = 3;
+const TRIAGE_FAST_MS = 20_000;
+
+export interface CryonexState {
+  profile: StudentProfile;
+  campuses: Campus[];
+  examWindows: ExamWindow[];
+  objectives: StudyObjective[];
+  fsrsCards: FsrsCardState[];
+  mistakes: MistakeEntry[];
+  scheduleBlocks: ScheduleBlock[];
+  syncSubmissions: SyncScopeSubmission[];
+}
+
+export interface AttemptResultParams {
+  objectiveId: string;
+  variantId: string;
+  result: AutopsyResult;
+}
+
+export interface TriageResult {
+  objectiveId: string;
+  correct: boolean;
+  responseMs: number;
+}
+
+export interface RepSyncPayload {
+  campusId: string;
+  grade: string;
+  subjectCode: SubjectCode;
+  submittedBy: string;
+  rawScopeText: string;
+  objectives: StudyObjective[];
+}
+
+export type NewScheduleBlock = Omit<ScheduleBlock, "id">;
+
+export interface CryonexStore extends CryonexState {
+  hydrated: boolean;
+  completeOnboarding: (profileUpdate: Partial<StudentProfile>) => void;
+  submitAttemptResult: (params: AttemptResultParams) => void;
+  logFeynmanResult: (objectiveId: string, diff: FeynmanDiffResult) => void;
+  applyTriageResults: (results: TriageResult[]) => void;
+  publishRepSyncObjectives: (payload: RepSyncPayload) => SyncScopeSubmission;
+  addScheduleBlock: (block: NewScheduleBlock) => ScheduleBlock;
+  resetDemoData: () => void;
+}
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+function buildSeedState(): CryonexState {
+  return {
+    profile: SEED_PROFILE,
+    campuses: ALHUSSAN_CAMPUSES,
+    examWindows: SEED_EXAM_WINDOWS,
+    objectives: SEED_OBJECTIVES,
+    fsrsCards: SEED_FSRS_CARDS,
+    mistakes: SEED_MISTAKES,
+    scheduleBlocks: SEED_SCHEDULE,
+    syncSubmissions: [],
+  };
+}
+
+function newId(prefix: string): string {
+  const uuid =
+    typeof globalThis.crypto?.randomUUID === "function"
+      ? globalThis.crypto.randomUUID()
+      : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+  return `${prefix}-${uuid}`;
+}
+
+function blankCard(objectiveId: string, dueAt: string): FsrsCardState {
+  return {
+    objectiveId,
+    dueAt,
+    stability: 0,
+    difficulty: 0,
+    elapsedDays: 0,
+    scheduledDays: 0,
+    reps: 0,
+    lapses: 0,
+    state: 0,
+    isLeech: false,
+    clampedByExamDate: false,
+  };
+}
+
+function isPersistedState(value: unknown): value is Partial<CryonexState> {
+  return typeof value === "object" && value !== null && "objectives" in value && Array.isArray(value.objectives);
+}
+
+function readPersistedState(): CryonexState | null {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      return null;
+    }
+    const parsed: unknown = JSON.parse(raw);
+    if (!isPersistedState(parsed)) {
+      return null;
+    }
+    // Fill any keys added after the state was saved from the seed.
+    return { ...buildSeedState(), ...parsed };
+  } catch {
+    return null;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Pure state transitions
+// ---------------------------------------------------------------------------
+
+function applyAttemptResult(state: CryonexState, params: AttemptResultParams, nowIso: string): CryonexState {
+  const { objectiveId, variantId, result } = params;
+  const objective = state.objectives.find((o) => o.id === objectiveId);
+
+  // Ignore results for variants that do not belong to this objective.
+  if (!objective || !objective.variants.some((v) => v.id === variantId)) {
+    return state;
+  }
+
+  const existingCard = state.fsrsCards.find((c) => c.objectiveId === objectiveId);
+  const base = existingCard ?? blankCard(objectiveId, nowIso);
+  const failed = result.verdict === "Needs Redo";
+  const lapses = base.lapses + (failed ? 1 : 0);
+  const isLeech = lapses >= LEECH_LAPSES;
+
+  const card: FsrsCardState = {
+    ...base,
+    dueAt: result.nextReviewIso,
+    lastReviewAt: nowIso,
+    reps: base.reps + 1,
+    lapses,
+    state: failed ? 3 : 2,
+    isLeech,
+  };
+
+  let mastery: StudyObjective["mastery"];
+  if (isLeech) {
+    mastery = "leech";
+  } else if (result.verdict === "Exam-Ready") {
+    mastery = "exam_ready";
+  } else {
+    mastery = "shaky";
+  }
+
+  const fsrsCards = existingCard
+    ? state.fsrsCards.map((c) => (c.objectiveId === objectiveId ? card : c))
+    : [...state.fsrsCards, card];
+
+  const objectives = state.objectives.map((o) =>
+    o.id === objectiveId
+      ? { ...o, mastery, lastScore: { awarded: result.marksAwarded, total: result.maxMarks } }
+      : o,
+  );
+
+  // Auto-log the dropped mark. Repeat errors on the same objective bump the lapse count.
+  let mistakes = state.mistakes;
+  if (result.loggedToLedger && result.primaryErrorTag) {
+    const errorTag = result.primaryErrorTag;
+    const whatWentWrong =
+      result.rubricTicks
+        .filter((tick) => !tick.awarded)
+        .map((tick) => tick.reason)
+        .join(" ") || result.fixRule;
+    const existing = mistakes.find(
+      (m) => m.objectiveId === objectiveId && m.errorTag === errorTag && m.status !== "resolved",
+    );
+
+    if (existing) {
+      const nextLapses = existing.lapses + 1;
+      mistakes = mistakes.map((m) =>
+        m.id === existing.id
+          ? {
+              ...m,
+              lapses: nextLapses,
+              whatWentWrong,
+              fixRule: result.fixRule,
+              nextRedoAt: result.nextReviewIso,
+              status: m.status === "quarantined" || nextLapses >= LEECH_LAPSES ? "quarantined" : "active",
+            }
+          : m,
+      );
+    } else {
+      mistakes = [
+        ...mistakes,
+        {
+          id: newId("mistake"),
+          objectiveId,
+          subjectCode: objective.subjectCode,
+          objectiveTitle: objective.title,
+          errorTag,
+          whatWentWrong,
+          fixRule: result.fixRule,
+          lapses: 1,
+          nextRedoAt: result.nextReviewIso,
+          resolvedCount: 0,
+          status: "active",
+        },
+      ];
+    }
+  }
+
+  return { ...state, objectives, fsrsCards, mistakes };
+}
+
+function applyFeynmanResult(state: CryonexState, objectiveId: string, diff: FeynmanDiffResult, nowIso: string): CryonexState {
+  const objective = state.objectives.find((o) => o.id === objectiveId);
+  if (!objective) {
+    return state;
+  }
+
+  const card = state.fsrsCards.find((c) => c.objectiveId === objectiveId);
+  const isLeech = card?.isLeech ?? false;
+  const clean = diff.coveragePercent >= 85 && diff.misconceptions.length === 0;
+
+  let mastery: StudyObjective["mastery"];
+  if (isLeech) {
+    mastery = "leech";
+  } else if (clean) {
+    mastery = "exam_ready";
+  } else {
+    mastery = "shaky";
+  }
+
+  const objectives = state.objectives.map((o) => (o.id === objectiveId ? { ...o, mastery } : o));
+
+  // A factual misconception pins the objective to the top of Today's Queue.
+  let fsrsCards = state.fsrsCards;
+  if (diff.misconceptions.length > 0) {
+    const pinned = card ? { ...card, dueAt: nowIso } : blankCard(objectiveId, nowIso);
+    fsrsCards = card
+      ? state.fsrsCards.map((c) => (c.objectiveId === objectiveId ? pinned : c))
+      : [...state.fsrsCards, pinned];
+  }
+
+  return { ...state, objectives, fsrsCards };
+}
+
+function applyTriage(state: CryonexState, results: TriageResult[], nowIso: string): CryonexState {
+  let next = state;
+
+  for (const { objectiveId, correct, responseMs } of results) {
+    const objective = next.objectives.find((o) => o.id === objectiveId);
+    if (!objective) {
+      continue;
+    }
+
+    const card = next.fsrsCards.find((c) => c.objectiveId === objectiveId);
+    const isLeech = card?.isLeech ?? false;
+
+    let mastery: StudyObjective["mastery"] = objective.mastery;
+    if (correct && responseMs <= TRIAGE_FAST_MS) {
+      mastery = isLeech ? "leech" : "exam_ready";
+    } else if (!isLeech && (objective.mastery === "untested" || !correct)) {
+      mastery = "shaky";
+    }
+
+    const objectives = next.objectives.map((o) => (o.id === objectiveId ? { ...o, mastery } : o));
+
+    // Misses pin to the top of Today's Queue.
+    let fsrsCards = next.fsrsCards;
+    if (!correct) {
+      const pinned = card ? { ...card, dueAt: nowIso } : blankCard(objectiveId, nowIso);
+      fsrsCards = card
+        ? next.fsrsCards.map((c) => (c.objectiveId === objectiveId ? pinned : c))
+        : [...next.fsrsCards, pinned];
+    }
+
+    next = { ...next, objectives, fsrsCards };
+  }
+
+  return next;
+}
+
+// ---------------------------------------------------------------------------
+// Provider
+// ---------------------------------------------------------------------------
+
+const CryonexContext = createContext<CryonexStore | null>(null);
+
+export function CryonexProvider({ children }: { children: ReactNode }) {
+  // Start from the seed on both server and client so the first render matches.
+  const [state, setState] = useState<CryonexState>(buildSeedState);
+  const [hydrated, setHydrated] = useState(false);
+
+  // Load saved state once after mount. This must be an effect because
+  // localStorage does not exist during server rendering.
+  useEffect(() => {
+    const persisted = readPersistedState();
+    if (persisted) {
+      setState(persisted);
+    }
+    setHydrated(true);
+  }, []);
+
+  // Only write after hydration, so the seed never overwrites saved progress.
+  useEffect(() => {
+    if (!hydrated) {
+      return;
+    }
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Storage full or disabled. The session still works in memory.
+    }
+  }, [hydrated, state]);
+
+  const completeOnboarding = useCallback((profileUpdate: Partial<StudentProfile>) => {
+    setState((prev) => {
+      const profile = { ...prev.profile, ...profileUpdate };
+      // PDPL: a minor cannot finish onboarding until a guardian has consented.
+      const consentSatisfied = !profile.isUnder18 || profile.guardianConsentGiven;
+      return { ...prev, profile: { ...profile, onboarded: consentSatisfied } };
+    });
+  }, []);
+
+  const submitAttemptResult = useCallback((params: AttemptResultParams) => {
+    const nowIso = new Date().toISOString();
+    setState((prev) => applyAttemptResult(prev, params, nowIso));
+  }, []);
+
+  const logFeynmanResult = useCallback((objectiveId: string, diff: FeynmanDiffResult) => {
+    const nowIso = new Date().toISOString();
+    setState((prev) => applyFeynmanResult(prev, objectiveId, diff, nowIso));
+  }, []);
+
+  const applyTriageResults = useCallback((results: TriageResult[]) => {
+    const nowIso = new Date().toISOString();
+    setState((prev) => applyTriage(prev, results, nowIso));
+  }, []);
+
+  const publishRepSyncObjectives = useCallback((payload: RepSyncPayload): SyncScopeSubmission => {
+    const submission: SyncScopeSubmission = {
+      id: newId("sync"),
+      campusId: payload.campusId,
+      grade: payload.grade,
+      subjectCode: payload.subjectCode,
+      submittedBy: payload.submittedBy,
+      rawScopeText: payload.rawScopeText,
+      parsedObjectives: payload.objectives,
+      createdAt: new Date().toISOString(),
+      status: "published",
+    };
+
+    setState((prev) => {
+      // Re-publishing an objective updates its text but keeps the student's mastery.
+      const incoming = new Map(payload.objectives.map((o) => [o.id, o]));
+      const merged = prev.objectives.map((existing) => {
+        const update = incoming.get(existing.id);
+        if (!update) {
+          return existing;
+        }
+        incoming.delete(existing.id);
+        return { ...update, mastery: existing.mastery, lastScore: existing.lastScore };
+      });
+      return {
+        ...prev,
+        objectives: [...merged, ...incoming.values()],
+        syncSubmissions: [...prev.syncSubmissions, submission],
+      };
+    });
+
+    return submission;
+  }, []);
+
+  const addScheduleBlock = useCallback((block: NewScheduleBlock): ScheduleBlock => {
+    const created: ScheduleBlock = { ...block, id: newId("blk") };
+    setState((prev) => ({ ...prev, scheduleBlocks: [...prev.scheduleBlocks, created] }));
+    return created;
+  }, []);
+
+  const resetDemoData = useCallback(() => {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage errors. The in-memory state still resets below.
+    }
+    setState(buildSeedState());
+  }, []);
+
+  const value = useMemo<CryonexStore>(
+    () => ({
+      ...state,
+      hydrated,
+      completeOnboarding,
+      submitAttemptResult,
+      logFeynmanResult,
+      applyTriageResults,
+      publishRepSyncObjectives,
+      addScheduleBlock,
+      resetDemoData,
+    }),
+    [
+      state,
+      hydrated,
+      completeOnboarding,
+      submitAttemptResult,
+      logFeynmanResult,
+      applyTriageResults,
+      publishRepSyncObjectives,
+      addScheduleBlock,
+      resetDemoData,
+    ],
+  );
+
+  return createElement(CryonexContext.Provider, { value }, children);
+}
+
+export function useCryonexStore(): CryonexStore {
+  const store = useContext(CryonexContext);
+  if (!store) {
+    throw new Error("useCryonexStore must be used inside <CryonexProvider>.");
+  }
+  return store;
+}

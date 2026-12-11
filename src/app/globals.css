@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  /* Warm Alabaster & Ink Neutrals */
+  --color-canvas: #F4F3EF;
+  --color-rail: #ECEAE4;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F9F8F5;
+  --color-ink: #121212;
+  --color-ink-muted: #5E5D59;
+  --color-ink-subtle: #91908A;
+
+  /* Subject Pastel Blocking */
+  --color-physics-bg: #E6E8FB;
+  --color-physics-bg-end: #EFF0FD;
+  --color-physics-border: #D4D7F5;
+  --color-physics-accent: #7E84E4;
+  --color-physics-block: #D7DAF4;
+
+  --color-math-bg: #FCE6DF;
+  --color-math-bg-end: #FEF1ED;
+  --color-math-border: #F4D2C7;
+  --color-math-accent: #DF8976;
+  --color-rose-block: #EBC7D0;
+
+  --color-english-bg: #DFEEE6;
+  --color-english-bg-end: #ECF5F0;
+  --color-english-border: #C7DFD3;
+  --color-english-accent: #69AE8E;
+  --color-english-block: #D4E7DD;
+
+  --color-science-bg: #FBF0D9;
+  --color-science-bg-end: #FDF7EA;
+  --color-science-border: #EEDCB4;
+  --color-science-accent: #D99B38;
+  --color-science-block: #F3E2BE;
+
+  /* Semantic Status */
+  --color-status-synced: #22C55E;
+  --color-status-pass: #15803D;
+  --color-status-pass-bg: #DCFCE7;
+  --color-status-warn: #B45309;
+  --color-status-warn-bg: #FEF3C7;
+  --color-status-fail: #BE123C;
+  --color-status-fail-bg: #FFE4E6;
+
+  /* Radii */
+  --radius-bento: 1.5rem;
+  --radius-card: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* Typography */
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #F4F3EF;
+    color: #121212;
+  }
+}
+
+.dot-grid-paper {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(rgba(18, 18, 18, 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.glass-dock {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 32px rgba(18, 18, 18, 0.08);
+}
