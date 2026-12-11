@@ -10,12 +10,7 @@ import type { CurriculumTrack, SubjectCode } from "@/lib/types/cryonex";
 import { PillButton, StatusBadge } from "@/components/ui/PillPrimitives";
 
 const GRADES = ["9", "10", "11", "12"] as const;
-const SUBJECT_ORDER: SubjectCode[] = [
-  "physics_0625",
-  "math_0580",
-  "english_0500",
-  "chemistry_0620",
-];
+const SUBJECT_ORDER = Object.keys(SUBJECT_META) as SubjectCode[];
 const STEPS = [
   { id: 1, label: "Campus" },
   { id: 2, label: "Grade & Track" },

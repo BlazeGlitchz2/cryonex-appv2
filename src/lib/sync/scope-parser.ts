@@ -11,7 +11,7 @@ interface RecallTopic {
   units?: string;
 }
 
-const recallTopics: Record<SubjectCode, RecallTopic[]> = {
+const recallTopics: Partial<Record<SubjectCode, RecallTopic[]>> = {
   physics_0625: [
     {
       matches: /^(?:speed|speed and velocity|average speed)$/,
@@ -139,7 +139,7 @@ function makeObjective(
   examWindowId: string,
 ): StudyObjective {
   const topicName = title.replace(instruction, "");
-  const topic = recallTopics[subjectCode].find(({ matches }) => matches.test(topicName.toLowerCase()));
+  const topic = (recallTopics[subjectCode] ?? []).find(({ matches }) => matches.test(topicName.toLowerCase()));
   const syllabusCode = code ?? topic?.code ?? `scope-${slug(title)}`;
   const id = `${examWindowId}-${subjectCode}-${slug(syllabusCode)}-${slug(title)}`;
   const answer = notes || topic?.answer;

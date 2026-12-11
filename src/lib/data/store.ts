@@ -34,7 +34,7 @@ import type {
   SyncScopeSubmission,
 } from "@/lib/types/cryonex";
 
-const STORAGE_KEY = "cryonex_v2_state_v1";
+const STORAGE_KEY = "cryonex_v2_state_v2_g9_sem1";
 const LEECH_LAPSES = 3;
 const TRIAGE_FAST_MS = 20_000;
 
@@ -47,6 +47,7 @@ export interface CryonexState {
   mistakes: MistakeEntry[];
   scheduleBlocks: ScheduleBlock[];
   syncSubmissions: SyncScopeSubmission[];
+  completedExercises: Record<string, boolean>;
 }
 
 export interface AttemptResultParams {
@@ -80,6 +81,7 @@ export interface CryonexStore extends CryonexState {
   applyTriageResults: (results: TriageResult[]) => void;
   publishRepSyncObjectives: (payload: RepSyncPayload) => SyncScopeSubmission;
   addScheduleBlock: (block: NewScheduleBlock) => ScheduleBlock;
+  toggleExercise: (key: string) => void;
   resetDemoData: () => void;
 }
 
@@ -97,6 +99,7 @@ function buildSeedState(): CryonexState {
     mistakes: SEED_MISTAKES,
     scheduleBlocks: SEED_SCHEDULE,
     syncSubmissions: [],
+    completedExercises: {},
   };
 }
 
@@ -409,6 +412,16 @@ export function CryonexProvider({ children }: { children: ReactNode }) {
     return created;
   }, []);
 
+  const toggleExercise = useCallback((key: string) => {
+    setState((prev) => ({
+      ...prev,
+      completedExercises: {
+        ...prev.completedExercises,
+        [key]: !prev.completedExercises[key],
+      },
+    }));
+  }, []);
+
   const resetDemoData = useCallback(() => {
     try {
       window.localStorage.removeItem(STORAGE_KEY);
@@ -428,6 +441,7 @@ export function CryonexProvider({ children }: { children: ReactNode }) {
       applyTriageResults,
       publishRepSyncObjectives,
       addScheduleBlock,
+      toggleExercise,
       resetDemoData,
     }),
     [
@@ -439,6 +453,7 @@ export function CryonexProvider({ children }: { children: ReactNode }) {
       applyTriageResults,
       publishRepSyncObjectives,
       addScheduleBlock,
+      toggleExercise,
       resetDemoData,
     ],
   );

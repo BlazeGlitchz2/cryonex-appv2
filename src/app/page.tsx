@@ -21,9 +21,9 @@ const PREVIEW_TABS: { id: PreviewTab; label: string }[] = [
 
 const PREVIEW_HIT_LIST = [
   {
-    id: "phys-2-1-3",
-    code: "2.1.3",
-    title: "Resultant Force & Driving Force",
+    id: "phys-ch4-moments",
+    code: "1.5.2",
+    title: "Moment of a Force & Principle of Moments",
     status: "warn" as const,
     label: "Shaky · 2/4",
   },
@@ -53,7 +53,7 @@ const BENTO_STRIPS = [
     border: "#D4D7F5",
     accent: "#7E84E4",
     image: "/assets/3d/physics-saturn.png",
-    href: "/arena/phys-2-1-3",
+    href: "/arena/phys-ch4-moments",
     cta: "Try Physics Drill",
   },
   {
@@ -158,10 +158,10 @@ export default function HomePage() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <PillButton href="/onboarding" size="lg">
-              Start Free · Grade 9–12 →
+            <PillButton href="/books" size="lg">
+              Choose Your Textbook (12 Subjects) →
             </PillButton>
-            <PillButton href="/arena/phys-2-1-3" variant="secondary" size="lg">
+            <PillButton href="/arena/phys-ch4-moments" variant="secondary" size="lg">
               Try 1 Cold Question
             </PillButton>
           </div>

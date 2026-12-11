@@ -25,26 +25,18 @@ const SUBJECT_STYLE: Record<
   SubjectCode,
   { pill: string; dot: string; short: string }
 > = {
-  physics_0625: {
-    pill: "border-physics-border bg-physics-bg",
-    dot: "bg-physics-accent",
-    short: "Physics",
-  },
-  math_0580: {
-    pill: "border-math-border bg-math-bg",
-    dot: "bg-math-accent",
-    short: "Math",
-  },
-  english_0500: {
-    pill: "border-english-border bg-english-bg",
-    dot: "bg-english-accent",
-    short: "English",
-  },
-  chemistry_0620: {
-    pill: "border-science-border bg-science-bg",
-    dot: "bg-science-accent",
-    short: "Chem",
-  },
+  physics_0625: { pill: "border-physics-border bg-physics-bg", dot: "bg-physics-accent", short: "Physics" },
+  math_0580: { pill: "border-math-border bg-math-bg", dot: "bg-math-accent", short: "Math" },
+  english_0500: { pill: "border-english-border bg-english-bg", dot: "bg-english-accent", short: "English" },
+  chemistry_0620: { pill: "border-science-border bg-science-bg", dot: "bg-science-accent", short: "Chem" },
+  biology_0610: { pill: "border-english-border bg-english-bg", dot: "bg-english-accent", short: "Biology" },
+  combined_0653: { pill: "border-physics-border bg-physics-bg", dot: "bg-physics-accent", short: "Combined" },
+  ict_0417: { pill: "border-physics-border bg-physics-bg", dot: "bg-physics-accent", short: "ICT" },
+  business_0450: { pill: "border-science-border bg-science-bg", dot: "bg-science-accent", short: "Business" },
+  french_0520: { pill: "border-math-border bg-math-bg", dot: "bg-math-accent", short: "French" },
+  urdu_0539: { pill: "border-english-border bg-english-bg", dot: "bg-english-accent", short: "Urdu" },
+  arabic_sa: { pill: "border-science-border bg-science-bg", dot: "bg-science-accent", short: "Arabic" },
+  asl_ar: { pill: "border-math-border bg-math-bg", dot: "bg-math-accent", short: "ASL" },
 };
 
 const ERROR_STYLE: Record<ErrorTag, { bar: string; chip: string }> = {
@@ -293,6 +285,14 @@ const SUBJECT_FILTERS: Array<{ value: "all" | SubjectCode; label: string }> = [
   { value: "math_0580", label: "Math" },
   { value: "english_0500", label: "English" },
   { value: "chemistry_0620", label: "Chem" },
+  { value: "biology_0610", label: "Biology" },
+  { value: "combined_0653", label: "Combined" },
+  { value: "ict_0417", label: "ICT" },
+  { value: "business_0450", label: "Business" },
+  { value: "french_0520", label: "French" },
+  { value: "urdu_0539", label: "Urdu" },
+  { value: "arabic_sa", label: "Arabic" },
+  { value: "asl_ar", label: "ASL" },
 ];
 
 function daysUntil(fromIso: string, toIso: string): number {

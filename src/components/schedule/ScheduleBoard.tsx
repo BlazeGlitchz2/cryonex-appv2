@@ -39,26 +39,18 @@ const SUBJECT_STYLE: Record<
   SubjectCode,
   { card: string; dot: string; short: string }
 > = {
-  physics_0625: {
-    card: "border-physics-border bg-physics-bg",
-    dot: "bg-physics-accent",
-    short: "Physics",
-  },
-  math_0580: {
-    card: "border-math-border bg-math-bg",
-    dot: "bg-math-accent",
-    short: "Math",
-  },
-  english_0500: {
-    card: "border-english-border bg-english-bg",
-    dot: "bg-english-accent",
-    short: "English",
-  },
-  chemistry_0620: {
-    card: "border-science-border bg-science-bg",
-    dot: "bg-science-accent",
-    short: "Chem",
-  },
+  physics_0625: { card: "border-physics-border bg-physics-bg", dot: "bg-physics-accent", short: "Physics" },
+  math_0580: { card: "border-math-border bg-math-bg", dot: "bg-math-accent", short: "Math" },
+  english_0500: { card: "border-english-border bg-english-bg", dot: "bg-english-accent", short: "English" },
+  chemistry_0620: { card: "border-science-border bg-science-bg", dot: "bg-science-accent", short: "Chem" },
+  biology_0610: { card: "border-english-border bg-english-bg", dot: "bg-english-accent", short: "Biology" },
+  combined_0653: { card: "border-physics-border bg-physics-bg", dot: "bg-physics-accent", short: "Combined" },
+  ict_0417: { card: "border-physics-border bg-physics-bg", dot: "bg-physics-accent", short: "ICT" },
+  business_0450: { card: "border-science-border bg-science-bg", dot: "bg-science-accent", short: "Business" },
+  french_0520: { card: "border-math-border bg-math-bg", dot: "bg-math-accent", short: "French" },
+  urdu_0539: { card: "border-english-border bg-english-bg", dot: "bg-english-accent", short: "Urdu" },
+  arabic_sa: { card: "border-science-border bg-science-bg", dot: "bg-science-accent", short: "Arabic" },
+  asl_ar: { card: "border-math-border bg-math-bg", dot: "bg-math-accent", short: "ASL" },
 };
 
 const WEEK = [

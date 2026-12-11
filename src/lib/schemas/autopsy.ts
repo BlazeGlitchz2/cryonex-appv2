@@ -7,7 +7,20 @@ import type {
 } from "../types/cryonex";
 
 const commandWord = z.enum(["CALCULATE", "EXPLAIN", "STATE", "DESCRIBE", "SHOW", "WRITE"]);
-const subjectCode = z.enum(["physics_0625", "math_0580", "english_0500", "chemistry_0620"]);
+const subjectCode = z.enum([
+  "english_0500",
+  "math_0580",
+  "combined_0653",
+  "ict_0417",
+  "biology_0610",
+  "physics_0625",
+  "chemistry_0620",
+  "business_0450",
+  "french_0520",
+  "urdu_0539",
+  "arabic_sa",
+  "asl_ar",
+]);
 const errorTag = z.enum([
   "Unit Error",
   "Wrong Formula",

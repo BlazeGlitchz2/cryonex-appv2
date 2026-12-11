@@ -15,7 +15,7 @@ import { computeReadinessPercent, getDueRedos } from "@/lib/fsrs/scheduler";
 import type { StudyObjective } from "@/lib/types/cryonex";
 import { cn } from "@/lib/utils";
 
-const FALLBACK_OBJECTIVE_ID = "phys-2-1-3";
+const FALLBACK_OBJECTIVE_ID = "phys-ch4-moments";
 
 const MASTERY_LABEL: Record<StudyObjective["mastery"], string> = {
   untested: "Untested",

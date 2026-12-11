@@ -6,7 +6,9 @@ import { motion } from "framer-motion";
 import {
   BookOpen,
   CalendarDays,
+  Library,
   NotebookPen,
+  Sparkles,
   Swords,
   type LucideIcon,
 } from "lucide-react";
@@ -19,9 +21,10 @@ interface DockTab {
 }
 
 const DOCK_TABS: readonly DockTab[] = [
-  { href: "/dashboard", label: "Study Lists", Icon: BookOpen },
+  { href: "/books", label: "Books", Icon: Library },
+  { href: "/dashboard", label: "Study List", Icon: BookOpen },
+  { href: "/predict", label: "Predict", Icon: Sparkles },
   { href: "/arena", label: "Arena", Icon: Swords },
-  { href: "/schedule", label: "Schedule", Icon: CalendarDays },
   { href: "/mistakes", label: "Ledger", Icon: NotebookPen },
 ];
 

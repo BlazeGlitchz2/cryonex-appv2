@@ -8,10 +8,12 @@ import {
   Brain,
   CalendarDays,
   GraduationCap,
+  Library,
   NotebookPen,
   Pause,
   Play,
   RotateCcw,
+  Sparkles,
   Swords,
   Users,
   type LucideIcon,
@@ -26,7 +28,9 @@ interface NavItem {
 }
 
 const NAV_ITEMS: readonly NavItem[] = [
+  { href: "/books", label: "Books & Lessons", Icon: Library },
   { href: "/dashboard", label: "Study Lists", Icon: BookOpen },
+  { href: "/predict", label: "Exam Predictor", Icon: Sparkles },
   { href: "/arena", label: "Recall Arena", Icon: Swords },
   { href: "/schedule", label: "Schedule", Icon: CalendarDays },
   { href: "/mistakes", label: "Mistake Ledger", Icon: NotebookPen },
@@ -34,7 +38,7 @@ const NAV_ITEMS: readonly NavItem[] = [
   { href: "/sync", label: "Class Rep Sync", Icon: Users },
 ];
 
-const CAMPUS_LABEL = "Al-Hussan · G9";
+const CAMPUS_LABEL = "Al-Hussan Jubail · G9";
 
 const SPRINT_MODES = {
   study: { label: "40:00 Study", timerLabel: "Study block", seconds: 40 * 60 },

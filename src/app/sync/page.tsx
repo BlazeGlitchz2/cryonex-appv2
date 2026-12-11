@@ -15,15 +15,10 @@ import type {
   SyncScopeSubmission,
 } from "@/lib/types/cryonex";
 
-const SUBJECT_ORDER: SubjectCode[] = [
-  "physics_0625",
-  "math_0580",
-  "english_0500",
-  "chemistry_0620",
-];
+const SUBJECT_ORDER = Object.keys(SUBJECT_META) as SubjectCode[];
 
 // One topic per line. Colons separate the syllabus code from the teacher note.
-const SAMPLE_SCOPES: Record<SubjectCode, string> = {
+const SAMPLE_SCOPES: Partial<Record<SubjectCode, string>> = {
   physics_0625: `Forces & Motion:
 2.1.1 Speed and velocity: average speed = total distance ÷ total time, velocity needs a direction.
 2.1.3 Resultant force and driving force: F = ma, then add the resistive force.
@@ -300,7 +295,7 @@ function SyncPageContent() {
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setRawText(SAMPLE_SCOPES[subjectCode])}
+              onClick={() => setRawText(SAMPLE_SCOPES[subjectCode] ?? "")}
               className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.07] bg-surface px-3 py-1.5 text-[11px] font-medium text-ink-muted transition hover:bg-surface-subtle hover:text-ink"
             >
               1-click: Load Sample Al-Hussan Term 2 Scope

@@ -1,8 +1,22 @@
 export type SubjectCode =
-  | "physics_0625"
-  | "math_0580"
   | "english_0500"
-  | "chemistry_0620";
+  | "math_0580"
+  | "combined_0653"
+  | "ict_0417"
+  | "biology_0610"
+  | "physics_0625"
+  | "chemistry_0620"
+  | "business_0450"
+  | "french_0520"
+  | "urdu_0539"
+  | "arabic_sa"
+  | "asl_ar";
+
+export type SubjectCategory =
+  | "core"
+  | "sciences"
+  | "languages"
+  | "tech_business";
 
 export type CurriculumTrack =
   | "Cambridge IGCSE"
@@ -25,6 +39,11 @@ export interface SubjectMeta {
   shortName: string;
   boardCode: string;
   label: string;
+  category: SubjectCategory;
+  bookId: string;
+  bookTitle: string;
+  syllabusUrl?: string;
+  rtl?: boolean;
   cardGradient: string;
   borderHex: string;
   accentHex: string;
@@ -57,6 +76,63 @@ export interface SniperCard {
   siUnits: string;
   commonTrap: string;
   commandWordHint: string;
+}
+
+export interface ConceptExplanation {
+  overview: string;
+  keyPoints: string[];
+  workedExample: {
+    problem: string;
+    steps: string[];
+    finalAnswer: string;
+  };
+  memoryHook: string;
+}
+
+export interface PastPaperFrequency {
+  rating: "Very High" | "High" | "Medium";
+  pct: number;
+  pattern: string;
+}
+
+export interface BookChapterMap {
+  title: string;
+  pages: string;
+  exercises?: string[];
+  objectiveIds: string[];
+}
+
+export interface BookCatalogEntry {
+  id: string;
+  subjectCode: SubjectCode;
+  title: string;
+  authorOrPublisher: string;
+  edition: string;
+  syllabusCode: string;
+  officialSyllabusUrl: string;
+  coverBg: string;
+  coverAccent: string;
+  spineColor: string;
+  badgeCode: string;
+  rtl?: boolean;
+  notes?: string;
+  chapters: BookChapterMap[];
+}
+
+export interface ExamPredictionItem {
+  id: string;
+  subjectCode: SubjectCode;
+  objectiveId: string;
+  title: string;
+  likelihood: "Very High" | "High" | "Medium";
+  probabilityPct: number;
+  pastPaperPattern: string;
+  marks: number;
+  commandWord: QuestionVariant["commandWord"];
+  predictedPromptMd: string;
+  examinerStrategy: string;
+  bookPages: string;
+  rtl?: boolean;
 }
 
 export interface RubricCriterion {
@@ -92,6 +168,12 @@ export interface StudyObjective {
   title: string;
   mastery: MasteryState;
   lastScore?: { awarded: number; total: number };
+  bookRef?: string;
+  pages?: string;
+  exercises?: string[];
+  rtl?: boolean;
+  explanation?: ConceptExplanation;
+  pastPaperFrequency?: PastPaperFrequency;
   sniperCard: SniperCard;
   rubricKeywords: string[];
   variants: QuestionVariant[];

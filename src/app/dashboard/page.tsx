@@ -2,11 +2,26 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Clock, Play, Sparkles, Upload } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Clock,
+  Library,
+  Play,
+  Sparkles,
+  Upload,
+} from "lucide-react";
 import { useCryonexStore } from "@/lib/data/store";
 import { SUBJECT_META } from "@/lib/data/alhussan-seed";
+import { G9_BOOKS_CATALOG } from "@/lib/data/g9-british-sem1/books-catalog";
 import { getDueRedos, computeReadinessPercent } from "@/lib/fsrs/scheduler";
-import type { ErrorTag, MasteryState, StudyObjective, SubjectCode } from "@/lib/types/cryonex";
+import type {
+  ErrorTag,
+  MasteryState,
+  StudyObjective,
+  SubjectCategory,
+  SubjectCode,
+} from "@/lib/types/cryonex";
 import { AppShell } from "@/components/shell/AppShell";
 import {
   PillButton,
@@ -15,11 +30,23 @@ import {
   StatusBadge,
   type StatusTone,
 } from "@/components/ui/PillPrimitives";
+import BookCoverCard from "@/components/books/BookCoverCard";
 import SubjectBentoCard from "@/components/study/SubjectBentoCard";
 import SniperCardModal from "@/components/study/SniperCardModal";
+import ConceptExplainerModal from "@/components/study/ConceptExplainerModal";
 import TriageModal from "@/components/study/TriageModal";
+import { cn } from "@/lib/utils";
 
 type MasteryFilter = "all" | "shaky_leech" | "exam_ready";
+type CategoryFilter = "all" | SubjectCategory;
+
+const CATEGORY_TABS: { id: CategoryFilter; label: string }[] = [
+  { id: "all", label: "All 12" },
+  { id: "core", label: "Core" },
+  { id: "sciences", label: "Sciences" },
+  { id: "languages", label: "Languages" },
+  { id: "tech_business", label: "ICT & Business" },
+];
 
 const MASTERY_FILTER_TABS: { id: MasteryFilter; label: string }[] = [
   { id: "all", label: "All" },
@@ -47,14 +74,18 @@ export default function DashboardPage() {
     fsrsCards,
     mistakes,
     scheduleBlocks,
+    completedExercises,
+    toggleExercise,
     applyTriageResults,
   } = useCryonexStore();
 
   const [nowMs, setNowMs] = useState<number>(INITIAL_NOW_MS);
   const [searchQuery, setSearchQuery] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("all");
   const [selectedSubject, setSelectedSubject] = useState<SubjectCode | null>(null);
   const [masteryFilter, setMasteryFilter] = useState<MasteryFilter>("all");
   const [sniperObjective, setSniperObjective] = useState<StudyObjective | null>(null);
+  const [explainerObjective, setExplainerObjective] = useState<StudyObjective | null>(null);
   const [triageOpen, setTriageOpen] = useState(false);
 
   useEffect(() => {
@@ -71,6 +102,15 @@ export default function DashboardPage() {
     [objectives, profile.activeSubjects],
   );
 
+  const visibleSubjects = useMemo(() => {
+    return profile.activeSubjects.filter((code) => {
+      const meta = SUBJECT_META[code];
+      if (!meta) return false;
+      if (categoryFilter !== "all" && meta.category !== categoryFilter) return false;
+      return true;
+    });
+  }, [profile.activeSubjects, categoryFilter]);
+
   const activeObjectiveIds = useMemo(
     () => new Set(activeObjectives.map((obj) => obj.id)),
     [activeObjectives],
@@ -85,34 +125,40 @@ export default function DashboardPage() {
     const priority = activeObjectives.find(
       (obj) => obj.mastery === "leech" || obj.mastery === "shaky",
     );
-    return priority?.id ?? activeObjectives[0]?.id ?? "phys-2-1-3";
+    return priority?.id ?? activeObjectives[0]?.id ?? "phys-ch4-moments";
   }, [activeObjectives]);
 
   const primaryRedoObjectiveId = dueRedos[0]?.objectiveId ?? fallbackDrillId;
 
   const visibleExamWindows = useMemo(() => {
     const active = examWindows.filter(
-      (win) => win.isActive && profile.activeSubjects.includes(win.subjectCode),
+      (win) => win.isActive && visibleSubjects.includes(win.subjectCode),
     );
-    return active.length > 0 ? active : examWindows;
-  }, [examWindows, profile.activeSubjects]);
+    return (active.length > 0 ? active : examWindows).slice(0, 3);
+  }, [examWindows, visibleSubjects]);
+
+  const visibleBooks = useMemo(() => {
+    const set = new Set(visibleSubjects);
+    return G9_BOOKS_CATALOG.filter((b) => set.has(b.subjectCode));
+  }, [visibleSubjects]);
+
+  const bentoSubjects = useMemo(() => {
+    if (selectedSubject) return [selectedSubject];
+    return visibleSubjects.slice(0, 3);
+  }, [visibleSubjects, selectedSubject]);
 
   const filteredObjectives = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
+    const visibleSet = new Set(visibleSubjects);
 
     return activeObjectives.filter((obj) => {
-      if (selectedSubject && obj.subjectCode !== selectedSubject) {
-        return false;
-      }
+      if (!visibleSet.has(obj.subjectCode)) return false;
+      if (selectedSubject && obj.subjectCode !== selectedSubject) return false;
 
       if (masteryFilter === "shaky_leech") {
-        if (obj.mastery !== "shaky" && obj.mastery !== "leech") {
-          return false;
-        }
+        if (obj.mastery !== "shaky" && obj.mastery !== "leech") return false;
       } else if (masteryFilter === "exam_ready") {
-        if (obj.mastery !== "exam_ready") {
-          return false;
-        }
+        if (obj.mastery !== "exam_ready") return false;
       }
 
       if (!query) return true;
@@ -121,10 +167,11 @@ export default function DashboardPage() {
         obj.title.toLowerCase().includes(query) ||
         obj.syllabusCode.toLowerCase().includes(query) ||
         obj.unitName.toLowerCase().includes(query) ||
+        (obj.pages ?? "").toLowerCase().includes(query) ||
         subjectLabel.includes(query)
       );
     });
-  }, [activeObjectives, selectedSubject, masteryFilter, searchQuery]);
+  }, [activeObjectives, visibleSubjects, selectedSubject, masteryFilter, searchQuery]);
 
   const triageObjectives = useMemo(() => {
     if (!selectedSubject) return activeObjectives;
@@ -162,7 +209,7 @@ export default function DashboardPage() {
 
   return (
     <AppShell>
-      <div className="mx-auto max-w-[1280px] space-y-6">
+      <div className="mx-auto max-w-[1320px] space-y-6">
         {/* Top header row */}
         <header className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
@@ -170,30 +217,137 @@ export default function DashboardPage() {
               <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
                 Al-Hussan Study List
               </h1>
-              <StatusBadge status="synced" label={`Grade ${profile.grade}-${profile.section}`} />
+              <StatusBadge
+                status="synced"
+                label={`AH-AC-FM-081 · Sem 1 · ${profile.activeSubjects.length} Subjects`}
+              />
             </div>
             <p className="mt-1 text-sm text-ink-muted">
-              Term 2 Midterms · {currentCampus?.name ?? "Al-Hussan International School"} ·{" "}
-              {profile.track}
+              Semester 1 Finals · {currentCampus?.name ?? "Jubail International School"} ·{" "}
+              {profile.grade}–{profile.section} ({profile.track})
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-2.5">
             <SearchCommandPill
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Filter syllabus codes, units, topics…"
-              containerClassName="w-full sm:w-72"
+              placeholder="Filter topics, pages, codes…"
+              containerClassName="w-full sm:w-64"
             />
+            <PillButton href="/predict" variant="secondary" size="md">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              Exam Predictor
+            </PillButton>
             <PillButton href={`/arena/${primaryRedoObjectiveId}`} size="md">
               {dueRedos.length > 0
-                ? `Start ${dueRedos.length} ${dueRedos.length === 1 ? "Redo" : "Redos"} Due →`
+                ? `Start ${dueRedos.length} Redos Due →`
                 : "Start Cold Drill →"}
             </PillButton>
           </div>
         </header>
 
-        {/* Top Exam Strip */}
+        {/* Start With a Book Horizontal Bookshelf Strip */}
+        <section aria-label="Start with a book" className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-sm font-semibold tracking-tight text-ink">
+                Start With a Book (12 Grade 9 British Textbooks)
+              </h2>
+              <p className="text-xs text-ink-muted">
+                Open a book cover to view its PDF companion, chapter explanations, worked examples, and practice questions.
+              </p>
+            </div>
+            <Link
+              href="/books"
+              className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-surface px-3.5 py-1.5 text-xs font-medium text-ink transition hover:bg-surface-subtle"
+            >
+              <Library className="h-3.5 w-3.5" aria-hidden="true" />
+              Browse Full Bookshelf →
+            </Link>
+          </div>
+
+          <div className="flex gap-3.5 overflow-x-auto pb-2">
+            {visibleBooks.map((book) => {
+              const objIds = book.chapters.flatMap((c) => c.objectiveIds);
+              const mastered = objIds.filter(
+                (id) => objectives.find((o) => o.id === id)?.mastery === "exam_ready",
+              ).length;
+              return (
+                <BookCoverCard
+                  key={book.id}
+                  book={book}
+                  masteredCount={mastered}
+                  totalCount={objIds.length}
+                  compact
+                />
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Category Tabs + Horizontally Scrollable Subject Pills */}
+        <section className="space-y-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            {CATEGORY_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  setCategoryFilter(tab.id);
+                  setSelectedSubject(null);
+                }}
+                className={cn(
+                  "rounded-full border px-3.5 py-1.5 text-xs font-medium transition",
+                  categoryFilter === tab.id
+                    ? "border-ink bg-ink text-surface"
+                    : "border-black/[0.08] bg-surface text-ink-muted hover:text-ink",
+                )}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+            <button
+              type="button"
+              onClick={() => setSelectedSubject(null)}
+              className={cn(
+                "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition",
+                selectedSubject === null
+                  ? "border-ink bg-ink text-surface"
+                  : "border-black/[0.08] bg-surface text-ink-muted hover:text-ink",
+              )}
+            >
+              All ({visibleSubjects.length})
+            </button>
+            {visibleSubjects.map((code) => {
+              const meta = SUBJECT_META[code];
+              const active = selectedSubject === code;
+              return (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => setSelectedSubject(active ? null : code)}
+                  style={
+                    !active
+                      ? { backgroundColor: meta.blockHex, borderColor: meta.borderHex }
+                      : undefined
+                  }
+                  className={cn(
+                    "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition",
+                    active ? "border-ink bg-ink text-surface" : "text-ink hover:opacity-90",
+                  )}
+                >
+                  {meta.shortName} {meta.boardCode}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Top Exam Countdown Strip (Top 3 Visible) */}
         <section aria-label="Exam countdowns" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {visibleExamWindows.map((win) => {
             const meta = SUBJECT_META[win.subjectCode];
@@ -212,19 +366,18 @@ export default function DashboardPage() {
                   )
                 }
                 aria-pressed={isSelected}
-                className={`flex items-center justify-between gap-3 rounded-[20px] border px-4 py-3 text-left transition-colors ${
+                className={cn(
+                  "flex items-center justify-between gap-3 rounded-[20px] border px-4 py-3 text-left transition-colors",
                   isSelected
                     ? "border-ink bg-surface"
-                    : "border-black/[0.07] bg-surface hover:bg-surface-subtle"
-                }`}
+                    : "border-black/[0.07] bg-surface hover:bg-surface-subtle",
+                )}
               >
                 <div className="min-w-0">
                   <p className="truncate font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-subtle">
-                    {meta.shortName} MIDTERM · {days} {days === 1 ? "DAY" : "DAYS"}
+                    {meta.shortName} · {days} {days === 1 ? "DAY" : "DAYS"}
                   </p>
-                  <p className="mt-0.5 truncate text-sm font-semibold text-ink">
-                    {win.title}
-                  </p>
+                  <p className="mt-0.5 truncate text-sm font-semibold text-ink">{win.title}</p>
                   <p className="mt-0.5 text-xs text-ink-muted">
                     {readiness}% exam-ready · {subjectObjectives.length} objectives
                   </p>
@@ -239,10 +392,10 @@ export default function DashboardPage() {
           })}
         </section>
 
-        {/* Row 1: 3-column pastel SubjectBentoCard grid */}
-        <section aria-label="Active subjects">
+        {/* Focused Subject Bento Row (up to 3 cards cleanly) */}
+        <section aria-label="Featured subjects">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {profile.activeSubjects.map((code) => {
+            {bentoSubjects.map((code) => {
               const subjectMeta = SUBJECT_META[code];
               const subjectObjs = objectives.filter((o) => o.subjectCode === code);
               const mastered = subjectObjs.filter((o) => o.mastery === "exam_ready").length;
@@ -253,7 +406,7 @@ export default function DashboardPage() {
                 <SubjectBentoCard
                   key={code}
                   subject={subjectMeta}
-                  unitName={subjectObjs[0]?.unitName ?? subjectMeta.label}
+                  unitName={subjectMeta.label}
                   objectivesTotal={subjectObjs.length}
                   objectivesMastered={mastered}
                   daysLeft={win ? daysUntil(win.examDate) : undefined}
@@ -281,18 +434,9 @@ export default function DashboardPage() {
                   <span className="rounded-full border border-black/[0.07] bg-surface-subtle px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink-muted">
                     {filteredObjectives.length}
                   </span>
-                  {selectedSubject ? (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedSubject(null)}
-                      className="inline-flex items-center gap-1 rounded-full bg-surface-subtle px-2.5 py-0.5 text-[11px] font-medium text-ink hover:bg-black/[0.06]"
-                    >
-                      {SUBJECT_META[selectedSubject].shortName} ×
-                    </button>
-                  ) : null}
                 </div>
                 <p className="mt-1 text-xs text-ink-muted">
-                  Atomic mark-scheme objectives. Preview the Sniper Card or launch a cold drill.
+                  Read full lesson explanations, check Sniper Cards, or launch a cold recall drill.
                 </p>
               </div>
 
@@ -307,7 +451,7 @@ export default function DashboardPage() {
                 </PillButton>
                 <PillButton href="/sync" variant="secondary" size="sm">
                   <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-                  Upload Teacher Scope
+                  Rep Scope Sync
                 </PillButton>
               </div>
             </div>
@@ -328,11 +472,10 @@ export default function DashboardPage() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setMasteryFilter(tab.id)}
-                      className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                        active
-                          ? "bg-ink text-surface"
-                          : "text-ink-muted hover:text-ink"
-                      }`}
+                      className={cn(
+                        "rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
+                        active ? "bg-ink text-surface" : "text-ink-muted hover:text-ink",
+                      )}
                     >
                       {tab.label}
                     </button>
@@ -350,6 +493,7 @@ export default function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => {
+                    setCategoryFilter("all");
                     setSelectedSubject(null);
                     setMasteryFilter("all");
                     setSearchQuery("");
@@ -373,7 +517,7 @@ export default function DashboardPage() {
                       key={obj.id}
                       className="flex flex-col gap-3 py-3.5 first:pt-1 last:pb-1 sm:flex-row sm:items-center sm:justify-between"
                     >
-                      <div className="min-w-0 flex-1">
+                      <div dir={obj.rtl ? "rtl" : "ltr"} className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <span
                             className="rounded-full px-2 py-0.5 font-mono text-[10.5px] font-semibold text-ink"
@@ -381,26 +525,41 @@ export default function DashboardPage() {
                           >
                             {subj.shortName} · {obj.syllabusCode}
                           </span>
-                          <span className="truncate text-xs text-ink-subtle">
-                            {obj.unitName}
-                          </span>
+                          {obj.pages ? (
+                            <span className="rounded-full border border-black/[0.07] bg-surface-subtle px-2 py-0.5 font-mono text-[10.5px] text-ink-muted">
+                              {obj.pages}
+                            </span>
+                          ) : null}
+                          {obj.pastPaperFrequency ? (
+                            <span className="font-mono text-[10.5px] font-semibold text-status-fail">
+                              {obj.pastPaperFrequency.pct}% Likely
+                            </span>
+                          ) : null}
                         </div>
                         <p className="mt-1 truncate text-[15px] font-semibold text-ink">
                           {obj.title}
                         </p>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
+                      <div className="flex flex-wrap items-center gap-1.5 sm:shrink-0">
                         <span className="rounded-full border border-black/[0.07] bg-surface-subtle px-2.5 py-1 font-mono text-[11px] font-medium text-ink-muted">
                           {scoreText}
                         </span>
                         <StatusBadge status={badge.status} label={badge.label} />
                         <button
                           type="button"
-                          onClick={() => setSniperObjective(obj)}
-                          className="rounded-full border border-black/[0.07] bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-surface-subtle"
+                          onClick={() => setExplainerObjective(obj)}
+                          className="inline-flex items-center gap-1 rounded-full border border-black/[0.07] bg-surface px-2.5 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-surface-subtle"
                         >
-                          Sniper Card
+                          <BookOpen className="h-3 w-3" aria-hidden="true" />
+                          Explain
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setSniperObjective(obj)}
+                          className="rounded-full border border-black/[0.07] bg-surface px-2.5 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-surface-subtle"
+                        >
+                          Sniper
                         </button>
                         <PillButton
                           href={`/arena/${obj.id}`}
@@ -419,7 +578,6 @@ export default function DashboardPage() {
 
           {/* Right (35%): Today's 90-Min Plan + Error Pattern Snapshot */}
           <div className="space-y-5">
-            {/* Today's 90-Min Plan */}
             <section className="rounded-[24px] border border-black/[0.07] bg-surface p-5">
               <div className="flex items-center justify-between gap-2">
                 <div>
@@ -453,9 +611,7 @@ export default function DashboardPage() {
                         <p className="font-mono text-[10.5px] font-semibold text-ink/60">
                           {block.startTime} · {block.subtitle}
                         </p>
-                        <p className="truncate text-sm font-semibold text-ink">
-                          {block.title}
-                        </p>
+                        <p className="truncate text-sm font-semibold text-ink">{block.title}</p>
                       </div>
                       {block.objectiveId ? (
                         <Link
@@ -486,7 +642,6 @@ export default function DashboardPage() {
               </div>
             </section>
 
-            {/* Error Pattern Snapshot */}
             <section className="rounded-[24px] border border-black/[0.07] bg-surface p-5">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-subtle">
                 Mistake Ledger Telemetry
@@ -540,6 +695,14 @@ export default function DashboardPage() {
         </section>
       </div>
 
+      <ConceptExplainerModal
+        open={explainerObjective !== null}
+        objective={explainerObjective}
+        completedExercises={completedExercises}
+        onToggleExercise={toggleExercise}
+        onClose={() => setExplainerObjective(null)}
+      />
+
       <SniperCardModal
         open={sniperObjective !== null}
         objective={sniperObjective}
@@ -549,7 +712,7 @@ export default function DashboardPage() {
       <TriageModal
         open={triageOpen}
         subjectLabel={
-          selectedSubject ? SUBJECT_META[selectedSubject].label : "Term 2 Rapid Triage"
+          selectedSubject ? SUBJECT_META[selectedSubject].label : "Semester 1 Rapid Triage"
         }
         objectives={triageObjectives}
         onClose={() => setTriageOpen(false)}
