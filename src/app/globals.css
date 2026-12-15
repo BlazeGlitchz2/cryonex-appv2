@@ -434,3 +434,78 @@ button:enabled, summary { cursor: pointer; }
   .mistake-list h3 { margin:15px 0 6px; font-weight:700; font-size:18px; line-height:1.4; }
   .mistake-list p { font-size:15px; line-height:1.6; margin-bottom:14px; }
 }
+
+/* Keep the lesson controls within reach in the book, split view and plan dialog. */
+.guided-reader { scroll-margin-top:76px; overflow-wrap:anywhere; }
+.guided-reader .step-bar {
+  position:sticky; top:0; z-index:5; background:var(--color-surface);
+  padding-block:8px; margin-bottom:14px; border-bottom:1px solid var(--rule);
+}
+.guided-reader .step-choices { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.guided-reader .step-choices button { border-radius:999px; }
+.guided-reader .step-choices button:hover { box-shadow:inset 0 0 0 1px var(--blue); }
+.guided-reader :where(input,textarea,button,summary,a) { scroll-margin-block:115px; }
+.guided-reader .lesson-extras figure { max-width:100%; overflow-x:auto; }
+.guided-reader .lesson-extras figure input[type=range] { min-width:0; max-width:48%; }
+.guided-reader .lesson-extras figure .inline-flex { flex-wrap:wrap; }
+.guided-reader .katex { max-width:100%; overflow-x:auto; overflow-y:hidden; display:inline-block; vertical-align:middle; padding:3px 0; }
+.guided-reader :has(> .katex) { max-width:100%; }
+.guided-lesson { max-width:68ch; margin-inline:auto; line-height:1.65; font-size:16px; }
+.guide-source { margin-bottom:18px; }
+.guide-source a,.guide-practice summary,.guide-practice h4 {
+  display:inline-flex; align-items:center; gap:7px; font-weight:700;
+}
+.guide-source a { color:var(--lesson-ink); font-size:14px; }
+.guide-source a:hover { text-decoration:underline; text-underline-offset:3px; }
+.guided-lesson .guide-source p { margin-top:4px; font-size:14px; color:var(--color-ink-muted); line-height:1.5; }
+.guide-problem {
+  background:color-mix(in srgb, var(--lesson-paper) 68%, var(--color-surface));
+  border-radius:5px 20px 20px 5px; border-inline-start:4px solid var(--lesson-ink);
+  padding:clamp(16px,4cqi,26px);
+}
+.guide-problem h3 { color:var(--lesson-ink); font-size:clamp(21px,4.4cqi,28px); line-height:1.25; letter-spacing:-.035em; margin-bottom:10px; font-weight:700; }
+.guide-tools { margin:12px 0 24px; border-top:0; border-bottom:1px solid var(--rule); }
+.guide-tools > details > summary { justify-content:start; gap:9px; color:var(--blue); }
+.guide-tools > details > summary::after { margin-left:auto; }
+.guide-steps li { display:grid; grid-template-columns:auto 1fr; gap:14px; position:relative; padding-bottom:26px; }
+.guide-steps li > span {
+  display:grid; place-items:center; width:30px; height:30px; font-weight:700;
+  border-radius:50%; color:var(--lesson-ink); background:var(--lesson-paper); font-size:15px;
+}
+.guide-steps li:not(:last-child)::before {
+  content:""; position:absolute; inset:34px auto 4px 14px; border-left:2px solid var(--lesson-paper);
+}
+.guided-lesson h4 { font-weight:700; letter-spacing:-.02em; font-size:18px; margin-bottom:6px; }
+.guide-steps .guide-result { margin-top:9px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--lesson-ink); }
+.guide-practice { border-block:1px solid var(--rule); padding-block:20px; }
+.guide-practice label { display:flex; align-items:baseline; gap:10px; }
+.guide-practice textarea {
+  display:block; width:100%; min-height:96px; resize:vertical; padding:12px 14px; margin:14px 0 6px;
+  border-radius:12px; border:1px solid var(--color-ink-subtle); background:var(--color-surface); font-size:16px;
+}
+.guide-practice summary { font-size:15px; color:var(--blue); min-height:42px; }
+.guide-practice summary::-webkit-details-marker { display:none; }
+.guide-practice details[open] summary svg:last-child { transform:rotate(180deg); }
+.guide-practice details { margin-bottom:10px; }
+.guide-practice .cx-action:disabled { cursor:not-allowed; }
+.guide-practice fieldset { margin-top:18px; }
+.guide-practice legend { color:var(--lesson-ink); font-weight:700; margin-bottom:6px; }
+.guide-practice fieldset label { margin-top:12px; cursor:pointer; }
+.guide-practice input { width:17px; height:17px; flex:none; accent-color:var(--lesson-ink); }
+@media (max-width:767px) {
+  .guided-reader:not(.compact-reader) .step-bar { top:65px; }
+}
+@container (max-width:615px) {
+  .guided-reader .step-choices { flex-basis:100%; gap:3px; }
+  .guided-reader .step-choices button { padding:4px 0; font-size:12px; border-radius:12px; }
+  .guided-reader .step-choices span { display:none; }
+  .guided-reader .step-bar { gap:0; margin-bottom:8px; padding-bottom:0; }
+  .guided-reader .read-mode { margin-left:auto; }
+  .guide-steps li { gap:10px; }
+}
+@container (max-width:340px) {
+  .guided-reader .step-choices button { font-size:11px; }
+  .guide-steps li { display:block; }
+  .guide-steps li > span { float:left; margin-right:8px; }
+  .guide-steps li::before { display:none; }
+}

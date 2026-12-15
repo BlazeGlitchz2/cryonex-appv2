@@ -55,9 +55,9 @@ export default function ConceptExplainerModal({
         aria-labelledby="explainer-modal-title"
         dir="ltr"
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-t-[28px] border border-black/[0.08] bg-surface p-6 sm:rounded-[28px] sm:p-8"
+        className="max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-t-[28px] border border-black/[0.08] bg-surface px-4 pb-6 sm:rounded-[28px] sm:px-8 sm:pb-8"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-black/[0.07] pb-5">
+        <div className="flex items-start justify-between gap-4 border-b border-black/[0.07] pb-5 pt-6 sm:pt-8">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full border border-black/[0.08] bg-surface-subtle px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink">

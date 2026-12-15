@@ -458,9 +458,10 @@ export function FoodTestsDiagram() {
   const [selected, setSelected] = useState(0);
   const tests = [
     { name: "Starch (Iodine)", neg: "Brown", negBg: "#D99B38", pos: "Blue-black", posBg: "#1E293B", heat: "Cold", note: "Drops of iodine turn starch blue-black instantly." },
-    { name: "Reducing Sugar (Benedict's)", neg: "Blue", negBg: "#3B82F6", pos: "Brick-red precipitate", posBg: "#DC2626", heat: "Water bath 80°C", note: "MUST heat in a water bath to shift blue → green → orange → brick-red." },
+    { name: "Reducing Sugar (Benedict's)", neg: "Blue", negBg: "#3B82F6", pos: "Brick-red precipitate", posBg: "#DC2626", heat: "Water bath 80°C", note: "A positive test can be green, yellow, orange or brick-red depending on concentration." },
     { name: "Protein (Biuret)", neg: "Pale Blue", negBg: "#60A5FA", pos: "Lilac / Purple", posBg: "#7E84E4", heat: "Cold", note: "Mix CuSO₄ + NaOH cold — lilac/purple reveals peptide bonds." },
     { name: "Lipids (Ethanol Emulsion)", neg: "Clear", negBg: "#E5E7EB", pos: "Cloudy White Emulsion", posBg: "#FFFFFF", heat: "Shake + Cold Water", note: "Dissolve lipid in ethanol first, then pour into cold water." },
+    { name: "Vitamin C (DCPIP)", neg: "Blue", negBg: "#3B82F6", pos: "Colourless", posBg: "#FFFFFF", heat: "No heat", note: "Vitamin C reduces blue DCPIP to a colourless form." },
   ];
   const active = tests[selected] ?? tests[0];
 
@@ -480,6 +481,7 @@ export function FoodTestsDiagram() {
           <button
             key={t.name}
             type="button"
+            aria-pressed={selected === i}
             onClick={() => setSelected(i)}
             className={cn(
               "rounded-full border px-3 py-1 text-xs font-medium transition",
@@ -534,27 +536,29 @@ export function FoodTestsDiagram() {
 /* 7. bio-ch5-enzymes & comb-b45-bio: Animated Enzyme Curve + Active Site */
 export function EnzymeTemperatureDiagram() {
   const [temp, setTemp] = useState(37);
-  const denatured = temp >= 50;
-  const activeState =
-    temp < 25
-      ? "Low kinetic energy — few enzyme-substrate collisions"
-      : temp <= 42
-        ? "Optimum (~37°C) — maximum successful collisions per second"
-        : !denatured
-          ? "Bonds vibrating — active site distorting rapidly"
-          : "Denatured (>50°C) — active site permanently changed shape!";
+  const denatured = temp >= 60;
+  const activeState = temp < 37
+    ? "Below the optimum, warming increases the frequency of successful collisions."
+    : temp === 37
+      ? "This example peaks at 37°C. Different enzymes have different optima."
+      : denatured
+        ? "In this model very few active sites still fit the substrate."
+        : "Above the optimum, more active sites lose their shape and the rate falls.";
 
-  const x = 56 + ((temp - 10) / 55) * 320;
-  const norm = temp <= 37 ? (temp - 10) / 27 : 1 - Math.pow((temp - 37) / 23, 1.45);
-  const clamped = Math.max(0, Math.min(1, norm));
-  const y = 152 - clamped * 112;
+  // Plot the marker and line from the same illustrative readings.
+  const point = (t: number) => {
+    const rate = t <= 37 ? 0.1 + 0.9 * ((t - 10) / 27) ** 2 : 1 - ((t - 37) / 23) ** 2;
+    return [56 + ((t - 10) / 55) * 320, 152 - Math.max(0, rate) * 112];
+  };
+  const [x, y] = point(temp);
+  const curve = Array.from({ length: 56 }, (_, i) => point(10 + i).join(",")).join(" ");
 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-sm font-semibold text-ink">
-            Animated Enzyme Activity &amp; Denaturation Curve
+            Temperature and enzyme activity · illustrative model
           </p>
           <p className="text-xs text-ink-muted">{activeState}</p>
         </div>
@@ -563,7 +567,7 @@ export function EnzymeTemperatureDiagram() {
             "rounded-full border px-3 py-1 font-mono text-xs font-semibold",
             denatured
               ? "border-status-fail/25 bg-status-fail-bg text-status-fail"
-              : temp >= 33 && temp <= 42
+              : temp === 37
                 ? "border-status-pass/25 bg-status-pass-bg text-status-pass"
                 : "border-black/[0.08] bg-surface text-ink",
           )}
@@ -578,11 +582,11 @@ export function EnzymeTemperatureDiagram() {
         <text x="225" y="176" textAnchor="middle" fontSize="11" fill="#121212" fontWeight="600">Temperature (°C)</text>
         <text x="20" y="90" textAnchor="middle" fontSize="11" fill="#121212" fontWeight="600" transform="rotate(-90 20 90)">Reaction Rate</text>
 
-        <path d="M 56 150 Q 145 128 214 40 Q 252 40 296 152 L 376 152" fill="none" stroke="#69AE8E" strokeWidth="3" strokeLinecap="round" />
+        <polyline points={curve} fill="none" stroke="#69AE8E" strokeWidth="3" strokeLinecap="round" />
         <line x1="214" y1="40" x2="214" y2="154" stroke="rgba(21,128,61,0.3)" strokeDasharray="3 3" />
         <text x="214" y="28" textAnchor="middle" fontSize="10" fill="#15803D" fontWeight="700">Optimum ~37°C</text>
 
-        <motion.circle animate={{ cx: x, cy: y }} transition={{ type: "spring", stiffness: 280, damping: 24 }} r="6.5" fill={denatured ? "#BE123C" : "#121212"} stroke="#FFFFFF" strokeWidth="2" />
+        <circle cx={x} cy={y} r="6.5" fill={denatured ? "#BE123C" : "#121212"} stroke="#FFFFFF" strokeWidth="2" />
 
         <g transform="translate(310, 26)">
           <rect x="0" y="0" width="112" height="62" rx="12" fill="#F9F8F5" stroke="rgba(18,18,18,0.08)" />
@@ -619,11 +623,11 @@ export function PhotosynthesisLimitingDiagram() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-sm font-semibold text-ink">
-            Interactive Photosynthesis Limiting Factors Graph
+            Photosynthesis · model rate {+rate.toFixed(1)} bubbles/min
           </p>
           <p className="text-xs text-ink-muted">
             {onPlateau
-              ? `Flat plateau! Light has no more effect — ${highCo2 ? "Temperature" : "Low CO₂"} is now limiting.`
+              ? highCo2 ? "More light no longer helps. Vary temperature next to test whether it limits the rate." : "Try raising CO₂ without changing the light. A rise in rate indicates CO₂ limitation."
               : "Rising line: Light intensity is the limiting factor."}
           </p>
         </div>
@@ -667,7 +671,7 @@ export function HumanDigestionDiagram() {
   const stages = [
     { title: "1. Mouth", enzyme: "Salivary Amylase (pH ~7)", breakdown: "Starch → Maltose", detail: "Teeth grind food mechanically; salivary amylase begins breaking insoluble starch chains into maltose.", bg: "#DFEEE6" },
     { title: "2. Stomach", enzyme: "Pepsin + HCl (pH ~2)", breakdown: "Protein → Polypeptides", detail: "Hydrochloric acid kills bacteria AND provides optimal pH 2 for pepsin to hydrolyse proteins.", bg: "#FBF0D9" },
-    { title: "3. Small Intestine & Villi", enzyme: "Bile + Lipase + Trypsin + Maltase", breakdown: "Soluble monomers → Blood", detail: "Alkaline bile neutralises acid & emulsifies fats; 1-cell-thick villi + capillaries absorb glucose, amino acids & fatty acids.", bg: "#E6E8FB" },
+    { title: "3. Small Intestine & Villi", enzyme: "Lipase, trypsin and maltase", breakdown: "Glucose → blood • Fats → lymph", detail: "Bile helps neutralise acid and emulsifies fats. The epithelium covering each villus is one cell thick. Glucose and amino acids enter blood capillaries. Most absorbed fat enters lacteals. Most water is absorbed in the small intestine.", bg: "#E6E8FB" },
   ];
   const cur = stages[stage];
 
@@ -835,7 +839,7 @@ export function MoleConverterDiagram() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-sm font-semibold text-ink">Live Mole &amp; dm³ Solution Converter</p>
-          <p className="text-xs text-ink-muted">Always divide cm³ by 1000 before using n = c × V.</p>
+          <p className="text-xs text-ink-muted">For concentration in mol/dm³, convert cm³ to dm³ first. The final box shows the volume of an equal number of moles of gas at r.t.p.</p>
         </div>
         <span className="rounded-full border border-black/[0.08] bg-surface px-3 py-1 font-mono text-xs font-semibold text-ink">
           n = {moles.toFixed(3)} mol
@@ -859,7 +863,7 @@ export function MoleConverterDiagram() {
 
         <rect x="316" y="20" width="110" height="62" rx="14" fill="#ECF5F0" stroke="#C7DFD3" />
         <text x="371" y="46" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#15803D">{gasDm3.toFixed(2)} dm³ gas</text>
-        <text x="371" y="66" textAnchor="middle" fontSize="10" fill="#5E5D59">n × 24 dm³ (r.t.p.)</text>
+        <text x="371" y="66" textAnchor="middle" fontSize="10" fill="#5E5D59">1 mol per 24 dm³</text>
       </svg>
 
       <div className="grid gap-3 border-t border-black/[0.07] pt-2.5 sm:grid-cols-2">

@@ -788,12 +788,12 @@ export const SCIENCE_OBJECTIVES: StudyObjective[] = [
         "Ionic equations omit spectator ions that stay aqueous and unchanged.",
       ],
       workedExample: {
-        problem: "Write the formula of calcium nitrate and balance: $\\text{Ca} + \\text{HNO}_3 \\to \\text{Ca(NO}_3)_2 + \\text{H}_2$.",
+        problem: "Solid calcium carbonate reacts with aqueous nitric acid to make calcium nitrate solution, carbon dioxide gas and liquid water. Write a balanced equation with state symbols.",
         steps: [
           "$\\text{Ca}^{2+}$ and $\\text{NO}_3^-$ balance to $\\text{Ca(NO}_3)_2$.",
-          "Balance nitrate groups with 2 in front of $\\text{HNO}_3$: $\\text{Ca} + 2\\text{HNO}_3 \\to \\text{Ca(NO}_3)_2 + \\text{H}_2$.",
+          "Two nitrate groups in the salt require 2HNO₃. Its two hydrogen atoms form H₂O. The carbonate supplies one carbon atom for CO₂.",
         ],
-        finalAnswer: "Ca + 2HNO3 -> Ca(NO3)2 + H2",
+        finalAnswer: "CaCO₃(s) + 2HNO₃(aq) → Ca(NO₃)₂(aq) + CO₂(g) + H₂O(l)",
       },
       memoryHook: "Subscripts fix the molecule; Coefficients balance the equation.",
     },
@@ -875,7 +875,7 @@ export const SCIENCE_OBJECTIVES: StudyObjective[] = [
     pastPaperFrequency: {
       rating: "Very High",
       pct: 96,
-      pattern: "Appears in 100% of 0620 Paper 4 exams (3–5 mark multi-step mole calculation converting cm³ to dm³).",
+      pattern: "For Extended practice, convert cm³ to dm³ before using a concentration in mol/dm³.",
     },
     sniperCard: {
       formulaOrDefinition: "$n = \\frac{m}{M_r} = \\frac{V(\\text{dm}^3)}{24} = c \\times V(\\text{dm}^3)$.",

@@ -51,9 +51,9 @@ export const G9_SYLLABUS: SyllabusEntry[] = [
     subjectCode: "english_0500",
     syllabusCode: "0500",
     title: "Cambridge IGCSE First Language English",
-    localPath: "/syllabus/english-0500.pdf",
+    localPath: "https://www.cambridgeinternational.org/Images/635230-2024-2026-syllabus.pdf",
     officialUrl: `${CAMBRIDGE}cambridge-igcse-english-first-language-0500/`,
-    governs: "Exams 2027–2029",
+    governs: "Exams 2024–2026",
     papers: [
       { paper: "Paper 1", title: "Reading", durationMin: 120, marks: 80, weighting: "50%", notes: "Required." },
       { paper: "Paper 2", title: "Directed Writing and Composition", durationMin: 120, marks: 80, weighting: "50%", notes: "Instead of Component 3." },
@@ -78,9 +78,9 @@ export const G9_SYLLABUS: SyllabusEntry[] = [
     subjectCode: "math_0580",
     syllabusCode: "0580",
     title: "Cambridge IGCSE Mathematics (Core and Extended)",
-    localPath: "/syllabus/mathematics-0580.pdf",
+    localPath: "https://www.cambridgeinternational.org/Images/662466-2025-2027-syllabus.pdf",
     officialUrl: `${CAMBRIDGE}cambridge-igcse-mathematics-0580/`,
-    governs: "Exams 2028–2030",
+    governs: "Exams 2025–2027",
     papers: [
       { paper: "Paper 1", title: "Core · Non-calculator", durationMin: 90, marks: 80, weighting: "50%", notes: "Pair with Paper 3." },
       { paper: "Paper 2", title: "Extended · Non-calculator", durationMin: 120, marks: 100, weighting: "50%", notes: "Pair with Paper 4." },

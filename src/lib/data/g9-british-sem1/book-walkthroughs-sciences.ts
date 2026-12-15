@@ -760,8 +760,8 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         summary:
           "Enzyme rate depends strongly on kinetic energy for collisions and on preserving the delicate 3D bonds holding the active site together. Beyond tolerance limits, the protein unfolds irreversibly.",
         keyIdeas: [
-          "**Rising toward optimum ($0\\text{–}37\\,^{\\circ}\\text{C}$):** molecules gain **kinetic energy**, move faster, and undergo **more frequent effective collisions** forming more enzyme–substrate complexes per second.",
-          "**Above optimum ($> 45\\text{–}60\\,^{\\circ}\\text{C}$):** excessive thermal vibration breaks internal bonds; the **active site changes shape (denatures)** so the substrate no longer fits — irreversible.",
+          "**Below the optimum** particles gain kinetic energy as temperature rises. More effective collisions form more enzyme–substrate complexes per second.",
+          "**Above the optimum** the rate falls as more enzyme molecules denature and fewer active sites fit the substrate. The optimum depends on the enzyme and the conditions.",
           "**pH effect:** extreme acidity or alkalinity disrupts charges holding the tertiary protein shape, denaturing the active site; stomach **pepsin** peaks at **pH 2**, while salivary/pancreatic **amylase** peaks near **pH 7–7.5**.",
         ],
         miniExample: {
@@ -771,7 +771,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
             "Boiling **denatured** amylase — high temperature permanently altered its **active site shape** so starch no longer fits as a complementary substrate. Because denaturation is irreversible, starch stays unbroken and turns iodine blue-black.",
         },
         commonMistake:
-          "Writing 'the enzyme died at high heat' or 'denatured at $0\\,^{\\circ}\\text{C}$'. At $0\\,^{\\circ}\\text{C}$, enzymes are merely **inactive** (too little kinetic energy), NOT denatured.",
+          "An enzyme is a molecule. Chilling usually reduces activity temporarily. Excessive heating can permanently alter the active site.",
       },
     ],
     examinerNote:
@@ -789,7 +789,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Photosynthesis traps light energy inside chlorophyll to combine carbon dioxide and water into glucose and oxygen. Glucose immediately feeds respiration, polymerises into starch/cellulose, or combines with soil mineral ions.",
         keyIdeas: [
           "Word & balanced equation: $6\\text{CO}_2 + 6\\text{H}_2\\text{O} \\xrightarrow{\\text{light, chlorophyll}} \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2$.",
-          "Five fates of glucose: **respiration**, **starch** storage (insoluble, does not upset osmosis), **sucrose** translocation in phloem, **cellulose** cell walls, and **fats/proteins**.",
+          "Five fates of glucose: **respiration**, **starch** storage (insoluble, does not upset osmosis), **sucrose** translocation in phloem, **cellulose** cell walls, and **nectar** to attract pollinators.",
           "Essential mineral ions: **nitrate ions** ($\\text{NO}_3^-$) supply nitrogen to make amino acids/proteins; **magnesium ions** ($\\text{Mg}^{2+}$) are needed to build **chlorophyll** (deficiency causes yellow chlorotic leaves).",
         ],
         commonMistake:
@@ -827,6 +827,19 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         commonMistake:
           "Claiming light intensity is still limiting on a flat horizontal plateau — a flat line explicitly shows increasing the $x$-axis factor no longer helps.",
       },
+      {
+        section: "Read a leaf cross-section from top to bottom",
+        summary: "A broad, thin leaf has a large surface to intercept light and short paths for gases to diffuse. Use these functions to identify each layer even when a diagram is unfamiliar.",
+        keyIdeas: [
+          "Light passes through the waxy cuticle and transparent upper epidermis to closely packed palisade cells. Their many chloroplasts absorb light. The cuticle reduces evaporation.",
+          "Irregular spongy mesophyll cells leave connected air spaces. Carbon dioxide travels from a stoma through these spaces and dissolves on moist cell surfaces before entering cells.",
+          "Look for paired guard cells around each pore, often in the lower epidermis. Their shape changes the opening. A vein contains xylem delivering water and phloem carrying sucrose away from a photosynthesising leaf.",
+        ],
+        miniExample: {
+          question: "How might closing stomata on a hot afternoon protect a plant but slow photosynthesis?",
+          solution: "Smaller openings reduce water vapour loss. They also reduce entry of carbon dioxide, so carbon dioxide can become limiting despite abundant light.",
+        },
+      },
     ],
     examinerNote:
       "Remember plants carry out respiration 24 hours a day; in bright light, photosynthesis rate simply exceeds respiration rate.",
@@ -856,8 +869,8 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Digestion breaks large insoluble food molecules into small soluble ones ready to cross the gut wall, pairing physical crushing/emulsification with region-specific chemical enzymes.",
         keyIdeas: [
           "**Physical digestion:** teeth cut/chew, stomach muscles churn chyme, and **bile salts** (made in liver, stored in gall bladder) **emulsify** large fat droplets into smaller droplets to increase surface area for lipase.",
-          "**Stomach (pH 2):** HCl kills ingested bacteria and provides acid optimum pH for **pepsin** (protease: protein $\\to$ peptides/amino acids).",
-          "**Mouth & Small Intestine:** **Amylase** breaks starch $\\to$ maltose; **maltase** on epithelial membranes finishes maltose $\\to$ glucose; **trypsin** breaks protein $\\to$ amino acids; **lipase** breaks lipids $\\to$ fatty acids + glycerol.",
+          "**Stomach (pH 2):** HCl kills ingested bacteria and provides acid optimum pH for **pepsin**, a protease that breaks proteins into smaller peptides.",
+          "**Mouth & Small Intestine:** **Amylase** breaks starch $\\to$ maltose; **maltase** on epithelial membranes finishes maltose $\\to$ glucose; **trypsin** breaks proteins into smaller peptides and other enzymes complete their digestion to amino acids; **lipase** breaks lipids $\\to$ fatty acids + glycerol.",
           "Bile and pancreatic juice contain hydrogencarbonate that **neutralises** acidic stomach chyme entering the duodenum.",
         ],
         miniExample: {
@@ -876,11 +889,37 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Once digested into tiny soluble monomers, nutrients cross the folded wall of the **ileum** (small intestine) into blood and lymph, while remaining water is reclaimed before egestion.",
         keyIdeas: [
           "**Villi & microvilli** create an enormous internal surface area for rapid diffusion and active transport.",
-          "Villus wall is only **one cell thick** (short diffusion distance), lined with a dense **blood capillary network** (absorbs **glucose & amino acids** to the hepatic portal vein) and a central **lacteal** (absorbs **fatty acids & glycerol**).",
+          "The villus epithelium is **one cell thick**, giving a short diffusion distance. A dense capillary network carries away glucose and amino acids. A central **lacteal** transports absorbed fat in lymph.",
           "**Assimilation** is using absorbed molecules inside body cells (e.g. amino acids built into enzymes/muscle proteins; glucose respired or stored as glycogen).",
         ],
         commonMistake:
           "Saying 'egestion is excretion of urea' — undigested food leaving the anus is **egestion**, whereas metabolic waste urea leaving kidneys is **excretion**.",
+      },
+      {
+        section: "How teeth and muscles prepare food",
+        summary: "Chew a piece of bread in your imagination. Different teeth apply pressure in different ways. The stomach continues the physical work by contracting its muscular walls and mixing food with gastric juice.",
+        keyIdeas: [
+          "Flat-edged incisors cut a bite. Pointed canines tear it. The broad, uneven surfaces of premolars and molars crush and grind it.",
+          "In a cross-section, start at the crown. Hard enamel protects the underlying dentine. In the centre, pulp contains blood vessels supplying the tooth and nerves sensitive to damage.",
+          "Cement covers the root, where fibres anchor the tooth in its jawbone socket. Gum tissue surrounds the neck of the tooth.",
+        ],
+        miniExample: {
+          question: "A cube of food with 2 cm sides is divided into eight cubes of side 1 cm. How does this affect enzyme access?",
+          solution: "The large cube exposes 6 × 2² = 24 cm². The small cubes expose 8 × 6 × 1² = 48 cm². Twice as much surface is available to enzymes even though the total volume is still 8 cm³.",
+        },
+      },
+      {
+        section: "Trace food and digestive secretions on a diagram",
+        summary: "Distinguish the tube that carries food from the organs that add digestive fluids. Start at the mouth and follow a swallowed mouthful to the end of the alimentary canal.",
+        keyIdeas: [
+          "Salivary glands release saliva into the mouth. Waves of muscle contraction called peristalsis push a swallowed bolus down the oesophagus to the stomach.",
+          "The duodenum receives acidic food from the stomach, bile from the liver via the gall bladder and enzymes from the pancreas. Digestion continues and the small intestine absorbs nutrients.",
+          "Most water is absorbed in the small intestine. The colon absorbs more. The rectum stores faeces before they leave through the anus.",
+        ],
+        miniExample: {
+          question: "Does food travel through the pancreas? Explain how a blocked pancreatic duct could affect digestion.",
+          solution: "Food stays inside the gut. A blocked duct prevents pancreatic enzymes reaching the duodenum, so less starch, protein and fat can be digested there.",
+        },
       },
     ],
     examinerNote:
@@ -936,6 +975,19 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         ],
         commonMistake:
           "Writing 'graphite conducts because ions move' — graphite has no ions; delocalised **electrons** carry the current.",
+      },
+      {
+        section: "Build a dot-and-cross diagram from scratch",
+        summary: "Dots and crosses are bookkeeping symbols for electrons from different atoms. Count the outer electrons you start with, distribute them, then check that none have appeared or disappeared.",
+        keyIdeas: [
+          "For water, draw oxygen with six dots available and two hydrogens with one cross each. Draw one dot and one cross in each O–H overlap. The remaining four dots form two lone pairs on oxygen.",
+          "For O₂ each atom needs two more electrons in its outer shell. Draw two shared pairs and two lone pairs per oxygen. There are twelve outer electrons in the whole diagram.",
+          "For NaCl, show the sodium electron transferred to chlorine. Draw separate ions in brackets with their charges. The chloride outer shell has seven of its own electrons and one from sodium.",
+        ],
+        miniExample: {
+          question: "How many shared and lone pairs are in one NH₃ molecule? Nitrogen has five outer electrons.",
+          solution: "Five from nitrogen and three from hydrogen give eight electrons. Three N–H shared pairs use six. Two electrons remain together as one lone pair on nitrogen. Each hydrogen now counts two electrons and nitrogen counts eight.",
+        },
       },
     ],
     examinerNote:
@@ -1004,7 +1056,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         section: "5.1 The mole & Avogadro's constant",
         pages: "p. 101–104",
         summary:
-          "Chemists count particles in moles because atoms are too tiny to count one by one. One mole always contains Avogadro's constant ($6.02 \\times 10^{23}$) of formula units and weighs $M_r$ grams.",
+          "Chemists count particles in moles because atoms are too tiny to count one by one. One mole contains about $6.02 \\times 10^{23}$ specified particles. Name the particles first. One mole of oxygen molecules contains two moles of oxygen atoms.",
         keyIdeas: [
           "Avogadro's constant $N_A = 6.02 \\times 10^{23}\\text{ particles/mol}$.",
           "Mass–mole bridge: $n = \\frac{m}{M_r}$ and $m = n \\times M_r$.",
@@ -1017,7 +1069,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         section: "5.2 Reacting masses & limiting reactants",
         pages: "p. 105–111",
         summary:
-          "Balanced coefficients give exact mole ratios between reactants and products. Whenever two reactant amounts are provided, one runs out first (the limiting reactant) and caps maximum product.",
+          "Balanced coefficients give exact mole ratios between reactants and products. Compare the amounts with the ratio in the equation. In exact proportions both reactants run out together. Otherwise the one used up first sets the maximum product.",
         keyIdeas: [
           "Follow the 3-step mole bridge: (1) Moles of known $n = m/M_r$ $\\to$ (2) Use balanced ratio to find moles of target $\\to$ (3) Convert back to mass $m = n \\times M_r$.",
           "Limiting test: compute $n / \\text{equation coefficient}$ for BOTH reactants; the smaller result is the **limiting reactant** that decides product moles.",
@@ -1050,6 +1102,19 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         },
         commonMistake:
           "Forgetting $\\div 1000$ on $\\text{cm}^3$ volumes, making the calculated concentration 1000× too big.",
+      },
+      {
+        section: "Composition, purity or yield?",
+        summary: "All three percentages compare a part with a reference amount. Write down what would count as 100% before reaching for the calculator.",
+        keyIdeas: [
+          "**Composition** compares the mass of one element with the mass of the entire compound. Include every atom of that element in the formula.",
+          "**Purity** compares the mass of the desired substance with the total mass of a sample containing impurities.",
+          "**Yield** compares the amount of pure product obtained with the maximum predicted by the balanced equation. An apparent result above 100% suggests wet product, contamination or a calculation error.",
+        ],
+        miniExample: {
+          question: "A 10 g sample contains 8 g of pure CaCO₃. Find the purity, then the mass of oxygen in the sample if the impurities contain no oxygen. Use Ca = 40, C = 12 and O = 16.",
+          solution: "Purity = 8 ÷ 10 × 100 = 80%. In pure CaCO₃, oxygen contributes 3 × 16 = 48 out of 100 by mass. So the oxygen mass is 0.48 × 8 = 3.84 g. The 48% applies only to the pure compound.",
+        },
       },
     ],
     examinerNote:

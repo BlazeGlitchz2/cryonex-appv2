@@ -3,6 +3,7 @@ export interface QuickCheckQuestion {
   options: [string, string, string, string];
   correctIndex: 0 | 1 | 2 | 3;
   explanation: string;
+  mistakes?: Partial<Record<number, string>>;
 }
 
 export interface LessonEnhancement {
@@ -281,7 +282,7 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       "DNA double helix & A–T / C–G base pairing",
     ],
     intuition:
-      "Macromolecules are polymers assembled from small subunits like train carriages: glucose units link into starch/glycogen, amino acids fold into proteins, and 3 fatty acids join glycerol to form lipids.",
+      "Glucose units link into starch or glycogen. Amino acids join into chains that fold into proteins. A fat molecule has three fatty acids joined to glycerol.",
     keyTerms: [
       { term: "Iodine test", definition: "Tests for starch: brown/orange solution turns blue-black." },
       { term: "Benedict's test", definition: "Tests for reducing sugars WITH heating: blue turns green/orange/brick-red." },
@@ -347,7 +348,7 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       },
     ],
     quickCheck: {
-      prompt: "Why does enzyme activity drop sharply above $50^\\circ\\text{C}$?",
+      prompt: "A human enzyme works best at 37°C. Why might its activity drop sharply above 50°C?",
       options: [
         "The enzyme dies from heat exhaustion",
         "Substrates freeze and stop colliding",
@@ -437,7 +438,7 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       "Small intestine & villi absorption adaptations",
     ],
     intuition:
-      "Chemical digestion uses enzymes like molecular scissors to chop large insoluble food polymers into tiny soluble molecules able to diffuse across the 1-cell-thick villi into capillaries and lacteals.",
+      "Enzymes break large molecules into small soluble products. These cross the thin epithelium covering each villus and enter the body.",
     keyTerms: [
       { term: "Mechanical digestion", definition: "Breaking food into smaller pieces WITHOUT chemical change (teeth, stomach churning, bile emulsification)." },
       { term: "Bile", definition: "Alkaline fluid from liver (stored in gall bladder) that neutralises HCl and emulsifies fat droplets." },
@@ -516,7 +517,7 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       prompt: "Why does graphite conduct electricity while diamond does not?",
       options: [
         "Graphite contains metallic sodium ions",
-        "Each carbon in graphite bonds to 3 others, leaving 1 delocalised electron free to move between layers",
+        "Each carbon in graphite bonds to 3 others, leaving 1 delocalised electron free to move along the layers",
         "Diamond has weaker covalent bonds",
         "Graphite has a giant ionic lattice",
       ],
@@ -635,7 +636,7 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
         "Volume $= \\text{moles} \\times 24\\text{ dm}^3 = 0.25 \\times 24 = 6.0\\text{ dm}^3$.",
     },
     examTip:
-      "Always write $n = m/M_r$ and intermediate unrounded moles cleanly — Cambridge gives [M1] for each correct stage.",
+      "Divide mass in grams by molar mass in g/mol. Keep the unrounded amount until the final calculation.",
   },
   "comb-p2-work": {
     studyListRef: "Subject 3 · Combined Sci 0653 · Physics P-2 (L2.1–2.5) · p. 556–580",

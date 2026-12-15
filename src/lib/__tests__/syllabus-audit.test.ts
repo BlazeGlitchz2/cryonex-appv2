@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SEED_OBJECTIVES } from "@/lib/data/alhussan-seed";
+import { SEED_OBJECTIVES } from "@/lib/data/seed-objectives.server";
 import { LESSON_ENHANCEMENTS } from "@/lib/data/g9-british-sem1/lesson-enhancements";
 import { G9_SYLLABUS, syllabusWeightingSummary } from "@/lib/data/g9-british-sem1/syllabus-catalog";
 import { G9_EXAM_PREDICTIONS } from "@/lib/data/g9-british-sem1/exam-predictions";

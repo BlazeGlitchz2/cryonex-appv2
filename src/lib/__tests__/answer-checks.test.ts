@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SEED_OBJECTIVES } from "@/lib/data/alhussan-seed";
+import { SEED_OBJECTIVES } from "@/lib/data/seed-objectives.server";
 import { gradeAttemptLocally } from "@/lib/grader/local-autopsy";
 import { answerChecks, practiceMode } from "@/lib/grader/answer-checks";
 import { AttemptSubmissionSchema } from "@/lib/schemas/autopsy";
@@ -67,7 +67,7 @@ describe("Bounded answer checking", () => {
   it("allows short checked units without disabling the longer prose gate",()=>{
     for(const id of ["comb-p2-work-v2","eng-reading-v1"]) {
       const task=tasks.find(v=>v.id===id)!;
-      expect(AttemptSubmissionSchema.safeParse({...task,variantId:id,attemptText:"J\nW"}).success).toBe(id==="comb-p2-work-v2");
+      expect(AttemptSubmissionSchema.safeParse({objectiveId:task.objectiveId,variantId:id,attemptText:"J\nW"}).success).toBe(id==="comb-p2-work-v2");
     }
   });
   it("keeps open responses, copied keywords, and drawings unscored",()=>{

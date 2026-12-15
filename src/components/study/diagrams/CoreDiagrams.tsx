@@ -323,7 +323,7 @@ export function ParallelAnglesDiagram() {
         </div>
         <div className="inline-flex rounded-full border border-black/[0.08] bg-surface p-0.5">
           {(["Z", "F", "C"] as const).map((t) => (
-            <button key={t} type="button" onClick={() => setRule(t)} className={cn("rounded-full px-2.5 py-1 text-[11px] font-medium", rule === t ? "bg-ink text-surface" : "text-ink-muted")}>
+            <button key={t} type="button" aria-pressed={rule === t} onClick={() => setRule(t)} className={cn("rounded-full px-2.5 py-1 text-[11px] font-medium", rule === t ? "bg-ink text-surface" : "text-ink-muted")}>
               {t === "Z" ? "Alternate (Z)" : t === "F" ? "Corresponding (F)" : "Co-interior (C)"}
             </button>
           ))}
@@ -335,20 +335,31 @@ export function ParallelAnglesDiagram() {
         <line x1="30" y1="118" x2="256" y2="118" stroke="#121212" strokeWidth="2" />
         <line x1="190" y1="14" x2="96" y2="148" stroke="#121212" strokeWidth="2" />
 
-        {rule === "Z" ? <polyline points="84,46 167,46 117,118 205,118" fill="none" stroke="#7E84E4" strokeWidth="4" opacity="0.6" /> : null}
-        {rule === "F" ? <polyline points="228,46 167,46 117,118 205,118" fill="none" stroke="#DF8976" strokeWidth="4" opacity="0.6" /> : null}
-        {rule === "C" ? <polyline points="228,46 167,46 117,118 205,118" fill="none" stroke="#69AE8E" strokeWidth="4" opacity="0.6" /> : null}
+        <g fill="#DF8976" fillOpacity=".45" stroke="#963617" strokeWidth="1.6">
+          {rule === "Z" ? (
+            <path d="M167.55 46 h-23 A23 23 0 0 0 154.34 64.83 Z" />
+          ) : rule === "F" ? (
+            <path d="M167.55 46 h23 A23 23 0 0 0 180.76 27.17 Z" />
+          ) : (
+            <path d="M167.55 46 h23 A23 23 0 0 1 154.34 64.83 Z" />
+          )}
+          <path d="M117.04 118 h23 A23 23 0 0 0 130.25 99.17 Z" />
+        </g>
+        <g fontSize="13" fontWeight="700" fill="#963617">
+          <text x={rule === "Z" ? 117 : 198} y={rule === "F" ? 31 : 72}>{rule === "C" ? "125°" : "55°"}</text>
+          <text x="149" y="105">55°</text>
+        </g>
 
         {/* Regular Polygon live render */}
         <polygon points={polyPoints} fill="#E6E8FB" stroke="#121212" strokeWidth="1.75" />
         <text x="356" y="24" textAnchor="middle" fontSize="11" fontWeight="700" fill="#121212">{sides}-gon</text>
         <text x="356" y="142" textAnchor="middle" fontSize="10" fill="#5E5D59">
-          Ext {extDeg.toFixed(0)}° · Int {intDeg.toFixed(0)}°
+          Ext {+extDeg.toFixed(1)}° · Int {+intDeg.toFixed(1)}°
         </text>
       </svg>
 
       <label className="flex items-center justify-between gap-4 border-t border-black/[0.07] pt-2.5 text-xs text-ink">
-        <span>Polygon sides n = {sides} (Exterior = 360° ÷ {sides} = {extDeg.toFixed(1)}°)</span>
+        <span>Polygon sides n = {sides} (Exterior = 360° ÷ {sides} {360 % sides ? "≈" : "="} {+extDeg.toFixed(1)}°)</span>
         <input type="range" min={3} max={12} value={sides} onChange={(e) => setSides(Number(e.target.value))} className="w-36 accent-ink" />
       </label>
     </div>
@@ -357,7 +368,7 @@ export function ParallelAnglesDiagram() {
 
 /* 7. math-ch3-circles: Animated Live Sector Sweeper */
 export function CircleSectorDiagram() {
-  const [angleDeg, setAngleDeg] = useState(72);
+  const [angleDeg, setAngleDeg] = useState(90);
   const radius = 60;
   const rad = (angleDeg * Math.PI) / 180;
   const ex = 128 + radius * Math.cos(-rad);
@@ -366,11 +377,12 @@ export function CircleSectorDiagram() {
   const rReal = 10;
   const arcLen = (angleDeg / 360) * 2 * Math.PI * rReal;
   const perim = arcLen + 2 * rReal;
+  const area = (angleDeg / 360) * Math.PI * rReal ** 2;
 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm font-semibold text-ink">Interactive Circle Sector &amp; Perimeter Sweeper (r = 10 cm)</p>
+        <p className="text-sm font-semibold text-ink">Sector of a circle with radius 10 cm</p>
         <span className="rounded-full border border-black/[0.08] bg-surface px-3 py-1 font-mono text-xs font-semibold text-ink">
           θ = {angleDeg}°
         </span>
@@ -381,9 +393,9 @@ export function CircleSectorDiagram() {
         <path d={`M 128 82 L ${128 + radius} 82 A ${radius} ${radius} 0 ${largeArc} 0 ${ex} ${ey} Z`} fill="#FCE6DF" stroke="#DF8976" strokeWidth="2.5" />
         <text x="155" y="74" fontSize="11" fontWeight="700" fill="#121212">{angleDeg}°</text>
 
-        <text x="225" y="54" fontSize="11.5" fill="#121212" fontWeight="700">Arc = ({angleDeg}/360) × 2π(10) = {arcLen.toFixed(1)} cm</text>
-        <text x="225" y="84" fontSize="11.5" fill="#BE123C" fontWeight="700">Perimeter = Arc + 2r = {perim.toFixed(1)} cm</text>
-        <text x="225" y="112" fontSize="10.5" fill="#5E5D59">Don&apos;t forget the TWO straight radii (+20 cm)!</text>
+        <text x="225" y="54" fontSize="11.5" fill="#121212" fontWeight="700">Arc = ({angleDeg}/360) × 2π(10) ≈ {arcLen.toFixed(1)} cm</text>
+        <text x="225" y="84" fontSize="11.5" fill="#BE123C" fontWeight="700">Perimeter = arc + 2r ≈ {perim.toFixed(1)} cm</text>
+        <text x="225" y="112" fontSize="10.5" fill="#5E5D59">Area = ({angleDeg}/360) × π(10²) ≈ {area.toFixed(1)} cm²</text>
       </svg>
 
       <label className="flex items-center justify-between gap-4 border-t border-black/[0.07] pt-2.5 text-xs text-ink">

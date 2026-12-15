@@ -51,21 +51,27 @@ const forceQuestion = {
 } satisfies Omit<Parameters<typeof gradeAttemptLocally>[0], "attemptText">;
 
 describe("Cold-Attempt Gate", () => {
+  const submission = { objectiveId: forceQuestion.objectiveId, variantId: forceQuestion.variantId };
+
+  it("rejects client-supplied answers and rubrics", () => {
+    expect(AttemptSubmissionSchema.safeParse({ ...forceQuestion, attemptText: "12345678" }).success).toBe(false);
+  });
+
   it.each([undefined, "  ", " 1234567 "])("rejects insufficient typed work %j", (attemptText) => {
-    const result = AttemptSubmissionSchema.safeParse({ ...forceQuestion, attemptText });
+    const result = AttemptSubmissionSchema.safeParse({ ...submission, attemptText });
 
     expect(result.success).toBe(false);
     expect(result.error?.issues[0]?.path).toEqual(["attemptText"]);
   });
 
   it("accepts eight characters, handwriting, or a sufficiently long photo URL", () => {
-    expect(AttemptSubmissionSchema.parse({ ...forceQuestion, attemptText: " 12345678 " }))
+    expect(AttemptSubmissionSchema.parse({ ...submission, attemptText: " 12345678 " }))
       .toMatchObject({ hasHandwritingInk: false });
-    expect(AttemptSubmissionSchema.parse({ ...forceQuestion, hasHandwritingInk: true }))
+    expect(AttemptSubmissionSchema.parse({ ...submission, hasHandwritingInk: true }))
       .toMatchObject({ attemptText: "" });
-    expect(AttemptSubmissionSchema.safeParse({ ...forceQuestion, photoDataUrl: "x".repeat(20) }).success)
+    expect(AttemptSubmissionSchema.safeParse({ ...submission, photoDataUrl: "x".repeat(20) }).success)
       .toBe(false);
-    expect(AttemptSubmissionSchema.safeParse({ ...forceQuestion, photoDataUrl: "data:image/png;base64,AAAA" }).success)
+    expect(AttemptSubmissionSchema.safeParse({ ...submission, photoDataUrl: "data:image/png;base64,AAAA" }).success)
       .toBe(true);
   });
 });

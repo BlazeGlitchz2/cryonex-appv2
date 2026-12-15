@@ -18,8 +18,8 @@ export const CORE_OBJECTIVES: StudyObjective[] = [
         "IGCSE 0500 Reading Comprehension tests explicit retrieval (exact facts stated in the passage) and implicit inference (deducing feelings, motives, and attitudes from clues).",
       keyPoints: [
         "Use your own words when the question says 'explain in your own words' — lifting whole sentences loses marks.",
-        "Quote short, decisive 3–6 word phrases when asked for evidence.",
-        "Check mark allocation: 2 marks = 2 distinct points.",
+        "When asked to quote, select only the words that support your point.",
+        "Check whether the task asks for separate points or a developed explanation.",
       ],
       workedExample: {
         problem: "Passage: 'Tariq checked his watch for the fourth time, his fingers drumming against the metal rail.' Explain what this shows about Tariq.",
@@ -34,11 +34,11 @@ export const CORE_OBJECTIVES: StudyObjective[] = [
     pastPaperFrequency: {
       rating: "Very High",
       pct: 95,
-      pattern: "Paper 1 Q1 (15–20 marks total) always pairs direct retrieval with 'Using your own words, explain...' items.",
+      pattern: "Paper 1 Question 1 combines comprehension and summary for 30 marks in total.",
     },
     sniperCard: {
       formulaOrDefinition: "Explicit = directly stated; Implicit = inferred from tone, actions, and word choice.",
-      siUnits: "1 distinct point per mark",
+      siUnits: "Follow the question wording",
       commonTrap: "Copying text verbatim when asked to use your own words.",
       commandWordHint: "EXPLAIN: paraphrase the key idea and link to evidence.",
     },
@@ -468,7 +468,7 @@ export const CORE_OBJECTIVES: StudyObjective[] = [
       keyPoints: [
         "Circumference $C = \\pi d = 2\\pi r$; Area $A = \\pi r^2$.",
         "Angle in a semicircle is $90^\\circ$; tangent meets radius at $90^\\circ$.",
-        "Perpendicular bisector & angle bisector: ALWAYS leave compass construction arcs visible.",
+        "Construct a triangle from three given lengths using ruler and compasses. Keep the intersecting arcs visible.",
       ],
       workedExample: {
         problem: "A circle has diameter $14\\text{ cm}$. Calculate its circumference in terms of $\\pi$ and area ($\\pi \\approx 3.142$).",
@@ -477,7 +477,7 @@ export const CORE_OBJECTIVES: StudyObjective[] = [
           "Circumference $C = \\pi d = 14\\pi \\approx 44.0\\text{ cm}$.",
           "Area $A = \\pi r^2 = \\pi \\times 7^2 = 49\\pi \\approx 154\\text{ cm}^2$.",
         ],
-        finalAnswer: "C = 44.0 cm, A = 154 cm²",
+        finalAnswer: "C = 14π cm ≈ 44.0 cm, A = 49π cm² ≈ 154 cm²",
       },
       memoryHook: "Keep your compass arcs visible — erased arcs = 0 construction marks!",
     },
@@ -529,7 +529,7 @@ export const CORE_OBJECTIVES: StudyObjective[] = [
     id: "math-ch5-fractions",
     subjectCode: "math_0580",
     examWindowId: "ew-math-0580",
-    syllabusCode: "1.4, 1.13",
+    syllabusCode: "1.4, 1.6, 1.13",
     unitName: "Chapter 5: Fractions and Percentages (5.1–5.3)",
     title: "Fraction Operations (Without Calculator), Percentage Change & Reverse Percentages",
     mastery: "shaky",
@@ -550,26 +550,26 @@ export const CORE_OBJECTIVES: StudyObjective[] = [
     ],
     explanation: {
       overview:
-        "Paper 2 is non-calculator in 2025+ IGCSE! Convert mixed numbers to improper fractions before multiplying/dividing, and use multipliers for reverse percentages.",
+        "Papers 1 and 2 are non-calculator. Work with exact fractions until the final step. Reverse percentages are part of Extended Mathematics.",
       keyPoints: [
-        "Mixed number rule: ALWAYS convert to improper fractions first when multiplying or dividing (KFC: Keep, Flip, Change).",
+        "Convert mixed numbers to improper fractions. To divide, multiply by the reciprocal of the divisor.",
         "Percentage change $= \\frac{\\text{change}}{\\text{original}} \\times 100\\%$.",
-        "Reverse percentage: if a jacket costs $\$68$ after a $15\\%$ discount ($85\\%$ left), divide by $0.85$: $\\frac{68}{0.85} = \$80$.",
+        "Reverse percentage: if a jacket costs 68 riyals after a $15\\%$ discount ($85\\%$ left), divide by $0.85$: $\\frac{68}{0.85} = 80$ riyals.",
       ],
       workedExample: {
-        problem: "A bike is sold for $\$276$ after a $15\\%$ profit. Find the original cost price.",
+        problem: "A bike is sold for 276 riyals after a $15\\%$ profit. Find the original cost price.",
         steps: [
           "Selling price represents $100\\% + 15\\% = 115\\% = 1.15$.",
           "Divide by multiplier: $\\text{Original} = \\frac{276}{1.15} = 240$.",
         ],
-        finalAnswer: "$240",
+        finalAnswer: "240 riyals",
       },
       memoryHook: "Reverse Percentage = DIVIDE by the multiplier (never take 15% of the new price!).",
     },
     pastPaperFrequency: {
       rating: "Very High",
       pct: 96,
-      pattern: "Appears in 100% of 0580 Paper 2: a 3-mark 'show that' mixed-fraction calculation AND a 3-mark reverse percentage problem.",
+      pattern: "Practise showing each step of a mixed-fraction calculation. Extended students should also practise reversing changes using multipliers.",
     },
     sniperCard: {
       formulaOrDefinition: "Reverse %: $\\text{Original} = \\frac{\\text{New}}{\\text{Multiplier}}$; Fraction division: Keep–Flip–Change improper fractions.",

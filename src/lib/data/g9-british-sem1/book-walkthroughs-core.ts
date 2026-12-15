@@ -12,7 +12,7 @@ export const CORE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Explicit comprehension questions ask for facts stated directly on the page inside a named paragraph range. When the command includes 'using your own words', copying the passage sentence verbatim scores zero even when the line is correct.",
         keyIdeas: [
           "Locate exact paragraph cues first (e.g. 'paragraph 3'), then underline the nouns, verbs, and reasons answering the question.",
-          "Count marks strictly: a `[2]` question demands **two separate, distinct ideas**, never two phrasings of the same point.",
+          "Check how many details the question requests. If it asks for two reasons, choose two different causes.",
           "Paraphrase key words faithfully (e.g. 'relentless gale' $\\to$ 'continuous violent wind'; 'dwindled' $\\to$ 'gradually shrank').",
         ],
         miniExample: {
@@ -27,10 +27,10 @@ export const CORE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
       {
         section: "Q2 Implicit Inference & Embedded Evidence",
         summary:
-          "Implicit questions test reading between the lines for unstated feelings, motives, or writer bias. You make a clear deduction in your own words and prove it with a short 2–5 word embedded quote.",
+          "Implicit questions test reading between the lines for unstated feelings, motives, or writer bias. Explain your deduction and support it with a precise detail in the form requested.",
         keyIdeas: [
           "Ask: 'What attitude or fear does the character show without naming it outright?'",
-          "Embed short 2–4 word quotation snippets seamlessly inside your sentence instead of pasting three-line blocks.",
+          "When quotation is appropriate, integrate the relevant words into your own sentence.",
           "Explain **how** the quoted action/word reveals the unstated feeling.",
         ],
         commonMistake:
@@ -239,8 +239,8 @@ export const CORE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Every convex polygon obeys clean sum rules: interior angles grow linearly with side count $n$, while exterior angles ALWAYS wrap around one full $360^{\\circ}$ circle.",
         keyIdeas: [
           "Sum of interior angles of an $n$-sided polygon $= (n - 2) \\times 180^{\\circ}$.",
-          "Sum of exterior angles of ANY polygon $= 360^{\\circ}$. For a **regular** $n$-gon: $\\text{each exterior} = \\frac{360^{\\circ}}{n}$ and $\\text{interior} + \\text{exterior} = 180^{\\circ}$.",
-          "**Compass constructions:** set compass $> \\frac{1}{2}$ segment for perpendicular bisector arcs from both endpoints; draw equal arcs on arms then intersecting arcs for angle bisector — NEVER erase construction arcs.",
+          "Sum of exterior angles of a convex polygon $= 360^{\\circ}$. For a **regular** $n$-gon: $\\text{each exterior} = \\frac{360^{\\circ}}{n}$ and $\\text{interior} + \\text{exterior} = 180^{\\circ}$.",
+          "**Optional school practice with bisectors:** set compass $> \\frac{1}{2}$ segment for perpendicular bisector arcs from both endpoints; draw equal arcs on arms then intersecting arcs for angle bisector — NEVER erase construction arcs.",
         ],
         miniExample: {
           question:
@@ -292,6 +292,19 @@ export const CORE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         commonMistake:
           "Giving the curved arc length alone as the answer when the question asks for the **perimeter** of the sector (loses the $+2r$ [M1]+[A1] marks).",
       },
+      {
+        section: "Construct a triangle given three sides",
+        summary: "A compass marks every point a fixed distance from its centre. Two arcs locate a vertex that satisfies two distance conditions at once. This is the construction required by 0580 section 4.2.",
+        keyIdeas: [
+          "For AB = 7 cm, AC = 5 cm and BC = 4 cm, draw the base AB with a ruler. Set the compass opening to 5 cm and draw an arc centred at A.",
+          "Set the opening to 4 cm. Draw an arc centred at B crossing the first arc. Label the intersection C, then use the ruler to draw AC and BC. Leave the arcs visible.",
+          "Check the side lengths. An intersection on the opposite side of AB gives a mirror image with the same three side lengths.",
+        ],
+        miniExample: {
+          question: "Why can a triangle with sides 7 cm, 4 cm and 2 cm never be constructed?",
+          solution: "The two shorter lengths total 6 cm. Even laid end to end they cannot span the 7 cm base. The arcs do not meet. Equality would give a flat line, so the sum must be strictly greater.",
+        },
+      },
     ],
     examinerNote:
       "Keep full calculator accuracy ($18\\pi$ or 5+ digits) until the final line, then round to 3 significant figures unless told otherwise.",
@@ -332,12 +345,12 @@ export const CORE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         ],
         miniExample: {
           question:
-            "In a $20\\%$ off sale, a jacket costs $\$68$. Find its original price before the discount.",
+            "In a $20\\%$ off sale, a jacket costs 68 riyals. Find its original price before the discount.",
           solution:
-            "Multiplier for $-20\\%$ is $1 - 0.20 = 0.80$. Original price $= 68 \\div 0.80 = \\$85$. (Check: $85 \\times 0.80 = 68$ ✓).",
+            "Multiplier for $-20\\%$ is $1 - 0.20 = 0.80$. Original price $= 68 \\div 0.80 = 85$ riyals. (Check: $85 \\times 0.80 = 68$ ✓).",
         },
         commonMistake:
-          "Adding $20\\%$ of $\$68$ ($68 \\times 1.20 = \$81.60$) on a reverse-percentage question — $20\\%$ was taken off the larger original price, not off $\$68$.",
+          "Adding $20\\%$ of 68 riyals ($68 \\times 1.20 = 81.60$) on a reverse-percentage question — $20\\%$ was taken off the larger original price, not off 68 riyals.",
       },
     ],
     examinerNote:

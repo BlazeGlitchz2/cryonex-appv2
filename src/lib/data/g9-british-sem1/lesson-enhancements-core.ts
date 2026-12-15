@@ -15,18 +15,18 @@ export const CORE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       { term: "Explicit meaning", definition: "Facts stated directly in the text." },
       { term: "Implicit meaning", definition: "Feelings, attitudes, or motives deduced from clues." },
       { term: "Own words", definition: "Restating the writer's key words using clear synonyms without losing meaning." },
-      { term: "Concise evidence", definition: "A focused 3–5 word phrase proving your inference." },
+      { term: "Concise evidence", definition: "A precise detail supporting your inference." },
     ],
     doVsDont: [
       {
         dont: "Copy full sentences straight from the passage",
-        doInstead: "Paraphrase the idea cleanly in 8–12 own words",
+        doInstead: "Restate the relevant idea accurately in your own words",
         why: "Direct lifting triggers a mark cap on explicit & implicit meaning questions.",
       },
       {
         dont: "Write long background paragraphs in 2-mark questions",
-        doInstead: "Give 1 clear point per mark directly answering the prompt focus",
-        why: "Examiners tick distinct points against a strict checklist.",
+        doInstead: "Answer the question directly, including evidence or reasons where requested",
+        why: "A relevant detail does more work than a long retelling.",
       },
     ],
     quickCheck: {
@@ -45,7 +45,7 @@ export const CORE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       prompt: "How should you support an inference question asking 'How do you know Omar was anxious?'",
       options: [
         "Guess what happens in the next chapter",
-        "State the deduced feeling PLUS a crisp 3–5 word quoted clue from the text",
+        "State the feeling and support it with a precise detail from the text",
         "Copy the whole opening paragraph",
         "Only list punctuation marks used",
       ],
@@ -330,16 +330,16 @@ export const CORE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       { term: "Arc length", definition: "(θ / 360) × 2πr along the curved edge." },
       { term: "Sector area", definition: "(θ / 360) × πr² enclosed inside the slice." },
       { term: "Sector perimeter", definition: "Arc length + 2r (including BOTH straight radii!)." },
-      { term: "Perpendicular bisector", definition: "Matching compass arcs from both endpoints meeting above and below." },
+      { term: "Three-side construction", definition: "Draw one side. Use each remaining length as the radius of an arc from one endpoint. Join the intersection to both endpoints." },
     ],
     doVsDont: [
       {
         dont: "Return arc length alone when asked for 'Perimeter of sector'",
         doInstead: "Add $+ 2r$ for the two straight radii closing the slice",
-        why: "Forgetting $+ 2r$ drops the final 2 marks on sector perimeter items.",
+        why: "The perimeter includes every edge. The two radii add another $2r$ to the length.",
       },
       {
-        dont: "Erase faint compass arcs after drawing a bisector/triangle",
+        dont: "Erase the compass arcs after constructing a triangle",
         doInstead: "Keep clean visible construction arcs clearly intact",
         why: "Ex 3.9 construction marks require seeing how lines were constructed.",
       },
@@ -391,15 +391,15 @@ export const CORE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       },
     ],
     quickCheck: {
-      prompt: "A jacket costs $\$120$ after a $20\\%$ discount. What was its original price?",
-      options: ["$\$144$", "$\$150$", "$\$140$", "$\$96$"],
+      prompt: "A jacket costs 120 riyals after a $20\\%$ discount. What was its original price?",
+      options: ["144 riyals", "150 riyals", "140 riyals", "96 riyals"],
       correctIndex: 1,
       explanation:
-        "$\$120 = 80\\%$ of original ($0.80$). Original $= 120 / 0.80 = \$150$.",
+        "The remaining 80% represents 120 riyals. Divide by 0.80 to recover the original 150 riyals.",
     },
     secondCheck: {
       prompt: "Without a calculator, compute $\\frac{3}{4} \\div \\frac{2}{5}$ as a mixed number.",
-      options: ["$\\frac{3}{10}$", "$\\frac{6}{20}$", "$1\\frac{7}{8}$", "$1\\frac{1}{8}$"],
+      options: ["$\\frac{3}{10}$", "$1\\frac{1}{2}$", "$1\\frac{7}{8}$", "$1\\frac{1}{8}$"],
       correctIndex: 2,
       explanation:
         "$\\frac{3}{4} \\times \\frac{5}{2} = \\frac{15}{8} = 1\\frac{7}{8}$.",
@@ -420,7 +420,7 @@ export const CORE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       "Standard form $a \\times 10^n$ puts giant astronomical numbers and microscopic decimals on one crisp scale where $a$ always has exactly ONE non-zero digit left of the decimal point.",
     keyTerms: [
       { term: "Standard form rule", definition: "a × 10ⁿ where 1 ≤ a < 10 and n is an integer." },
-      { term: "Positive vs negative power", definition: "Large numbers (>1) use positive n; decimals (<1) use negative n." },
+      { term: "Positive vs negative power", definition: "For positive numbers below 1 the exponent is negative. From 1 up to 10 (exclusive) it is zero. From 10 onwards it is positive." },
       { term: "Multiply/Divide rule", definition: "Multiply/divide front numbers, then add/subtract exponents of 10." },
       { term: "Add/Subtract rule", definition: "Convert to equal power of 10 (or ordinary numbers) before adding." },
     ],

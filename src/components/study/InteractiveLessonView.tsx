@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertTriangle,
   ArrowRight,
@@ -22,6 +21,9 @@ import { chapterVisuals, type SceneId } from "@/lib/data/g9-british-sem1/physics
 import { PhysicsMotion, VisualNote } from "./PhysicsMotion";
 import { PHYSICS_PATHS } from "@/lib/data/g9-british-sem1/physics-path";
 import { PhysicsWalk, PhysicsReference } from "./PhysicsWalk";
+import GuidedLessonView from "./GuidedLessonView";
+import { CHALLENGE_CHECKS } from "@/lib/data/g9-british-sem1/challenge-checks";
+import { GUIDED_LESSONS } from "@/lib/data/g9-british-sem1/guided-lessons";
 import { FirstLook } from "./FirstLook";
 import LessonDiagram from "@/components/study/LessonDiagram";
 import {
@@ -34,13 +36,14 @@ import {
 import type { StudyObjective } from "@/lib/types/cryonex";
 import { cn } from "@/lib/utils";
 
-type LessonStage = "learn" | "example" | "traps" | "check";
+type LessonStage = "learn" | "notes" | "example" | "traps" | "check";
 
-const STAGES: Array<{ id: LessonStage; step: string; label: string }> = [
-  { id: "learn", step: "1", label: "Idea" },
-  { id: "example", step: "2", label: "Example" },
-  { id: "traps", step: "3", label: "Pitfalls" },
-  { id: "check", step: "4", label: "Check" },
+const STAGES: Array<{ id: LessonStage; label: string }> = [
+  { id: "learn", label: "Guide" },
+  { id: "notes", label: "Notes" },
+  { id: "example", label: "Example" },
+  { id: "traps", label: "Pitfalls" },
+  { id: "check", label: "Check" },
 ];
 
 export interface InteractiveLessonViewProps {
@@ -71,13 +74,14 @@ function QuickCheckCard({
   onSelect: (optIndex: number) => void;
   onReset: () => void;
 }) {
-  const answeredCorrectly = selected !== null && selected === question.correctIndex;
+  const answeredCorrectly = selected === question.correctIndex;
+  const mistake = selected !== null ? question.mistakes?.[selected] : undefined;
 
   return (
     <div className="rounded-[20px] border border-black/[0.08] bg-surface-subtle p-4 sm:p-5">
       <div className="flex items-center justify-between gap-2">
         <span className="font-mono text-[11px] font-semibold text-ink-muted">
-          Check Q{index}
+          {question.mistakes ? "Challenge" : `Question ${index}`}
         </span>
         {selected !== null ? (
           <button
@@ -95,7 +99,7 @@ function QuickCheckCard({
         <MathText text={question.prompt} />
       </div>
 
-      <div dir={contentDir} className="mt-3 grid gap-2 sm:grid-cols-2">
+      <div dir={contentDir} className="mt-3 grid gap-2 @lg:grid-cols-2">
         {question.options.map((opt, idx) => {
           const picked = selected === idx;
           const isCorrect = idx === question.correctIndex;
@@ -105,9 +109,11 @@ function QuickCheckCard({
             <button
               key={idx}
               type="button"
-              onClick={() => onSelect(idx)}
+              aria-pressed={picked}
+              aria-disabled={reveal}
+              onClick={() => { if (!reveal) onSelect(idx); }}
               className={cn(
-                "flex items-start gap-2.5 rounded-[14px] border px-3.5 py-2.5 text-xs leading-snug transition sm:text-[13px]",
+                "flex items-start gap-2.5 rounded-[14px] border px-3.5 py-2.5 text-sm leading-snug transition",
                 rtl ? "text-right" : "text-left",
                 !reveal &&
                   "border-black/[0.08] bg-surface text-ink hover:border-ink/40",
@@ -137,17 +143,19 @@ function QuickCheckCard({
 
       {selected !== null ? (
         <div
+          role="status"
           dir={contentDir}
           className={cn(
-            "mt-3 rounded-[14px] px-3.5 py-2.5 text-xs leading-relaxed",
+            "mt-3 rounded-[14px] px-3.5 py-2.5 text-sm leading-relaxed",
             answeredCorrectly
               ? "bg-status-pass-bg/85 text-status-pass"
               : "bg-status-warn-bg/90 text-ink",
           )}
         >
           <strong className="font-semibold">
-            {answeredCorrectly ? "Spot on — " : "Review why: "}
+            {answeredCorrectly ? "Correct. " : `The answer is ${String.fromCharCode(65 + question.correctIndex)}. `}
           </strong>
+          {mistake && <p className="my-2">{mistake}</p>}
           <MathText text={question.explanation} />
           <VisualNote scene={visual} />
         </div>
@@ -164,6 +172,7 @@ export default function InteractiveLessonView({
   onToggleRead,
   compact = false,
 }: InteractiveLessonViewProps) {
+  const guide = GUIDED_LESSONS[objective.id];
   const exp = objective.explanation;
   const physics = PHYSICS_PATHS[objective.id];
   const visuals = chapterVisuals[objective.id];
@@ -177,11 +186,14 @@ export default function InteractiveLessonView({
   const totalSteps = exp?.workedExample.steps.length ?? 0;
   const [revealedSteps, setRevealedSteps] = useState<number>(1);
   const [flippedTerms, setFlippedTerms] = useState<Record<number, boolean>>({});
-  const [openSections, setOpenSections] = useState<Record<number, boolean>>({});
+  const [openSections, setOpenSections] = useState<Record<number, boolean>>(guide ? { 0: true } : {});
   const stageBar = useRef<HTMLDivElement>(null);
+  const example = useRef<HTMLElement>(null);
   const [showBeginnerGuide, setShowBeginnerGuide] = useState(true);
-  const [checkOne, setCheckOne] = useState<number | null>(null);
-  const [checkTwo, setCheckTwo] = useState<number | null>(null);
+  const [answers, setAnswers] = useState<Record<number, number | null>>({});
+  const questions = enhancement
+    ? [enhancement.quickCheck, enhancement.secondCheck, CHALLENGE_CHECKS[objective.id]].filter(Boolean)
+    : [];
 
   useEffect(() => {
     const stepsLen = objective.explanation?.workedExample.steps.length ?? 0;
@@ -189,70 +201,86 @@ export default function InteractiveLessonView({
     setStage("learn");
     setRevealedSteps(Math.min(1, stepsLen));
     setFlippedTerms({});
-    setOpenSections({});
+    setOpenSections(guide ? { 0: true } : {});
     setShowBeginnerGuide(true);
-    setCheckOne(null);
-    setCheckTwo(null);
-  }, [objective.id, objective.explanation?.workedExample.steps.length, compact]);
+    setAnswers({});
+  }, [objective.id, objective.explanation?.workedExample.steps.length, compact, guide]);
 
   const showLearn = !guidedMode || stage === "learn";
+  const showNotes = guide ? !guidedMode || stage === "notes" : showLearn;
   const showExample = !guidedMode || stage === "example";
   const showTraps = !guidedMode || stage === "traps";
   const showCheck = !guidedMode || stage === "check";
 
-  const checkScore =
-    (checkOne !== null && enhancement && checkOne === enhancement.quickCheck.correctIndex ? 1 : 0) +
-    (checkTwo !== null && enhancement && checkTwo === enhancement.secondCheck.correctIndex ? 1 : 0);
+  const checkScore = questions.filter((question, index) => answers[index] === question.correctIndex).length;
+  const answered = questions.filter((_, index) => answers[index] != null).length;
   const flippedCount = Object.values(flippedTerms).filter(Boolean).length;
   const totalTerms = enhancement?.keyTerms.length ?? 0;
 
   function goToStage(next: LessonStage) {
+    if (!guidedMode && next === "example") {
+      example.current?.focus({ preventScroll: true });
+      example.current?.scrollIntoView({ block: "start" });
+      return;
+    }
     setStage(next);
     const button = stageBar.current?.querySelector<HTMLButtonElement>(`button[data-step="${next}"]`);
     button?.focus({ preventScroll: true });
-    if ((stageBar.current?.getBoundingClientRect().top ?? 100) < 72) {
-      stageBar.current?.scrollIntoView({ block: "start" });
+    scrollToLesson();
+  }
+
+  function scrollToLesson() {
+    const reader = stageBar.current?.parentElement;
+    if (reader && reader.getBoundingClientRect().top < 72) {
+      reader.scrollIntoView({ block: "start" });
     }
   }
 
+  function toggleMode() {
+    setGuidedMode(!guidedMode);
+    if (guide && guidedMode && walkthrough) {
+      setOpenSections(Object.fromEntries(walkthrough.sections.map((_, index) => [index, true])));
+    }
+    scrollToLesson();
+  }
+
   return (
-    <div dir="ltr" className={cn("lesson-reader", compact && "compact-reader")}>
+    <div dir="ltr" className={cn("lesson-reader", guide && "guided-reader", compact && "compact-reader")}>
       <div ref={stageBar} className="step-bar">
         {guidedMode ? (
           <div role="group" aria-label="Lesson steps" className="step-choices">
-            {STAGES.map((s) => (
+            {STAGES.filter(s => guide || s.id !== "notes").map((s, index) => (
               <button key={s.id} type="button" data-step={s.id}
                 aria-pressed={stage === s.id} onClick={() => goToStage(s.id)}>
-                <span>{s.step}</span>{s.label}
+                <span>{index + 1}</span>{!guide && s.id === "learn" ? "Idea" : s.label}
               </button>
             ))}
           </div>
         ) : <span>Full lesson</span>}
-        <button type="button" className="read-mode" onClick={() => setGuidedMode(!guidedMode)}>
-          {guidedMode ? "Full notes" : "One step at a time"}
+        <button type="button" className="read-mode" onClick={toggleMode}>
+          {guidedMode ? "Full lesson" : "One step at a time"}
         </button>
       </div>
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={guidedMode ? `${objective.id}-${stage}` : `${objective.id}-full`}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -4 }}
-          transition={{ duration: 0.16 }}
-          className="space-y-6"
-        >
+      {guide && (
+        <div hidden={!showLearn} className="mb-6">
+          <GuidedLessonView key={objective.id} objective={objective} guide={guide}
+            onNotes={guidedMode ? () => goToStage("notes") : undefined} />
+        </div>
+      )}
+
+      <div key={guidedMode ? stage : "full"} className="space-y-6">
           {/* STAGE 1: LEARN */}
-          {showLearn ? (
+          {showNotes ? (
             <div className="space-y-6">
               {physics ? (
                 <PhysicsWalk key={objective.id} path={physics} visuals={visuals} index={part} onMove={setPart}
                   onComplete={() => goToStage("example")} />
-              ) : <FirstLook key={objective.id} id={objective.id} rtl={Boolean(objective.rtl)} />}
+              ) : guide ? null : <FirstLook key={objective.id} id={objective.id} rtl={Boolean(objective.rtl)} />}
 
               <div className="lesson-extras">
                 {physics && <PhysicsReference path={physics} visuals={visuals} />}
-                {physics && (
+                {physics && !guide && (
                   <details open={!guidedMode}>
                     <summary>Write an answer in your own words</summary>
                     <div className="pb-5">
@@ -261,11 +289,11 @@ export default function InteractiveLessonView({
                     </div>
                   </details>
                 )}
-                <details open={!guidedMode}>
+                {!guide && <details open={!guidedMode}>
                   <summary>Explore the diagram</summary>
                   <LessonDiagram objectiveId={objective.id} />
-                </details>
-                <details open={!guidedMode}>
+                </details>}
+                <details open={Boolean(guide) || !guidedMode}>
                   <summary>Read the full explanation</summary>
                   <div className="space-y-5 py-4">
                     {enhancement && (
@@ -380,7 +408,7 @@ export default function InteractiveLessonView({
                       {/* 4-Step Exam Recipe */}
                       <div className="space-y-2.5 border-b border-black/[0.07] pb-5">
                         <h4 className="text-sm font-medium text-ink">
-                          Solve any exam question on this topic
+                          How to approach a question
                         </h4>
                         <ol className="space-y-2">
                           {walkthrough.zeroToMastery.howToSolveSteps.map((solveStep, i) => (
@@ -514,9 +542,9 @@ export default function InteractiveLessonView({
                               ) : null}
 
                               {sec.miniExample ? (
-                                <div className="space-y-1.5 rounded-lg border border-black/[0.07] bg-surface p-3 text-xs leading-relaxed">
+                                <div className="space-y-1.5 rounded-lg border border-black/[0.07] bg-surface p-3 text-sm leading-relaxed">
                                   <p className="font-medium text-ink">
-                                    {objective.rtl ? "مثال كتابي محلول" : "Textbook example"}
+                                    {objective.rtl ? "مثال كتابي محلول" : "Worked example"}
                                   </p>
                                   <div className="text-ink-muted">
                                     <MathText text={sec.miniExample.question} />
@@ -574,7 +602,7 @@ export default function InteractiveLessonView({
 
                   <div className="border-t border-black/[0.07] pt-4">
                     <h4 className="text-sm font-semibold text-ink">
-                      Key rules examiners look for
+                      Key ideas to remember
                     </h4>
                     <ol dir={contentDir} className="mt-3 space-y-3">
                       {exp.keyPoints.map((pt, i) => (
@@ -622,12 +650,13 @@ export default function InteractiveLessonView({
                     </span>
                   </div>
 
-                  <div dir={contentDir} className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                  <div dir={contentDir} className="mt-3 grid gap-2.5 @lg:grid-cols-2">
                     {enhancement.keyTerms.map((item, idx) => {
                       const flipped = Boolean(flippedTerms[idx]);
                       return (
                         <button
                           key={item.term}
+                          aria-pressed={flipped}
                           type="button"
                           onClick={() =>
                             setFlippedTerms((prev) => ({ ...prev, [idx]: !prev[idx] }))
@@ -691,7 +720,7 @@ export default function InteractiveLessonView({
 
           {/* STAGE 2: WORKED EXAMPLE */}
           {showExample && exp ? (
-            <section className="space-y-4">
+            <section ref={example} tabIndex={-1} className="scroll-mt-44 space-y-4">
               <div className="rounded-[20px] border border-physics-border bg-physics-bg/40 p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
@@ -795,7 +824,7 @@ export default function InteractiveLessonView({
               <div className="rounded-[18px] border border-black/[0.08] bg-surface-subtle p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-ink">
-                    Exact examiner rule &amp; SI units
+                    Rule to remember
                   </span>
                   <span className="rounded-full border border-black/[0.08] bg-surface px-2.5 py-0.5 font-mono text-[11px] text-ink-muted">
                     {objective.sniperCard.siUnits}
@@ -814,7 +843,7 @@ export default function InteractiveLessonView({
                       How marks are won vs lost
                     </h3>
                     <p className="mt-0.5 text-xs text-ink-muted">
-                      Compare weak wording against exact Cambridge mark-scheme criteria.
+                      Compare the two answers and explain why the second is stronger.
                     </p>
                   </div>
 
@@ -824,8 +853,8 @@ export default function InteractiveLessonView({
                         key={idx}
                         className="overflow-hidden rounded-[18px] border border-black/[0.07] bg-surface"
                       >
-                        <div className="grid sm:grid-cols-2">
-                          <div className="border-b border-black/[0.06] bg-status-fail-bg/45 p-3.5 sm:border-b-0 sm:border-r">
+                        <div className="grid @lg:grid-cols-2">
+                          <div className="border-b border-black/[0.06] bg-status-fail-bg/45 p-3.5 @lg:border-b-0 @lg:border-r">
                             <p className="flex items-center gap-1.5 text-xs font-semibold text-status-fail">
                               <XCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                               Don&apos;t write
@@ -888,7 +917,7 @@ export default function InteractiveLessonView({
                 <div className="rounded-[18px] border border-black/[0.07] bg-surface-subtle px-4 py-3 text-xs leading-relaxed text-ink-muted">
                   <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
                     <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                    Al-Hussan Exam Tip:
+                    Study tip
                   </span>{" "}
                   <span dir={contentDir}>
                     <MathText text={enhancement.examTip} />
@@ -922,42 +951,39 @@ export default function InteractiveLessonView({
                         Try it from memory
                       </h3>
                       <p className="text-xs text-ink-muted">
-                        Choose an answer to see why it works. You can retry either question.
+                        Choose an answer for feedback. Retry any question.
                       </p>
                     </div>
                     <span
                       className={cn(
                         "rounded-full border px-3 py-1 font-mono text-xs font-semibold",
-                        checkScore === 2
+                        checkScore === questions.length
                           ? "border-status-pass/30 bg-status-pass-bg text-status-pass"
                           : "border-black/[0.08] bg-surface-subtle text-ink",
                       )}
                     >
-                      Score: {checkScore} / 2
+                      {answered === questions.length ? `${checkScore} of ${questions.length} correct` : `${answered} of ${questions.length} answered`}
                     </span>
                   </div>
 
-                  <QuickCheckCard
-                    index={1}
-                    visual={visuals?.checks[0]}
-                    question={enhancement.quickCheck}
-                    selected={checkOne}
-                    contentDir={contentDir}
-                    rtl={Boolean(objective.rtl)}
-                    onSelect={setCheckOne}
-                    onReset={() => setCheckOne(null)}
-                  />
-
-                  <QuickCheckCard
-                    index={2}
-                    visual={visuals?.checks[1]}
-                    question={enhancement.secondCheck}
-                    selected={checkTwo}
-                    contentDir={contentDir}
-                    rtl={Boolean(objective.rtl)}
-                    onSelect={setCheckTwo}
-                    onReset={() => setCheckTwo(null)}
-                  />
+                  {questions.map((question, index) => (
+                    <QuickCheckCard
+                      key={question.prompt}
+                      index={index + 1}
+                      visual={visuals?.checks[index]}
+                      question={question}
+                      selected={answers[index] ?? null}
+                      contentDir={contentDir}
+                      rtl={Boolean(objective.rtl)}
+                      onSelect={answer => setAnswers(prev => ({ ...prev, [index]: answer }))}
+                      onReset={() => setAnswers(prev => ({ ...prev, [index]: null }))}
+                    />
+                  ))}
+                  {answered === questions.length && checkScore < questions.length && guidedMode && (
+                    <button type="button" className="cx-action" onClick={() => goToStage("traps")}>
+                      Review common mistakes
+                    </button>
+                  )}
                 </div>
               ) : null}
 
@@ -1001,7 +1027,7 @@ export default function InteractiveLessonView({
               {onToggleRead ? (
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.07] pt-4">
                   <p className="text-xs text-ink-muted">
-                    Finished reading this lesson and checking both questions?
+                    Finished reading and checking your answers?
                   </p>
                   <button
                     type="button"
@@ -1020,8 +1046,7 @@ export default function InteractiveLessonView({
               ) : null}
             </section>
           ) : null}
-        </motion.div>
-      </AnimatePresence>
+      </div>
     </div>
   );
 }

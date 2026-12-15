@@ -15,8 +15,8 @@ export const EXPLANATION_ENRICHMENT: Record<string, ExplanationEnrichment> = {
       "Examiners reward evidence you can point to on the page, in your own words, matched to the exact question focus. Retrieval answers stay short and literal; inference answers name the feeling or motive and then prove it with a quoted clue.",
     keyPoints: [
       "Underline the question focus before reading: a name, feeling, reason, or contrast decides which lines matter.",
-      "For 'how do you know' answers, quote or closely paraphrase the exact phrase that proves your inference — no quote, no mark.",
-      "Keep answers the length the marks ask for: 1 mark = one point, 2 marks = point plus evidence, never a paragraph dump.",
+      "For a question asking how you know, support the inference with a precise detail. Quote only when the task allows it.",
+      "Use the wording to decide whether to give two details, explain one idea or support a deduction with evidence.",
     ],
     steps: [
       "Check: does every inference sentence contain both the deduction and the textual evidence that supports it?",
@@ -38,7 +38,7 @@ export const EXPLANATION_ENRICHMENT: Record<string, ExplanationEnrichment> = {
   },
   "eng-figurative": {
     overviewAddendum:
-      "Figurative language questions always have two halves: name the device, then state its effect on the reader. Effect verbs examiners accept include suggests, emphasises, creates, highlights, and conveys.",
+      "Select a precise phrase, unpack its literal image and explain what it makes the reader imagine here. Naming a technique alone leaves its effect unexplained.",
     keyPoints: [
       "Metaphor transfers qualities from one thing to another ('the city devoured the night'); simile compares explicitly with like or as.",
       "Personification gives human actions or feelings to objects — the effect usually makes the scene feel alive or threatening.",
@@ -89,7 +89,7 @@ export const EXPLANATION_ENRICHMENT: Record<string, ExplanationEnrichment> = {
     ],
     steps: [
       "Write the geometric reason beside each calculated angle before moving on, so a later slip cannot erase method marks.",
-      "Sanity check: any angle read off a diagram must still be plausible against the drawing's proportions.",
+      "Check your angle sums from the given facts. A sketch may be drawn out of scale.",
     ],
   },
   "math-ch3-circles": {
@@ -97,8 +97,8 @@ export const EXPLANATION_ENRICHMENT: Record<string, ExplanationEnrichment> = {
       "Circle language is precise: the radius joins centre to circumference, the chord joins two points on the circumference, and the tangent touches at exactly one point perpendicular to the radius.",
     keyPoints: [
       "Arc length $= \\frac{\\theta}{360} \\times 2\\pi r$ and sector area $= \\frac{\\theta}{360} \\times \\pi r^2$ for angle $\\theta$ in degrees.",
-      "Construction basics: perpendicular bisector uses equal-radius arcs from both endpoints; angle bisector uses an arc cutting both arms.",
-      "Ex 3.7–3.9 constructions are judged on visible arc marks — never rub out your construction arcs.",
+      "For a triangle with sides 4, 5 and 6 cm, draw a 6 cm base. Draw a 4 cm arc from one end and a 5 cm arc from the other. Join their intersection to both ends.",
+      "The intersection lies exactly 4 cm and 5 cm from the two ends. Leave both arcs visible to show how you located it.",
       "A tangent at a point is perpendicular to the radius at that point: the classic right-angle angle chase.",
     ],
     steps: [
@@ -245,8 +245,8 @@ export const EXPLANATION_ENRICHMENT: Record<string, ExplanationEnrichment> = {
       "Extra (not a named 1.5.1 requirement): ideal springs in series share the same tension but extensions add, so the effective $k$ falls. This assumes the proportional range.",
     ],
     steps: [
-      "Read two clear points off the straight section through zero and compute $k = \\Delta F / \\Delta x$ rather than reading one point.",
-      "Check units: $k$ in N/m with extension in metres — a centimetre extension must be divided by 100 first.",
+      "Check by multiplying the extension by the stiffness. A stretch of 5.0 cm at 4.0 N/cm needs 20 N.",
+      "The question asks for N/cm, so keep the extension in cm. The same spring has a stiffness of 400 N/m because 5.0 cm is 0.050 m.",
     ],
   },
   "phys-ch6-energy": {
@@ -297,7 +297,7 @@ export const EXPLANATION_ENRICHMENT: Record<string, ExplanationEnrichment> = {
       "Biological molecules are tested through food tests and structure–function links: carbohydrates and lipids for energy and storage, proteins built from amino acids, and DNA whose base pairing explains replication.",
     keyPoints: [
       "Iodine solution tests starch (blue-black), Benedict's solution reducing sugars (brick-red precipitate on heating), and biuret protein test (purple).",
-      "Lipids are insoluble in water and form a layer; the emulsion test produces a cloudy white suspension in ethanol.",
+      "Lipids dissolve in ethanol. Adding the extract to water produces tiny suspended fat droplets, seen as a milky white emulsion.",
       "DNA bases pair specifically: adenine with thymine, cytosine with guanine — complementary strands let DNA copy itself.",
       "Enzymes are proteins, so their properties (denaturation shapes) connect this chapter directly to Chapter 5 examiners' favourite crossover questions.",
     ],
@@ -324,8 +324,8 @@ export const EXPLANATION_ENRICHMENT: Record<string, ExplanationEnrichment> = {
     overviewAddendum:
       "Plant nutrition centres on photosynthesis (light, chlorophyll, carbon dioxide and water producing glucose and oxygen) and mineral ions: nitrate for protein-building nitrogen, magnesium for chlorophyll, phosphates for roots and flowers.",
     keyPoints: [
-      "Limiting factors cap the photosynthesis rate: whichever of light intensity, carbon dioxide concentration, or temperature is scarcest controls the rate.",
-      "Leaf structure matches function: palisade cells packed with chloroplasts near the top surface, stomata for gas exchange, xylem up and phloem down.",
+      "A limiting factor restricts the rate. Test one change at a time. Temperature can be too high or too low for the enzymes involved.",
+      "Leaf structure matches function: palisade cells packed with chloroplasts near the top surface, stomata for gas exchange, xylem supplies water and phloem carries sucrose from sources to sinks, which may be above or below the leaf.",
       "Nitrate deficiency stunts growth and yellows older leaves; magnesium deficiency yellows between veins because chlorophyll cannot form.",
       "Glucose made in photosynthesis is used for respiration, starch storage, cellulose cell walls, and protein synthesis with nitrates.",
     ],
@@ -359,7 +359,7 @@ export const EXPLANATION_ENRICHMENT: Record<string, ExplanationEnrichment> = {
       "Dot-and-cross diagrams must show only outer-shell electrons, with shared pairs counted for both atoms in covalent bonds.",
     ],
     steps: [
-      "For property questions, state structure first, then bonding force, then the property — markers award in that order.",
+      "Explain a property by linking the structure to the forces between particles or the movement of charge.",
       "Check charges balance before drawing an ionic lattice diagram: total positive charge must equal total negative charge.",
     ],
   },
@@ -370,7 +370,7 @@ export const EXPLANATION_ENRICHMENT: Record<string, ExplanationEnrichment> = {
       "Ionic formula method: write charges, cross them down as subscripts (for example Mg$^{2+}$ with O$^{2-}$ gives MgO; Al$^{3+}$ with Cl$^{-}$ gives AlCl$_{3}$).",
       "Balancing: change coefficients only, never subscripts — changing a subscript changes the substance itself.",
       "Polyatomic ions such as sulfate (SO$_{4}^{2-}$) and nitrate (NO$_{3}^{-}$) keep their bracket when more than one is needed: Ca(OH)$_{2}$, Al$_{2}$(SO$_{4}$)$_{3}$.",
-      "Word equations come first in school marking: name products correctly before symbols, then balance atoms element by element.",
+      "A word equation can help identify the reactants and products before you write and balance a symbol equation.",
     ],
     steps: [
       "Count atoms on both sides in a table before finalising any equation; balance metals first, then non-metals, then oxygen/hydrogen last.",
