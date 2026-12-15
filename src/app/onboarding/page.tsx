@@ -12,7 +12,6 @@ import {
   Check,
   Clock,
   Lock,
-  Lock,
   Sparkles,
   Target,
   Unlock,
