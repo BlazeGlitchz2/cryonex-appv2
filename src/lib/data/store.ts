@@ -60,7 +60,7 @@ export interface AttemptResultParams {
 
 export interface TriageResult {
   objectiveId: string;
-  correct: boolean;
+  correct: boolean | null;
   responseMs: number;
 }
 
@@ -139,15 +139,28 @@ function isPersistedState(value: unknown): value is Partial<CryonexState> {
 }
 
 function readPersistedState(): CryonexState | null {
+  let raw: string | null;
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
-      return null;
+    raw = window.localStorage.getItem(STORAGE_KEY);
+  } catch (error) {
+    console.warn(`Could not read saved study data (${STORAGE_KEY}).`, error);
+    return null;
+  }
+  if (!raw) return null;
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+    if (!isPersistedState(parsed)) throw new Error("Saved state has an invalid shape.");
+  } catch (error) {
+    try {
+      window.localStorage.setItem(`${STORAGE_KEY}.corrupt.${Date.now()}`, raw);
+    } catch (backupError) {
+      console.warn(`Could not back up damaged study data (${STORAGE_KEY}).`, backupError);
     }
-    const parsed: unknown = JSON.parse(raw);
-    if (!isPersistedState(parsed)) {
-      return null;
-    }
+    console.warn(`Saved study data is damaged (${STORAGE_KEY}); preserved a backup.`, error);
+    return null;
+  }
     // Fill any keys added after the state was saved from the seed, and refresh
     // objective content (explanations, pages) from the seed while preserving
     // the student's mastery and last score per objective id.
@@ -168,13 +181,26 @@ function readPersistedState(): CryonexState | null {
     return {
       ...seed,
       ...parsed,
+      profile: parsed.profile
+        ? { ...seed.profile, ...parsed.profile, guardianEmail: undefined, guardianConsentGiven: false, onboarded: parsed.profile.isUnder18 ? false : parsed.profile.onboarded }
+        : seed.profile,
+      syncSubmissions: (parsed.syncSubmissions ?? []).map((saved) => {
+        const old = saved as SyncScopeSubmission & { parsedObjectives?: StudyObjective[] };
+        return {
+          id: old.id,
+          campusId: old.campusId,
+          grade: old.grade,
+          subjectCode: old.subjectCode,
+          submittedBy: old.submittedBy,
+          objectiveCount: old.objectiveCount ?? old.parsedObjectives?.length ?? 0,
+          createdAt: old.createdAt,
+          status: "draft" as const,
+        };
+      }),
       readLessons: parsed.readLessons ?? {},
       tourSeen: parsed.tourSeen ?? false,
       objectives,
     };
-  } catch {
-    return null;
-  }
 }
 
 // ---------------------------------------------------------------------------
@@ -191,20 +217,8 @@ function applyAttemptResult(state: CryonexState, params: AttemptResultParams, no
   }
 
   const existingCard = state.fsrsCards.find((c) => c.objectiveId === objectiveId);
-  const base = existingCard ?? blankCard(objectiveId, nowIso);
-  const failed = result.verdict === "Needs Redo";
-  const lapses = base.lapses + (failed ? 1 : 0);
-  const isLeech = lapses >= LEECH_LAPSES;
-
-  const card: FsrsCardState = {
-    ...base,
-    dueAt: result.nextReviewIso,
-    lastReviewAt: nowIso,
-    reps: base.reps + 1,
-    lapses,
-    state: failed ? 3 : 2,
-    isLeech,
-  };
+  const card: FsrsCardState = { ...result.nextReviewCard, lastReviewAt: nowIso };
+  const isLeech = card.isLeech;
 
   let mastery: StudyObjective["mastery"];
   if (isLeech) {
@@ -312,6 +326,7 @@ function applyTriage(state: CryonexState, results: TriageResult[], nowIso: strin
   let next = state;
 
   for (const { objectiveId, correct, responseMs } of results) {
+    if (correct === null) continue;
     const objective = next.objectives.find((o) => o.id === objectiveId);
     if (!objective) {
       continue;
@@ -372,17 +387,16 @@ export function CryonexProvider({ children }: { children: ReactNode }) {
     }
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      // Storage full or disabled. The session still works in memory.
+    } catch (error) {
+      console.warn(`Could not persist study data (${STORAGE_KEY}).`, error);
     }
   }, [hydrated, state]);
 
   const completeOnboarding = useCallback((profileUpdate: Partial<StudentProfile>) => {
     setState((prev) => {
       const profile = { ...prev.profile, ...profileUpdate };
-      // PDPL: a minor cannot finish onboarding until a guardian has consented.
-      const consentSatisfied = !profile.isUnder18 || profile.guardianConsentGiven;
-      return { ...prev, profile: { ...profile, onboarded: consentSatisfied } };
+      // This demo has no trusted guardian verification path.
+      return { ...prev, profile: { ...profile, guardianEmail: undefined, guardianConsentGiven: false, onboarded: !profile.isUnder18 } };
     });
   }, []);
 
@@ -402,38 +416,40 @@ export function CryonexProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const publishRepSyncObjectives = useCallback((payload: RepSyncPayload): SyncScopeSubmission => {
+    if (!hydrated) throw new Error("Study data is still loading. Try again in a moment.");
     const submission: SyncScopeSubmission = {
       id: newId("sync"),
       campusId: payload.campusId,
       grade: payload.grade,
       subjectCode: payload.subjectCode,
       submittedBy: payload.submittedBy,
-      rawScopeText: payload.rawScopeText,
-      parsedObjectives: payload.objectives,
+      objectiveCount: payload.objectives.length,
       createdAt: new Date().toISOString(),
-      status: "published",
+      status: "draft",
     };
 
-    setState((prev) => {
-      // Re-publishing an objective updates its text but keeps the student's mastery.
-      const incoming = new Map(payload.objectives.map((o) => [o.id, o]));
-      const merged = prev.objectives.map((existing) => {
-        const update = incoming.get(existing.id);
-        if (!update) {
-          return existing;
-        }
-        incoming.delete(existing.id);
-        return { ...update, mastery: existing.mastery, lastScore: existing.lastScore };
-      });
-      return {
-        ...prev,
-        objectives: [...merged, ...incoming.values()],
-        syncSubmissions: [...prev.syncSubmissions, submission],
-      };
+    // Re-publishing an objective updates its text but keeps the student's mastery.
+    const incoming = new Map(payload.objectives.map((o) => [o.id, o]));
+    const merged = state.objectives.map((existing) => {
+      const update = incoming.get(existing.id);
+      if (!update) return existing;
+      incoming.delete(existing.id);
+      return { ...update, mastery: existing.mastery, lastScore: existing.lastScore };
     });
+    const next = {
+      ...state,
+      objectives: [...merged, ...incoming.values()],
+      syncSubmissions: [...state.syncSubmissions, submission],
+    };
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      throw new Error("Could not save this import on the device. Free browser storage, then try again.");
+    }
+    setState(next);
 
     return submission;
-  }, []);
+  }, [hydrated, state]);
 
   const addScheduleBlock = useCallback((block: NewScheduleBlock): ScheduleBlock => {
     const created: ScheduleBlock = { ...block, id: newId("blk") };

@@ -21,7 +21,7 @@ create table if not exists public.exam_windows (
   id text primary key,
   campus_id text not null references public.campuses (id) on delete cascade,
   grade text not null,
-  subject_code text not null check (subject_code in ('physics_0625', 'math_0580', 'english_0500', 'chemistry_0620')),
+  subject_code text not null check (subject_code in ('english_0500', 'math_0580', 'combined_0653', 'ict_0417', 'biology_0610', 'physics_0625', 'chemistry_0620', 'business_0450', 'french_0520', 'urdu_0539', 'arabic_sa', 'asl_ar')),
   title text not null,
   exam_date timestamptz not null,
   is_active boolean not null default true,
@@ -34,7 +34,7 @@ create index if not exists exam_windows_campus_grade_idx on public.exam_windows 
 create table if not exists public.study_objectives (
   id text primary key,
   exam_window_id text not null references public.exam_windows (id) on delete cascade,
-  subject_code text not null check (subject_code in ('physics_0625', 'math_0580', 'english_0500', 'chemistry_0620')),
+  subject_code text not null check (subject_code in ('english_0500', 'math_0580', 'combined_0653', 'ict_0417', 'biology_0610', 'physics_0625', 'chemistry_0620', 'business_0450', 'french_0520', 'urdu_0539', 'arabic_sa', 'asl_ar')),
   syllabus_code text not null,
   unit_name text not null,
   title text not null,
@@ -81,7 +81,7 @@ create table if not exists public.student_profiles (
   -- PDPL minor consent: a guardian must consent before a minor completes onboarding.
   is_under_18 boolean not null default false,
   guardian_email text,
-  guardian_consent_status text not null default 'not_required'
+  guardian_consent_status text not null default 'pending'
     check (guardian_consent_status in ('not_required', 'pending', 'granted', 'revoked')),
   guardian_consented_at timestamptz,
   onboarded boolean not null default false,
@@ -137,7 +137,7 @@ create table if not exists public.mistake_ledger (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users (id) on delete cascade,
   objective_id text not null references public.study_objectives (id) on delete cascade,
-  subject_code text not null check (subject_code in ('physics_0625', 'math_0580', 'english_0500', 'chemistry_0620')),
+  subject_code text not null check (subject_code in ('english_0500', 'math_0580', 'combined_0653', 'ict_0417', 'biology_0610', 'physics_0625', 'chemistry_0620', 'business_0450', 'french_0520', 'urdu_0539', 'arabic_sa', 'asl_ar')),
   error_tag text not null check (error_tag in ('Unit Error', 'Wrong Formula', 'Missing Keyword', 'Misread Command Word', 'Algebra Slip')),
   what_went_wrong text not null,
   fix_rule text not null,
@@ -155,7 +155,7 @@ create table if not exists public.sync_submissions (
   user_id uuid not null references auth.users (id) on delete cascade,
   campus_id text not null references public.campuses (id) on delete cascade,
   grade text not null,
-  subject_code text not null check (subject_code in ('physics_0625', 'math_0580', 'english_0500', 'chemistry_0620')),
+  subject_code text not null check (subject_code in ('english_0500', 'math_0580', 'combined_0653', 'ict_0417', 'biology_0610', 'physics_0625', 'chemistry_0620', 'business_0450', 'french_0520', 'urdu_0539', 'arabic_sa', 'asl_ar')),
   raw_scope_text text not null,
   parsed_objectives jsonb not null default '[]'::jsonb,
   status text not null default 'draft' check (status in ('draft', 'published')),
@@ -195,18 +195,44 @@ create policy "study_objectives_public_read"
   to anon, authenticated
   using (true);
 
-create policy "question_variants_public_read"
+-- Keep mark schemes private. Learner clients may read only prompt fields.
+revoke select on public.question_variants from anon, authenticated;
+grant select (id, objective_id, difficulty, marks, command_word, prompt_md, diagram_svg)
+  on public.question_variants to anon, authenticated;
+create policy "question_variants_prompt_read"
   on public.question_variants for select
   to anon, authenticated
   using (true);
 
 -- Strict owner-only policies. The (select auth.uid()) form is evaluated once per
 -- statement instead of once per row. A null uid (anon) never matches.
-create policy "student_profiles_owner_all"
-  on public.student_profiles for all
+create policy "student_profiles_owner_read"
+  on public.student_profiles for select
+  to authenticated
+  using ((select auth.uid()) = user_id);
+
+create policy "student_profiles_owner_insert"
+  on public.student_profiles for insert
+  to authenticated
+  with check ((select auth.uid()) = user_id);
+
+create policy "student_profiles_owner_update"
+  on public.student_profiles for update
   to authenticated
   using ((select auth.uid()) = user_id)
   with check ((select auth.uid()) = user_id);
+
+create policy "student_profiles_owner_delete"
+  on public.student_profiles for delete
+  to authenticated
+  using ((select auth.uid()) = user_id);
+
+-- Client profiles cannot grant themselves guardian consent or finish onboarding.
+revoke insert, update on public.student_profiles from authenticated;
+grant insert (user_id, name, campus_id, grade, track, section, active_subjects, is_under_18, guardian_email)
+  on public.student_profiles to authenticated;
+grant update (name, campus_id, grade, track, section, active_subjects, is_under_18, guardian_email)
+  on public.student_profiles to authenticated;
 
 create policy "user_attempts_owner_all"
   on public.user_attempts for all

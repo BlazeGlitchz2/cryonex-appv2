@@ -31,19 +31,34 @@ const errorTag = z.enum([
 ]);
 const positiveMarks = z.number().int().positive();
 const awardedMarks = z.number().int().nonnegative();
+const rubricCriterion = z.object({
+  code: z.string().min(1).max(24),
+  type: z.enum(["M", "A", "B"]),
+  description: z.string().max(500),
+  expectedKeywords: z.array(z.string().max(120)).max(20),
+  keywordAlternatives: z.record(z.string().max(120), z.array(z.string().max(120)).max(20)).optional(),
+  requiredUnit: z.string().max(40).optional(),
+  numericTarget: z.number().finite().optional(),
+  tolerance: z.number().finite().nonnegative().optional(),
+  errorIfMissed: errorTag,
+}) satisfies z.ZodType<RubricCriterion>;
 
 export const AttemptSubmissionSchema = z.object({
-  variantId: z.string(),
-  objectiveId: z.string(),
-  attemptText: z.string().default(""),
+  variantId: z.string().min(1).max(200),
+  objectiveId: z.string().min(1).max(200),
+  attemptText: z.string().max(20_000).default(""),
   hasHandwritingInk: z.boolean().default(false),
-  photoDataUrl: z.string().optional(),
-  rubric: z.array(z.any()),
-  modelAnswer: z.string(),
-  commandWord,
-  marks: positiveMarks,
-  examDate: z.string().optional(),
-}).refine(
+  photoDataUrl: z.string().max(5_000_000).optional(),
+  reviewCard: z.object({
+    objectiveId: z.string().max(200), dueAt: z.iso.datetime(), stability: z.number().finite().nonnegative(),
+    difficulty: z.number().finite().nonnegative(), elapsedDays: z.number().finite().nonnegative(), scheduledDays: z.number().finite().nonnegative(),
+    reps: z.number().int().nonnegative(), lapses: z.number().int().nonnegative(), state: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
+    lastReviewAt: z.iso.datetime().optional(), isLeech: z.boolean(), clampedByExamDate: z.boolean(),
+  }).optional(),
+}).strict().refine(
+  ({ objectiveId, reviewCard }) => !reviewCard || reviewCard.objectiveId === objectiveId,
+  { path: ["reviewCard"], message: "Review card must match the submitted objective." },
+).refine(
   ({ variantId, attemptText, hasHandwritingInk, photoDataUrl }) =>
     attemptText.trim().length >= minimumAttemptLength(variantId) || hasHandwritingInk === true || Boolean(photoDataUrl && photoDataUrl.length > 20),
   { path: ["attemptText"], message: "Enter your answer, write on the canvas, or attach a photo. Longer answers need at least 8 characters." },
@@ -64,6 +79,12 @@ export const AutopsyResponseSchema = z.object({
   missingUnitsAlert: z.string().nullable(),
   loggedToLedger: z.boolean(),
   nextReviewIso: z.string(),
+  nextReviewCard: z.object({
+    objectiveId: z.string(), dueAt: z.string(), stability: z.number(), difficulty: z.number(),
+    elapsedDays: z.number(), scheduledDays: z.number(), reps: z.number(), lapses: z.number(),
+    state: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
+    lastReviewAt: z.string().optional(), isLeech: z.boolean(), clampedByExamDate: z.boolean(),
+  }),
 }) satisfies z.ZodType<AutopsyResult>;
 
 export const FeynmanRequestSchema = z.object({
@@ -87,22 +108,10 @@ export const FeynmanDiffSchema = z.object({
 }) satisfies z.ZodType<FeynmanDiffResult>;
 
 export const ScopeParseRequestSchema = z.object({
-  rawText: z.string().min(5),
+  rawText: z.string().trim().min(5).max(50_000),
   subjectCode,
-  examWindowId: z.string(),
+  examWindowId: z.string().min(1).max(200),
 });
-
-const rubricCriterion = z.object({
-  code: z.string(),
-  type: z.enum(["M", "A", "B"]),
-  description: z.string(),
-  expectedKeywords: z.array(z.string()),
-  keywordAlternatives: z.record(z.string(), z.array(z.string())).optional(),
-  requiredUnit: z.string().optional(),
-  numericTarget: z.number().optional(),
-  tolerance: z.number().nonnegative().optional(),
-  errorIfMissed: errorTag,
-}) satisfies z.ZodType<RubricCriterion>;
 
 const studyObjective = z.object({
   id: z.string(),

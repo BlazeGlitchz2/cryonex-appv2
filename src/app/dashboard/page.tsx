@@ -14,6 +14,7 @@ import {
   Upload,
 } from "lucide-react";
 import { useCryonexStore } from "@/lib/data/store";
+import { matchesSchoolClass } from "@/lib/data/exam-window-match";
 import { SUBJECT_META } from "@/lib/data/alhussan-seed";
 import { G9_BOOKS_CATALOG } from "@/lib/data/g9-british-sem1/books-catalog";
 import { getDueRedos, computeReadinessPercent } from "@/lib/fsrs/scheduler";
@@ -134,10 +135,10 @@ export default function DashboardPage() {
 
   const visibleExamWindows = useMemo(() => {
     const active = examWindows.filter(
-      (win) => win.isActive && visibleSubjects.includes(win.subjectCode) && calendarDays(today, win.examDate) >= 0,
+      (win) => win.isActive && matchesSchoolClass(win, profile.campusId, profile.grade) && visibleSubjects.includes(win.subjectCode) && calendarDays(today, win.examDate) >= 0,
     );
     return active.sort((a, b) => Date.parse(a.examDate) - Date.parse(b.examDate)).slice(0, 3);
-  }, [examWindows, visibleSubjects, today]);
+  }, [examWindows, visibleSubjects, today, profile.campusId, profile.grade]);
 
   const visibleBooks = useMemo(() => {
     const set = new Set(visibleSubjects);
@@ -223,6 +224,7 @@ export default function DashboardPage() {
           <div>
             <h1>{greetingTitle}</h1>
             <p>{currentCampus?.name} · {profile.grade} {profile.section}{profile.targetGrade ? ` · Goal: ${profile.targetGrade}` : ""}</p>
+            <p className="mt-1 text-xs text-ink-subtle">Demo mode · progress stays in this browser. Legacy account data is not imported.</p>
           </div>
           <Link href="/onboarding" className="text-sm font-semibold text-ink-muted underline underline-offset-4">Edit study plan</Link>
         </header>
@@ -660,10 +662,10 @@ export default function DashboardPage() {
         onClose={() => setTriageOpen(false)}
         onComplete={(results) => {
           applyTriageResults(
-            results.map((item) => ({
+          results.filter((item) => item.passed !== null).map((item) => ({
               objectiveId: item.objectiveId,
               correct: item.passed,
-              responseMs: item.passed ? 12_000 : 25_000,
+              responseMs: item.responseMs,
             })),
           );
         }}

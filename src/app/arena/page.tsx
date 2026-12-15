@@ -10,7 +10,7 @@ import {
   StatusBadge,
 } from "@/components/ui/PillPrimitives";
 import { SUBJECT_META } from "@/lib/data/alhussan-seed";
-import { CryonexProvider, useCryonexStore } from "@/lib/data/store";
+import { useCryonexStore } from "@/lib/data/store";
 import { computeReadinessPercent, getDueRedos } from "@/lib/fsrs/scheduler";
 import type { StudyObjective } from "@/lib/types/cryonex";
 import { cn } from "@/lib/utils";
@@ -34,13 +34,7 @@ function masteryTone(
 }
 
 export default function ArenaPickerPage() {
-  return (
-    <AppShell compact>
-      <CryonexProvider>
-        <ArenaPicker />
-      </CryonexProvider>
-    </AppShell>
-  );
+  return <AppShell compact><ArenaPicker /></AppShell>;
 }
 
 function ArenaPicker() {

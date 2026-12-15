@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, GraduationCap, Users } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { PillButton, StatusBadge } from "@/components/ui/PillPrimitives";
-import { CryonexProvider, useCryonexStore } from "@/lib/data/store";
+import { useCryonexStore } from "@/lib/data/store";
 import { SUBJECT_META } from "@/lib/data/alhussan-seed";
+import { matchesSchoolClass } from "@/lib/data/exam-window-match";
 import { cn } from "@/lib/utils";
 import type {
   StudyObjective,
@@ -50,13 +51,7 @@ Electrochemistry:
 };
 
 export default function SyncPage() {
-  return (
-    <CryonexProvider>
-      <AppShell>
-        <SyncPageContent />
-      </AppShell>
-    </CryonexProvider>
-  );
+  return <AppShell><SyncPageContent /></AppShell>;
 }
 
 function SyncPageContent() {
@@ -71,23 +66,27 @@ function SyncPageContent() {
   const [examWindowId, setExamWindowId] = useState("");
   const [repName, setRepName] = useState("");
   const [rawText, setRawText] = useState("");
-  const [parsed, setParsed] = useState<StudyObjective[] | null>(null);
+  const [parsed, setParsed] = useState<{ scopeKey: string; objectives: StudyObjective[] } | null>(null);
   const [submission, setSubmission] = useState<SyncScopeSubmission | null>(
     null,
   );
   const [busy, setBusy] = useState<"parse" | "publish" | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const parseRequest = useRef(0);
 
   const campus = campuses.find((item) => item.id === profile.campusId);
   const campusLabel = `Al-Hussan ${campus?.city ?? "Jubail"} · Grade ${profile.grade}`;
 
   const windows = examWindows.filter(
-    (window) => window.subjectCode === subjectCode,
+    (window) => window.subjectCode === subjectCode && matchesSchoolClass(window, profile.campusId, profile.grade),
   );
   const examWindow =
     windows.find((window) => window.id === examWindowId) ?? windows[0];
+  const scopeKey = JSON.stringify([rawText, subjectCode, examWindow?.id, profile.campusId, profile.grade]);
 
   const changeSubject = (next: SubjectCode) => {
+    parseRequest.current += 1;
+    setBusy(null);
     setSubjectCode(next);
     setExamWindowId("");
     setParsed(null);
@@ -105,6 +104,8 @@ function SyncPageContent() {
       return;
     }
 
+    const requestId = ++parseRequest.current;
+    const requestKey = scopeKey;
     setBusy("parse");
     setError(null);
     setSubmission(null);
@@ -136,38 +137,45 @@ function SyncPageContent() {
           ? ((payload as { objectives: StudyObjective[] }).objectives)
           : [];
 
-      setParsed(list);
+      if (requestId !== parseRequest.current) return;
+      setParsed({ scopeKey: requestKey, objectives: list });
       if (list.length === 0) {
         setError(
           "No atomic objectives found. Put one syllabus code and topic per line.",
         );
       }
     } catch (caught) {
+      if (requestId !== parseRequest.current) return;
       setError(
         caught instanceof Error
           ? caught.message
           : "The scope parser failed. Try again.",
       );
     } finally {
-      setBusy(null);
+      if (requestId === parseRequest.current) setBusy(null);
     }
   };
 
   const handlePublish = () => {
-    if (!parsed || parsed.length === 0) return;
+    if (!parsed || parsed.scopeKey !== scopeKey || !examWindow || !matchesSchoolClass(examWindow, profile.campusId, profile.grade) || parsed.objectives.length === 0) return;
 
     setBusy("publish");
     setError(null);
-    const created = publishRepSyncObjectives({
-      campusId: profile.campusId,
-      grade: profile.grade,
-      subjectCode,
-      submittedBy: repName.trim() || "Class Rep",
-      rawScopeText: rawText,
-      objectives: parsed,
-    });
-    setSubmission(created);
-    setBusy(null);
+    try {
+      const created = publishRepSyncObjectives({
+        campusId: profile.campusId,
+        grade: profile.grade,
+        subjectCode,
+        submittedBy: repName.trim() || "You",
+        rawScopeText: rawText,
+        objectives: parsed.objectives,
+      });
+      setSubmission(created);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Could not save this import.");
+    } finally {
+      setBusy(null);
+    }
   };
 
   return (
@@ -175,16 +183,16 @@ function SyncPageContent() {
       <section className="study-intro study-intro-sync">
         <div>
           <div className="min-w-0">
-            <p>Class updates</p>
+            <p>Local scope import</p>
             <h1>What’s on the exam?</h1>
-            <p>Paste your teacher’s topic list and check the result. Only a class representative should share an update.</p>
+            <p>Paste a teacher’s topic list and import it into this browser’s study list.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2 lg:justify-self-end">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.07] bg-surface-subtle px-3 py-1.5 text-[11px] font-medium text-ink-muted">
               <GraduationCap className="h-3.5 w-3.5" aria-hidden />
               {campusLabel}
             </span>
-            <StatusBadge status="synced" label="Class rep tools" />
+            <StatusBadge status="neutral" label="This device only" />
           </div>
         </div>
       </section>
@@ -232,7 +240,7 @@ function SyncPageContent() {
               Exam window
               <select
                 value={examWindow?.id ?? ""}
-                onChange={(event) => setExamWindowId(event.target.value)}
+                onChange={(event) => { parseRequest.current += 1; setBusy(null); setExamWindowId(event.target.value); setParsed(null); setSubmission(null); }}
                 disabled={windows.length === 0}
                 className="mt-1.5 w-full rounded-xl border border-black/[0.07] bg-surface-subtle px-3 py-2.5 text-sm text-ink outline-none focus:border-ink/25 disabled:text-ink-subtle"
               >
@@ -249,7 +257,7 @@ function SyncPageContent() {
             </label>
 
             <label className="block text-xs font-medium text-ink-muted">
-              Verified by
+              Added by (optional)
               <input
                 value={repName}
                 onChange={(event) => setRepName(event.target.value)}
@@ -268,7 +276,7 @@ function SyncPageContent() {
           <textarea
             id="scope-text"
             value={rawText}
-            onChange={(event) => setRawText(event.target.value)}
+            onChange={(event) => { parseRequest.current += 1; setBusy(null); setRawText(event.target.value); setParsed(null); setSubmission(null); }}
             rows={12}
             placeholder={
               "Paste the scope exactly as the teacher shared it, e.g.\n\n2.1.3 Resultant force and driving force: F = ma, then add the resistive force."
@@ -279,7 +287,7 @@ function SyncPageContent() {
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setRawText(SAMPLE_SCOPES[subjectCode] ?? "")}
+              onClick={() => { parseRequest.current += 1; setBusy(null); setRawText(SAMPLE_SCOPES[subjectCode] ?? ""); setParsed(null); setSubmission(null); }}
               className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.07] bg-surface px-3 py-1.5 text-[11px] font-medium text-ink-muted transition hover:bg-surface-subtle hover:text-ink"
             >
               1-click: Load Sample Al-Hussan Term 2 Scope
@@ -303,9 +311,9 @@ function SyncPageContent() {
             <PillButton
               size="md"
               onClick={handlePublish}
-              disabled={busy !== null || !parsed || parsed.length === 0 || Boolean(submission)}
+              disabled={busy !== null || !parsed || parsed.scopeKey !== scopeKey || parsed.objectives.length === 0 || Boolean(submission)}
             >
-              Publish to Study List
+              Save to This Device
               <ArrowRight className="h-4 w-4" aria-hidden />
             </PillButton>
           </div>
@@ -319,11 +327,11 @@ function SyncPageContent() {
           {submission ? (
             <div className="mt-4 rounded-[18px] border border-status-pass/20 bg-status-pass-bg px-4 py-3.5">
               <p className="text-sm font-semibold text-status-pass">
-                Published {submission.parsedObjectives.length} objectives to{" "}
+                Saved {submission.objectiveCount} objectives on this device for{" "}
                 {SUBJECT_META[submission.subjectCode].label}
               </p>
               <p className="mt-1 text-[11px] leading-relaxed text-status-pass/90">
-                Submitted by {submission.submittedBy}. Mastery on existing
+                Added by {submission.submittedBy}. Mastery on existing
                 objectives is preserved.
               </p>
               <Link
@@ -343,11 +351,11 @@ function SyncPageContent() {
               Parsed atomic objectives
             </h2>
             <span className="font-mono text-[11px] text-ink-subtle">
-              {parsed ? `${parsed.length} extracted` : "Awaiting scope"}
+              {parsed ? `${parsed.objectives.length} extracted` : "Awaiting scope"}
             </span>
           </div>
 
-          {!parsed || parsed.length === 0 ? (
+          {!parsed || parsed.scopeKey !== scopeKey || parsed.objectives.length === 0 ? (
             <div className="rounded-[24px] border border-dashed border-black/[0.12] bg-surface-subtle px-5 py-12 text-center">
               <p className="text-sm font-medium text-ink">Nothing parsed yet</p>
               <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-ink-muted">
@@ -358,7 +366,7 @@ function SyncPageContent() {
             </div>
           ) : (
             <div className="flex flex-col gap-2.5">
-              {parsed.map((objective) => (
+              {parsed.objectives.map((objective) => (
                 <article
                   key={objective.id}
                   className="rounded-[20px] border border-black/[0.07] bg-surface p-4"

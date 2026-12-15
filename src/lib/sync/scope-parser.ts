@@ -195,6 +195,7 @@ export function parseTeacherScopeText(rawText: string, subjectCode: SubjectCode,
 
   const fragments = rawText.split(/[\r\n;]+|(?=[•●▪◦‣])|[ \t]+(?=\d+[.)][ \t])/u);
   for (const [index, rawItem] of fragments.entries()) {
+    if (objectives.size >= 200) break;
     const line = rawItem.trim().replace(listMarker, "").replace(/^#{1,6}\s+/, "").replace(scopeLabel, "").trim();
     if (!line) continue;
 

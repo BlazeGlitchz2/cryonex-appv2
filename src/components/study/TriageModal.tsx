@@ -5,7 +5,8 @@ import type { StudyObjective } from "@/lib/types/cryonex";
 
 export interface TriageResult {
   objectiveId: string;
-  passed: boolean;
+  passed: boolean | null;
+  responseMs: number;
 }
 
 export interface TriageModalProps {
@@ -28,40 +29,13 @@ interface TriageQuestion {
   keywords: string[];
 }
 
-function normalize(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9 ]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function keywordsFor(objective: StudyObjective): string[] {
-  const explicit = objective.rubricKeywords.filter(
-    (keyword) => keyword.trim().length > 0,
-  );
-  const fallback = objective.title
-    .split(/[^A-Za-z0-9]+/)
-    .filter((word) => word.length > 4);
-  return explicit.length > 0 ? explicit : fallback;
-}
-
-function isCorrect(question: TriageQuestion, answer: string): boolean {
-  const given = normalize(answer);
-  if (given.length < MIN_ANSWER_LENGTH) return false;
-  return question.keywords.some((keyword) => {
-    const expected = normalize(keyword);
-    return expected.length > 0 && given.includes(expected);
-  });
-}
-
 function buildQuestions(objectives: StudyObjective[]): TriageQuestion[] {
   return objectives.slice(0, MAX_QUESTIONS).map((objective) => ({
     objective,
     prompt:
       objective.variants[0]?.promptMd.trim() ||
       `State the exact definition or formula for "${objective.title}".`,
-    keywords: keywordsFor(objective),
+    keywords: objective.rubricKeywords,
   }));
 }
 
@@ -80,22 +54,34 @@ export default function TriageModal({
   onComplete,
 }: TriageModalProps) {
   const questions = useMemo(() => buildQuestions(objectives), [objectives]);
+  const [sessionQuestions, setSessionQuestions] = useState<TriageQuestion[]>([]);
 
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<string[]>([]);
   const [secondsLeft, setSecondsLeft] = useState(DURATION_SECONDS);
   const [results, setResults] = useState<TriageResult[] | null>(null);
+  const [finishing, setFinishing] = useState(false);
+  const [gradingError, setGradingError] = useState<string | null>(null);
 
   const answersRef = useRef<string[]>(answers);
   answersRef.current = answers;
+  const responseTimesRef = useRef<number[]>([]);
+  const questionStartedAt = useRef(0);
 
   useEffect(() => {
     if (!open) return;
+    setSessionQuestions(questions);
     setIndex(0);
     setAnswers(Array.from({ length: questions.length }, () => ""));
     setSecondsLeft(DURATION_SECONDS);
     setResults(null);
-  }, [open, questions]);
+    setGradingError(null);
+    setFinishing(false);
+    responseTimesRef.current = Array.from({ length: questions.length }, () => 0);
+    questionStartedAt.current = performance.now();
+  // Session question set stays fixed while mastery updates replace objectives.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -112,21 +98,43 @@ export default function TriageModal({
   }, [open, onClose]);
 
   const finish = useCallback(
-    (finalAnswers: string[]) => {
-      const graded: TriageResult[] = questions.map((question, position) => ({
+    async (finalAnswers: string[], responseTimes: number[]) => {
+      if (finishing) return;
+      setFinishing(true);
+      const answers = sessionQuestions.map((question, position) => ({
         objectiveId: question.objective.id,
-        passed: isCorrect(question, finalAnswers[position] ?? ""),
+        answer: finalAnswers[position] ?? "",
+        responseMs: responseTimes[position] || DURATION_SECONDS * 1000,
       }));
-      setResults(graded);
-      onComplete(graded);
+      try {
+        const response = await fetch("/api/triage", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ answers }),
+        });
+        const payload: unknown = await response.json().catch(() => null);
+        if (!response.ok || typeof payload !== "object" || payload === null || !("results" in payload) || !Array.isArray(payload.results)) {
+          throw new Error("Diagnostic answers could not be checked.");
+        }
+        const graded = payload.results as TriageResult[];
+        setResults(graded);
+        onComplete(graded);
+      } catch {
+        const ungraded = answers.map(({ objectiveId, responseMs }) => ({ objectiveId, responseMs, passed: null }));
+        setGradingError("Diagnostic could not be graded. No progress changed.");
+        setResults(ungraded);
+        onComplete(ungraded);
+      } finally {
+        setFinishing(false);
+      }
     },
-    [questions, onComplete],
+    [finishing, sessionQuestions, onComplete],
   );
 
   useEffect(() => {
-    if (!open || results !== null || questions.length === 0) return;
+    if (!open || results !== null || finishing || sessionQuestions.length === 0) return;
     if (secondsLeft <= 0) {
-      finish(answersRef.current);
+      finish(answersRef.current, responseTimesRef.current);
       return;
     }
     const timer = window.setTimeout(
@@ -134,20 +142,20 @@ export default function TriageModal({
       1000,
     );
     return () => window.clearTimeout(timer);
-  }, [open, results, secondsLeft, questions.length, finish]);
+  }, [open, results, finishing, secondsLeft, sessionQuestions.length, finish]);
 
   if (!open) return null;
 
-  const question = questions[index];
+  const question = sessionQuestions[index];
   const currentAnswer = answers[index] ?? "";
   const canAdvance = currentAnswer.trim().length >= MIN_ANSWER_LENGTH;
-  const total = questions.length;
+  const total = sessionQuestions.length;
 
   const chips = question
     ? Array.from(
         new Set([
           ...question.keywords.slice(0, 2),
-          ...questions
+          ...sessionQuestions
             .filter((candidate) => candidate.objective.id !== question.objective.id)
             .flatMap((candidate) => candidate.keywords.slice(0, 1)),
         ]),
@@ -164,17 +172,20 @@ export default function TriageModal({
 
   const advance = () => {
     if (!canAdvance || !question) return;
+    const elapsed = Math.max(0, Math.round(performance.now() - questionStartedAt.current));
+    responseTimesRef.current[index] = elapsed;
     if (index + 1 < total) {
+      questionStartedAt.current = performance.now();
       setIndex(index + 1);
       return;
     }
-    finish(answers);
+    finish(answers, responseTimesRef.current);
   };
 
   const verified = results
-    ? results.filter((result) => result.passed).length
+    ? results.filter((result) => result.passed === true).length
     : 0;
-  const pinned = results ? results.length - verified : 0;
+  const pinned = results ? results.filter((result) => result.passed === false).length : 0;
   const titleFor = (objectiveId: string) =>
     objectives.find((objective) => objective.id === objectiveId)?.title ??
     objectiveId;
@@ -256,14 +267,17 @@ export default function TriageModal({
                     className={
                       result.passed
                         ? "shrink-0 rounded-full bg-[#DCFCE7] px-2.5 py-1 text-[11px] font-semibold text-[#15803D]"
-                        : "shrink-0 rounded-full bg-[#FEF3C7] px-2.5 py-1 text-[11px] font-semibold text-[#B45309]"
+                        : result.passed === null
+                          ? "shrink-0 rounded-full bg-black/[0.06] px-2.5 py-1 text-[11px] font-semibold text-ink-muted"
+                          : "shrink-0 rounded-full bg-[#FEF3C7] px-2.5 py-1 text-[11px] font-semibold text-[#B45309]"
                     }
                   >
-                    {result.passed ? "Verified" : "Pinned"}
+                    {result.passed === true ? "Verified" : result.passed === false ? "Pinned" : "Self-check"}
                   </span>
                 </li>
               ))}
             </ul>
+            {gradingError ? <p role="status" className="mt-3 text-xs text-ink-muted">{gradingError}</p> : null}
           </div>
         ) : question ? (
           <div className="flex-1 overflow-y-auto px-5 py-5">
@@ -274,7 +288,7 @@ export default function TriageModal({
               <span>{question.objective.syllabusCode}</span>
             </div>
             <div className="mt-2 flex gap-1.5">
-              {questions.map((item, position) => (
+              {sessionQuestions.map((item, position) => (
                 <span
                   key={item.objective.id}
                   className={
@@ -343,10 +357,10 @@ export default function TriageModal({
             <button
               type="button"
               onClick={advance}
-              disabled={!canAdvance}
+              disabled={!canAdvance || finishing}
               className="flex w-full items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-[13.5px] font-medium text-white transition disabled:cursor-not-allowed disabled:bg-black/20"
             >
-              {index + 1 < total ? "Next Question" : "Show results"}
+              {finishing ? "Checking…" : index + 1 < total ? "Next Question" : "Show results"}
               <span aria-hidden="true">→</span>
             </button>
           )}

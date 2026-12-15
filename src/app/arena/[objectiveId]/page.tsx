@@ -23,7 +23,7 @@ import { SUBJECT_META } from "@/lib/data/alhussan-seed";
 import { computeReadinessPercent } from "@/lib/fsrs/scheduler";
 import type { AutopsyResult, FeynmanDiffResult } from "@/lib/types/cryonex";
 import { cn } from "@/lib/utils";
-import { answerChecks, practiceMode, selfCheck, type SelfCheck } from "@/lib/grader/answer-checks";
+import { answerChecks, practiceMode, type SelfCheck } from "@/lib/grader/answer-checks";
 
 const HINT_GATE_SECONDS = 45;
 const LOCKED_HINT_COPY = "Answer hidden";
@@ -71,11 +71,10 @@ export default function RecallArenaPage() {
 
 function ArenaWorkspace() {
   const params = useParams<{ objectiveId: string }>();
-  const { objectives, examWindows, submitAttemptResult, logFeynmanResult } =
+  const { objectives, examWindows, fsrsCards, hydrated, submitAttemptResult, logFeynmanResult } =
     useCryonexStore();
 
-  const objective =
-    objectives.find((candidate) => candidate.id === params.objectiveId) ?? objectives[0];
+  const objective = objectives.find((candidate) => candidate.id === params.objectiveId);
   const examWindow = objective
     ? examWindows.find((window) => window.id === objective.examWindowId)
     : undefined;
@@ -94,6 +93,7 @@ function ArenaWorkspace() {
   const [review, setReview] = useState<SelfCheck | null>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
   const [autopsy, setAutopsy] = useState<AutopsyResult | null>(null);
+  const [releasedAnswer, setReleasedAnswer] = useState<string | null>(null);
   const [feynmanText, setFeynmanText] = useState("");
   const [feynmanDiff, setFeynmanDiff] = useState<FeynmanDiffResult | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -109,6 +109,7 @@ function ArenaWorkspace() {
     setHasInk(false);
     setPhotoDataUrl(undefined);
     setAutopsy(null);
+    setReleasedAnswer(null);
     setReview(null);
     setShortAnswers([]);
     setFeynmanText("");
@@ -132,14 +133,17 @@ function ArenaWorkspace() {
     }
   }, [elapsedSeconds]);
 
+  if (!hydrated) {
+    return <div role="status" className="mx-auto w-full max-w-[1320px] p-8">Loading study item…</div>;
+  }
   if (!objective) {
     return (
       <div className="mx-auto w-full max-w-[1320px] rounded-[24px] border border-black/[0.07] bg-surface p-8">
         <h1 className="text-[22px] font-semibold tracking-[-0.01em] text-ink">
-          No objectives loaded yet.
+          Study item not found.
         </h1>
         <p className="mt-2 text-sm text-ink-muted">
-          Sync your class rep scope or open the study lists to seed the arena.
+          This link does not match a study item in your current study list.
         </p>
         <PillButton href="/dashboard" className="mt-5">
           Open Study Lists
@@ -195,12 +199,6 @@ function ArenaWorkspace() {
 
   const handleSubmitGrade = async () => {
     if (!canSubmit || grading) return;
-    if (manual) {
-      setReview(selfCheck(inputMode === "type"
-        ? "Compare the meaning, not the exact words. Your wording can be different."
-        : "Compare your handwriting with the example. There is no automatic handwriting check."));
-      return;
-    }
     setGrading(true);
     setErrorMsg(null);
 
@@ -212,11 +210,9 @@ function ArenaWorkspace() {
           variantId: variant.id,
           objectiveId: objective.id,
           attemptText: fields ? shortAnswers.map(a=>a.trim()).join("\n") : attemptText,
-          rubric: variant.rubric,
-          modelAnswer: variant.modelAnswer,
-          commandWord: variant.commandWord,
-          marks: variant.marks,
-          examDate: examWindow?.examDate,
+          hasHandwritingInk: hasInk,
+          photoDataUrl,
+          reviewCard: fsrsCards.find((card) => card.objectiveId === objective.id),
         }),
       });
 
@@ -231,7 +227,9 @@ function ArenaWorkspace() {
         return;
       }
 
-      const result = (await response.json()) as AutopsyResult | SelfCheck;
+      const payload = (await response.json()) as (AutopsyResult | SelfCheck) & { releasedAnswer?: string };
+      setReleasedAnswer(payload.releasedAnswer ?? null);
+      const result = payload;
       if ("review" in result) { setReview(result); return; }
       setAutopsy(result);
       submitAttemptResult({
@@ -553,17 +551,11 @@ function ArenaWorkspace() {
                 <ul className="ms-4 list-disc">{review.checkAgain.map(label=><li key={label} dir="auto">{label}</li>)}</ul>
               </div>}
               <h3 className="mt-4 text-xs font-semibold text-ink-muted">Example answer</h3>
-              <div className="mt-2 space-y-2 text-sm leading-relaxed text-ink" dir="auto">
-                {variant.modelAnswer.split("\n").map((line,i)=><p key={i}>{line}</p>)}
-              </div>
+              {releasedAnswer ? <div className="mt-2 space-y-2 text-sm leading-relaxed text-ink" dir="auto">
+                {releasedAnswer.split("\n").map((line,i)=><p key={i}>{line}</p>)}
+              </div> : <p className="mt-2 text-sm text-ink-muted">Compare with your class notes.</p>}
               {fields && <p className="mt-2 text-sm text-ink-muted" dir="auto"><MathText text={variant.scalpelHint} /></p>}
-              <fieldset className="mt-5 space-y-2">
-                <legend className="text-xs font-semibold text-ink-muted">Check each idea you included</legend>
-                {variant.rubric.map((row,i)=><label key={i} className="flex cursor-pointer items-start gap-2 rounded-xl bg-surface-subtle p-3 text-sm leading-relaxed text-ink">
-                  <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-ink" />
-                  <span dir="auto">{row.description}</span>
-                </label>)}
-              </fieldset>
+              <p className="mt-4 text-xs text-ink-muted">Check each required idea against your notes.</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <PillButton onClick={retryFreshVariant}>Next question</PillButton>
                 <PillButton variant="secondary" onClick={resetAttempt}>Try again</PillButton>
@@ -581,7 +573,7 @@ function ArenaWorkspace() {
                   {manual ? "Check your own reasoning" : fields ? "Check one part at a time" : "Where do the marks come from?"}
                 </h2>
                 <p className="mt-2 max-w-[40ch] text-[12.5px] leading-relaxed text-ink-muted">
-                  {manual ? "This answer needs human judgement. Write it first, then compare it with a model and a checklist. No mark is saved." : fields ? "The checker accepts specific answers and alternative forms. If it can’t verify a part, you can compare your method without a recorded score." : "Practice marks are estimates. Check your reasoning against the worked example."}
+                  {manual ? "This answer needs human judgement. Submit your work to unlock the example. No mark is saved." : fields ? "The checker accepts specific answers and alternative forms. If it can’t verify a part, you can compare your method without a recorded score." : "Practice marks are estimates. Check your reasoning against the worked example."}
                 </p>
 
                 <ul className="mt-4 space-y-2">
@@ -650,10 +642,10 @@ function ArenaWorkspace() {
               <h2 ref={resultHeading} tabIndex={-1} className="mt-3 scroll-mt-24 text-sm font-medium text-ink">
                 {fields ? "All requested parts matched. This is a practice result, not an exam grade." : "This is a keyword-based practice check, not an official grade."}
               </h2>
-              <details className="mt-3 text-sm leading-relaxed text-ink"><summary className="cursor-pointer font-semibold">Compare the example</summary>
-                <p className="mt-2 whitespace-pre-line" dir="auto">{variant.modelAnswer}</p>
+              {releasedAnswer ? <details className="mt-3 text-sm leading-relaxed text-ink"><summary className="cursor-pointer font-semibold">Compare the example</summary>
+                <p className="mt-2 whitespace-pre-line" dir="auto">{releasedAnswer}</p>
                 {fields && <p className="mt-2 text-ink-muted" dir="auto"><MathText text={variant.scalpelHint} /></p>}
-              </details>
+              </details> : null}
               <ul className="mt-5 space-y-1.5">
                 {autopsy.rubricTicks.map((tick, index) => (
                   <motion.li

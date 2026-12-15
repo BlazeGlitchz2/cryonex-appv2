@@ -1,7 +1,4 @@
-import { SCIENCE_OBJECTIVES } from "@/lib/data/g9-british-sem1/sciences";
-import { CORE_OBJECTIVES } from "@/lib/data/g9-british-sem1/core-subjects";
-import { LANGUAGE_OBJECTIVES } from "@/lib/data/g9-british-sem1/languages";
-import { EXPLANATION_ENRICHMENT } from "@/lib/data/g9-british-sem1/explanation-enrichment";
+import publicSeedObjectives from "@/lib/data/seed-objectives.public.json";
 import type {
   Campus,
   ExamWindow,
@@ -303,32 +300,7 @@ export const SEED_EXAM_WINDOWS: ExamWindow[] = [
   { id: "ew-asl-ar", campusId: "ahis_jubail", grade: "Grade 9", subjectCode: "asl_ar", title: "ASL لغة الغد 4 Final", examDate: "2026-12-24T08:00:00.000Z", isActive: true, lastSyncedLabel: SYNC_TAG },
 ];
 
-const RAW_OBJECTIVES: StudyObjective[] = [
-  ...SCIENCE_OBJECTIVES,
-  ...CORE_OBJECTIVES,
-  ...LANGUAGE_OBJECTIVES,
-];
-
-// Deepen every base explanation with the enrichment layer (extra overview,
-// mark-scheme key points, and worked-example steps) keyed by objective id.
-export const SEED_OBJECTIVES: StudyObjective[] = RAW_OBJECTIVES.map((obj) => {
-  const extra = EXPLANATION_ENRICHMENT[obj.id];
-  if (!obj.explanation || !extra) {
-    return obj;
-  }
-  return {
-    ...obj,
-    explanation: {
-      ...obj.explanation,
-      overview: `${obj.explanation.overview} ${extra.overviewAddendum}`,
-      keyPoints: [...obj.explanation.keyPoints, ...extra.keyPoints],
-      workedExample: {
-        ...obj.explanation.workedExample,
-        steps: [...obj.explanation.workedExample.steps, ...extra.steps],
-      },
-    },
-  };
-});
+export const SEED_OBJECTIVES = publicSeedObjectives as unknown as StudyObjective[];
 
 export const SEED_FSRS_CARDS: FsrsCardState[] = SEED_OBJECTIVES.map((obj, idx) => {
   const isDue = obj.mastery === "leech" || obj.mastery === "shaky";
@@ -502,7 +474,7 @@ export const SEED_SCHEDULE: ScheduleBlock[] = [
 ];
 
 export const SEED_PROFILE: StudentProfile = {
-  name: "Hamza Ahmad",
+  name: "Demo Student",
   campusId: "ahis_jubail",
   grade: "Grade 9",
   track: "Cambridge IGCSE",
@@ -522,7 +494,6 @@ export const SEED_PROFILE: StudentProfile = {
     "asl_ar",
   ],
   isUnder18: true,
-  guardianEmail: "parent@alhussan-family.example",
-  guardianConsentGiven: true,
-  onboarded: true,
+  guardianConsentGiven: false,
+  onboarded: false,
 };

@@ -32,6 +32,9 @@ export const metadata: Metadata = {
   title: "Cryonex | My study plan",
   description:
     "Learn a topic from your school list, work through an example and test yourself from memory.",
+  other: {
+    "business-profile-verification": "mSbb10P6CamPmFT6EQFjTSL9kWEr-SniZ_wz8PIfzCA",
+  },
 };
 
 export const viewport: Viewport = {

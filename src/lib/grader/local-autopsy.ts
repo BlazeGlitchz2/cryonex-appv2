@@ -5,6 +5,7 @@ import type {
   ErrorTag,
   FeynmanDiffResult,
   FeynmanDiffSegment,
+  FsrsCardState,
   QuestionVariant,
   RubricCriterion,
 } from "../types/cryonex";
@@ -82,6 +83,7 @@ export function gradeAttemptLocally(input: {
   commandWord: QuestionVariant["commandWord"];
   marks: number;
   examDate?: string;
+  reviewCard?: FsrsCardState;
 }): AutopsyResult | SelfCheck {
   const attempt = input.attemptText.trim();
   const imageOnly = !attempt && (input.hasHandwritingInk === true || (input.photoDataUrl?.length ?? 0) > 20);
@@ -101,7 +103,7 @@ export function gradeAttemptLocally(input: {
     const marks = fields.reduce((sum, field) => sum + field.marks, 0);
     if (marks !== input.marks || fields.some(field=>!field.matches)) return selfCheck("Check each part against the example.");
     const now = new Date();
-    const scheduled = scheduleObjectiveReview(createInitialFsrsCard(input.objectiveId,now),
+    const scheduled = scheduleObjectiveReview(input.reviewCard ?? createInitialFsrsCard(input.objectiveId,now),
       ratingFromScore(marks,marks),input.examDate ?? "",now);
     return {
       marksAwarded:marks, maxMarks:marks, verdict:"Exam-Ready",
@@ -109,7 +111,13 @@ export function gradeAttemptLocally(input: {
       fixRule:"Try another example without looking at the method.",
       rubricTicks: fields.map((f,i)=>({code:"["+(i+1)+"]",awarded:true,reason:f.label+" · "+f.marks+(f.marks===1?" mark":" marks")})),
       nextReviewIso:scheduled.dueAt,
+      nextReviewCard: scheduled,
     };
+  }
+  if (input.rubric.some((criterion) =>
+    criterion.expectedKeywords.length === 0 && criterion.numericTarget === undefined && !criterion.requiredUnit,
+  )) {
+    return selfCheck("This imported topic has no answer criteria to grade. Compare your answer with your class notes.");
   }
   const provisionalMethod = imageOnly && input.marks > 1
     ? input.rubric.find((criterion) => criterion.type === "M")
@@ -187,7 +195,7 @@ export function gradeAttemptLocally(input: {
         : "On your next redo, reproduce the answer from memory.";
   const now = new Date();
   const scheduled = scheduleObjectiveReview(
-    createInitialFsrsCard(input.objectiveId, now), ratingFromScore(marksAwarded, input.marks), input.examDate ?? "", now,
+    input.reviewCard ?? createInitialFsrsCard(input.objectiveId, now), ratingFromScore(marksAwarded, input.marks), input.examDate ?? "", now,
   );
 
   return {
@@ -201,6 +209,7 @@ export function gradeAttemptLocally(input: {
     missingUnitsAlert: missingUnits.size > 0 ? `Missing or incorrect units (${[...missingUnits].join(", ")}).` : null,
     loggedToLedger,
     nextReviewIso: scheduled.dueAt,
+    nextReviewCard: scheduled,
   };
 }
 

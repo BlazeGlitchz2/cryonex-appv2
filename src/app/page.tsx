@@ -115,6 +115,7 @@ export default function HomePage() {
             <p className="class-line"><GraduationCap size={21} /> Al-Hussan · Grade 9 · Semester 1</p>
             <h1>One idea<br />at a time.</h1>
             <p>Pick a topic from your school list. See how it works, try an example, then answer from memory.</p>
+            <p className="mt-2 text-xs text-ink-muted">Demo mode · progress stays in this browser; account sync and legacy imports are unavailable.</p>
             <div className="home-actions">
               <Link href="/books" className="cx-action">Choose a subject <ArrowRight size={18} /></Link>
               <Link href="/onboarding">Set up my class</Link>

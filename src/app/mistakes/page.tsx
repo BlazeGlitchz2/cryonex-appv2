@@ -2,18 +2,12 @@
 
 import { AppShell } from "@/components/shell/AppShell";
 import MistakeLedgerTable from "@/components/mistakes/MistakeLedgerTable";
-import { CryonexProvider, useCryonexStore } from "@/lib/data/store";
+import { useCryonexStore } from "@/lib/data/store";
 
 import { schoolDate, useSchoolClock } from "@/lib/school-clock";
 
 export default function MistakesPage() {
-  return (
-    <CryonexProvider>
-      <AppShell>
-        <MistakesPageContent />
-      </AppShell>
-    </CryonexProvider>
-  );
+  return <AppShell><MistakesPageContent /></AppShell>;
 }
 
 function MistakesPageContent() {

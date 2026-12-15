@@ -226,6 +226,7 @@ export interface AutopsyResult {
   missingUnitsAlert: string | null;
   loggedToLedger: boolean;
   nextReviewIso: string;
+  nextReviewCard: FsrsCardState;
 }
 
 export interface FeynmanDiffSegment {
@@ -290,10 +291,9 @@ export interface SyncScopeSubmission {
   grade: string;
   subjectCode: SubjectCode;
   submittedBy: string;
-  rawScopeText: string;
-  parsedObjectives: StudyObjective[];
+  objectiveCount: number;
   createdAt: string;
-  status: "draft" | "published";
+  status: "draft";
 }
 
 export interface StudentProfile {

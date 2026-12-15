@@ -12,7 +12,7 @@ import {
   Check,
   Clock,
   Lock,
-  ShieldCheck,
+  Lock,
   Sparkles,
   Target,
   Unlock,
@@ -94,14 +94,7 @@ export default function OnboardingPage() {
   );
   const [warmupAttempt, setWarmupAttempt] = useState("");
   const [isUnder18, setIsUnder18] = useState<boolean>(profile.isUnder18);
-  const [guardianEmail, setGuardianEmail] = useState<string>(
-    profile.guardianEmail ?? "",
-  );
-  const [guardianConsentGiven, setGuardianConsentGiven] = useState<boolean>(
-    profile.guardianConsentGiven,
-  );
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [emailTouched, setEmailTouched] = useState(false);
 
   useEffect(() => {
     if (!hydrated || dirty) return;
@@ -114,8 +107,6 @@ export default function OnboardingPage() {
     setActiveSubjects(profile.activeSubjects);
     setStudentName(profile.name === "Demo Student" ? "" : profile.name);
     setIsUnder18(profile.isUnder18);
-    setGuardianEmail(profile.guardianEmail ?? "");
-    setGuardianConsentGiven(profile.guardianConsentGiven);
   }, [hydrated, dirty, profile]);
 
   const selectedCampus =
@@ -124,9 +115,6 @@ export default function OnboardingPage() {
     selectedCampus.sectionsByGrade[grade] ??
     selectedCampus.sectionsByGrade[`Grade ${grade}`] ??
     ["O", "Q", "P", "A"];
-  const emailValid =
-    !isUnder18 || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guardianEmail.trim());
-
   const syncedLessonCount = useMemo(
     () => objectives.filter((o) => activeSubjects.includes(o.subjectCode)).length,
     [objectives, activeSubjects],
@@ -188,20 +176,6 @@ export default function OnboardingPage() {
       return;
     }
 
-    if (isUnder18) {
-      setEmailTouched(true);
-      if (!emailValid) {
-        setErrorMessage("Enter a valid parent or guardian email for Saudi PDPL consent.");
-        document.getElementById("guardian-email")?.focus();
-        return;
-      }
-      if (!guardianConsentGiven) {
-        setErrorMessage("Guardian consent is required for students under 18.");
-        document.getElementById("guardian-consent")?.focus();
-        return;
-      }
-    }
-
     completeOnboarding({
       name: trimmedName,
       campusId: selectedCampus.id,
@@ -212,13 +186,15 @@ export default function OnboardingPage() {
       targetGrade,
       dailyMinutesGoal,
       isUnder18,
-      guardianEmail: isUnder18 ? guardianEmail.trim() : undefined,
-      guardianConsentGiven: isUnder18 ? guardianConsentGiven : true,
+      guardianEmail: undefined,
+      guardianConsentGiven: false,
     });
     markTourSeen();
     toast(
-      `Study plan synced for ${selectedCampus.city} Grade ${grade}-${section}`,
-      "pass",
+      isUnder18
+        ? "Demo plan saved locally. Guardian verification is unavailable in this demo."
+        : `Study plan saved for ${selectedCampus.city} Grade ${grade}-${section}`,
+      isUnder18 ? "warn" : "pass",
     );
     router.push("/books");
   };
@@ -646,7 +622,7 @@ export default function OnboardingPage() {
                 >
                   <div>
                     <h2 className="text-xl font-semibold tracking-tight text-ink">
-                      4. Name, 10-second demo &amp; PDPL consent
+                      4. Name and 10-second demo
                     </h2>
                     <p className="mt-1 text-sm text-ink-muted">
                       Try the sample question before you save your profile.
@@ -716,11 +692,11 @@ export default function OnboardingPage() {
 
                   <div className="rounded-[20px] border border-black/[0.07] bg-surface-subtle p-4">
                     <div className="flex items-start gap-2.5">
-                      <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-status-pass" aria-hidden="true" />
+                      <Lock className="mt-0.5 h-5 w-5 shrink-0 text-ink-muted" aria-hidden="true" />
                       <div>
-                        <p className="text-sm font-semibold text-ink">Parent or guardian consent</p>
+                        <p className="text-sm font-semibold text-ink">Privacy note for learners under 18</p>
                         <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
-                          Students under 18 require guardian consent under Saudi Personal Data Protection Law. Progress is stored locally on your device.
+                          This local demo cannot verify guardian consent. Under-18 profiles stay pending; no guardian email is collected, and cross-device sync is unavailable.
                         </p>
                       </div>
                     </div>
@@ -743,54 +719,6 @@ export default function OnboardingPage() {
                       </label>
                     </div>
 
-                    {isUnder18 ? (
-                      <div className="mt-4 space-y-3.5 border-t border-black/[0.07] pt-4">
-                        <div>
-                          <label
-                            htmlFor="guardian-email"
-                            className="block text-xs font-semibold text-ink-muted"
-                          >
-                            Parent / Guardian Email <span aria-hidden="true">*</span>
-                          </label>
-                          <input
-                            id="guardian-email"
-                            name="guardianEmail"
-                            type="email"
-                            required
-                            autoComplete="email"
-                            value={guardianEmail}
-                            aria-invalid={emailTouched && !emailValid}
-                            onBlur={() => setEmailTouched(true)}
-                            onChange={(e) => {
-                              setDirty(true);
-                              setErrorMessage(null);
-                              setGuardianEmail(e.target.value);
-                            }}
-                            placeholder="parent@example.com"
-                            className="mt-1.5 min-h-[44px] w-full rounded-[14px] border border-black/[0.12] bg-surface px-3.5 text-sm text-ink outline-none transition placeholder:text-ink-subtle focus:border-ink"
-                          />
-                        </div>
-
-                        <div className="flex items-start gap-2.5">
-                          <input
-                            id="guardian-consent"
-                            name="guardianConsentGiven"
-                            type="checkbox"
-                            required
-                            checked={guardianConsentGiven}
-                            onChange={(e) => {
-                              setDirty(true);
-                              setErrorMessage(null);
-                              setGuardianConsentGiven(e.target.checked);
-                            }}
-                            className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
-                          />
-                          <label htmlFor="guardian-consent" className="text-xs leading-snug text-ink">
-                            My parent/guardian has reviewed and consents to Cryonex saving study progress locally and syncing campus exam scopes.
-                          </label>
-                        </div>
-                      </div>
-                    ) : null}
                   </div>
                 </motion.div>
               ) : null}
@@ -835,7 +763,7 @@ export default function OnboardingPage() {
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
-                Your synced study plan
+                Your study plan preview
               </span>
               <span className="rounded-full border border-black/[0.08] bg-surface-subtle px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink">
                 Target {targetGrade}

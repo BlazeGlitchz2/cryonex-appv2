@@ -10,7 +10,7 @@ import {
   type StatusTone,
 } from "@/components/ui/PillPrimitives";
 import { cn } from "@/lib/utils";
-import { CryonexProvider, useCryonexStore } from "@/lib/data/store";
+import { useCryonexStore } from "@/lib/data/store";
 import type {
   FeynmanDiffResult,
   MasteryState,
@@ -64,13 +64,7 @@ function getRecognitionCtor(): SpeechRecognitionCtor | null {
 // ---------------------------------------------------------------------------
 
 export default function FeynmanPage() {
-  return (
-    <CryonexProvider>
-      <AppShell>
-        <FeynmanPageContent />
-      </AppShell>
-    </CryonexProvider>
-  );
+  return <AppShell><FeynmanPageContent /></AppShell>;
 }
 
 function FeynmanPageContent() {

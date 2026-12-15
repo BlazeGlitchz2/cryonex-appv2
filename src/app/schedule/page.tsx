@@ -7,18 +7,12 @@ import ScheduleBoard, {
   type UnscheduledRedo,
 } from "@/components/schedule/ScheduleBoard";
 import { getDueRedos } from "@/lib/fsrs/scheduler";
-import { CryonexProvider, useCryonexStore } from "@/lib/data/store";
+import { useCryonexStore } from "@/lib/data/store";
 
 import { calendarDays, schoolDate, useSchoolClock } from "@/lib/school-clock";
 
 export default function SchedulePage() {
-  return (
-    <CryonexProvider>
-      <AppShell>
-        <SchedulePageContent />
-      </AppShell>
-    </CryonexProvider>
-  );
+  return <AppShell><SchedulePageContent /></AppShell>;
 }
 
 function SchedulePageContent() {

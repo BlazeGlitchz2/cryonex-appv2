@@ -57,6 +57,7 @@ export default function BookStudioPage() {
       G9_BOOKS_CATALOG.find((b) => b.id === params?.bookId) ?? G9_BOOKS_CATALOG[0],
     [params?.bookId],
   );
+  const bookExists = G9_BOOKS_CATALOG.some((item) => item.id === params?.bookId);
 
   const objectiveById = useMemo(
     () => new Map(objectives.map((o) => [o.id, o])),
@@ -202,6 +203,10 @@ export default function BookStudioPage() {
   const bookReadCount = lessonList.filter((l) => Boolean(readLessons[l.objective.id])).length;
   const bookReadPct =
     lessonList.length === 0 ? 0 : Math.round((bookReadCount / lessonList.length) * 100);
+
+  if (!bookExists) {
+    return <AppShell><div role="alert" className="mx-auto max-w-[900px] rounded-3xl border border-black/[0.08] bg-surface p-8"><h1 className="text-xl font-semibold">Book not found.</h1><p className="mt-2 text-sm text-ink-muted">This link does not match a book in the study catalog.</p><Link className="mt-4 inline-flex underline" href="/books">Browse books</Link></div></AppShell>;
+  }
 
   return (
     <AppShell compact={focusMode}>
@@ -549,16 +554,7 @@ export default function BookStudioPage() {
                                       <strong className="text-ink">Scalpel Hint:</strong>{" "}
                                       <MathText text={variant.scalpelHint} />
                                     </p>
-                                    <div className="flex flex-wrap gap-1.5 pt-1">
-                                      {variant.rubric.map((r, rIdx) => (
-                                        <span
-                                          key={rIdx}
-                                          className="rounded-full border border-black/[0.08] bg-surface px-2.5 py-0.5 font-mono text-[11px] text-ink"
-                                        >
-                                          [{r.code}] {r.description}
-                                        </span>
-                                      ))}
-                                    </div>
+                                    <p className="pt-1">{variant.marks} practice marks. Check your reasoning against your notes after attempting.</p>
                                   </div>
                                 ) : null}
                               </div>
