@@ -223,11 +223,11 @@ export const EXPLANATION_ENRICHMENT: Record<string, ExplanationEnrichment> = {
   // -------------------------------------------------------------- Physics
   "phys-ch4-moments": {
     overviewAddendum:
-      "A moment measures turning effect: $M = F \\times d$, with $d$ measured perpendicular from the pivot to the line of action. When clockwise and anticlockwise moments balance, the object is in equilibrium.",
+      "A moment measures turning effect: $M = F \\times d$, with $d$ measured perpendicular from the pivot to the line of action. For equilibrium, clockwise and anticlockwise moments must balance and the forces must cancel.",
     keyPoints: [
-      "Units are newton metres (N m), never joules, even though the formula looks like work — examiners plant this trap deliberately.",
+      "Units are newton metres (N m), never joules, even though the formula looks like work.",
       "Principle of moments for equilibrium: sum of clockwise moments about any pivot equals sum of anticlockwise moments about the same pivot.",
-      "Centre of mass is the point where the whole weight appears to act; a suspended object hangs vertically below it at equilibrium.",
+      "Centre of gravity is the point where the whole weight appears to act; when the object hangs freely, this point lies vertically below the support.",
       "Increasing $d$ increases the moment for the same force — why door handles sit far from hinges and spanners are long.",
     ],
     steps: [
@@ -240,12 +240,12 @@ export const EXPLANATION_ENRICHMENT: Record<string, ExplanationEnrichment> = {
       "Hooke's law links force to extension: $F = kx$, where $k$ is the spring constant in N/m. The load–extension graph is a straight line through the origin only up to the limit of proportionality.",
     keyPoints: [
       "Extension $x$ is stretched length minus original length ($L - L_0$) — using total length is the single biggest error in this topic.",
-      "The gradient of a load–extension (F against x) graph equals $k$; beyond the limit of proportionality the spring stretches permanently.",
-      "Elastic deformation recovers when load is removed; plastic deformation does not — the graph shows this as failure to return along the same line.",
-      "Springs in series share the same tension but extensions add, so the effective $k$ falls; parallel springs stiffen.",
+      "On the straight part of a force-against-extension graph, the slope is $k$. A bend means the ratio changes. To check for a permanent stretch, remove the load and measure again.",
+      "An elastic spring returns to its starting length when unloaded. A permanent change in length is called plastic deformation.",
+      "Extra (not a named 1.5.1 requirement): ideal springs in series share the same tension but extensions add, so the effective $k$ falls. This assumes the proportional range.",
     ],
     steps: [
-      "Read two clear points off the steepest straight section and compute $k = \\Delta F / \\Delta x$ rather than reading one point.",
+      "Read two clear points off the straight section through zero and compute $k = \\Delta F / \\Delta x$ rather than reading one point.",
       "Check units: $k$ in N/m with extension in metres — a centimetre extension must be divided by 100 first.",
     ],
   },
@@ -274,16 +274,16 @@ export const EXPLANATION_ENRICHMENT: Record<string, ExplanationEnrichment> = {
     ],
     steps: [
       "Structure every comparison as point-plus-evidence per criterion instead of writing one paragraph per resource.",
-      "State the primary source explicitly ('wind energy originates from solar heating of the atmosphere') for the extra application mark.",
+      "State the primary source explicitly ('wind energy originates from solar heating of the atmosphere') when the question asks about energy origins.",
     ],
   },
   "phys-ch8-workpower": {
     overviewAddendum:
-      "Work done is energy transferred by a force: $W = F \\times d$ when the force acts in the direction of motion. Power is the rate of doing work, $P = \\frac{W}{t} = Fv$ for steady motion.",
+      "Work done is energy transferred by a force: $W = F \\times d$ when the force acts in the direction of motion. Power is the rate of doing work, $P = \\frac{W}{t} = Fv$ for steady motion with the force along the velocity. The $Fv$ shortcut is extra; use $W/t$ for 0625.",
     keyPoints: [
       "Only the component of force along the movement does work — pushing perpendicular to motion transfers no energy to that movement.",
       "Power is measured in watts (J/s): a 1000 W motor does 1000 J of work every second it runs at full power.",
-      "Lifting questions combine both ideas: $W = mgh$ for the energy, then divide by time for the power the motor must supply.",
+      "Lifting questions combine both ideas: $W = mgh$ for the energy, then divide by time for the useful lifting power. Input power may be higher.",
       "Efficiency links back to Chapter 6: useful power out divided by total power in — never compare a power with an energy.",
     ],
     steps: [
@@ -621,4 +621,3 @@ export const EXPLANATION_ENRICHMENT: Record<string, ExplanationEnrichment> = {
     ],
   },
 };
-

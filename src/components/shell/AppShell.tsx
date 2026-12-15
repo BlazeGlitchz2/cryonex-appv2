@@ -21,6 +21,8 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
+import { SettingsButton } from "@/components/ui/AppearanceSettings";
+import { Wordmark } from "@/components/ui/StudyMark";
 import { cn } from "@/lib/utils";
 import { useCryonexStore } from "@/lib/data/store";
 import { MobileDock, isDockTabActive } from "@/components/shell/MobileDock";
@@ -34,22 +36,20 @@ interface NavItem {
 }
 
 const NAV_ITEMS: readonly NavItem[] = [
-  { href: "/books", label: "Books & Lessons", Icon: Library },
-  { href: "/dashboard", label: "Study Lists", Icon: BookOpen },
-  { href: "/syllabus", label: "Syllabus & Papers", Icon: FileText },
-  { href: "/predict", label: "Exam Predictor", Icon: Sparkles },
-  { href: "/arena", label: "Recall Arena", Icon: Swords },
+  { href: "/dashboard", label: "My study plan", Icon: BookOpen },
+  { href: "/books", label: "Library", Icon: Library },
   { href: "/schedule", label: "Schedule", Icon: CalendarDays },
-  { href: "/mistakes", label: "Mistake Ledger", Icon: NotebookPen },
-  { href: "/feynman", label: "Feynman Gate", Icon: Brain },
-  { href: "/sync", label: "Class Rep Sync", Icon: Users },
+  { href: "/arena", label: "Practice", Icon: Swords },
+  { href: "/mistakes", label: "My mistakes", Icon: NotebookPen },
+  { href: "/feynman", label: "Explain it back", Icon: Brain },
+  { href: "/predict", label: "Exam patterns", Icon: Sparkles },
+  { href: "/syllabus", label: "Syllabus & papers", Icon: FileText },
+  { href: "/sync", label: "Class updates", Icon: Users },
 ];
 
-const CAMPUS_LABEL = "Al-Hussan Jubail · G9";
-
 const SPRINT_MODES = {
-  study: { label: "40:00 Study", timerLabel: "Study block", seconds: 40 * 60 },
-  reset: { label: "10:00 Reset", timerLabel: "Screen-Free Reset", seconds: 10 * 60 },
+  study: { label: "Study", timerLabel: "Study block", seconds: 40 * 60 },
+  reset: { label: "Break", timerLabel: "Screen-Free Reset", seconds: 10 * 60 },
 } as const;
 
 type SprintMode = keyof typeof SPRINT_MODES;
@@ -140,7 +140,7 @@ function SprintTimer({ compact = false }: { compact?: boolean }) {
     <div className="rounded-2xl border border-black/[0.07] bg-surface p-3">
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-[11px] font-semibold text-ink-muted">
-          90-Min Sprint
+          Focus timer
         </span>
         <span className="font-mono text-xl font-semibold tabular-nums leading-none text-ink">
           {formatClock(remaining)}
@@ -225,15 +225,15 @@ function RailHeader({
       <div className="flex flex-col items-center gap-2.5">
         <Link
           href="/dashboard"
-          aria-label="Cryonex v2 — Study Lists"
-          className="grid h-9 w-9 place-items-center rounded-full bg-ink text-sm font-bold text-surface"
+          aria-label="My study plan"
+          className="grid h-9 w-9 place-items-center"
         >
-          C
+          <Wordmark symbolOnly />
         </Link>
         <Link
           href="/onboarding"
-          title={`${campusLabel} · Synced`}
-          aria-label={`Campus ${campusLabel}, synced. Change campus.`}
+          title={`${campusLabel} `}
+          aria-label={`Campus ${campusLabel}. Change campus.`}
           aria-current={campusActive ? "page" : undefined}
           className="relative grid h-9 w-9 place-items-center rounded-full border border-black/[0.07] bg-surface text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink"
         >
@@ -262,15 +262,12 @@ function RailHeader({
         href="/dashboard"
         className="inline-flex items-center gap-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
       >
-        <span className="text-[17px] font-bold tracking-tight text-ink">Cryonex</span>
-        <span className="rounded-full border border-black/[0.07] bg-surface-subtle px-2 py-0.5 text-[10px] font-semibold leading-none text-ink-muted">
-          v2.0
-        </span>
+        <Wordmark />
       </Link>
 
       <Link
         href="/onboarding"
-        aria-label={`Campus ${campusLabel}, synced. Change campus.`}
+        aria-label={`Campus ${campusLabel}. Change campus.`}
         aria-current={campusActive ? "page" : undefined}
         className="mt-3 flex items-center gap-1.5 rounded-full border border-black/[0.07] bg-surface py-1.5 pl-2.5 pr-2 transition-colors hover:bg-surface-subtle"
       >
@@ -282,13 +279,6 @@ function RailHeader({
         <span className="min-w-0 flex-1 truncate text-xs font-semibold text-ink">
           {campusLabel}
         </span>
-        <span className="inline-flex shrink-0 items-center gap-1 text-[10px] font-medium text-ink-muted">
-          <span
-            aria-hidden="true"
-            className="h-1.5 w-1.5 rounded-full bg-status-synced"
-          />
-          Synced
-        </span>
       </Link>
 
       <button
@@ -298,7 +288,7 @@ function RailHeader({
       >
         <span className="inline-flex items-center gap-1.5 truncate">
           <Search className="h-3.5 w-3.5 shrink-0 text-ink-subtle" aria-hidden="true" />
-          <span className="truncate">Quick jump…</span>
+          <span className="truncate">Search lessons</span>
         </span>
         <kbd className="rounded-full border border-black/[0.07] bg-surface-subtle px-1.5 py-0.5 font-mono text-[10px] text-ink-subtle">
           ⌘K
@@ -321,25 +311,23 @@ function MobileTopBar({
     <header className="sticky top-0 z-20 border-b border-black/[0.07] bg-canvas/85 backdrop-blur-md md:hidden">
       <div className="flex items-center justify-between gap-2 px-4 py-3">
         <Link href="/dashboard" className="inline-flex items-center gap-1.5">
-          <span className="text-base font-bold tracking-tight text-ink">Cryonex</span>
-          <span className="rounded-full border border-black/[0.07] bg-surface px-1.5 py-0.5 text-[9px] font-semibold leading-none text-ink-muted">
-            v2.0
-          </span>
+          <Wordmark />
         </Link>
 
         <div className="flex min-w-0 items-center gap-1.5">
+          <SettingsButton />
           <button
             type="button"
             onClick={onOpenSearch}
             aria-label="Open quick jump search"
-            className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-black/[0.07] bg-surface text-ink-muted"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-black/[0.07] bg-surface text-ink-muted"
           >
             <Search className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
 
           <Link
             href="/onboarding"
-            aria-label={`Campus ${campusLabel}, synced. Change campus.`}
+            aria-label={`Campus ${campusLabel}. Change campus.`}
             aria-current={pathname.startsWith("/onboarding") ? "page" : undefined}
             className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-black/[0.07] bg-surface px-2.5 py-1 text-[11px] font-semibold text-ink"
           >
@@ -367,7 +355,7 @@ export function AppShell({ children, compact = false }: AppShellProps) {
 
   const campusName = React.useMemo(() => {
     const campus = campuses.find((c) => c.id === profile.campusId);
-    const shortCampus = campus?.name.replace(/International School/i, "").trim() ?? "Al-Hussan Jubail";
+    const shortCampus = campus?.name.replace(/International School/i, "").replace(/\s*[–—-]\s*Jubail/i, "").trim() ?? "Al-Hussan Jubail";
     const gradeNum = profile.grade.replace(/^Grade\s+/i, "");
     return `${shortCampus} · G${gradeNum}-${profile.section}`;
   }, [campuses, profile.campusId, profile.grade, profile.section]);
@@ -390,7 +378,7 @@ export function AppShell({ children, compact = false }: AppShellProps) {
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-black/[0.07] bg-rail md:flex",
+          "cx-rail fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-black/[0.07] bg-rail md:flex",
           compact ? "w-[72px] px-2 py-4" : "w-[240px] px-3 py-4",
         )}
       >
@@ -413,6 +401,7 @@ export function AppShell({ children, compact = false }: AppShellProps) {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 title={compact ? label : undefined}
+                aria-label={label}
                 className={cn(
                   "flex h-10 shrink-0 items-center gap-2.5 rounded-full text-sm font-medium transition-colors",
                   compact ? "w-10 justify-center" : "px-3",
@@ -433,21 +422,24 @@ export function AppShell({ children, compact = false }: AppShellProps) {
         </nav>
 
         <div className="space-y-2 pt-3">
-          {!compact ? (
+          <div className="rail-settings">
+            <SettingsButton label={!compact} />
+            {!compact ? (
             <button
               type="button"
               onClick={reopenTour}
-              className="flex w-full items-center gap-2 rounded-full border border-black/[0.07] bg-surface/75 px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:bg-surface hover:text-ink"
+              className="settings-trigger"
             >
               <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span className="truncate">Setup &amp; Quick Tour</span>
+              <span className="truncate">Study tour</span>
             </button>
-          ) : null}
+            ) : null}
+          </div>
           <SprintTimer compact={compact} />
         </div>
       </aside>
 
-      <div className="flex min-h-screen flex-col">
+      <div className="flex min-h-screen min-w-0 flex-col">
         <MobileTopBar
           pathname={pathname}
           campusLabel={campusName}
@@ -455,7 +447,7 @@ export function AppShell({ children, compact = false }: AppShellProps) {
         />
         <main
           id="main-content"
-          className="flex-1 px-4 pb-28 pt-4 md:px-8 md:pb-10 md:pt-8 lg:px-10"
+          className="flex-1 min-w-0 px-4 pb-28 pt-5 md:px-6 md:pb-10 lg:pt-8 xl:px-10"
         >
           {children}
         </main>

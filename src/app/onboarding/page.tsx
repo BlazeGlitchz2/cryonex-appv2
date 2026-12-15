@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Wordmark } from "@/components/ui/StudyMark";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -235,17 +236,16 @@ export default function OnboardingPage() {
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Home
           </Link>
-          <span className="text-sm font-bold tracking-tight text-ink">Cryonex v2.0</span>
+          <Wordmark />
         </div>
 
         <div className="flex items-center gap-3">
-          <StatusBadge status="synced" label="30-Sec Sync" />
           <button
             type="button"
             onClick={handleSkip}
             className="rounded-full px-3 py-1.5 text-xs font-medium text-ink-muted transition hover:bg-black/[0.04] hover:text-ink"
           >
-            Skip setup →
+            Skip setup
           </button>
         </div>
       </header>
@@ -256,10 +256,10 @@ export default function OnboardingPage() {
             Step {step} of {STEPS.length} · Personalize your study space
           </p>
           <h1 className="mt-1.5 text-3xl font-bold tracking-tight text-ink sm:text-[38px] sm:leading-[1.1]">
-            Sync your Al-Hussan study list.
+            Set up your study plan
           </h1>
           <p className="mt-2 text-sm text-ink-muted sm:text-[15px]">
-            Zero blank states — pick your campus, grade, and exam targets to pre-load exact textbooks, explanations, and past-paper predictions.
+            Choose your school first. Then pick your grade, subjects and how long you want to study.
           </p>
         </div>
 
@@ -649,7 +649,7 @@ export default function OnboardingPage() {
                       4. Name, 10-second demo &amp; PDPL consent
                     </h2>
                     <p className="mt-1 text-sm text-ink-muted">
-                      Try how Cryonex&apos;s Cold-Attempt lock feels, then save your profile.
+                      Try the sample question before you save your profile.
                     </p>
                   </div>
 
@@ -718,7 +718,7 @@ export default function OnboardingPage() {
                     <div className="flex items-start gap-2.5">
                       <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-status-pass" aria-hidden="true" />
                       <div>
-                        <p className="text-sm font-semibold text-ink">Saudi PDPL Minor Consent Gate</p>
+                        <p className="text-sm font-semibold text-ink">Parent or guardian consent</p>
                         <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
                           Students under 18 require guardian consent under Saudi Personal Data Protection Law. Progress is stored locally on your device.
                         </p>
@@ -875,19 +875,19 @@ export default function OnboardingPage() {
               <div className="flex items-start gap-2.5 text-xs text-ink-muted">
                 <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink" aria-hidden="true" />
                 <span>
-                  <strong className="text-ink">Book-First Studio:</strong> Interactive diagrams, step-by-step worked examples, and the full textbook PDF.
+                  <strong className="text-ink">Library:</strong> Interactive diagrams, step-by-step worked examples, and the full textbook PDF.
                 </span>
               </div>
               <div className="flex items-start gap-2.5 text-xs text-ink-muted">
                 <Target className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink" aria-hidden="true" />
                 <span>
-                  <strong className="text-ink">Exam Predictor:</strong> Past-paper probability rankings for {activeSubjects.length} chosen subjects.
+                  <strong className="text-ink">Exam patterns:</strong> Practice ideas for {activeSubjects.length} chosen subjects.
                 </span>
               </div>
               <div className="flex items-start gap-2.5 text-xs text-ink-muted">
                 <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink" aria-hidden="true" />
                 <span>
-                  <strong className="text-ink">FSRS-7 Clamp:</strong> Every redo locked strictly before your Semester 1 exam day.
+                  <strong className="text-ink">Schedule:</strong> See which questions to review before each exam.
                 </span>
               </div>
             </div>

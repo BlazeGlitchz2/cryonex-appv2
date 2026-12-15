@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowRight, BookOpen, FileText, Flame, Info, Sparkles, Swords } from "lucide-react";
+import { ArrowRight, BookOpen, FileText, Info, Sparkles, Swords } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { MathText } from "@/components/math/MathText";
 import { StatusBadge } from "@/components/ui/PillPrimitives";
@@ -37,7 +37,7 @@ export default function ExamPredictorPage() {
       if (!allowedCodes.has(item.subjectCode)) return false;
       if (subjectFilter !== "all" && item.subjectCode !== subjectFilter) return false;
       return true;
-    }).sort((a, b) => b.probabilityPct - a.probabilityPct);
+    });
   }, [visibleSubjects, subjectFilter]);
 
   const miniMock = useMemo(() => predictions.slice(0, 4), [predictions]);
@@ -53,13 +53,13 @@ export default function ExamPredictorPage() {
           <div>
             <StatusBadge
               status="synced"
-              label="Past-Paper Frequency Engine · Al-Hussan G9 Sem 1"
+              label="Grade 9 · Semester 1"
             />
             <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-ink sm:text-[34px] sm:leading-[1.1]">
-              Semester 1 Exam Predictor
+              Exam patterns
             </h1>
             <p className="mt-1.5 max-w-2xl text-sm text-ink-muted">
-              Original exam-style predictions ranked by recurring Cambridge IGCSE &amp; Saudi syllabus past-paper frequency — mapped straight to your Al-Hussan study list pages.
+              Choose a subject to practise a question type. Open a lesson to learn the method, or try the question now.
             </p>
           </div>
 
@@ -69,7 +69,7 @@ export default function ExamPredictorPage() {
               className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-surface transition hover:bg-ink/90"
             >
               <Swords className="h-4 w-4" aria-hidden="true" />
-              Start {miniMockMarks}-Mark Predicted Sprint
+              Start practice
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           ) : null}
@@ -79,7 +79,7 @@ export default function ExamPredictorPage() {
         <div className="flex items-start gap-3 rounded-[20px] border border-black/[0.07] bg-surface-subtle px-4 py-3 text-xs text-ink-muted">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-ink" aria-hidden="true" />
           <p>
-            Forecasts are statistical estimates built from multi-year Cambridge IGCSE &amp; school exam question recurrence (never leaked papers). Use them to prioritize high-yield drills after studying the lesson explanation.
+            Original practice, not exam predictions. Marks and suggestions are for self-checking, not official mark schemes. Check your teacher’s list and your exam year.
           </p>
         </div>
 
@@ -147,7 +147,7 @@ export default function ExamPredictorPage() {
               const meta = SUBJECT_META[item.subjectCode];
               return (
                 <article
-                  key={item.id}
+                  key={`${item.id}:${item.title}`}
                   dir={item.rtl ? "rtl" : "ltr"}
                   className="rounded-[24px] border border-black/[0.07] bg-surface p-5 sm:p-6"
                 >
@@ -170,16 +170,6 @@ export default function ExamPredictorPage() {
                       </span>
                     </div>
 
-                    <StatusBadge
-                      status={
-                        item.likelihood === "Very High"
-                          ? "fail"
-                          : item.likelihood === "High"
-                            ? "warn"
-                            : "neutral"
-                      }
-                      label={`${item.probabilityPct}% ${item.likelihood}`}
-                    />
                   </div>
 
                   <h2 className="mt-3 text-lg font-semibold tracking-tight text-ink">
@@ -190,20 +180,10 @@ export default function ExamPredictorPage() {
                     <MathText text={item.predictedPromptMd} />
                   </div>
 
-                  <div className="mt-4 grid gap-4 border-t border-black/[0.07] pt-3.5 sm:grid-cols-2">
-                    <div className="text-xs">
-                      <p className="font-semibold text-ink">Why past papers flag this</p>
-                      <p className="mt-1 leading-relaxed text-ink-muted">
-                        {item.pastPaperPattern}
-                      </p>
-                    </div>
-                    <div className="border-t border-black/[0.06] pt-3 text-xs sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">
-                      <p className="font-semibold text-ink">Examiner strategy</p>
-                      <p className="mt-1 leading-relaxed text-ink-muted">
-                        {item.examinerStrategy}
-                      </p>
-                    </div>
-                  </div>
+                  <details className="mt-4 border-t border-black/[0.07] pt-3 text-sm">
+                    <summary className="cursor-pointer py-1 font-semibold text-ink">Compare your approach</summary>
+                    <p className="mt-1 leading-relaxed text-ink-muted"><MathText text={item.examinerStrategy} /></p>
+                  </details>
 
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-3.5">
                     {meta ? (
@@ -212,7 +192,7 @@ export default function ExamPredictorPage() {
                         className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-surface px-3.5 py-1.5 text-xs font-medium text-ink transition hover:bg-surface-subtle"
                       >
                         <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                        Review lesson &amp; diagram first
+                        Review the lesson first
                       </Link>
                     ) : <span />}
 
@@ -220,7 +200,7 @@ export default function ExamPredictorPage() {
                       href={`/arena/${item.objectiveId}`}
                       className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-medium text-surface transition hover:bg-ink/90"
                     >
-                      Drill this prediction
+                      Try this question
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                   </div>
@@ -229,43 +209,7 @@ export default function ExamPredictorPage() {
             })}
           </div>
 
-          {/* Right 35%: Likelihood Heatmap + Predicted Mini-Mock */}
           <aside className="space-y-4 lg:col-span-4">
-            <div className="rounded-[24px] border border-black/[0.07] bg-surface p-5">
-              <div className="flex items-center gap-2">
-                <Flame className="h-4 w-4 text-status-fail" aria-hidden="true" />
-                <h3 className="text-sm font-semibold text-ink">
-                  Highest-Probability Topics
-                </h3>
-              </div>
-              <div className="mt-4 space-y-3">
-                {predictions.slice(0, 7).map((item) => {
-                  const meta = SUBJECT_META[item.subjectCode];
-                  return (
-                    <div key={item.id} className="space-y-1">
-                      <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="truncate font-medium text-ink">
-                          {meta?.shortName}: {item.title}
-                        </span>
-                        <span className="shrink-0 font-mono font-semibold text-ink tabular-nums">
-                          {item.probabilityPct}%
-                        </span>
-                      </div>
-                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/[0.06]">
-                        <div
-                          className="h-full rounded-full"
-                          style={{
-                            width: `${item.probabilityPct}%`,
-                            backgroundColor: meta?.accentHex ?? "#7E84E4",
-                          }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
             <div className="rounded-[24px] border border-black/[0.07] bg-surface p-5">
               <div className="flex items-center gap-2">
                 <FileText className="h-4 w-4 text-ink-muted" aria-hidden="true" />
@@ -274,9 +218,7 @@ export default function ExamPredictorPage() {
                 </h3>
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
-                {subjectFilter === "all"
-                  ? "Open any subject to see its paper breakdown, mark weightings, assessment objectives and the past-paper bank the forecast is weighted from."
-                  : `${SUBJECT_META[subjectFilter]?.shortName ?? subjectFilter} — paper breakdown, weightings, assessment objectives and the past-paper bank behind every forecast.`}
+                Check the subject code and exam years before using a past paper. School-only topics are marked separately.
               </p>
               <Link
                 href="/syllabus"
@@ -291,19 +233,19 @@ export default function ExamPredictorPage() {
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-sm font-semibold text-ink">
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
-                  Predicted Mini-Mock
+                  Short practice set
                 </span>
                 <span className="font-mono text-xs text-ink-muted">
                   {miniMockMarks} Marks
                 </span>
               </div>
               <p className="mt-1 text-xs text-ink-muted">
-                Top 4 highest-probability questions in the active filter.
+                Try up to four questions from your selection.
               </p>
 
               <ol className="mt-3.5 space-y-2">
                 {miniMock.map((q, i) => (
-                  <li key={q.id}>
+                  <li key={`${q.id}:${q.title}`}>
                     <Link
                       href={`/arena/${q.objectiveId}`}
                       className="flex items-center justify-between gap-2 rounded-2xl border border-black/[0.07] bg-surface-subtle px-3 py-2 text-xs transition hover:border-black/20"

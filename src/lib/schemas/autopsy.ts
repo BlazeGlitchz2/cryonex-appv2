@@ -1,3 +1,4 @@
+import { minimumAttemptLength } from "../grader/answer-checks";
 import { z } from "zod";
 import type {
   AutopsyResult,
@@ -43,9 +44,9 @@ export const AttemptSubmissionSchema = z.object({
   marks: positiveMarks,
   examDate: z.string().optional(),
 }).refine(
-  ({ attemptText, hasHandwritingInk, photoDataUrl }) =>
-    attemptText.trim().length >= 8 || hasHandwritingInk === true || Boolean(photoDataUrl && photoDataUrl.length > 20),
-  { path: ["attemptText"], message: "Enter at least 8 characters, write on the canvas, or upload a photo." },
+  ({ variantId, attemptText, hasHandwritingInk, photoDataUrl }) =>
+    attemptText.trim().length >= minimumAttemptLength(variantId) || hasHandwritingInk === true || Boolean(photoDataUrl && photoDataUrl.length > 20),
+  { path: ["attemptText"], message: "Enter your answer, write on the canvas, or attach a photo. Longer answers need at least 8 characters." },
 );
 
 export const AutopsyResponseSchema = z.object({
@@ -96,6 +97,7 @@ const rubricCriterion = z.object({
   type: z.enum(["M", "A", "B"]),
   description: z.string(),
   expectedKeywords: z.array(z.string()),
+  keywordAlternatives: z.record(z.string(), z.array(z.string())).optional(),
   requiredUnit: z.string().optional(),
   numericTarget: z.number().optional(),
   tolerance: z.number().nonnegative().optional(),

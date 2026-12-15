@@ -1,3 +1,4 @@
+import { checkFields, practiceMode, selfCheck, type SelfCheck } from "./answer-checks";
 import { createInitialFsrsCard, ratingFromScore, scheduleObjectiveReview } from "../fsrs/scheduler";
 import type {
   AutopsyResult,
@@ -71,6 +72,7 @@ const fixRules: Record<ErrorTag, string> = {
 
 export function gradeAttemptLocally(input: {
   variantId?: string;
+  id?: string; // also allow a QuestionVariant passed directly
   objectiveId: string;
   attemptText: string;
   hasHandwritingInk?: boolean;
@@ -80,9 +82,35 @@ export function gradeAttemptLocally(input: {
   commandWord: QuestionVariant["commandWord"];
   marks: number;
   examDate?: string;
-}): AutopsyResult {
+}): AutopsyResult | SelfCheck {
   const attempt = input.attemptText.trim();
   const imageOnly = !attempt && (input.hasHandwritingInk === true || (input.photoDataUrl?.length ?? 0) > 20);
+  const question = input.variantId ?? input.id ?? "";
+  const mode = practiceMode(question);
+  if (mode !== "standard") {
+    if (imageOnly) return selfCheck("Compare your handwriting with the example. No handwriting recognition is used.");
+    if (mode === "self") return selfCheck("More than one answer can work. Compare your meaning and reasoning, not the exact phrasing.");
+    const fields = checkFields(question, attempt);
+    if (!fields) return selfCheck("Use one answer per line, in the order shown. Compare other methods by hand.");
+    const differences = fields.filter(f => !f.matches).map(f => f.label);
+    if (differences.length > 0) {
+      return selfCheck("These parts do not match the checked forms. Look for a different value, order or unit. Other valid methods may need a manual check.", differences);
+    }
+    // Only a fully verified, ordered answer can affect progress. Unknown
+    // notation or prose never earns an automatic mark or a false failure.
+    const marks = fields.reduce((sum, field) => sum + field.marks, 0);
+    if (marks !== input.marks || fields.some(field=>!field.matches)) return selfCheck("Check each part against the example.");
+    const now = new Date();
+    const scheduled = scheduleObjectiveReview(createInitialFsrsCard(input.objectiveId,now),
+      ratingFromScore(marks,marks),input.examDate ?? "",now);
+    return {
+      marksAwarded:marks, maxMarks:marks, verdict:"Exam-Ready",
+      loggedToLedger:false,primaryErrorTag:null,commandWordAlert:null,missingUnitsAlert:null,
+      fixRule:"Try another example without looking at the method.",
+      rubricTicks: fields.map((f,i)=>({code:"["+(i+1)+"]",awarded:true,reason:f.label+" · "+f.marks+(f.marks===1?" mark":" marks")})),
+      nextReviewIso:scheduled.dueAt,
+    };
+  }
   const provisionalMethod = imageOnly && input.marks > 1
     ? input.rubric.find((criterion) => criterion.type === "M")
     : undefined;
@@ -121,7 +149,7 @@ export function gradeAttemptLocally(input: {
         return tick(false, `Write ${requiredUnit} immediately after the value.`);
       }
     }
-    const missingKeywords = expectedKeywords.filter((keyword) => {
+    const isMissing = (keyword: string) => {
       const term = normalizeMath(keyword).trim();
       if (term && Number.isFinite(Number(term))) return !numbers.some(({ value }) => value === Number(term));
       if (/[=+*/^<>%]/.test(term)) {
@@ -130,6 +158,11 @@ export function gradeAttemptLocally(input: {
           .test(math.replace(/([a-z])\s*\*\s*(?=[a-z])/gi, "$1"));
       }
       return !containsWords(words, normalizeWords(term));
+    };
+    const missingKeywords = expectedKeywords.filter((keyword) => {
+      if (!isMissing(keyword)) return false;
+      const alternatives = criterion.keywordAlternatives?.[keyword];
+      return !Array.isArray(alternatives) || alternatives.every(isMissing);
     });
     if (missingKeywords.length > 0) return tick(false, `Include ${missingKeywords.join(", ")}.`);
     if (commandWordAlert && (input.commandWord === "EXPLAIN" || criterion.type === "M")) {

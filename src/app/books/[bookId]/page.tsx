@@ -15,14 +15,15 @@ import {
   HelpCircle,
   Maximize2,
   Minimize2,
-  Sparkles,
   Swords,
 } from "lucide-react";
+import { SUBJECT_META } from "@/lib/data/alhussan-seed";
+import { SubjectPlate, subjectInk } from "@/components/ui/StudyMark";
 import { AppShell } from "@/components/shell/AppShell";
 import { MathText } from "@/components/math/MathText";
 import InteractiveLessonView from "@/components/study/InteractiveLessonView";
 import { PhysicsCramSheet } from "@/components/study/PhysicsCramSheet";
-import { StatusBadge, type StatusTone } from "@/components/ui/PillPrimitives";
+import { type StatusTone } from "@/components/ui/PillPrimitives";
 import { useToast } from "@/components/ui/ToastProvider";
 import { G9_BOOKS_CATALOG, bookPdfPath } from "@/lib/data/g9-british-sem1/books-catalog";
 import { G9_EXAM_PREDICTIONS } from "@/lib/data/g9-british-sem1/exam-predictions";
@@ -35,9 +36,9 @@ type StudioTab = "explanation" | "practice" | "pdf";
 
 const MASTERY_TONE: Record<MasteryState, { tone: StatusTone; label: string }> = {
   exam_ready: { tone: "pass", label: "Exam-Ready" },
-  shaky: { tone: "warn", label: "Shaky" },
-  leech: { tone: "fail", label: "Leech" },
-  untested: { tone: "neutral", label: "Untested" },
+  shaky: { tone: "warn", label: "Learning" },
+  leech: { tone: "fail", label: "Revisit" },
+  untested: { tone: "neutral", label: "New" },
 };
 
 export default function BookStudioPage() {
@@ -151,7 +152,11 @@ export default function BookStudioPage() {
 
   const goToLesson = useCallback(
     (id: string) => {
+      const url = new URL(window.location.href);
+      url.searchParams.set("lesson", id);
+      window.history.replaceState(window.history.state, "", url);
       setSelectedObjectiveId(id);
+      window.scrollTo({ top: 0, behavior: "instant" });
       if (activeTab === "pdf" && !splitPdf) setActiveTab("explanation");
     },
     [activeTab, splitPdf],
@@ -200,7 +205,7 @@ export default function BookStudioPage() {
 
   return (
     <AppShell compact={focusMode}>
-      <div className="mx-auto max-w-[1360px] space-y-5">
+      <div className="mx-auto max-w-[1360px] space-y-3">
         {/* Top Utility Navigation */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5">
@@ -209,9 +214,9 @@ export default function BookStudioPage() {
               className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-surface px-3.5 py-1.5 text-xs font-medium text-ink transition hover:bg-surface-subtle"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              All Books
+              Library
             </Link>
-            <StatusBadge status="synced" label={`AH-AC-FM-081 · ${book.badgeCode}`} />
+            <span className="text-sm font-semibold">{SUBJECT_META[book.subjectCode].shortName}</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -257,38 +262,22 @@ export default function BookStudioPage() {
               </button>
             ) : null}
 
-            <a
-              href={book.officialSyllabusUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.08] bg-surface px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:text-ink"
-            >
-              {book.subjectCode === "arabic_sa"
-                ? "Saudi Portal"
-                : "Official syllabus"}
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-
             {activeObj ? (
               <Link
                 href={`/arena/${activeObj.id}`}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-1.5 text-xs font-medium text-surface transition-colors hover:bg-ink/90"
               >
                 <Swords className="h-3.5 w-3.5" aria-hidden="true" />
-                Begin drill
+                Test yourself
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             ) : null}
           </div>
         </div>
 
-        {/* Quiet Editorial Book Header (subtle spine strip accent, calm white sheet) */}
-        <section className="relative overflow-hidden rounded-2xl border border-black/[0.08] bg-surface px-4 py-4 sm:px-6">
-          <span
-            aria-hidden="true"
-            className="absolute inset-y-0 left-0 w-1.5"
-            style={{ backgroundColor: book.spineColor }}
-          />
+        <details className="book-resources">
+          <summary>{book.subjectCode === "physics_0625" ? "Formula sheet, textbook & syllabus" : "Textbook, PDF & syllabus"}</summary>
+          {book.subjectCode === "physics_0625" ? <PhysicsCramSheet /> : null}
           <div className="flex flex-col gap-4 pl-2 lg:flex-row lg:items-center lg:justify-between">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-ink-muted tabular-nums">
@@ -298,12 +287,12 @@ export default function BookStudioPage() {
                   {bookReadCount} / {lessonList.length} lessons read ({bookReadPct}%)
                 </span>
               </div>
-              <h1
+              <h2
                 dir={book.rtl ? "rtl" : "ltr"}
                 className="mt-1 text-lg font-semibold leading-snug tracking-tight text-ink sm:text-xl"
               >
                 {book.title}
-              </h1>
+              </h2>
               <p className="mt-0.5 text-xs text-ink-muted">
                 {book.authorOrPublisher}
                 {book.edition ? ` · ${book.edition}` : ""}
@@ -311,6 +300,18 @@ export default function BookStudioPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={book.officialSyllabusUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.08] bg-surface px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:text-ink"
+            >
+              {book.subjectCode === "arabic_sa"
+                ? "Saudi Portal"
+                : book.subjectCode === "asl_ar" ? "Optional 0544 reference" : "Official syllabus"}
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+
               <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-black/[0.08] bg-surface-subtle px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-black/20">
                 <FileUp className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
                 <span className="max-w-[180px] truncate">
@@ -346,68 +347,35 @@ export default function BookStudioPage() {
               ))}
             </div>
           </div>
-        </section>
+        </details>
 
-        {book.subjectCode === "physics_0625" ? <PhysicsCramSheet /> : null}
-
-        {/* Mobile Quick Lesson Switcher Strip */}
-        <div className="flex gap-2 overflow-x-auto pb-1 lg:hidden">
-          {lessonList.map((item, idx) => {
-            const selected = item.objective.id === activeObj?.id;
-            const understood = Boolean(readLessons[item.objective.id]);
-            return (
-              <button
-                key={item.objective.id}
-                type="button"
-                onClick={() => goToLesson(item.objective.id)}
-                className={cn(
-                  "flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors",
-                  selected
-                    ? "border-ink bg-ink text-surface"
-                    : "border-black/[0.08] bg-surface text-ink",
-                )}
-              >
-                {understood ? (
-                  <CheckCircle2
-                    className={cn(
-                      "h-3.5 w-3.5 shrink-0",
-                      selected ? "text-status-synced" : "text-status-pass",
-                    )}
-                    aria-hidden="true"
-                  />
-                ) : null}
-                <span className="font-mono text-[11px] tabular-nums">{idx + 1}.</span>
-                <span className="max-w-[165px] truncate">{item.objective.title}</span>
-              </button>
-            );
-          })}
-        </div>
+        <label className={cn("flex items-center gap-3", !splitPdf && "lg:hidden")}>
+          <span className="shrink-0 text-sm font-semibold">Lesson</span>
+          <select className="min-w-0 flex-1 rounded-xl border border-ink/15 bg-white p-2.5 text-sm"
+            value={activeObj?.id} onChange={(e) => goToLesson(e.currentTarget.value)}>
+            {lessonList.map(({objective: o}, i) => (
+              <option key={o.id} value={o.id}>{readLessons[o.id] ? "✓ " : ""}{i+1}. {o.title}</option>
+            ))}
+          </select>
+        </label>
 
         {/* Lesson-First Studio Grid */}
         <div
           className={cn(
-            "grid grid-cols-1 gap-6",
-            focusMode ? "" : "lg:grid-cols-12",
+            "grid grid-cols-1 gap-5",
+            focusMode || splitPdf ? "" : "lg:grid-cols-[minmax(225px,29%)_minmax(0,1fr)]",
           )}
         >
           {/* Left Sticky Lesson Outline Rail (hidden in Focus Mode) */}
-          {!focusMode ? (
-            <aside className="hidden lg:col-span-4 lg:block">
-              <div className="sticky top-6 rounded-2xl border border-black/[0.08] bg-surface p-4">
-                <div className="flex items-center justify-between px-1">
-                  <h2 className="text-sm font-medium text-ink">
-                    Lessons in this book
-                  </h2>
-                  <span className="font-mono text-xs text-ink-muted tabular-nums">
-                    {bookReadCount}/{lessonList.length} read
-                  </span>
-                </div>
-
-                <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-black/[0.06]">
-                  <div
-                    className="h-full rounded-full bg-ink transition-[width] duration-200 ease-out"
-                    style={{ width: `${bookReadPct}%` }}
-                  />
+          {!focusMode && !splitPdf ? (
+            <aside className="hidden min-w-0 lg:block">
+              <div className="sticky top-5 max-h-[calc(100dvh-40px)] overflow-y-auto rounded-2xl border border-ink/10 bg-white p-3">
+                <div className="outline-heading" style={subjectInk(book.subjectCode)}>
+                  <div>
+                    <h2 className="text-xl font-bold tracking-tight">{SUBJECT_META[book.subjectCode].shortName}</h2>
+                    <p className="mt-1 text-sm">{bookReadCount} of {lessonList.length} read</p>
+                  </div>
+                  <SubjectPlate code={book.subjectCode} />
                 </div>
 
                 <div className="mt-4 space-y-1">
@@ -422,56 +390,14 @@ export default function BookStudioPage() {
                         key={item.objective.id}
                         type="button"
                         onClick={() => goToLesson(item.objective.id)}
-                        dir={item.objective.rtl ? "rtl" : "ltr"}
-                        className={cn(
-                          "w-full rounded-xl px-3 py-2.5 text-left transition-colors",
-                          selected
-                            ? "bg-ink text-surface"
-                            : "bg-transparent text-ink hover:bg-surface-subtle",
-                        )}
+                        aria-current={selected ? "step" : undefined}
+                        className="outline-entry"
                       >
-                        <div className="flex items-center justify-between gap-2">
-                          <span
-                            className={cn(
-                              "inline-flex items-center gap-1.5 font-mono text-[11px] tabular-nums",
-                              selected ? "text-surface/75" : "text-ink-muted",
-                            )}
-                          >
-                            {understood ? (
-                              <CheckCircle2
-                                className={cn(
-                                  "h-3.5 w-3.5 shrink-0",
-                                  selected ? "text-status-synced" : "text-status-pass",
-                                )}
-                                aria-label="Lesson understood"
-                              />
-                            ) : null}
-                            {String(idx + 1).padStart(2, "0")} · {item.objective.syllabusCode}
-                            {item.objective.pages ? ` · ${item.objective.pages}` : ""}
-                          </span>
-                          <span
-                            className={cn(
-                              "font-mono text-[10.5px]",
-                              selected ? "text-surface/70" : "text-ink-subtle",
-                            )}
-                          >
-                            {tone.label}
-                          </span>
+                        <span>{understood ? <CheckCircle2 size={17} aria-label="Lesson understood" /> : idx+1}</span>
+                        <div>
+                          <p dir={item.objective.rtl ? "rtl" : "ltr"}>{item.objective.title}</p>
+                          <small>{tone.label}{enh ? ` · ${enh.readingMinutes} min` : ""}</small>
                         </div>
-                        <p className="mt-1 text-sm font-medium leading-snug">
-                          {item.objective.title}
-                        </p>
-                        {enh ? (
-                          <p
-                            dir="ltr"
-                            className={cn(
-                              "mt-0.5 font-mono text-[10.5px] tabular-nums",
-                              selected ? "text-surface/65" : "text-ink-subtle",
-                            )}
-                          >
-                            ~{enh.readingMinutes} min study · 2 quick checks
-                          </p>
-                        ) : null}
                       </button>
                     );
                   })}
@@ -481,39 +407,20 @@ export default function BookStudioPage() {
           ) : null}
 
           {/* Main Interactive Lesson & Practice Stage */}
-          <main
-            className={cn(
-              "space-y-4",
-              focusMode ? "mx-auto w-full max-w-4xl" : "lg:col-span-8",
-            )}
-          >
+          <article className={cn("min-w-0", focusMode && !splitPdf && "mx-auto w-full max-w-4xl")}>
             {activeObj ? (
-              <div className="rounded-2xl border border-black/[0.08] bg-surface p-5 sm:p-8">
-                {/* Lesson Header + 3-way tab switcher */}
-                <div className="flex flex-col gap-4 border-b border-black/[0.07] pb-5 sm:flex-row sm:items-start sm:justify-between">
-                  <div dir={activeObj.rtl ? "rtl" : "ltr"} className="min-w-0">
-                    <p className="font-mono text-[11px] text-ink-muted tabular-nums">
-                      {activeObj.syllabusCode}
-                      {activeObj.pages ? ` · ${activeObj.pages}` : ""}
-                      {activeObj.pastPaperFrequency
-                        ? ` · ${activeObj.pastPaperFrequency.pct}% exam frequency`
-                        : ""}
-                    </p>
-                    <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-ink sm:text-[26px]">
-                      {activeObj.title}
-                    </h2>
-                    <p className="mt-1 text-xs text-ink-muted">
-                      {activeLesson?.chapterTitle}
-                    </p>
-                  </div>
-
+              <div className="studio-sheet rounded-2xl border border-ink/10 bg-surface p-4 sm:p-6 xl:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-sm font-medium text-ink-muted">
+                    {activeObj.syllabusCode}{activeObj.pages ? ` · ${activeObj.pages}` : ""}
+                  </p>
                   {/* Segmented 3-Way Studio Switcher */}
                   <div className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-black/[0.08] bg-surface-subtle p-1">
                     {(
                       [
-                        { id: "explanation", label: "Lesson guide" },
+                        { id: "explanation", label: "Learn" },
                         { id: "practice", label: "Practice" },
-                        { id: "pdf", label: "PDF reader" },
+                        { id: "pdf", label: "PDF" },
                       ] as const
                     ).map((tab) => {
                       const active = activeTab === tab.id;
@@ -522,6 +429,7 @@ export default function BookStudioPage() {
                           key={tab.id}
                           type="button"
                           onClick={() => setActiveTab(tab.id)}
+                          aria-pressed={active}
                           className={cn(
                             "relative rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
                             active ? "text-surface" : "text-ink-muted hover:text-ink",
@@ -541,19 +449,23 @@ export default function BookStudioPage() {
                   </div>
                 </div>
 
+                <h1 className="mt-4 text-2xl font-bold leading-tight tracking-tight sm:text-[29px]" dir={activeObj.rtl ? "rtl" : "ltr"}>
+                  {activeObj.title}
+                </h1>
+
                 {/* Split-screen wrapper on desktop when Split PDF is toggled */}
                 <div
                   className={cn(
-                    "mt-6",
+                    "mt-5",
                     splitPdf && pdfUrl && activeTab !== "pdf"
                       ? "grid gap-6 lg:grid-cols-2"
                       : "",
                   )}
                 >
-                  <div>
+                  <div className="min-w-0">
                     {/* Tab 1: Guided 4-Stage Interactive Explanation */}
                     {activeTab === "explanation" ? (
-                      <InteractiveLessonView
+                      <InteractiveLessonView key={activeObj.id}
                         objective={activeObj}
                         completedExercises={completedExercises}
                         onToggleExercise={(key) => {
@@ -576,21 +488,13 @@ export default function BookStudioPage() {
                       />
                     ) : null}
 
-                    {/* Tab 2: Practice Questions & Past-Paper Predictions */}
+                    {/* Tab 2: Practice questions */}
                     {activeTab === "practice" ? (
                       <div dir={activeObj.rtl ? "rtl" : "ltr"} className="space-y-5">
-                        {activeObj.pastPaperFrequency ? (
-                          <div className="rounded-[18px] border-l-[3px] border-l-status-fail bg-math-bg/45 px-4 py-3.5">
-                            <p className="flex items-center gap-1.5 text-xs font-semibold text-ink">
-                              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                              Past-Paper Likelihood: {activeObj.pastPaperFrequency.pct}% (
-                              {activeObj.pastPaperFrequency.rating})
-                            </p>
-                            <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                              {activeObj.pastPaperFrequency.pattern}
-                            </p>
-                          </div>
-                        ) : null}
+                        <p className="text-xs leading-relaxed text-ink-muted">
+                          Practice marks are for self-checking, not an official mark scheme.
+                          {activeObj.subjectCode === "physics_0625" && " Extended includes Core and Supplement."}
+                        </p>
 
                         <div className="divide-y divide-black/[0.07]">
                           {activeObj.variants.map((variant, idx) => {
@@ -600,7 +504,7 @@ export default function BookStudioPage() {
                                 <div className="flex flex-wrap items-center justify-between gap-2">
                                   <div className="flex items-center gap-2">
                                     <span className="rounded-full bg-ink px-2.5 py-0.5 font-mono text-[10px] font-semibold text-surface">
-                                      Practice Q{idx + 1}
+                                      Practice Q{idx + 1}{activeObj.subjectCode === "physics_0625" && (variant.difficulty === "core" ? " · Core" : " · Supplement")}
                                     </span>
                                     <span className="rounded-full border border-black/[0.08] bg-surface-subtle px-2.5 py-0.5 font-mono text-[11px] text-ink">
                                       [{variant.marks} Marks]
@@ -665,7 +569,7 @@ export default function BookStudioPage() {
                         {relatedPredictions.length > 0 ? (
                           <div className="border-t border-black/[0.07] pt-5">
                             <p className="text-sm font-semibold text-ink">
-                              Predicted Semester 1 exam variants for this lesson
+                              Extra practice for this lesson
                             </p>
                             <div className="mt-3 space-y-3">
                               {relatedPredictions.map((pred) => (
@@ -677,8 +581,8 @@ export default function BookStudioPage() {
                                     <span className="text-xs font-semibold text-ink">
                                       {pred.title}
                                     </span>
-                                    <span className="font-mono text-[11px] font-semibold text-status-fail">
-                                      {pred.probabilityPct}% Likely · {pred.marks}m
+                                    <span className="shrink-0 font-mono text-[11px] font-semibold text-ink-muted">
+                                      {pred.marks} marks
                                     </span>
                                   </div>
                                   <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
@@ -788,7 +692,7 @@ export default function BookStudioPage() {
                 </div>
               </div>
             ) : null}
-          </main>
+          </article>
         </div>
       </div>
     </AppShell>

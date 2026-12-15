@@ -1,16 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertTriangle,
   ArrowRight,
-  BookOpen,
   Check,
   CheckCircle2,
   CheckSquare,
   ChevronRight,
-  Clock,
   Eye,
   FlipHorizontal2,
   Lightbulb,
@@ -20,6 +18,11 @@ import {
   XCircle,
 } from "lucide-react";
 import { MathText } from "@/components/math/MathText";
+import { chapterVisuals, type SceneId } from "@/lib/data/g9-british-sem1/physics-scenes";
+import { PhysicsMotion, VisualNote } from "./PhysicsMotion";
+import { PHYSICS_PATHS } from "@/lib/data/g9-british-sem1/physics-path";
+import { PhysicsWalk, PhysicsReference } from "./PhysicsWalk";
+import { FirstLook } from "./FirstLook";
 import LessonDiagram from "@/components/study/LessonDiagram";
 import {
   getBookWalkthrough,
@@ -34,10 +37,10 @@ import { cn } from "@/lib/utils";
 type LessonStage = "learn" | "example" | "traps" | "check";
 
 const STAGES: Array<{ id: LessonStage; step: string; label: string }> = [
-  { id: "learn", step: "1", label: "Learn" },
-  { id: "example", step: "2", label: "Worked Example" },
-  { id: "traps", step: "3", label: "Exam Traps" },
-  { id: "check", step: "4", label: "Quick Check" },
+  { id: "learn", step: "1", label: "Idea" },
+  { id: "example", step: "2", label: "Example" },
+  { id: "traps", step: "3", label: "Pitfalls" },
+  { id: "check", step: "4", label: "Check" },
 ];
 
 export interface InteractiveLessonViewProps {
@@ -52,6 +55,7 @@ export interface InteractiveLessonViewProps {
 function QuickCheckCard({
   index,
   question,
+  visual,
   selected,
   contentDir,
   rtl,
@@ -60,6 +64,7 @@ function QuickCheckCard({
 }: {
   index: number;
   question: QuickCheckQuestion;
+  visual?: SceneId;
   selected: number | null;
   contentDir: "rtl" | "ltr";
   rtl: boolean;
@@ -144,6 +149,7 @@ function QuickCheckCard({
             {answeredCorrectly ? "Spot on — " : "Review why: "}
           </strong>
           <MathText text={question.explanation} />
+          <VisualNote scene={visual} />
         </div>
       ) : null}
     </div>
@@ -159,34 +165,31 @@ export default function InteractiveLessonView({
   compact = false,
 }: InteractiveLessonViewProps) {
   const exp = objective.explanation;
+  const physics = PHYSICS_PATHS[objective.id];
+  const visuals = chapterVisuals[objective.id];
+  const [part, setPart] = useState(0);
   const enhancement = getLessonEnhancement(objective.id);
   const walkthrough = getBookWalkthrough(objective.id);
   const contentDir = objective.rtl ? "rtl" : "ltr";
 
-  const [guidedMode, setGuidedMode] = useState(!compact);
+  const [guidedMode, setGuidedMode] = useState(true);
   const [stage, setStage] = useState<LessonStage>("learn");
   const totalSteps = exp?.workedExample.steps.length ?? 0;
-  const [revealedSteps, setRevealedSteps] = useState<number>(compact ? totalSteps : 1);
+  const [revealedSteps, setRevealedSteps] = useState<number>(1);
   const [flippedTerms, setFlippedTerms] = useState<Record<number, boolean>>({});
-  const buildAllOpenMap = (count: number) => {
-    const next: Record<number, boolean> = {};
-    for (let i = 0; i < count; i += 1) next[i] = true;
-    return next;
-  };
-  const [openSections, setOpenSections] = useState<Record<number, boolean>>(() =>
-    buildAllOpenMap(walkthrough?.sections.length ?? 0),
-  );
+  const [openSections, setOpenSections] = useState<Record<number, boolean>>({});
+  const stageBar = useRef<HTMLDivElement>(null);
   const [showBeginnerGuide, setShowBeginnerGuide] = useState(true);
   const [checkOne, setCheckOne] = useState<number | null>(null);
   const [checkTwo, setCheckTwo] = useState<number | null>(null);
 
   useEffect(() => {
     const stepsLen = objective.explanation?.workedExample.steps.length ?? 0;
-    const sectionsLen = getBookWalkthrough(objective.id)?.sections.length ?? 0;
+    setPart(0);
     setStage("learn");
-    setRevealedSteps(compact ? stepsLen : Math.min(1, stepsLen));
+    setRevealedSteps(Math.min(1, stepsLen));
     setFlippedTerms({});
-    setOpenSections(buildAllOpenMap(sectionsLen));
+    setOpenSections({});
     setShowBeginnerGuide(true);
     setCheckOne(null);
     setCheckTwo(null);
@@ -203,89 +206,32 @@ export default function InteractiveLessonView({
   const flippedCount = Object.values(flippedTerms).filter(Boolean).length;
   const totalTerms = enhancement?.keyTerms.length ?? 0;
 
-  // Compute lesson understanding progress bar (%)
-  const stageIndex = STAGES.findIndex((s) => s.id === stage);
-  const masteryProgressPct = Math.min(
-    100,
-    Math.round(
-      ((stageIndex + 1) / STAGES.length) * 40 +
-        (totalTerms > 0 ? (flippedCount / totalTerms) * 20 : 20) +
-        (totalSteps > 0 ? (revealedSteps / totalSteps) * 20 : 20) +
-        (checkScore / 2) * 20,
-    ),
-  );
+  function goToStage(next: LessonStage) {
+    setStage(next);
+    const button = stageBar.current?.querySelector<HTMLButtonElement>(`button[data-step="${next}"]`);
+    button?.focus({ preventScroll: true });
+    if ((stageBar.current?.getBoundingClientRect().top ?? 100) < 72) {
+      stageBar.current?.scrollIntoView({ block: "start" });
+    }
+  }
 
   return (
-    <div dir="ltr" className={cn("space-y-6", !compact && "max-w-[74ch]")}>
-      {/* Guided Stage Switcher + Mastery Progress Strip */}
-      {!compact ? (
-        <div className="space-y-3 border-b border-black/[0.07] pb-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            {guidedMode ? (
-              <div
-                role="tablist"
-                aria-label="Lesson stages"
-                className="flex flex-wrap items-center gap-1 rounded-xl border border-black/[0.08] bg-surface-subtle p-1"
-              >
-                {STAGES.map((s) => {
-                  const active = stage === s.id;
-                  return (
-                    <button
-                      key={s.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setStage(s.id)}
-                      className={cn(
-                        "relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
-                        active ? "text-surface" : "text-ink-muted hover:text-ink",
-                      )}
-                    >
-                      {active ? (
-                        <motion.span
-                          layoutId="lesson-stage-pill"
-                          className="absolute inset-0 rounded-lg bg-ink"
-                          transition={{ duration: 0.16, ease: "easeOut" }}
-                        />
-                      ) : null}
-                      <span className="relative z-10 font-mono text-[11px] opacity-75">
-                        {s.step}.
-                      </span>
-                      <span className="relative z-10">{s.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            ) : (
-              <span className="text-xs font-medium text-ink-muted">
-                Full lesson page
-              </span>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setGuidedMode((prev) => !prev)}
-              className="rounded-lg border border-black/[0.08] bg-surface px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:border-black/20 hover:text-ink"
-            >
-              {guidedMode ? "Show all on one page" : "Guided 4-step view"}
-            </button>
+    <div dir="ltr" className={cn("lesson-reader", compact && "compact-reader")}>
+      <div ref={stageBar} className="step-bar">
+        {guidedMode ? (
+          <div role="group" aria-label="Lesson steps" className="step-choices">
+            {STAGES.map((s) => (
+              <button key={s.id} type="button" data-step={s.id}
+                aria-pressed={stage === s.id} onClick={() => goToStage(s.id)}>
+                <span>{s.step}</span>{s.label}
+              </button>
+            ))}
           </div>
-
-          <div className="flex items-center gap-3">
-            <div className="h-1 flex-1 overflow-hidden rounded-full bg-black/[0.06]">
-              <motion.div
-                className="h-full rounded-full bg-ink"
-                initial={false}
-                animate={{ width: `${masteryProgressPct}%` }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-              />
-            </div>
-            <span className="font-mono text-[11px] text-ink-muted tabular-nums">
-              {masteryProgressPct}% complete
-            </span>
-          </div>
-        </div>
-      ) : null}
+        ) : <span>Full lesson</span>}
+        <button type="button" className="read-mode" onClick={() => setGuidedMode(!guidedMode)}>
+          {guidedMode ? "Full notes" : "One step at a time"}
+        </button>
+      </div>
 
       <AnimatePresence mode="wait">
         <motion.div
@@ -299,24 +245,35 @@ export default function InteractiveLessonView({
           {/* STAGE 1: LEARN */}
           {showLearn ? (
             <div className="space-y-6">
-              {/* Official Study List Scope Strip — quiet editorial metadata */}
-              {enhancement ? (
-                <div className="space-y-1.5 border-b border-black/[0.07] pb-4 text-xs">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 font-medium text-ink">
-                      <BookOpen className="h-4 w-4 text-ink-muted" aria-hidden="true" />
-                      <span>{enhancement.studyListRef}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-ink-muted tabular-nums">
-                      <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                      ~{enhancement.readingMinutes} min
-                    </span>
-                  </div>
-                  <p dir={contentDir} className="leading-relaxed text-ink-muted">
-                    {enhancement.subTopics.join(" · ")}
-                  </p>
-                </div>
-              ) : null}
+              {physics ? (
+                <PhysicsWalk key={objective.id} path={physics} visuals={visuals} index={part} onMove={setPart}
+                  onComplete={() => goToStage("example")} />
+              ) : <FirstLook key={objective.id} id={objective.id} rtl={Boolean(objective.rtl)} />}
+
+              <div className="lesson-extras">
+                {physics && <PhysicsReference path={physics} visuals={visuals} />}
+                {physics && (
+                  <details open={!guidedMode}>
+                    <summary>Write an answer in your own words</summary>
+                    <div className="pb-5">
+                      <FirstLook id={objective.id} rtl={false} />
+                      <VisualNote scene={objective.id === "phys-ch8-workpower" ? "stairs" : visuals.ideas[0]} />
+                    </div>
+                  </details>
+                )}
+                <details open={!guidedMode}>
+                  <summary>Explore the diagram</summary>
+                  <LessonDiagram objectiveId={objective.id} />
+                </details>
+                <details open={!guidedMode}>
+                  <summary>Read the full explanation</summary>
+                  <div className="space-y-5 py-4">
+                    {enhancement && (
+                      <div className="space-y-2 text-sm text-ink-muted">
+                        <p>{enhancement.studyListRef} · About {enhancement.readingMinutes} min</p>
+                        <p dir={contentDir}>{enhancement.subTopics.join(" · ")}</p>
+                      </div>
+                    )}
 
               {/* Ground-Up Beginner Guide OR Short Plain-English Intuition */}
               {walkthrough?.zeroToMastery ? (
@@ -324,10 +281,10 @@ export default function InteractiveLessonView({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <h3 className="text-base font-medium text-ink">
-                        Start from scratch
+                        Step by step
                       </h3>
                       <p className="mt-0.5 text-xs text-ink-muted">
-                        Every concept, symbol, unit, and solving step from zero
+                        Read the steps, check units, then try the method.
                       </p>
                     </div>
                     <button
@@ -371,6 +328,7 @@ export default function InteractiveLessonView({
                                 >
                                   <MathText text={item.plainExplain} />
                                 </div>
+                                <VisualNote scene={visuals?.guide[idx]} />
                                 {item.checkYourself ? (
                                   <div
                                     dir={contentDir}
@@ -455,8 +413,6 @@ export default function InteractiveLessonView({
                 </section>
               ) : null}
 
-              {/* Animated Visual Diagram Centerpiece */}
-              <LessonDiagram objectiveId={objective.id} />
 
               {/* Actual Textbook Section-by-Section Walkthrough — single clean hairline accordion */}
               {walkthrough ? (
@@ -464,7 +420,7 @@ export default function InteractiveLessonView({
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
                       <h3 className="text-base font-medium text-ink">
-                        From the actual textbook
+                        Chapter notes
                       </h3>
                       <p className="mt-0.5 text-xs text-ink-muted">
                         {walkthrough.bookTitle} · {walkthrough.chapterLabel}
@@ -537,6 +493,7 @@ export default function InteractiveLessonView({
                                 <MathText text={sec.summary} />
                               </div>
 
+                              <VisualNote scene={visuals?.sections[idx]} />
                               {sec.keyIdeas.length > 0 ? (
                                 <ul className="space-y-1.5 border-t border-black/[0.06] pt-3">
                                   {sec.keyIdeas.map((idea, ideaIdx) => (
@@ -645,7 +602,10 @@ export default function InteractiveLessonView({
                 </section>
               )}
 
-              {/* Interactive Flip-to-Test Key Terms */}
+                  </div>
+                </details>
+                {totalTerms > 0 && <details open={!guidedMode}>
+                  <summary>Practise {totalTerms} key terms</summary>
               {enhancement && enhancement.keyTerms.length > 0 ? (
                 <section className="border-t border-black/[0.07] pt-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -711,14 +671,17 @@ export default function InteractiveLessonView({
                 </section>
               ) : null}
 
-              {guidedMode ? (
+                </details>}
+              </div>
+
+              {guidedMode && !physics ? (
                 <div className="flex justify-end border-t border-black/[0.07] pt-4">
                   <button
                     type="button"
-                    onClick={() => setStage("example")}
+                    onClick={() => goToStage("example")}
                     className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2 text-xs font-semibold text-surface transition hover:bg-ink/90"
                   >
-                    Next: Worked Example
+                    See the worked example
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </div>
@@ -766,6 +729,7 @@ export default function InteractiveLessonView({
                 >
                   <MathText text={exp.workedExample.problem} />
                 </div>
+                {visuals && <PhysicsMotion scene={visuals.worked} step={revealedSteps} total={totalSteps} />}
 
                 <ol dir={contentDir} className="mt-4 space-y-2">
                   {exp.workedExample.steps.slice(0, revealedSteps).map((step, idx) => (
@@ -814,10 +778,10 @@ export default function InteractiveLessonView({
                 <div className="flex justify-end">
                   <button
                     type="button"
-                    onClick={() => setStage("traps")}
+                    onClick={() => goToStage("traps")}
                     className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2 text-xs font-semibold text-surface transition hover:bg-ink/90"
                   >
-                    Next: Exam Traps
+                    See common mistakes
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </div>
@@ -840,6 +804,7 @@ export default function InteractiveLessonView({
                 <div dir={contentDir} className="mt-2 text-sm font-medium text-ink">
                   <MathText text={objective.sniperCard.formulaOrDefinition} />
                 </div>
+                <VisualNote scene={visuals?.worked} />
               </div>
 
               {enhancement && enhancement.doVsDont.length > 0 ? (
@@ -935,10 +900,10 @@ export default function InteractiveLessonView({
                 <div className="flex justify-end">
                   <button
                     type="button"
-                    onClick={() => setStage("check")}
+                    onClick={() => goToStage("check")}
                     className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2 text-xs font-semibold text-surface transition hover:bg-ink/90"
                   >
-                    Next: 2-Question Quick Check
+                    Test yourself
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </div>
@@ -954,10 +919,10 @@ export default function InteractiveLessonView({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <h3 className="text-sm font-semibold text-ink">
-                        2-question comprehension check
+                        Try it from memory
                       </h3>
                       <p className="text-xs text-ink-muted">
-                        Verify both checks before starting the Cold-Attempt Recall Arena.
+                        Choose an answer to see why it works. You can retry either question.
                       </p>
                     </div>
                     <span
@@ -974,6 +939,7 @@ export default function InteractiveLessonView({
 
                   <QuickCheckCard
                     index={1}
+                    visual={visuals?.checks[0]}
                     question={enhancement.quickCheck}
                     selected={checkOne}
                     contentDir={contentDir}
@@ -984,6 +950,7 @@ export default function InteractiveLessonView({
 
                   <QuickCheckCard
                     index={2}
+                    visual={visuals?.checks[1]}
                     question={enhancement.secondCheck}
                     selected={checkTwo}
                     contentDir={contentDir}

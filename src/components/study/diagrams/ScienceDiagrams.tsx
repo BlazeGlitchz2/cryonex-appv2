@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Play, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -16,7 +16,8 @@ export function MomentsInteractiveDiagram() {
   const cw = rightForce * rightDist;
   const diff = cw - acw;
   const balanced = diff === 0;
-  const tiltDeg = Math.max(-12, Math.min(12, diff * 0.45));
+  // Show the instant before release: vertical forces and horizontal lever arms.
+  // Tilting the entire SVG would rotate gravity and change both moment arms.
 
   const leftPx = 220 - leftDist * 30;
   const rightPx = 220 + rightDist * 30;
@@ -26,10 +27,10 @@ export function MomentsInteractiveDiagram() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-sm font-semibold text-ink">
-            Interactive Principle of Moments Beam
+            Balance a seesaw
           </p>
           <p className="text-xs text-ink-muted">
-            Adjust forces and perpendicular distances to balance clockwise vs anticlockwise moments.
+            Move one slider. Check which side goes down, then try to balance both turns.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -59,16 +60,12 @@ export function MomentsInteractiveDiagram() {
         </div>
       </div>
 
-      <svg viewBox="0 0 440 165" className="w-full overflow-visible" role="img" aria-label="Animated pivoted beam showing anticlockwise and clockwise moments">
+      <svg viewBox="0 0 440 165" className="w-full overflow-visible" role="img" aria-label="A beam on one central support with a downward pull on each side. The live readings are below.">
         <line x1="30" y1="142" x2="410" y2="142" stroke="rgba(18,18,18,0.12)" strokeWidth="1.5" />
         <polygon points="220,96 204,142 236,142" fill="#ECEAE4" stroke="#121212" strokeWidth="1.75" strokeLinejoin="round" />
         <text x="220" y="157" textAnchor="middle" fontSize="11" fill="#5E5D59" fontWeight="600">Pivot</text>
 
-        <motion.g
-          animate={{ rotate: tiltDeg }}
-          transition={{ type: "spring", stiffness: 220, damping: 18 }}
-          style={{ transformOrigin: "220px 96px" }}
-        >
+        <g>
           <rect x="44" y="88" width="352" height="10" rx="5" fill="#FFFFFF" stroke="#121212" strokeWidth="1.75" />
           <circle cx="220" cy="93" r="3.5" fill="#121212" />
 
@@ -91,9 +88,14 @@ export function MomentsInteractiveDiagram() {
           <polygon points={`${rightPx},88 ${rightPx - 5},77 ${rightPx + 5},77`} fill="#DF8976" />
           <rect x={rightPx - 28} y="4" width="56" height="22" rx="11" fill="#FCE6DF" stroke="#DF8976" strokeWidth="1.2" />
           <text x={rightPx} y="19" textAnchor="middle" fontSize="11" fill="#121212" fontWeight="700">{rightForce} N</text>
-        </motion.g>
+        </g>
       </svg>
 
+      <p className="diagram-reading" role="status">
+        At release, with a level beam: left {leftForce} N × {leftDist} m = {acw} N m. Right: {rightForce} N × {rightDist} m = {cw} N m.{" "}
+        {balanced ? "Both turns are equal. The beam balances." :
+          `${diff > 0 ? 'Right' : 'Left'} side starts to drop. Its turn is stronger by ${Math.abs(diff)} N m.`}
+      </p>
       <div className="grid gap-3 border-t border-black/[0.07] pt-3 sm:grid-cols-2">
         <div className="space-y-2 rounded-[16px] bg-physics-bg/45 p-3">
           <div className="flex items-center justify-between text-xs font-semibold text-ink">
@@ -133,8 +135,9 @@ export function MomentsInteractiveDiagram() {
 export function HookesLawInteractiveDiagram() {
   const [loadN, setLoadN] = useState(4);
   const pastLimit = loadN > 7;
-  // linear up to 7N (k = 1.5 cm/N), then bends nonlinear
-  const extensionCm = loadN <= 7 ? loadN * 1.5 : 10.5 + (loadN - 7) * 2.6;
+  // 1.5 cm of extension per newton through 7 N. Above that, the extra stretch grows faster.
+  const extensionAt = (load: number) => load * 1.5 + 0.35 * Math.max(load - 7, 0) ** 2;
+  const extensionCm = extensionAt(loadN);
   const springBottomY = 46 + extensionCm * 5.2;
 
   const coils = 7;
@@ -149,35 +152,39 @@ export function HookesLawInteractiveDiagram() {
   const springD = pathPoints.join(" ");
 
   // Graph marker
-  const gx = 195 + (extensionCm / 18.5) * 195;
-  const gy = 166 - (loadN / 10) * 124;
+  const x = (force: number) => 195 + (extensionAt(force) / 18.5) * 195;
+  const y = (force: number) => 166 - (force / 10) * 124;
+  const points = Array.from({ length: 31 }, (_, i) => {
+    const force = 7 + i / 10;
+    return [x(force), y(force)].join(",");
+  }).join(" ");
 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-sm font-semibold text-ink">
-            Animated Hooke&apos;s Law Spring &amp; Limit of Proportionality
+            Stretch a spring
           </p>
           <p className="text-xs text-ink-muted">
             {pastLimit
-              ? "Past limit of proportionality — coil stretches faster & won't snap back fully!"
-              : "Linear F = kx region — double force doubles extension x = L − L₀."}
+              ? "Above 7 N, each extra newton adds more stretch than before. This alone does not tell you whether the spring will return."
+              : "Up to 7 N, every extra newton adds 1.5 cm. The graph is a straight line through zero."}
           </p>
         </div>
         <span
-          className={cn(
+          role="status" className={cn(
             "rounded-full border px-3 py-1 font-mono text-xs font-semibold",
             pastLimit
               ? "border-status-fail/25 bg-status-fail-bg text-status-fail"
               : "border-status-pass/25 bg-status-pass-bg text-status-pass",
           )}
         >
-          F = {loadN} N · x = {extensionCm.toFixed(1)} cm
+          Pull: {loadN} N · Extra length: {Number(extensionCm.toFixed(2))} cm
         </span>
       </div>
 
-      <svg viewBox="0 0 440 192" className="w-full" role="img" aria-label="Animated stretching spring alongside Force vs Extension graph">
+      <svg viewBox="0 0 440 192" className="w-full" role="img" aria-label="Extension runs across the graph. Force runs up it. The line bends after 7 newtons, where the extension is 10.5 centimetres.">
         {/* Support bar */}
         <line x1="36" y1="18" x2="104" y2="18" stroke="#121212" strokeWidth="3" strokeLinecap="round" />
         {/* Helical spring */}
@@ -194,7 +201,7 @@ export function HookesLawInteractiveDiagram() {
           {loadN} N
         </text>
         <text x="70" y="182" textAnchor="middle" fontSize="10" fill="#5E5D59">
-          x = {extensionCm.toFixed(1)} cm
+          x = {Number(extensionCm.toFixed(2))} cm
         </text>
 
         {/* Right Graph */}
@@ -208,19 +215,19 @@ export function HookesLawInteractiveDiagram() {
         </text>
 
         {/* Straight F=kx to (7N -> x=10.5cm) */}
-        <line x1="195" y1="166" x2="306" y2="79" stroke="#7E84E4" strokeWidth="3" strokeLinecap="round" />
+        <line x1="195" y1="166" x2={x(7)} y2={y(7)} stroke="#7E84E4" strokeWidth="3" strokeLinecap="round" />
         {/* Nonlinear bend */}
-        <path d="M 306 79 Q 350 48 395 42" fill="none" stroke="#BE123C" strokeWidth="2.8" strokeDasharray="5 3" />
+        <polyline points={points} fill="none" stroke="#BE123C" strokeWidth="2.8" strokeDasharray="5 3" />
         <line x1="306" y1="79" x2="306" y2="166" stroke="rgba(190,18,60,0.25)" strokeDasharray="3 3" />
         <text x="314" y="96" fontSize="9.5" fill="#BE123C" fontWeight="700">Limit of Proportionality</text>
 
         {/* Animated Dot */}
-        <circle cx={gx} cy={gy} r="6.5" fill={pastLimit ? "#BE123C" : "#121212"} stroke="#FFFFFF" strokeWidth="2" />
+        <circle cx={x(loadN)} cy={y(loadN)} r="6.5" fill={pastLimit ? "#BE123C" : "#121212"} stroke="#FFFFFF" strokeWidth="2" />
       </svg>
 
       <label className="flex items-center justify-between gap-4 border-t border-black/[0.07] pt-3 text-xs font-medium text-ink">
-        <span>Hang load force: {loadN} N</span>
-        <input type="range" min={1} max={10} step={1} value={loadN} onChange={(e) => setLoadN(Number(e.target.value))} className="w-48 accent-ink" />
+        <span>Pull: {loadN} N</span>
+        <input type="range" min={1} max={10} step={1} value={loadN} onChange={(e) => setLoadN(Number(e.target.value))} className="min-w-0 w-[46%] max-w-48 accent-ink" />
       </label>
     </div>
   );
@@ -228,28 +235,29 @@ export function HookesLawInteractiveDiagram() {
 
 /* 3. phys-ch6-energy: Animated Sankey Flow */
 export function SankeyEnergyDiagram() {
+  const reduceMotion = useReducedMotion();
   const [eff, setEff] = useState(65);
   const wasted = 100 - eff;
-  const usefulHeight = Math.max(12, Math.round((eff / 100) * 72));
-  const wastedHeight = Math.max(10, 72 - usefulHeight);
+  const usefulHeight = (eff / 100) * 72;
+  const wastedHeight = 72 - usefulHeight;
 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-sm font-semibold text-ink">
-            Animated Sankey Energy Conservation Flow
+            Follow 100 joules
           </p>
           <p className="text-xs text-ink-muted">
-            Energy splits between useful work and wasted thermal dissipation — total output ALWAYS equals 100 J.
+            A wider branch carries more energy. The two branches must always add up to the input.
           </p>
         </div>
-        <span className="rounded-full border border-black/[0.08] bg-surface px-3 py-1 font-mono text-xs font-semibold text-ink">
-          η = {eff}% Useful · {wasted}% Thermal
+        <span role="status" className="rounded-full border border-black/[0.08] bg-surface px-3 py-1 font-mono text-xs font-semibold text-ink">
+          Useful: {eff} J · Heating: {wasted} J
         </span>
       </div>
 
-      <svg viewBox="0 0 440 168" className="w-full" role="img" aria-label="Animated Sankey energy transfer diagram">
+      <svg viewBox="0 0 440 218" className="w-full" role="img" aria-label="A 100 J input splits into useful output and heating.">
         <rect x="20" y="40" width="122" height="72" rx="12" fill="#E6E8FB" stroke="#7E84E4" strokeWidth="1.5" />
         <text x="81" y="72" textAnchor="middle" fontSize="12" fill="#121212" fontWeight="700">100 J Input</text>
         <text x="81" y="90" textAnchor="middle" fontSize="10" fill="#5E5D59">Conserved Total</text>
@@ -271,10 +279,10 @@ export function SankeyEnergyDiagram() {
           stroke="#15803D"
           strokeWidth="2.5"
           strokeDasharray="10 14"
-          animate={{ strokeDashoffset: [24, 0] }}
+          animate={reduceMotion ? {strokeDashoffset: 0} : {strokeDashoffset: [24, 0]}}
           transition={{ repeat: Infinity, duration: 1.1, ease: "linear" }}
         />
-        <text x="330" y={28 + usefulHeight / 2 + 4} textAnchor="middle" fontSize="11" fill="#15803D" fontWeight="700">
+        <text x="330" y="19" textAnchor="middle" fontSize="11" fill="#15803D" fontWeight="700">
           {eff} J Useful Output
         </text>
 
@@ -286,14 +294,14 @@ export function SankeyEnergyDiagram() {
           strokeWidth="1.5"
           transition={{ duration: 0.2 }}
         />
-        <text x="290" y={128 + wastedHeight / 2} textAnchor="middle" fontSize="10.5" fill="#BE123C" fontWeight="700">
+        <text x="282" y={136 + wastedHeight} textAnchor="middle" fontSize="10.5" fill="#BE123C" fontWeight="700">
           {wasted} J Wasted Thermal
         </text>
       </svg>
 
       <label className="flex items-center justify-between gap-4 border-t border-black/[0.07] pt-2.5 text-xs font-medium text-ink">
         <span>Machine efficiency: {eff}%</span>
-        <input type="range" min={20} max={90} step={5} value={eff} onChange={(e) => setEff(Number(e.target.value))} className="w-48 accent-ink" />
+        <input type="range" min={20} max={90} step={5} value={eff} onChange={(e) => setEff(Number(e.target.value))} className="min-w-0 w-[46%] max-w-48 accent-ink" />
       </label>
     </div>
   );
@@ -308,32 +316,32 @@ export function EnergyOriginDiagram() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-sm font-semibold text-ink">
-            Origin of Earth&apos;s Energy Resources (Paper 2 Classic!)
+            Where does the energy come from?
           </p>
           <p className="text-xs text-ink-muted">
-            Examiners frequently ask which 3 resources do NOT come from the Sun.
+            Sort the resources by whether they depend on energy from sunlight.
           </p>
         </div>
         <div className="inline-flex rounded-full border border-black/[0.08] bg-surface p-0.5">
           <button
             type="button"
-            onClick={() => setGroup("nonsolar")}
+            aria-pressed={group === "nonsolar"} onClick={() => setGroup("nonsolar")}
             className={cn(
               "rounded-full px-2.5 py-1 text-[11px] font-medium",
               group === "nonsolar" ? "bg-ink text-surface" : "text-ink-muted",
             )}
           >
-            NOT from Sun (3)
+            Other sources
           </button>
           <button
             type="button"
-            onClick={() => setGroup("solar")}
+            aria-pressed={group === "solar"} onClick={() => setGroup("solar")}
             className={cn(
               "rounded-full px-2.5 py-1 text-[11px] font-medium",
               group === "solar" ? "bg-ink text-surface" : "text-ink-muted",
             )}
           >
-            From the Sun (5)
+            From sunlight
           </button>
         </div>
       </div>
@@ -341,9 +349,9 @@ export function EnergyOriginDiagram() {
       {group === "nonsolar" ? (
         <div className="grid gap-2 sm:grid-cols-3 text-xs">
           {[
-            { name: "Geothermal", src: "Radioactive decay inside Earth's hot core", bg: "#FCE6DF" },
+            { name: "Geothermal", src: "Heat stored and released inside Earth", bg: "#FCE6DF" },
             { name: "Nuclear Fission", src: "Splitting heavy Uranium-235 nuclei", bg: "#E6E8FB" },
-            { name: "Tidal", src: "Gravitational pull of Moon & Earth's spin", bg: "#DFEEE6" },
+            { name: "Tidal", src: "Gravity, mainly from the Moon", bg: "#DFEEE6" },
           ].map((item) => (
             <motion.div
               key={item.name}
@@ -388,17 +396,17 @@ export function WorkDoneInteractiveDiagram() {
   const [pushed, setPushed] = useState(true);
   const distance = 5;
   const work = force * distance;
-  const power = Math.round(work / timeSec);
+  const power = Number((work / timeSec).toFixed(1));
 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-sm font-semibold text-ink">
-            Animated Work Done &amp; Power Simulator (d = 5 m)
+            Move a crate 5 metres
           </p>
-          <p className="text-xs text-ink-muted">
-            W = F × d = {work} J · Power P = W ÷ t = {power} W
+          <p role="status" className="text-xs text-ink-muted">
+            Work = {force} N × 5 m = {work} J. Average power = {work} J ÷ {timeSec} s {work % timeSec === 0 ? "=" : "≈"} {power} W.
           </p>
         </div>
         <button
@@ -427,7 +435,7 @@ export function WorkDoneInteractiveDiagram() {
         </motion.g>
         <line x1="89" y1="102" x2="325" y2="102" stroke="#7E84E4" strokeWidth="2" />
         <text x="207" y="116" textAnchor="middle" fontSize="10.5" fill="#121212" fontWeight="600">
-          Distance moved d = 5 m · Work = {work} J · Power = {power} W
+          Distance moved d = 5 m · Work = {work} J · Power {work % timeSec === 0 ? "=" : "≈"} {power} W
         </text>
       </svg>
 
@@ -589,7 +597,7 @@ export function EnzymeTemperatureDiagram() {
 
       <label className="flex items-center justify-between gap-4 border-t border-black/[0.07] pt-3 text-xs font-medium text-ink">
         <span>Slide temperature (10°C – 65°C)</span>
-        <input type="range" min={10} max={65} value={temp} onChange={(e) => setTemp(Number(e.target.value))} className="w-48 accent-ink" />
+        <input type="range" min={10} max={65} value={temp} onChange={(e) => setTemp(Number(e.target.value))} className="min-w-0 w-[46%] max-w-48 accent-ink" />
       </label>
     </div>
   );
@@ -647,7 +655,7 @@ export function PhotosynthesisLimitingDiagram() {
 
       <label className="flex items-center justify-between gap-4 border-t border-black/[0.07] pt-2.5 text-xs font-medium text-ink">
         <span>Slide Light Intensity: {light}%</span>
-        <input type="range" min={10} max={95} value={light} onChange={(e) => setLight(Number(e.target.value))} className="w-48 accent-ink" />
+        <input type="range" min={10} max={95} value={light} onChange={(e) => setLight(Number(e.target.value))} className="min-w-0 w-[46%] max-w-48 accent-ink" />
       </label>
     </div>
   );

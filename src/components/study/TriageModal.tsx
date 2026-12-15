@@ -194,13 +194,13 @@ export default function TriageModal({
         <header className="flex items-start justify-between gap-4 border-b border-black/[0.07] px-5 py-4">
           <div className="min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-subtle">
-              3-Minute Diagnostic Triage
+              Quick diagnostic
             </p>
             <h2
               id="triage-title"
               className="mt-1 truncate text-[18px] font-semibold tracking-[-0.01em] text-ink"
             >
-              {subjectLabel ?? "Rapid Triage"}
+              {subjectLabel ?? "Quick diagnostic"}
             </h2>
           </div>
           <div className="flex shrink-0 items-center gap-2">
@@ -346,7 +346,7 @@ export default function TriageModal({
               disabled={!canAdvance}
               className="flex w-full items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-[13.5px] font-medium text-white transition disabled:cursor-not-allowed disabled:bg-black/20"
             >
-              {index + 1 < total ? "Next Question" : "Finish Triage"}
+              {index + 1 < total ? "Next Question" : "Show results"}
               <span aria-hidden="true">→</span>
             </button>
           )}

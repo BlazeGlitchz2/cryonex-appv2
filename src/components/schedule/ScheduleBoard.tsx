@@ -10,6 +10,7 @@ import {
   Plus,
   X,
 } from "lucide-react";
+import { calendarDays, moveDay, schoolWeek } from "@/lib/school-clock";
 import { cn } from "@/lib/utils";
 import type {
   ExamWindow,
@@ -52,16 +53,6 @@ const SUBJECT_STYLE: Record<
   arabic_sa: { card: "border-science-border bg-science-bg", dot: "bg-science-accent", short: "Arabic" },
   asl_ar: { card: "border-math-border bg-math-bg", dot: "bg-math-accent", short: "ASL" },
 };
-
-const WEEK = [
-  { day: "Mon", date: 10, iso: "2026-12-10" },
-  { day: "Tue", date: 11, iso: "2026-12-11" },
-  { day: "Wed", date: 12, iso: "2026-12-12" },
-  { day: "Thu", date: 13, iso: "2026-12-13" },
-  { day: "Fri", date: 14, iso: "2026-12-14" },
-  { day: "Sat", date: 15, iso: "2026-12-15" },
-  { day: "Sun", date: 16, iso: "2026-12-16" },
-] as const;
 
 const SAMPLE_BLOCKS: ScheduleBlock[] = [
   {
@@ -177,9 +168,9 @@ const SAMPLE_REDOS: UnscheduledRedo[] = [
 ];
 
 const KIND_OPTIONS = [
-  { value: "drill", label: "Drill" },
-  { value: "autopsy", label: "Autopsy" },
-  { value: "reset", label: "Reset" },
+  { value: "drill", label: "Practice" },
+  { value: "autopsy", label: "Review a mistake" },
+  { value: "reset", label: "Break" },
 ] as const;
 
 function toMinutes(clock: string): number {
@@ -191,12 +182,6 @@ function toClock(total: number): string {
   const hour = Math.floor(total / 60) % 24;
   const minute = total % 60;
   return `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
-}
-
-function daysBetween(fromIso: string, toIso: string): number {
-  const from = Date.parse(`${fromIso}T00:00:00.000Z`);
-  const to = Date.parse(toIso);
-  return Math.max(0, Math.ceil((to - from) / 86_400_000));
 }
 
 function nextFreeSlot(dayBlocks: ScheduleBlock[]): string {
@@ -215,7 +200,11 @@ export default function ScheduleBoard({
   todayIso = "2026-12-10",
   className,
 }: ScheduleBoardProps) {
-  const [selectedDay, setSelectedDay] = useState<string>(WEEK[0].iso);
+  const [selectedDay, setSelectedDay] = useState(todayIso);
+  const week = schoolWeek(selectedDay);
+  const dayLabel = new Date(selectedDay).toLocaleDateString("en-GB", {
+    weekday:"short", day:"numeric", month:"short", year:"numeric", timeZone:"UTC",
+  });
   const [addedBlocks, setAddedBlocks] = useState<ScheduleBlock[]>([]);
   const [scheduledRedos, setScheduledRedos] = useState<string[]>([]);
   const [isAddOpen, setIsAddOpen] = useState(false);
@@ -243,11 +232,9 @@ export default function ScheduleBoard({
     (redo) => !scheduledRedos.includes(redo.objectiveId),
   );
 
-  const selectedIndex = WEEK.findIndex((day) => day.iso === selectedDay);
-
   const appendBlock = (block: ScheduleBlock) => {
-    setAddedBlocks((current) => [...current, block]);
-    onAddBlock?.(block);
+    if (onAddBlock) onAddBlock(block);
+    else setAddedBlocks((current) => [...current, block]);
   };
 
   const handleQuickAdd = (event: FormEvent<HTMLFormElement>) => {
@@ -292,12 +279,12 @@ export default function ScheduleBoard({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle">
-              Mon 10 – Sun 16
+              School time · Riyadh
             </p>
             <div className="mt-1 flex items-center gap-2">
               <CalendarDays className="h-5 w-5 text-ink-subtle" aria-hidden />
               <h2 className="text-2xl font-semibold tracking-tight text-ink">
-                Dec, 2026
+                {dayLabel}
               </h2>
             </div>
           </div>
@@ -311,36 +298,31 @@ export default function ScheduleBoard({
             >
               <Plus className="h-4.5 w-4.5" strokeWidth={2.2} aria-hidden />
             </button>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.07] bg-surface-subtle px-3 py-1.5 text-xs font-medium text-ink-muted">
-              <span className="h-1.5 w-1.5 rounded-full bg-status-synced" />
-              Synced · Al-Hussan
-            </span>
+            <button type="button" className="px-3 py-2 rounded-full border border-ink/15 text-sm font-semibold"
+              onClick={() => setSelectedDay(todayIso)}>Today</button>
           </div>
         </div>
 
-        <div className="mt-5 flex items-stretch gap-1.5 overflow-x-auto pb-1 sm:gap-2">
-          <button
-            type="button"
-            aria-label="Previous week"
-            disabled={selectedIndex === 0}
-            onClick={() =>
-              setSelectedDay(WEEK[Math.max(0, selectedIndex - 1)].iso)
-            }
-            className="hidden w-8 shrink-0 items-center justify-center rounded-full text-ink-subtle transition hover:text-ink disabled:opacity-30 sm:flex"
-          >
-            <ChevronLeft className="h-4 w-4" aria-hidden />
+        <div className="mt-4 flex items-center gap-3 justify-between">
+          <button type="button" className="flex gap-1 items-center text-sm py-2" onClick={() => setSelectedDay(moveDay(selectedDay, -7))}>
+            <ChevronLeft size={16} aria-hidden />Previous week
           </button>
-
-          {WEEK.map((day) => {
+          <button type="button" className="flex gap-1 items-center text-sm py-2" onClick={() => setSelectedDay(moveDay(selectedDay, 7))}>
+            Next week<ChevronRight size={16} aria-hidden />
+          </button>
+        </div>
+        <div className="mt-2 grid grid-cols-7 gap-0.5 sm:gap-2">
+          {week.map((day) => {
             const active = day.iso === selectedDay;
             return (
               <button
                 key={day.iso}
                 type="button"
+                aria-label={day.day + " " + day.iso}
                 onClick={() => setSelectedDay(day.iso)}
                 aria-pressed={active}
                 className={cn(
-                  "flex h-20 min-w-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-full transition",
+                  "flex h-16 min-w-0 flex-col items-center justify-center gap-0.5 rounded-full transition",
                   active
                     ? "bg-ink text-surface"
                     : "text-ink-muted hover:bg-surface-subtle",
@@ -359,26 +341,14 @@ export default function ScheduleBoard({
             );
           })}
 
-          <button
-            type="button"
-            aria-label="Next week"
-            disabled={selectedIndex === WEEK.length - 1}
-            onClick={() =>
-              setSelectedDay(
-                WEEK[Math.min(WEEK.length - 1, selectedIndex + 1)].iso,
-              )
-            }
-            className="hidden w-8 shrink-0 items-center justify-center rounded-full text-ink-subtle transition hover:text-ink disabled:opacity-30 sm:flex"
-          >
-            <ChevronRight className="h-4 w-4" aria-hidden />
-          </button>
+
         </div>
       </section>
 
       <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,72fr)_minmax(0,28fr)] lg:gap-5">
         <section aria-label="Time-blocked study feed">
           <div className="mb-3 flex items-baseline justify-between">
-            <h3 className="text-sm font-semibold text-ink">Today&apos;s blocks</h3>
+            <h3 className="text-sm font-semibold text-ink">{selectedDay === todayIso ? "Today’s blocks" : "Study blocks"}</h3>
             <span className="font-mono text-[11px] text-ink-subtle">
               {dayBlocks.length} blocks ·{" "}
               {dayBlocks.reduce((sum, block) => sum + block.durationMin, 0)} min
@@ -390,7 +360,7 @@ export default function ScheduleBoard({
               <div className="mt-2 rounded-[20px] border border-dashed border-black/[0.12] bg-surface-subtle px-5 py-10 text-center">
                 <p className="text-sm font-medium text-ink">No blocks yet</p>
                 <p className="mt-1 text-xs text-ink-muted">
-                  Add a drill or schedule a due redo from the rail.
+                  Use + to add a block, or choose a topic below to review.
                 </p>
               </div>
             ) : (
@@ -414,7 +384,7 @@ export default function ScheduleBoard({
               ) : (
                 exams.map((exam) => {
                   const style = SUBJECT_STYLE[exam.subjectCode];
-                  const days = daysBetween(todayIso, exam.examDate);
+                  const days = calendarDays(todayIso, exam.examDate);
                   return (
                     <div
                       key={exam.id}
@@ -434,13 +404,10 @@ export default function ScheduleBoard({
                       </p>
                       <div className="mt-2 flex items-end justify-between">
                         <p className="font-mono text-2xl font-semibold leading-none text-ink">
-                          {days}
-                          <span className="ml-1 text-[11px] font-normal text-ink-subtle">
-                            days
-                          </span>
+                          {days === 0 ? "Today" : days === 1 ? "Tomorrow" : days + " days"}
                         </p>
                         <p className="text-[10px] text-ink-subtle">
-                          FSRS clamped
+                          {new Date(exam.examDate).toLocaleDateString("en-GB", {day:"numeric",month:"short",timeZone:"Asia/Riyadh"})}
                         </p>
                       </div>
                     </div>
@@ -463,7 +430,7 @@ export default function ScheduleBoard({
             <div className="mt-3 flex flex-col gap-2">
               {openRedos.length === 0 ? (
                 <p className="rounded-[14px] bg-surface-subtle px-3 py-3 text-xs text-ink-muted">
-                  All due redos scheduled. Clean queue.
+                  No other reviews to schedule.
                 </p>
               ) : (
                 openRedos.map((redo) => {
@@ -588,7 +555,7 @@ export default function ScheduleBoard({
               type="submit"
               className="mt-4 w-full rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-surface transition hover:bg-ink/85"
             >
-              Add to {WEEK.find((day) => day.iso === selectedDay)?.day ?? "day"}
+              Add to {dayLabel}
             </button>
           </form>
         </div>

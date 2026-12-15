@@ -1,5 +1,8 @@
 "use client";
 
+import { chapterVisuals } from "@/lib/data/g9-british-sem1/physics-scenes";
+import { VisualNote } from "./PhysicsMotion";
+
 import Link from "next/link";
 import { useEffect } from "react";
 import type { StudyObjective } from "@/lib/types/cryonex";
@@ -12,8 +15,8 @@ export interface SniperCardModalProps {
 
 const MASTERY_LABEL: Record<StudyObjective["mastery"], string> = {
   untested: "Untested",
-  shaky: "Shaky",
-  leech: "Leech",
+  shaky: "Learning",
+  leech: "Revisit",
   exam_ready: "Exam-Ready",
 };
 
@@ -68,7 +71,7 @@ export default function SniperCardModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close sniper card"
+            aria-label="Close key facts"
             className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-black/[0.07] bg-surface-subtle text-[16px] leading-none text-ink-muted transition hover:bg-black/[0.04] hover:text-ink"
           >
             ×
@@ -78,11 +81,12 @@ export default function SniperCardModal({
         <div className="flex-1 space-y-3 overflow-y-auto px-5 py-4">
           <section className="rounded-[18px] border border-black/[0.07] bg-surface-subtle p-4">
             <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
-              Exact Examiner Formula / Definition
+              What to remember
             </p>
             <p className="mt-2 whitespace-pre-wrap font-mono text-[14.5px] leading-relaxed text-ink">
               {objective.sniperCard.formulaOrDefinition}
             </p>
+            <VisualNote scene={chapterVisuals[objective.id]?.worked} />
             {objective.sniperCard.siUnits ? (
               <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-black/[0.07] bg-surface px-2.5 py-1 text-[11.5px] font-medium text-ink-muted">
                 <span className="text-ink-subtle">SI Units</span>
@@ -93,7 +97,7 @@ export default function SniperCardModal({
 
           <section className="rounded-[18px] border border-[#EEDCB4] bg-[#FDF7EA] p-4">
             <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#B45309]">
-              The 1 Common Examiner Trap
+              One mistake to avoid
             </p>
             <p className="mt-2 text-[14px] leading-relaxed text-[#7C4A0A]">
               {objective.sniperCard.commonTrap}
@@ -112,7 +116,7 @@ export default function SniperCardModal({
             href={`/arena/${objective.id}`}
             className="flex w-full items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-[13.5px] font-medium text-white transition hover:bg-black"
           >
-            Start Active Drill
+            Try a question
             <span aria-hidden="true">→</span>
           </Link>
         </footer>

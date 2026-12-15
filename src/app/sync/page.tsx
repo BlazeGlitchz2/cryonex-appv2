@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, GraduationCap, Users } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
@@ -173,34 +172,19 @@ function SyncPageContent() {
 
   return (
     <div className="flex flex-col gap-5">
-      <section className="relative overflow-hidden rounded-[24px] border border-black/[0.07] bg-surface">
-        <Image
-          src="/assets/3d/physics-saturn.png"
-          alt=""
-          width={168}
-          height={168}
-          aria-hidden
-          className="pointer-events-none absolute -right-5 -top-5 select-none opacity-90"
-        />
-        <div className="grid gap-4 p-5 sm:p-6 lg:grid-cols-[minmax(0,65fr)_minmax(0,35fr)] lg:items-center">
+      <section className="study-intro study-intro-sync">
+        <div>
           <div className="min-w-0">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle">
-              Verified class rep · Scope ingestion
-            </p>
-            <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-              Turn the teacher&apos;s scope into atomic objectives
-            </h1>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-muted">
-              Drop the exam portion text, extract one objective per syllabus
-              code, then publish it to everyone in the grade.
-            </p>
+            <p>Class updates</p>
+            <h1>What’s on the exam?</h1>
+            <p>Paste your teacher’s topic list and check the result. Only a class representative should share an update.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2 lg:justify-self-end">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.07] bg-surface-subtle px-3 py-1.5 text-[11px] font-medium text-ink-muted">
               <GraduationCap className="h-3.5 w-3.5" aria-hidden />
               {campusLabel}
             </span>
-            <StatusBadge status="synced" label="Rep verified" pulse />
+            <StatusBadge status="synced" label="Class rep tools" />
           </div>
         </div>
       </section>
@@ -369,7 +353,7 @@ function SyncPageContent() {
               <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-ink-muted">
                 Load the sample scope or paste the teacher text, then run the
                 parser. Every card below becomes one retrievable study objective
-                with its Sniper Card.
+                with its key facts.
               </p>
             </div>
           ) : (

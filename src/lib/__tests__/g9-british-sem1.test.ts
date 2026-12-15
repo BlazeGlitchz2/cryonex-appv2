@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import { SEED_OBJECTIVES, SUBJECT_META } from "@/lib/data/alhussan-seed";
+import { chapterVisuals, scenes } from "@/lib/data/g9-british-sem1/physics-scenes";
+import { PHYSICS_PATHS } from "@/lib/data/g9-british-sem1/physics-path";
+import { FIRST_STEPS } from "@/lib/data/g9-british-sem1/first-steps";
 import { BOOK_WALKTHROUGHS } from "@/lib/data/g9-british-sem1/book-walkthroughs";
 import { G9_BOOKS_CATALOG, bookPdfPath } from "@/lib/data/g9-british-sem1/books-catalog";
 import { G9_EXAM_PREDICTIONS } from "@/lib/data/g9-british-sem1/exam-predictions";
@@ -39,6 +42,71 @@ describe("Grade 9 British Semester 1 import (AH-AC-FM-081)", () => {
     const ids = SEED_OBJECTIVES.map((o) => o.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(Object.keys(EXPLANATION_ENRICHMENT).sort()).toEqual([...ids].sort());
+  });
+
+  it("opens every topic with its own example, prompt and answer to compare", () => {
+    expect(Object.keys(FIRST_STEPS).sort()).toEqual(SEED_OBJECTIVES.map((o) => o.id).sort());
+    const steps = Object.values(FIRST_STEPS);
+    expect(new Set(steps.map(({ prompt }) => prompt)).size).toBe(steps.length);
+    for (const item of steps) {
+      for (const text of Object.values(item)) expect(text.trim()).not.toBe("");
+      expect(item.idea.length).toBeLessThan(200);
+      expect(item.example.length).toBeLessThan(240);
+      expect(item.prompt).not.toBe(item.compare);
+    }
+  });
+
+  it("gives every school physics chapter a short sequence with actionable answer feedback", () => {
+    const ids = SEED_OBJECTIVES.filter(o => o.subjectCode === "physics_0625").map(o => o.id);
+    expect(Object.keys(PHYSICS_PATHS).sort()).toEqual(ids.sort());
+    const paths = Object.values(PHYSICS_PATHS);
+    expect(paths.flatMap(path => path.parts).length).toBeGreaterThanOrEqual(19);
+    for (const path of paths) {
+      expect(path.cards.length).toBeGreaterThanOrEqual(3);
+      expect(path.parts.length).toBeGreaterThanOrEqual(3);
+      expect(new Set(path.parts.map(p => p.name)).size).toBe(path.parts.length);
+      for (const part of path.parts) {
+        expect(part.lines.length, part.name).toBeGreaterThanOrEqual(3);
+        expect(new Set(part.lines).size, part.name).toBe(part.lines.length);
+        expect(part.choices.filter(choice => choice.correct), part.name).toHaveLength(1);
+        expect(new Set(part.choices.map(c => c.text)).size).toBe(3);
+        expect(new Set(part.choices.map(c => c.feedback)).size).toBe(3);
+        for (const choice of part.choices) expect(choice.feedback.length).toBeGreaterThan(20);
+        expect(part.trap.length).toBeGreaterThan(20);
+      }
+    }
+  });
+
+  it("pairs each Physics idea, example, guide and rule with an illustrated sequence", () => {
+    const ids = Object.keys(PHYSICS_PATHS);
+    expect(Object.keys(chapterVisuals).sort()).toEqual(ids.sort());
+    const used = new Set<string>(["plumb"]);
+    for (const id of ids) {
+      const route = chapterVisuals[id];
+      const notes = BOOK_WALKTHROUGHS[id]!;
+      expect(route.ideas).toHaveLength(PHYSICS_PATHS[id].parts.length);
+      expect(route.rules).toHaveLength(PHYSICS_PATHS[id].cards.length);
+      expect(route.guide).toHaveLength(notes.zeroToMastery!.stepByStep.length);
+      expect(route.sections).toHaveLength(notes.sections.length);
+      expect(route.checks).toHaveLength(2);
+      for (const scene of [...route.ideas, route.worked, ...route.rules, ...route.guide, ...route.sections, ...route.checks]) {
+        if (!scene) {
+          expect(id).toBe("phys-ch5-matter"); // The scope exclusion is not a physics concept.
+          continue;
+        }
+        expect(scenes[scene]).toHaveLength(5);
+        expect(new Set(scenes[scene]).size).toBe(5);
+        used.add(scene);
+      }
+    }
+    expect([...used].sort()).toEqual(Object.keys(scenes).sort());
+  });
+
+  it("shows opposite turns in the worked beam problem", () => {
+    const beam = SEED_OBJECTIVES.find(o=>o.id==="phys-ch4-moments")!.explanation!.workedExample;
+    expect(beam.problem).toContain("downward force");
+    expect(beam.finalAnswer).toContain("15 N down");
+    expect(24 * 0.5).toBe(15 * 0.8);
   });
 
   it("ships a deep explanation for every objective", () => {

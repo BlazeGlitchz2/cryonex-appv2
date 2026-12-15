@@ -274,34 +274,34 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
     id: "pred-phys-moments-1",
     subjectCode: "physics_0625",
     objectiveId: "phys-ch4-moments",
-    title: "Balanced beam, two-pivot moment calculation",
+    title: "One pivot: calculate two clockwise moments",
     likelihood: "Very High",
     probabilityPct: 88,
     pastPaperPattern:
-      "Appears in 85% of 0625 Paper 4 Q2–Q3: balanced beam two-pivot moment calculation. Common final part asks for the mass or the reaction force at each pivot.",
+      "0625 · 1.5.2 · Core moments plus Supplement for combining forces.",
     marks: 5,
     commandWord: "CALCULATE",
     predictedPromptMd:
-      "A uniform metre rule of weight 1.5 N is supported at the 30 cm mark and carries a 4.0 N weight at the 80 cm mark. **Calculate** the distance from the 30 cm pivot to the rule's centre of mass and the moment of the 4.0 N weight about that pivot.",
+      "A horizontal uniform metre rule weighs 1.5 N. A pivot is at 30 cm and a 4.0 N load hangs at 80 cm. **Calculate** the distance from the pivot to the rule’s centre of gravity and the total clockwise moment of these two weights about the pivot.",
     examinerStrategy:
-      "Take moments about the pivot, not the centre. Uniform rule's weight acts at 50 cm, so its moment arm is 20 cm. Clockwise = anticlockwise for balance.",
+      "The midpoint is 50 cm, so the rule’s arm is 20 cm = 0.20 m. The load’s arm is 50 cm = 0.50 m. Both weights act on the right. Add their clockwise moments: 1.5 × 0.20 + 4.0 × 0.50 = 2.30 N m, or 2.3 N m. Without an opposing moment the rule turns.",
     bookPages: "p. 68–85",
   },
   {
     id: "pred-phys-workpower-1",
     subjectCode: "physics_0625",
     objectiveId: "phys-ch8-workpower",
-    title: "Work, power and efficiency in a lifting system",
+    title: "Work against gravity and average useful power",
     likelihood: "High",
     probabilityPct: 85,
     pastPaperPattern:
-      "0625 Paper 4 energy block: work done by a motor, useful power output, then efficiency percentage. Uses 2026–2028 standard g = 9.8 N/kg.",
+      "0625 · 1.7.2 and 1.7.4 · Core using weight and distance.",
     marks: 4,
     commandWord: "CALCULATE",
     predictedPromptMd:
-      "A winch pulls a 35 kg crate up a vertical height of 12 m in 8.0 s. **Calculate** the work done against gravity and the useful output power of the winch. Take g = 9.8 N/kg.",
+      "A winch pulls a 35 kg crate up a vertical height of 12 m at steady speed in 8.0 s. **Calculate** the work done against gravity and the useful output power of the winch. Take g = 9.8 N/kg.",
     examinerStrategy:
-      "W = mgh first (35 × 9.8 × 12 = 4116 J), then P = W/t (514.5 W ≈ 510 W). Carry numbers forward cleanly for error-carried-forward marks. Units J and W required.",
+      "Weight = 35 × 9.8 = 343 N. Useful work = 343 × 12 = 4116 J. Average useful power = 4116 ÷ 8.0 = 514.5 W. To two significant figures, report 4.1 kJ and 5.1 × 10² W.",
     bookPages: "p. 141–154",
   },
   {
@@ -312,7 +312,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
     likelihood: "High",
     probabilityPct: 84,
     pastPaperPattern:
-      "0625 [1.5.1] Paper 4 spring question: subtract original length L0 before plugging x into F = kx, compute k in N/m, and mark the limit of proportionality where the graph curves. Note: Pressure (5.4–5.5) is excluded.",
+      "0625 · 1.5.1 · Supplement. Use the straight part through zero.",
     marks: 5,
     commandWord: "CALCULATE",
     predictedPromptMd:
@@ -325,18 +325,18 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
     id: "pred-phys-energy-1",
     subjectCode: "physics_0625",
     objectiveId: "phys-ch6-energy",
-    title: "GPE to KE conservation & Sankey efficiency",
+    title: "Free fall: energy lost and speed gained",
     likelihood: "Very High",
     probabilityPct: 86,
     pastPaperPattern:
-      "0625 [1.7.1] Paper 4 staples combine mgh = 1/2 mv² with the 7 official 2026 energy stores (kinetic, gravitational potential, chemical, elastic, nuclear, electrostatic, internal thermal) and Sankey percentage efficiency.",
+      "0625 · 1.7.1 · Supplement: compare the change in gravitational potential energy with the gain in kinetic energy.",
     marks: 5,
     commandWord: "CALCULATE",
     predictedPromptMd:
-      "A 1.5 kg ball falls from rest through a vertical height of 10 m where g = 9.8 N/kg. Neglecting air resistance, **calculate** the loss in gravitational potential energy and the speed just before hitting the ground, then **state** the main wasted energy store if air resistance acts.",
+      "A 1.5 kg ball falls from rest through a vertical height of 10 m where g = 9.8 N/kg. Neglecting air resistance, **calculate** the loss in gravitational potential energy and the speed just before hitting the ground, then **state** which store gains some energy if air resistance acts.",
     examinerStrategy:
-      "ΔEp = 1.5 × 9.8 × 10 = 147 J. Set ½mv² = 147 → v = √(294/1.5) = 14 m/s. With drag, kinetic energy is dissipated into the internal (thermal) store of the surroundings.",
-    bookPages: "p. 103–122",
+      "The height change is −10 m, so ΔEp = 1.5 × 9.8 × (−10) = −147 J. The loss is 147 J. Without drag, ½mv² = 147 J gives v = √(294/1.5) = 14 m/s. With drag some energy goes into the internal stores of the air and ball.",
+    bookPages: "p. 104–124",
   },
   {
     id: "pred-phys-resources-1",
@@ -346,14 +346,14 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
     likelihood: "High",
     probabilityPct: 80,
     pastPaperPattern:
-      "0625 [1.7.3] Paper 2/4 routinely tests the 3 resources NOT powered by the Sun (nuclear, geothermal, tidal), fusion in the Sun, and a 2-sided reliability vs carbon emissions comparison.",
-    marks: 4,
+      "0625 · 1.7.3 · Core comparison and Supplement origins.",
+    marks: 6,
     commandWord: "EXPLAIN",
     predictedPromptMd:
-      "**Name** the process that releases energy in the Sun and **identify** the three Earth energy resources whose energy does NOT originate from solar radiation. **Give** one advantage and one disadvantage of wind turbines compared with a natural gas power station.",
+      "**Name** the process that releases energy in the Sun. **Identify** the three energy sources not driven by solar radiation in this course. **Explain** one advantage and one disadvantage of wind compared with gas generation.",
     examinerStrategy:
-      "State 'nuclear fusion' for the Sun; list geothermal, nuclear, and tidal (never fossil fuels!). Pair zero CO₂ / renewable advantage of wind against weather intermittency.",
-    bookPages: "p. 123–140",
+      "Fusion releases energy in the Sun. Geothermal, tidal and nuclear sources do not rely on sunlight. Wind burns no fuel in use, avoiding direct CO₂ emissions. Unlike a gas plant with fuel, turbines produce little power in calm weather.",
+    bookPages: "p. 125–140",
   },
 
   // -------------------------------------------------------------- Chemistry
@@ -703,17 +703,17 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
     id: "pred-phys-energy-1",
     subjectCode: "physics_0625",
     objectiveId: "phys-ch6-energy",
-    title: "Energy store transfer chains and Sankey efficiency",
+    title: "Calculate a motor’s efficiency and energy split",
     likelihood: "Very High",
     probabilityPct: 91,
     pastPaperPattern:
-      "A Sankey diagram or efficiency calculation sits at Q2 or Q3 of Paper 4 in 9 of the last 10 series, worth 4–6 marks. The wasted-energy percentage is the recurring final part.",
+      "0625 · 1.7.1 and 1.7.3 · Supplement: draw proportional energy flows and calculate percentage efficiency.",
     marks: 6,
     commandWord: "CALCULATE",
     predictedPromptMd:
-      "An electric motor lifts a load. It takes 2400 J of electrical energy from the supply and transfers 1500 J to the gravitational potential energy store of the load. **Calculate** the efficiency and state the energy store that receives the wasted energy.",
+      "A motor receives 2400 J. It lifts a load at steady speed, transferring 1500 J to gravitational potential energy. The rest heats its surroundings. **Calculate** its efficiency and the wasted energy. Draw a Sankey diagram and name the store that receives the waste.",
     examinerStrategy:
-      "Efficiency = useful output ÷ total input × 100. Name the store explicitly — 'thermal energy store of the surroundings' — not just 'heat'. The percentage carries 2 of the 6 marks.",
+      "Efficiency = 1500 ÷ 2400 × 100% = 62.5%. Wasted energy = 2400 − 1500 = 900 J. Draw an input eight squares wide, a useful output five squares wide and a branch three squares wide to the internal energy store of the surroundings.",
     bookPages: "Ch.6 Energy stores and transfers, pp.104–124",
   },
   {
@@ -724,13 +724,13 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
     likelihood: "High",
     probabilityPct: 86,
     pastPaperPattern:
-      "Every series contains one 5–6 mark extended-response energy-resources question. The command is almost always 'discuss' or 'compare', and the mark scheme wants both advantage and limitation for each source named.",
+      "0625 · 1.7.3 · Core: compare reliability, availability, scale and environmental impact.",
     marks: 6,
     commandWord: "DISCUSS",
     predictedPromptMd:
       "A country plans to replace a coal-fired power station with a wind farm. **Discuss** the advantages and disadvantages of this change, and give a reasoned conclusion.",
     examinerStrategy:
-      "Two advantages, two disadvantages, one conclusion. Reliability (intermittent output) and capital cost are the pair examiners expect. Finish with a judgement — an answer with no conclusion caps at 4 marks.",
+      "Wind is renewable, unlike finite coal. It avoids direct emissions from burning coal. On calm days output falls, and a large farm needs suitable sites and connections. I would replace coal where there is enough wind and backup supply for calm periods. Explain how your conclusion fits the circumstances.",
     bookPages: "Ch.7 Energy resources, pp.125–140",
   },
   {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { motion } from "framer-motion";
 import {
@@ -23,16 +23,17 @@ import { SUBJECT_META } from "@/lib/data/alhussan-seed";
 import { computeReadinessPercent } from "@/lib/fsrs/scheduler";
 import type { AutopsyResult, FeynmanDiffResult } from "@/lib/types/cryonex";
 import { cn } from "@/lib/utils";
+import { answerChecks, practiceMode, selfCheck, type SelfCheck } from "@/lib/grader/answer-checks";
 
 const HINT_GATE_SECONDS = 45;
-const LOCKED_HINT_COPY = "Mark Scheme Locked";
+const LOCKED_HINT_COPY = "Answer hidden";
 
 type ArenaTab = "attempt" | "sniper" | "feynman";
 type InputMode = "type" | "pencil" | "photo";
 
 const TABS: { id: ArenaTab; label: string }[] = [
   { id: "attempt", label: "Attempt" },
-  { id: "sniper", label: "Sniper Card" },
+  { id: "sniper", label: "Key facts" },
   { id: "feynman", label: "Feynman" },
 ];
 
@@ -89,10 +90,17 @@ function ArenaWorkspace() {
   const [hintUnlocked, setHintUnlocked] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [grading, setGrading] = useState(false);
+  const [shortAnswers, setShortAnswers] = useState<string[]>([]);
+  const [review, setReview] = useState<SelfCheck | null>(null);
+  const resultHeading = useRef<HTMLHeadingElement>(null);
   const [autopsy, setAutopsy] = useState<AutopsyResult | null>(null);
   const [feynmanText, setFeynmanText] = useState("");
   const [feynmanDiff, setFeynmanDiff] = useState<FeynmanDiffResult | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (review || autopsy) resultHeading.current?.focus();
+  }, [review, autopsy]);
 
   // A new objective restarts the whole attempt, variant pointer included.
   useEffect(() => {
@@ -101,6 +109,8 @@ function ArenaWorkspace() {
     setHasInk(false);
     setPhotoDataUrl(undefined);
     setAutopsy(null);
+    setReview(null);
+    setShortAnswers([]);
     setFeynmanText("");
     setFeynmanDiff(null);
     setErrorMsg(null);
@@ -154,8 +164,13 @@ function ArenaWorkspace() {
 
   const meta = SUBJECT_META[objective.subjectCode];
   const readinessPct = computeReadinessPercent(objectives);
-  const canSubmit =
-    attemptText.trim().length >= 8 || hasInk || Boolean(photoDataUrl);
+  const mode = practiceMode(variant.id);
+  const fields = mode === "fixed" ? answerChecks[variant.id] : undefined;
+  const manual = mode === "self" || inputMode !== "type";
+  const canSubmit = inputMode !== "type"
+    ? hasInk || Boolean(photoDataUrl)
+    : fields ? fields.every((_, i) => Boolean(shortAnswers[i]?.trim())) : attemptText.trim().length >= 8;
+  const clearFeedback = () => { setReview(null); setAutopsy(null); setErrorMsg(null); };
   const hintCountdown = Math.max(0, HINT_GATE_SECONDS - elapsedSeconds);
   const objectiveIndex = objectives.findIndex((item) => item.id === objective.id);
   const nextObjective =
@@ -167,6 +182,8 @@ function ArenaWorkspace() {
     setHasInk(false);
     setPhotoDataUrl(undefined);
     setAutopsy(null);
+    setReview(null);
+    setShortAnswers([]);
     setErrorMsg(null);
     setShowHint(false);
   };
@@ -178,6 +195,12 @@ function ArenaWorkspace() {
 
   const handleSubmitGrade = async () => {
     if (!canSubmit || grading) return;
+    if (manual) {
+      setReview(selfCheck(inputMode === "type"
+        ? "Compare the meaning, not the exact words. Your wording can be different."
+        : "Compare your handwriting with the example. There is no automatic handwriting check."));
+      return;
+    }
     setGrading(true);
     setErrorMsg(null);
 
@@ -188,9 +211,7 @@ function ArenaWorkspace() {
         body: JSON.stringify({
           variantId: variant.id,
           objectiveId: objective.id,
-          attemptText,
-          hasHandwritingInk: hasInk,
-          photoDataUrl,
+          attemptText: fields ? shortAnswers.map(a=>a.trim()).join("\n") : attemptText,
           rubric: variant.rubric,
           modelAnswer: variant.modelAnswer,
           commandWord: variant.commandWord,
@@ -205,12 +226,13 @@ function ArenaWorkspace() {
           | null;
         setErrorMsg(
           payload?.error ??
-            "The Cold-Attempt Gate rejected this attempt. Add real working first.",
+            "Add a step that shows how you reached your answer.",
         );
         return;
       }
 
-      const result = (await response.json()) as AutopsyResult;
+      const result = (await response.json()) as AutopsyResult | SelfCheck;
+      if ("review" in result) { setReview(result); return; }
       setAutopsy(result);
       submitAttemptResult({
         objectiveId: objective.id,
@@ -245,7 +267,7 @@ function ArenaWorkspace() {
         const payload = (await response.json().catch(() => null)) as
           | { error?: string }
           | null;
-        setErrorMsg(payload?.error ?? "The Feynman Gate needs a fuller explanation.");
+        setErrorMsg(payload?.error ?? "Add another sentence in your own words.");
         return;
       }
 
@@ -400,11 +422,11 @@ function ArenaWorkspace() {
                     <Lock className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
                   )}
                   {hintUnlocked
-                    ? "1-Hint Scalpel"
+                    ? "Show hint"
                     : `Hint in ${formatClock(hintCountdown)}`}
                 </button>
                 <span className="text-[11px] text-ink-subtle">
-                  No method spoilers. Gate opens after 45s.
+                  One hint is available after 45 seconds.
                 </span>
               </div>
 
@@ -414,7 +436,7 @@ function ArenaWorkspace() {
                   animate={{ opacity: 1, y: 0 }}
                   className="mt-3 rounded-[14px] border border-black/[0.07] bg-surface-subtle px-3.5 py-2.5 text-[12.5px] leading-relaxed text-ink"
                 >
-                  <span className="font-semibold">Scalpel: </span>
+                  <span className="font-semibold">Hint: </span>
                   {variant.scalpelHint}
                 </motion.p>
               ) : null}
@@ -436,7 +458,8 @@ function ArenaWorkspace() {
                     <button
                       key={mode.id}
                       type="button"
-                      onClick={() => setInputMode(mode.id)}
+                      disabled={grading}
+                      onClick={() => { clearFeedback(); setInputMode(mode.id); }}
                       aria-pressed={inputMode === mode.id}
                       className={cn(
                         "rounded-full px-3 py-1.5 text-[11.5px] font-medium transition-colors",
@@ -451,19 +474,31 @@ function ArenaWorkspace() {
                 </div>
               </div>
 
-              {inputMode === "type" ? (
+              {inputMode === "type" && fields ? (
+                <fieldset className="mt-4 space-y-3" disabled={grading}>
+                  <legend className="text-sm font-semibold text-ink">One answer per box</legend>
+                  <p className="text-xs leading-relaxed text-ink-muted">Include units where needed. Write only the requested calculation or result.</p>
+                  {fields.map(({label},i)=><label className="block text-sm font-medium text-ink" key={label}>
+                    <span dir="auto">{label}</span>
+                    <input type="text" dir="auto" value={shortAnswers[i] ?? ""} autoComplete="off" spellCheck={false}
+                      className="mt-1 h-11 w-full min-w-0 rounded-xl border border-black/15 bg-surface-subtle px-3 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2"
+                      onChange={event=>{ const value=event.target.value;clearFeedback();setShortAnswers(old=>{const next=[...old];next[i]=value;return next;}); }} />
+                  </label>)}
+                </fieldset>
+              ) : inputMode === "type" ? (
                 <div className="mt-3">
                   <textarea
                     value={attemptText}
-                    onChange={(event) => setAttemptText(event.target.value)}
-                    placeholder="Write the full method. Every line, substitution and unit."
+                    dir="auto" disabled={grading}
+                    onChange={(event) => {clearFeedback();setAttemptText(event.target.value);}}
+                    placeholder={manual ? "Write your answer first. Then compare it with an example." : "Write the full method, substitutions and units."}
                     aria-label="Typed attempt"
                     rows={7}
                     className="w-full resize-y rounded-[16px] border border-black/[0.07] bg-surface-subtle px-4 py-3 text-[13.5px] leading-relaxed text-ink placeholder:text-ink-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/20"
                   />
                   <MathSymbolBar
                     className="mt-2"
-                    onInsert={(tok) => setAttemptText((p) => p + tok)}
+                    onInsert={(tok) => {clearFeedback();setAttemptText((p) => p + tok);}}
                   />
                 </div>
               ) : (
@@ -499,18 +534,43 @@ function ArenaWorkspace() {
                 ) : (
                   <Lock className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                 )}
-                {grading ? "Grading…" : "Submit to Grade"}
+                {grading ? "Checking…" : manual ? "Compare my answer" : "Check my answer"}
               </button>
               <p className="mt-2 text-center text-[11px] text-ink-subtle">
-                Cold-Attempt Lock: 8+ characters, canvas ink, or a photo of your
-                steps.
+                {inputMode !== "type" ? "Self-check only. Your image stays on this device." : fields ? "Other valid forms may need a self-check." : manual ? "At least 8 characters. No automatic grade or change to progress." : "Type at least 8 characters or choose a handwriting self-check."}
               </p>
             </section>
           ) : null}
         </div>
 
         <div className="flex flex-col gap-4">
-          {activeTab === "attempt" && !autopsy ? (
+          {activeTab === "attempt" && review && (
+            <section className="rounded-[20px] border border-black/[0.07] bg-surface p-5 sm:p-6">
+              <h2 ref={resultHeading} tabIndex={-1} className="scroll-mt-24 text-lg font-semibold text-ink">Self-check · no score saved</h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">{review.reason}</p>
+              {review.checkAgain.length > 0 && <div role="status" className="mt-3 rounded-xl bg-surface-subtle p-3 text-sm">
+                <strong>Check again</strong>
+                <ul className="ms-4 list-disc">{review.checkAgain.map(label=><li key={label} dir="auto">{label}</li>)}</ul>
+              </div>}
+              <h3 className="mt-4 text-xs font-semibold text-ink-muted">Example answer</h3>
+              <div className="mt-2 space-y-2 text-sm leading-relaxed text-ink" dir="auto">
+                {variant.modelAnswer.split("\n").map((line,i)=><p key={i}>{line}</p>)}
+              </div>
+              {fields && <p className="mt-2 text-sm text-ink-muted" dir="auto"><MathText text={variant.scalpelHint} /></p>}
+              <fieldset className="mt-5 space-y-2">
+                <legend className="text-xs font-semibold text-ink-muted">Check each idea you included</legend>
+                {variant.rubric.map((row,i)=><label key={i} className="flex cursor-pointer items-start gap-2 rounded-xl bg-surface-subtle p-3 text-sm leading-relaxed text-ink">
+                  <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-ink" />
+                  <span dir="auto">{row.description}</span>
+                </label>)}
+              </fieldset>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <PillButton onClick={retryFreshVariant}>Next question</PillButton>
+                <PillButton variant="secondary" onClick={resetAttempt}>Try again</PillButton>
+              </div>
+            </section>
+          )}
+          {activeTab === "attempt" && !autopsy && !review ? (
             <>
               <section className="rounded-[20px] border border-black/[0.07] bg-[#F9F8F5] p-5 sm:p-6">
                 <div className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.07] bg-surface px-2.5 py-1 text-[10.5px] font-semibold text-ink-muted">
@@ -518,19 +578,17 @@ function ArenaWorkspace() {
                   {LOCKED_HINT_COPY}
                 </div>
                 <h2 className="mt-3 max-w-[24ch] text-[20px] font-semibold leading-snug tracking-[-0.02em] text-ink">
-                  Enter your working or upload handwritten steps to unlock
-                  Examiner Autopsy.
+                  {manual ? "Check your own reasoning" : fields ? "Check one part at a time" : "Where do the marks come from?"}
                 </h2>
                 <p className="mt-2 max-w-[40ch] text-[12.5px] leading-relaxed text-ink-muted">
-                  The mark scheme, rubric ticks and mistake ledger stay hidden
-                  until a real cold attempt exists.
+                  {manual ? "This answer needs human judgement. Write it first, then compare it with a model and a checklist. No mark is saved." : fields ? "The checker accepts specific answers and alternative forms. If it can’t verify a part, you can compare your method without a recorded score." : "Practice marks are estimates. Check your reasoning against the worked example."}
                 </p>
 
                 <ul className="mt-4 space-y-2">
                   {[
-                    "Typed method with substitutions",
-                    "Apple Pencil working lines",
-                    "Photo of your handwritten steps",
+                    fields ? "Type a short answer in each box" : "Type your answer",
+                    "Apple Pencil for self-check",
+                    "Photo for self-check",
                   ].map((item) => (
                     <li
                       key={item}
@@ -571,7 +629,7 @@ function ArenaWorkspace() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
-                    Examiner Autopsy
+                    Your feedback
                   </p>
                   <p className="mt-1 flex items-baseline gap-1.5">
                     <span className="text-[56px] font-semibold leading-none tabular-nums tracking-[-0.04em] text-ink">
@@ -584,11 +642,18 @@ function ArenaWorkspace() {
                 </div>
                 <StatusBadge
                   status={verdictTone(autopsy.verdict)}
-                  label={autopsy.verdict}
+                  label={fields ? "Answer matched" : autopsy.verdict}
                   size="md"
                 />
               </div>
 
+              <h2 ref={resultHeading} tabIndex={-1} className="mt-3 scroll-mt-24 text-sm font-medium text-ink">
+                {fields ? "All requested parts matched. This is a practice result, not an exam grade." : "This is a keyword-based practice check, not an official grade."}
+              </h2>
+              <details className="mt-3 text-sm leading-relaxed text-ink"><summary className="cursor-pointer font-semibold">Compare the example</summary>
+                <p className="mt-2 whitespace-pre-line" dir="auto">{variant.modelAnswer}</p>
+                {fields && <p className="mt-2 text-ink-muted" dir="auto"><MathText text={variant.scalpelHint} /></p>}
+              </details>
               <ul className="mt-5 space-y-1.5">
                 {autopsy.rubricTicks.map((tick, index) => (
                   <motion.li
@@ -654,7 +719,7 @@ function ArenaWorkspace() {
                   size="sm"
                   className="mt-3"
                 >
-                  Auto-logged to Mistake Ledger
+                  Saved to My mistakes
                   {autopsy.primaryErrorTag ? ` · ${autopsy.primaryErrorTag}` : ""}
                 </PillButton>
               ) : null}
@@ -676,7 +741,7 @@ function ArenaWorkspace() {
             <section className="rounded-[20px] border border-black/[0.07] bg-surface p-5 sm:p-6">
               <div className="flex items-center gap-2">
                 <Crosshair className="h-4 w-4 text-ink" strokeWidth={1.75} aria-hidden="true" />
-                <h2 className="text-[13px] font-semibold text-ink">Sniper Card</h2>
+                <h2 className="text-[13px] font-semibold text-ink">Key facts</h2>
               </div>
 
               <div className="mt-4 space-y-2.5">
@@ -716,7 +781,7 @@ function ArenaWorkspace() {
 
           {activeTab === "feynman" ? (
             <section className="rounded-[20px] border border-black/[0.07] bg-surface p-5 sm:p-6">
-              <h2 className="text-[13px] font-semibold text-ink">Feynman Gate</h2>
+              <h2 className="text-[13px] font-semibold text-ink">Explain it back</h2>
               <p className="mt-1.5 text-[12px] leading-relaxed text-ink-muted">
                 Explain it from memory. No notes, no formula sheet. The Syllabus
                 Diff checks keywords, not vibes.

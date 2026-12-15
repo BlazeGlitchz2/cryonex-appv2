@@ -24,40 +24,40 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
     subTopics: [
       "Ch. 4 Turning effects (p. 68–85)",
       "Moment M = F × d (N m)",
-      "Principle of Moments & Centre of Mass",
+      "Principle of moments and centre of gravity",
       "Two conditions for equilibrium",
     ],
     intuition:
       "Think of a door handle: pushing near the hinges takes huge effort, while pushing at the far edge turns the door easily because perpendicular distance from the pivot multiplies your turning effect.",
     keyTerms: [
-      { term: "Moment of a force", definition: "Force × perpendicular distance from the pivot (M = F × d, unit N m)." },
+      { term: "Moment of a force", definition: "Force × perpendicular distance from the pivot to the force line (M = F × d, unit N m)." },
       { term: "Principle of moments", definition: "In equilibrium, sum of clockwise moments = sum of anticlockwise moments about any pivot." },
       { term: "Equilibrium", definition: "Resultant force is zero AND resultant turning moment is zero." },
-      { term: "Centre of mass", definition: "Single point where the whole weight of an object can be considered to act." },
+      { term: "Centre of gravity", definition: "Single point where the whole weight of an object can be considered to act." },
     ],
     doVsDont: [
       {
         dont: "Force × distance from the ground",
         doInstead: "Force × perpendicular distance from the pivot (in m)",
-        why: "Examiners penalize if you miss the word 'perpendicular' or plug distance in cm without converting.",
+        why: "A longer lever only helps if the perpendicular distance increases.",
       },
       {
         dont: "Only say 'moments are balanced' for equilibrium",
         doInstead: "Sum of clockwise moments = sum of anticlockwise moments AND resultant force = 0",
-        why: "Both conditions are needed for a 2-mark equilibrium definition question.",
+        why: "A beam can have zero resultant force but still turn. Check both conditions.",
       },
     ],
     quickCheck: {
       prompt:
         "A spanner applies $15\\text{ N}$ perpendicularly at $0.20\\text{ m}$ from a nut. What is the moment?",
-      options: ["$75\\text{ N m}$", "$3.0\\text{ N m}$", "$300\\text{ N cm}$", "$0.013\\text{ N m}$"],
+      options: ["$75\\text{ N m}$", "$3.0\\text{ N m}$", "$30\\text{ N m}$", "$0.013\\text{ N m}$"],
       correctIndex: 1,
       explanation:
         "$M = F \\times d = 15\\text{ N} \\times 0.20\\text{ m} = 3.0\\text{ N m}$. Keep distance in metres for SI units.",
     },
     secondCheck: {
       prompt:
-        "A uniform $100\\text{ cm}$ metre rule weighs $2.0\\text{ N}$ and rests on a pivot at the $30\\text{ cm}$ mark. Where does the rule's own weight act?",
+        "A uniform $100\\text{ cm}$ metre rule weighs $2.0\\text{ N}$ and is held horizontal with a pivot at the $30\\text{ cm}$ mark. Where does the rule's own weight act?",
       options: [
         "At $0\\text{ cm}$",
         "At $30\\text{ cm}$ (on the pivot)",
@@ -66,7 +66,7 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       ],
       correctIndex: 2,
       explanation:
-        "A uniform rule has its centre of mass at $50\\text{ cm}$, which is $50 - 30 = 20\\text{ cm}$ to the right of the pivot, producing a clockwise moment.",
+        "A uniform rule has its centre of gravity at $50\\text{ cm}$, which is $50 - 30 = 20\\text{ cm}$ to the right of the pivot, producing a clockwise moment.",
     },
     examTip:
       "Always check if the beam's own weight acts away from the pivot — look for the phrase 'uniform beam' or 'weight of rule'.",
@@ -78,31 +78,31 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       "Ch. 5 Forces and matter (excluding pressure) · p. 86–92",
       "Hooke's Law F = kx",
       "Limit of proportionality",
-      "Density ρ = m / V & displacement method",
+      "Measuring extension without parallax",
     ],
     intuition:
-      "A spring behaves like a predictable ruler up to a point: double the pull, double the stretch — until you over-stretch it past its limit of proportionality and permanently bend the coils.",
+      "Double the pull and the extension doubles, as long as the graph is still straight through zero. Beyond that point this rule stops working.",
     keyTerms: [
       { term: "Extension (x)", definition: "Stretched length minus original unstretched length (x = L − L₀)." },
       { term: "Spring constant (k)", definition: "Force needed per unit extension (k = F / x, unit N/m or N/cm)." },
       { term: "Limit of proportionality", definition: "Point beyond which F is no longer directly proportional to extension x." },
-      { term: "Density (ρ)", definition: "Mass per unit volume (ρ = m / V, unit kg/m³ or g/cm³)." },
+      { term: "Parallax", definition: "An apparent change in reading when seen from an angle. Read the pointer at eye level." },
     ],
     doVsDont: [
       {
         dont: "Use total spring length in $F = kx$",
         doInstead: "Extension $x = \\text{new length} - \\text{original unstretched length}$",
-        why: "Paper 4 and Paper 2 questions give original length first to trap careless students.",
+        why: "The loaded length includes the starting length. Only the extra length goes into the equation.",
       },
       {
-        dont: "Say 'density drops when you cut a metal bar in half'",
-        doInstead: "Density stays constant because both mass and volume halve together ($\\rho = m/V$)",
-        why: "Examiners test whether you know density is a material property, not size-dependent.",
+        dont: "Assume a bend in the graph proves permanent damage",
+        doInstead: "Remove the load and measure the spring again.",
+        why: "A bend ends proportionality. The length after unloading tells you whether deformation was permanent.",
       },
     ],
     quickCheck: {
       prompt:
-        "A spring has unstretched length $12\\text{ cm}$ and stretches to $18\\text{ cm}$ under a $3.0\\text{ N}$ load. What is its spring constant $k$?",
+        "A spring has unstretched length $12\\text{ cm}$ and stretches to $18\\text{ cm}$ under a $3.0\\text{ N}$ load in the proportional range. What is its spring constant $k$?",
       options: ["$0.17\\text{ N/cm}$", "$0.25\\text{ N/cm}$", "$0.50\\text{ N/cm}$", "$18\\text{ N/cm}$"],
       correctIndex: 2,
       explanation:
@@ -117,7 +117,7 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
         "Form AH-AC-FM-081 Item 2 specifies 'Chapter 5: Forces and matter (excluding pressure)' on p. 86–92.",
     },
     examTip:
-      "Remember Ch. 5 excludes Pressure for this exam — drill extension subtractions ($L - L_0$) and density $1\\text{ g/cm}^3 = 1000\\text{ kg/m}^3$.",
+      "For this list, focus on extension, measuring length and the graph. Pressure is excluded here but remains in Cambridge 0625 section 1.8.",
   },
   "phys-ch6-energy": {
     studyListRef: "Subject 6 · Physics 0625 · Item 3 · p. 104–124",
@@ -129,10 +129,10 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       "Conservation of energy & efficiency %",
     ],
     intuition:
-      "Energy works like cash in a closed bank account: you never create or destroy a single Joule, it only moves stores — useful output plus wasted thermal dissipation always equals total input.",
+      "Energy is conserved. Some may remain in the device. For a steady device, the useful and wasted output energies together equal the input.",
     keyTerms: [
-      { term: "Kinetic energy", definition: "KE = ½mv² (J); doubling speed quadruples kinetic energy." },
-      { term: "Gravitational PE", definition: "GPE = mgh (J); depends on mass, field strength g, and vertical height h." },
+      { term: "Kinetic energy", definition: "KE = ½mv² (J); at constant mass, doubling speed quadruples kinetic energy." },
+      { term: "Gravitational PE", definition: "ΔEp = mgΔh (J). Final height minus initial height gives a negative change on a descent." },
       { term: "Conservation of energy", definition: "Energy cannot be created or destroyed, only transferred between stores." },
       { term: "Efficiency", definition: "(Useful energy output ÷ total energy input) × 100%." },
     ],
@@ -140,12 +140,12 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       {
         dont: "Say 'energy is used up or disappears'",
         doInstead: "Energy is dissipated as thermal energy to the surroundings",
-        why: "Cambridge mark schemes withhold B1 if wording suggests energy ceased to exist.",
+        why: "Dissipated energy still exists. It is just less useful to us.",
       },
       {
         dont: "Forget to square velocity in $\\frac{1}{2}mv^2$",
         doInstead: "Write $\\text{KE} = \\frac{1}{2}mv^2$ first, then square $v$ carefully",
-        why: "Forgetting the square on $v$ is the single most frequent Ch. 6 calculation slip.",
+        why: "At the same mass, doubling speed makes kinetic energy four times as large.",
       },
     ],
     quickCheck: {
@@ -154,7 +154,7 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       options: ["$40\\%$", "$60\\%$", "$100\\%$", "$167\\%$"],
       correctIndex: 1,
       explanation:
-        "Efficiency $= (150 / 250) \\times 100\\% = 60\\%$. The remaining $100\\text{ J}$ dissipates thermally.",
+        "Efficiency $=150/250\\times100\\%=60\\%$. The other $100\\text{ J}$ is not useful lifting energy.",
     },
     secondCheck: {
       prompt:
@@ -165,7 +165,7 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
         "$\\text{KE} = \\frac{1}{2}(2.0)(6.0)^2 = 36\\text{ J}$ (4 times the original $9.0\\text{ J}$!).",
     },
     examTip:
-      "When equating falling height to speed ($\\frac{1}{2}mv^2 = mgh$), mass $m$ cancels out completely — giving $v = \\sqrt{2gh}$.",
+      "Starting from rest with no drag, $\\frac12mv^2=mgh$, where $h$ is the positive vertical distance fallen. Mass cancels: $v=\\sqrt{2gh}$.",
   },
   "phys-ch7-resources": {
     studyListRef: "Subject 6 · Physics 0625 · Item 4 · p. 125–140",
@@ -180,7 +180,7 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       "Sort every energy resource by two fast questions: will it run out on a human timescale (non-renewable vs renewable), and did its energy start at the Sun?",
     keyTerms: [
       { term: "Renewable resource", definition: "Replenished naturally at or faster than the rate it is used (solar, wind, hydro, tidal, geothermal)." },
-      { term: "Non-solar sources", definition: "Geothermal (Earth's core), nuclear (uranium fission), and tidal (Moon's gravity)." },
+      { term: "Non-solar sources", definition: "Geothermal (heat inside Earth), nuclear (uranium fission), and tidal (gravity, mainly from the Moon)." },
       { term: "Nuclear fission", definition: "Splitting heavy uranium/plutonium nuclei to release thermal energy without CO₂ emissions." },
       { term: "Reliability / Intermittency", definition: "Whether electricity output is continuous on demand or depends on sun/wind weather." },
     ],
@@ -188,16 +188,16 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       {
         dont: "Say 'nuclear and geothermal get energy from the Sun'",
         doInstead: "State geothermal, nuclear, and tidal do NOT originate from solar radiation",
-        why: "Appears almost verbatim in Cambridge Paper 2 MCQs and short structured items.",
+        why: "Tides depend on gravity, not solar radiation.",
       },
       {
         dont: "Write 'solar is bad because it pollutes'",
-        doInstead: "Solar emits zero greenhouse gases during operation, but output varies with cloud/night",
+        doInstead: "Solar cells need no burning fuel to generate electricity. Output varies with cloud and daylight.",
         why: "Evaluations need specific reliability, cost, or visual/land points.",
       },
     ],
     quickCheck: {
-      prompt: "Which set contains ONLY energy resources whose energy does NOT originally come from the Sun?",
+      prompt: "Which set contains ONLY energy resources whose energy does NOT originally come from solar radiation?",
       options: [
         "Wind, biomass, solar",
         "Geothermal, nuclear, tidal",
@@ -206,10 +206,10 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       ],
       correctIndex: 1,
       explanation:
-        "Geothermal (Earth's core), nuclear (fission of uranium), and tidal (Moon's gravity) do not derive from the Sun.",
+        "Geothermal (heat inside Earth), nuclear (fission of uranium), and tidal (gravity, mainly from the Moon) do not rely on sunlight.",
     },
     secondCheck: {
-      prompt: "What is the primary disadvantage of fossil fuels and nuclear power compared with wind/solar?",
+      prompt: "Which comparison of fossil fuels and nuclear power with wind and solar is correct?",
       options: [
         "Both depend on daily weather",
         "Both are non-renewable; fossil fuels emit $CO_2$, nuclear leaves radioactive waste",
@@ -238,7 +238,7 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       { term: "Work done (W)", definition: "Force × distance moved in the direction of the force (W = Fd, unit joule J)." },
       { term: "Power (P)", definition: "Rate of doing work or transferring energy (P = W / t, unit watt W = J/s)." },
       { term: "1 Watt (W)", definition: "1 joule of energy transferred per second (1 J/s)." },
-      { term: "Vertical lift force", definition: "Minimum lifting force equals weight mg (mass × gravitational field strength)." },
+      { term: "Vertical lift force", definition: "At constant speed with no other resistance, the vertical lifting force equals the weight mg." },
     ],
     doVsDont: [
       {
@@ -248,8 +248,8 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       },
       {
         dont: "Use mass in kg directly as Force in $W = Fd$",
-        doInstead: "Compute weight $W = mg$ first ($g = 9.8\\text{ N/kg}$ on 2026 papers)",
-        why: "Lifting a 20 kg crate vertically requires $20 \\times 9.8 = 196\\text{ N}$, not $20\\text{ N}$.",
+        doInstead: "Calculate weight $mg$ using the stated $g$. Near Earth, use $9.8\\text{ N/kg}$ unless told otherwise.",
+        why: "A 20 kg crate has weight $20\\times9.8=196\\text{ N}$ near Earth. Kilograms measure mass.",
       },
     ],
     quickCheck: {
@@ -269,7 +269,7 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
         "Because the box moves zero distance while held stationary ($d = 0$), mechanical work done $W = 40 \\times 0 = 0\\text{ J}$.",
     },
     examTip:
-      "Write $W = Fd$ and $P = W/t$ explicitly on separate lines to secure both method marks even if arithmetic slips.",
+      "Show work in joules first. Then divide by the time in seconds for average power in watts.",
   },
   "bio-ch4-molecules": {
     studyListRef: "Subject 5 · Biology 0610 · Item 1 · p. 68–77",

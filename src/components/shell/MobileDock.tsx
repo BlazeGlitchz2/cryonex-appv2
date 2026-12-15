@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
+import { useRef } from "react";
 import {
   BookOpen,
   CalendarDays,
   Library,
   NotebookPen,
-  Sparkles,
+  Sparkles, Brain, FileText, Users, Ellipsis, X,
   Swords,
   type LucideIcon,
 } from "lucide-react";
@@ -21,11 +21,18 @@ interface DockTab {
 }
 
 const DOCK_TABS: readonly DockTab[] = [
-  { href: "/books", label: "Books", Icon: Library },
-  { href: "/dashboard", label: "Study List", Icon: BookOpen },
-  { href: "/predict", label: "Predict", Icon: Sparkles },
-  { href: "/arena", label: "Arena", Icon: Swords },
-  { href: "/mistakes", label: "Ledger", Icon: NotebookPen },
+  { href: "/dashboard", label: "Plan", Icon: BookOpen },
+  { href: "/books", label: "Library", Icon: Library },
+  { href: "/arena", label: "Practice", Icon: Swords },
+  { href: "/mistakes", label: "Mistakes", Icon: NotebookPen },
+];
+
+const more: DockTab[] = [
+  { href: "/schedule", label: "Schedule", Icon: CalendarDays },
+  { href: "/feynman", label: "Explain it back", Icon: Brain },
+  { href: "/predict", label: "Exam patterns", Icon: Sparkles },
+  { href: "/syllabus", label: "Syllabus & papers", Icon: FileText },
+  { href: "/sync", label: "Class updates", Icon: Users },
 ];
 
 export function isDockTabActive(pathname: string, href: string): boolean {
@@ -35,39 +42,36 @@ export function isDockTabActive(pathname: string, href: string): boolean {
 export function MobileDock() {
   const pathname = usePathname() ?? "/";
 
+  const dialog = useRef<HTMLDialogElement>(null);
+  const moreActive = more.some((item) => isDockTabActive(pathname, item.href));
+
   return (
-    <nav
-      aria-label="Primary"
-      className="glass-dock fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-full p-1.5 md:hidden"
-    >
-      {DOCK_TABS.map(({ href, label, Icon }) => {
-        const active = isDockTabActive(pathname, href);
-        return (
-          <Link
-            key={href}
-            href={href}
-            aria-current={active ? "page" : undefined}
-            className={cn(
-              "relative flex min-w-[70px] flex-col items-center justify-center gap-1 rounded-full px-3 py-2 text-[10px] font-medium leading-none transition-colors",
-              active ? "text-surface" : "text-ink-muted",
-            )}
-          >
-            {active ? (
-              <motion.span
-                layoutId="mobile-dock-pill"
-                className="absolute inset-0 rounded-full bg-ink"
-                transition={{ type: "spring", stiffness: 420, damping: 34 }}
-              />
-            ) : null}
-            <Icon
-              aria-hidden="true"
-              strokeWidth={1.75}
-              className="relative z-10 h-[18px] w-[18px]"
-            />
-            <span className="relative z-10 tracking-tight">{label}</span>
-          </Link>
-        );
-      })}
+    <nav aria-label="Primary" className="mobile-tabs md:hidden">
+      {DOCK_TABS.map(({ href, label, Icon }) => (
+        <Link key={href} href={href} aria-current={isDockTabActive(pathname, href) ? "page" : undefined}>
+          <Icon size={20} aria-hidden="true" />{label}
+        </Link>
+      ))}
+      <button type="button" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog"
+        className={cn(moreActive && "active")}>
+        <Ellipsis aria-hidden="true" size={20} />More
+      </button>
+      <dialog ref={dialog} aria-label="More study tools" onClick={(e) => {
+        if (e.target === e.currentTarget) dialog.current?.close();
+      }}>
+        <div className="p-4">
+          <div className="flex items-center justify-between gap-3 pl-3">
+            <strong>Study tools</strong>
+            <button className="p-3" type="button" aria-label="Close menu" onClick={() => dialog.current?.close()}><X size={20} /></button>
+          </div>
+          {more.map(({ href, label, Icon }) => (
+            <Link key={href} href={href} aria-current={isDockTabActive(pathname, href) ? "page" : undefined}
+              onClick={() => dialog.current?.close()}>
+              <Icon size={20} aria-hidden="true" />{label}
+            </Link>
+          ))}
+        </div>
+      </dialog>
     </nav>
   );
 }

@@ -76,7 +76,7 @@ export default function CommandPalette({
       {
         id: "page-books",
         kind: "page",
-        title: "Books & Lessons (12 Subjects)",
+        title: "Library",
         subtitle: "Read full explanations, diagrams & textbook pages",
         href: "/books",
         badge: "Library",
@@ -85,8 +85,8 @@ export default function CommandPalette({
       {
         id: "page-dashboard",
         kind: "page",
-        title: "Al-Hussan Study Lists",
-        subtitle: "Command center, exam countdowns & hit list",
+        title: "My study plan",
+        subtitle: "Choose a topic and check exam dates",
         href: "/dashboard",
         badge: "Home",
         keywords: "dashboard study list home",
@@ -94,8 +94,8 @@ export default function CommandPalette({
       {
         id: "page-predict",
         kind: "page",
-        title: "Semester 1 Exam Predictor",
-        subtitle: "Past-paper frequency predictions across all 12 subjects",
+        title: "Exam patterns",
+        subtitle: "Find common questions by subject",
         href: "/predict",
         badge: "Forecasts",
         keywords: "predict forecast past papers exam",
@@ -103,8 +103,8 @@ export default function CommandPalette({
       {
         id: "page-arena",
         kind: "page",
-        title: "Active Recall Arena",
-        subtitle: "Cold-attempt locked practice & mark-scheme autopsy",
+        title: "Practice",
+        subtitle: "Try a question, then check your working",
         href: "/arena",
         badge: "Drill",
         keywords: "arena recall drill questions practice",
@@ -112,8 +112,8 @@ export default function CommandPalette({
       {
         id: "page-mistakes",
         kind: "page",
-        title: "Mistake Ledger",
-        subtitle: "FSRS-7 quarantined errors & 24h redos",
+        title: "My mistakes",
+        subtitle: "See what cost you marks and try again",
         href: "/mistakes",
         badge: "Ledger",
         keywords: "mistakes errors leech fsrs",
@@ -121,8 +121,8 @@ export default function CommandPalette({
       {
         id: "page-schedule",
         kind: "page",
-        title: "90-Min Study Schedule",
-        subtitle: "Exam-clamped daily 40/10/40 blocks",
+        title: "Schedule",
+        subtitle: "Study for 40 minutes, take a break and return",
         href: "/schedule",
         badge: "Planner",
         keywords: "schedule calendar plan",
@@ -130,16 +130,24 @@ export default function CommandPalette({
       {
         id: "page-feynman",
         kind: "page",
-        title: "Feynman Gate",
-        subtitle: "Explain concepts from memory & check keyword diff",
+        title: "Explain it back",
+        subtitle: "Spot missing ideas in your explanation",
         href: "/feynman",
         badge: "Memory",
         keywords: "feynman explain summary",
       },
       {
+        id: "page-syllabus", kind: "page", title: "Syllabus & papers", subtitle: "See topics and past papers",
+        href: "/syllabus", badge: "Library", keywords: "syllabus papers subjects",
+      },
+      {
+        id: "page-sync", kind: "page", title: "Class updates", subtitle: "Review the topics your teacher listed",
+        href: "/sync", badge: "Class", keywords: "rep sync class updates",
+      },
+      {
         id: "page-onboarding",
         kind: "page",
-        title: "Personalize Campus, Grade & Subjects",
+        title: "School setup",
         subtitle: "Update Al-Hussan campus, section & target grade",
         href: "/onboarding",
         badge: "Setup",
@@ -166,7 +174,7 @@ export default function CommandPalette({
         title: obj.title,
         subtitle: `${meta?.shortName ?? obj.subjectCode} · ${obj.syllabusCode}${obj.pages ? ` · ${obj.pages}` : ""}`,
         href: `/books/${bookId}?lesson=${obj.id}`,
-        badge: obj.pastPaperFrequency ? `${obj.pastPaperFrequency.pct}% Exam` : "Lesson",
+        badge: "Lesson",
         keywords: `${obj.title} ${obj.syllabusCode} ${obj.unitName} ${meta?.shortName ?? ""} ${obj.pages ?? ""}`,
       };
     });

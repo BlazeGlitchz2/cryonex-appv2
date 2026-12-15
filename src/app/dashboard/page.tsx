@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { schoolDate, calendarDays, useSchoolClock } from "@/lib/school-clock";
 import {
   ArrowRight,
   BookOpen,
@@ -33,7 +34,8 @@ import {
   type StatusTone,
 } from "@/components/ui/PillPrimitives";
 import BookCoverCard from "@/components/books/BookCoverCard";
-import SubjectBentoCard from "@/components/study/SubjectBentoCard";
+import { SubjectPlate, subjectInk } from "@/components/ui/StudyMark";
+import { FIRST_STEPS } from "@/lib/data/g9-british-sem1/first-steps";
 import SniperCardModal from "@/components/study/SniperCardModal";
 import ConceptExplainerModal from "@/components/study/ConceptExplainerModal";
 import TriageModal from "@/components/study/TriageModal";
@@ -43,7 +45,7 @@ type MasteryFilter = "all" | "shaky_leech" | "exam_ready";
 type CategoryFilter = "all" | SubjectCategory;
 
 const CATEGORY_TABS: { id: CategoryFilter; label: string }[] = [
-  { id: "all", label: "All 12" },
+  { id: "all", label: "All groups" },
   { id: "core", label: "Core" },
   { id: "sciences", label: "Sciences" },
   { id: "languages", label: "Languages" },
@@ -52,20 +54,18 @@ const CATEGORY_TABS: { id: CategoryFilter; label: string }[] = [
 
 const MASTERY_FILTER_TABS: { id: MasteryFilter; label: string }[] = [
   { id: "all", label: "All" },
-  { id: "shaky_leech", label: "Shaky & Leech" },
+  { id: "shaky_leech", label: "Needs practice" },
   { id: "exam_ready", label: "Exam-Ready" },
 ];
 
 const MASTERY_BADGE: Record<MasteryState, { status: StatusTone; label: string }> = {
   exam_ready: { status: "pass", label: "Exam-Ready" },
-  shaky: { status: "warn", label: "Shaky" },
-  leech: { status: "fail", label: "Leech" },
+  shaky: { status: "warn", label: "Learning" },
+  leech: { status: "fail", label: "Revisit" },
   untested: { status: "neutral", label: "Untested" },
 };
 
 const ERROR_BAR_COLORS = ["#7E84E4", "#DF8976", "#69AE8E"] as const;
-const DAY_MS = 24 * 60 * 60 * 1000;
-const INITIAL_NOW_MS = Date.parse("2026-12-11T10:30:00.000Z");
 
 export default function DashboardPage() {
   const { toast } = useToast();
@@ -84,7 +84,8 @@ export default function DashboardPage() {
     applyTriageResults,
   } = useCryonexStore();
 
-  const [nowMs, setNowMs] = useState<number>(INITIAL_NOW_MS);
+  const nowMs = useSchoolClock();
+  const today = schoolDate(nowMs);
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("all");
   const [selectedSubject, setSelectedSubject] = useState<SubjectCode | null>(null);
@@ -92,10 +93,6 @@ export default function DashboardPage() {
   const [sniperObjective, setSniperObjective] = useState<StudyObjective | null>(null);
   const [explainerObjective, setExplainerObjective] = useState<StudyObjective | null>(null);
   const [triageOpen, setTriageOpen] = useState(false);
-
-  useEffect(() => {
-    setNowMs(Date.now());
-  }, []);
 
   const currentCampus = useMemo(
     () => campuses.find((c) => c.id === profile.campusId) ?? campuses[0],
@@ -137,20 +134,15 @@ export default function DashboardPage() {
 
   const visibleExamWindows = useMemo(() => {
     const active = examWindows.filter(
-      (win) => win.isActive && visibleSubjects.includes(win.subjectCode),
+      (win) => win.isActive && visibleSubjects.includes(win.subjectCode) && calendarDays(today, win.examDate) >= 0,
     );
-    return (active.length > 0 ? active : examWindows).slice(0, 3);
-  }, [examWindows, visibleSubjects]);
+    return active.sort((a, b) => Date.parse(a.examDate) - Date.parse(b.examDate)).slice(0, 3);
+  }, [examWindows, visibleSubjects, today]);
 
   const visibleBooks = useMemo(() => {
     const set = new Set(visibleSubjects);
     return G9_BOOKS_CATALOG.filter((b) => set.has(b.subjectCode));
   }, [visibleSubjects]);
-
-  const bentoSubjects = useMemo(() => {
-    if (selectedSubject) return [selectedSubject];
-    return visibleSubjects.slice(0, 3);
-  }, [visibleSubjects, selectedSubject]);
 
   const filteredObjectives = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -169,6 +161,7 @@ export default function DashboardPage() {
       if (!query) return true;
       const subjectLabel = SUBJECT_META[obj.subjectCode].label.toLowerCase();
       return (
+        FIRST_STEPS[obj.id]?.title.toLowerCase().includes(query) ||
         obj.title.toLowerCase().includes(query) ||
         obj.syllabusCode.toLowerCase().includes(query) ||
         obj.unitName.toLowerCase().includes(query) ||
@@ -183,13 +176,9 @@ export default function DashboardPage() {
     return activeObjectives.filter((obj) => obj.subjectCode === selectedSubject);
   }, [activeObjectives, selectedSubject]);
 
-  const todayBlocks = useMemo(() => {
-    const todayIso = new Date(nowMs).toISOString().slice(0, 10);
-    const matching = scheduleBlocks.filter((blk) => blk.dayIso === todayIso);
-    if (matching.length > 0) return matching;
-    const firstDay = scheduleBlocks[0]?.dayIso;
-    return firstDay ? scheduleBlocks.filter((blk) => blk.dayIso === firstDay) : [];
-  }, [scheduleBlocks, nowMs]);
+  const todayBlocks = useMemo(() =>
+    scheduleBlocks.filter(block => block.dayIso === today)
+      .sort((a,b) => a.startTime.localeCompare(b.startTime)), [scheduleBlocks, today]);
 
   const topErrorTags = useMemo(() => {
     const counts = new Map<ErrorTag, number>();
@@ -218,9 +207,10 @@ export default function DashboardPage() {
     [activeObjectives, readLessons],
   );
 
-  const daysUntil = (isoDate: string) =>
-    Math.max(0, Math.ceil((Date.parse(isoDate) - nowMs) / DAY_MS));
+  if (!nowMs) return <AppShell><p role="status">Opening your study plan…</p></AppShell>;
 
+  const nextTopic = activeObjectives.find((obj) => obj.id === primaryRedoObjectiveId);
+  const suggestion = nextTopic && FIRST_STEPS[nextTopic.id];
   const greetingTitle =
     profile.onboarded && profile.name && profile.name !== "Demo Student"
       ? `Welcome back, ${profile.name.split(" ")[0]}`
@@ -229,93 +219,50 @@ export default function DashboardPage() {
   return (
     <AppShell>
       <div className="mx-auto max-w-[1320px] space-y-6">
-        {/* Top header row */}
-        <header className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <header className="library-head">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                {greetingTitle}
-              </h1>
-              <StatusBadge
-                status="synced"
-                label={`AH-AC-FM-081 · Sem 1 · ${profile.activeSubjects.length} Subjects`}
-              />
-              {profile.targetGrade ? (
-                <span className="rounded-full border border-black/[0.08] bg-surface px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink">
-                  Goal: {profile.targetGrade}
-                </span>
-              ) : null}
-            </div>
-            <p className="mt-1 text-sm text-ink-muted">
-              Semester 1 Finals · {currentCampus?.name ?? "Jubail International School"} ·{" "}
-              Grade {profile.grade.replace(/^Grade\s+/i, "")}–{profile.section} ({profile.track})
-            </p>
+            <h1>{greetingTitle}</h1>
+            <p>{currentCampus?.name} · {profile.grade} {profile.section}{profile.targetGrade ? ` · Goal: ${profile.targetGrade}` : ""}</p>
           </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            <SearchCommandPill
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Filter topics, pages, codes…"
-              containerClassName="w-full sm:w-64"
-            />
-            <PillButton href="/predict" variant="secondary" size="md">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              Exam Predictor
-            </PillButton>
-            <PillButton href={`/arena/${primaryRedoObjectiveId}`} size="md">
-              {dueRedos.length > 0
-                ? `Start ${dueRedos.length} Redos Due →`
-                : "Start Cold Drill →"}
-            </PillButton>
-          </div>
+          <Link href="/onboarding" className="text-sm font-semibold text-ink-muted underline underline-offset-4">Edit study plan</Link>
         </header>
-
-        {/* Compact 3-Metric Readiness Summary Strip */}
-        <section className="flex flex-wrap items-center justify-between gap-4 rounded-[22px] border border-black/[0.07] bg-surface px-5 py-3.5">
-          <div className="flex flex-wrap items-center gap-6 sm:gap-9">
-            <div>
-              <p className="font-mono text-xl font-bold tabular-nums text-ink">
-                {overallReadiness}%
-              </p>
-              <p className="text-xs text-ink-muted">Overall exam readiness</p>
-            </div>
-            <div className="h-7 w-px bg-black/[0.07]" aria-hidden="true" />
-            <div>
-              <p className="font-mono text-xl font-bold tabular-nums text-ink">
-                {lessonsReadCount}{" "}
-                <span className="text-xs font-normal text-ink-subtle">
-                  / {activeObjectives.length}
-                </span>
-              </p>
-              <p className="text-xs text-ink-muted">Lessons understood</p>
-            </div>
-            <div className="h-7 w-px bg-black/[0.07]" aria-hidden="true" />
-            <div>
-              <p className="font-mono text-xl font-bold tabular-nums text-ink">
-                {dueRedos.length}
-              </p>
-              <p className="text-xs text-ink-muted">FSRS redos due now</p>
-            </div>
+        <div className="plan-intro">
+          {nextTopic ? (
+            <section style={subjectInk(nextTopic.subjectCode)}>
+              <div>
+                <p>{dueRedos.length ? "Ready for review" : "Start here"} · {SUBJECT_META[nextTopic.subjectCode].shortName}</p>
+                <h2 dir={nextTopic.rtl ? "rtl" : "ltr"}>{suggestion?.title ?? nextTopic.title}</h2>
+                <div className="flex flex-wrap items-center gap-4">
+                  <Link href={`/books/${SUBJECT_META[nextTopic.subjectCode].bookId}?lesson=${nextTopic.id}`} className="cx-action">
+                    Open lesson <ArrowRight size={17} />
+                  </Link>
+                  <Link href={`/arena/${nextTopic.id}`} className="text-sm font-semibold underline underline-offset-4">Test myself</Link>
+                </div>
+              </div>
+              <SubjectPlate code={nextTopic.subjectCode} />
+            </section>
+          ) : (
+            <section className="bg-white"><Link href="/onboarding" className="cx-action">Choose your subjects</Link></section>
+          )}
+          <div className="plan-progress">
+            <h2>My progress</h2>
+            <p>Lessons read <b>{lessonsReadCount} of {activeObjectives.length}</b></p>
+            <p>Exam-ready <b>{overallReadiness}%</b></p>
+            <p>Due for review <b>{dueRedos.length}</b></p>
           </div>
+        </div>
 
-          <Link
-            href="/onboarding"
-            className="text-xs font-medium text-ink-muted underline-offset-4 hover:text-ink hover:underline"
-          >
-            Update campus, subjects or goal →
-          </Link>
-        </section>
-
+        <details className="plan-books">
+          <summary>Browse my textbooks ({visibleBooks.length})</summary>
         {/* Start With a Book Horizontal Bookshelf Strip */}
         <section aria-label="Start with a book" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold tracking-tight text-ink">
-                Start with a book ({visibleBooks.length} synced textbooks)
+                Books in this group
               </h2>
               <p className="text-xs text-ink-muted">
-                Open a textbook cover for diagrams, step-by-step explanations, worked examples, and practice questions.
+                Select a book for the full chapter list.
               </p>
             </div>
             <Link
@@ -323,7 +270,7 @@ export default function DashboardPage() {
               className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-surface px-3.5 py-1.5 text-xs font-medium text-ink transition hover:bg-surface-subtle"
             >
               <Library className="h-3.5 w-3.5" aria-hidden="true" />
-              Browse Full Bookshelf →
+              Library
             </Link>
           </div>
 
@@ -348,182 +295,43 @@ export default function DashboardPage() {
           </div>
         </section>
 
-        {/* Category Tabs + Horizontally Scrollable Subject Pills */}
-        <section className="space-y-2.5">
-          <div className="flex flex-wrap items-center gap-2">
-            {CATEGORY_TABS.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => {
-                  setCategoryFilter(tab.id);
-                  setSelectedSubject(null);
-                }}
-                className={cn(
-                  "rounded-full border px-3.5 py-1.5 text-xs font-medium transition",
-                  categoryFilter === tab.id
-                    ? "border-ink bg-ink text-surface"
-                    : "border-black/[0.08] bg-surface text-ink-muted hover:text-ink",
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
 
-          <div className="flex items-center gap-2 overflow-x-auto pb-1">
-            <button
-              type="button"
-              onClick={() => setSelectedSubject(null)}
-              className={cn(
-                "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition",
-                selectedSubject === null
-                  ? "border-ink bg-ink text-surface"
-                  : "border-black/[0.08] bg-surface text-ink-muted hover:text-ink",
-              )}
-            >
-              All ({visibleSubjects.length})
-            </button>
-            {visibleSubjects.map((code) => {
-              const meta = SUBJECT_META[code];
-              const active = selectedSubject === code;
-              return (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => setSelectedSubject(active ? null : code)}
-                  style={
-                    !active
-                      ? { backgroundColor: meta.blockHex, borderColor: meta.borderHex }
-                      : undefined
-                  }
-                  className={cn(
-                    "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition",
-                    active ? "border-ink bg-ink text-surface" : "text-ink hover:opacity-90",
-                  )}
-                >
-                  {meta.shortName} {meta.boardCode}
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Top Exam Countdown Strip (Top 3 Visible) */}
-        <section aria-label="Exam countdowns" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {visibleExamWindows.map((win) => {
-            const meta = SUBJECT_META[win.subjectCode];
-            const subjectObjectives = objectives.filter((o) => o.subjectCode === win.subjectCode);
-            const readiness = computeReadinessPercent(subjectObjectives);
-            const days = daysUntil(win.examDate);
-            const isSelected = selectedSubject === win.subjectCode;
-
-            return (
-              <button
-                key={win.id}
-                type="button"
-                onClick={() =>
-                  setSelectedSubject((current) =>
-                    current === win.subjectCode ? null : win.subjectCode,
-                  )
-                }
-                aria-pressed={isSelected}
-                className={cn(
-                  "flex items-center justify-between gap-3 rounded-[20px] border px-4 py-3 text-left transition-colors",
-                  isSelected
-                    ? "border-ink bg-surface"
-                    : "border-black/[0.07] bg-surface hover:bg-surface-subtle",
-                )}
-              >
-                <div className="min-w-0">
-                  <p className="font-mono text-xs font-medium text-ink-muted">
-                    {meta.shortName} · {days} {days === 1 ? "day" : "days"} left
-                  </p>
-                  <p className="mt-0.5 text-sm font-semibold leading-snug text-ink">{win.title}</p>
-                  <p className="mt-0.5 text-xs text-ink-muted">
-                    {readiness}% ready · {subjectObjectives.length} objectives
-                  </p>
-                </div>
-                <ReadinessRing
-                  value={readiness}
-                  size={44}
-                  tone={readiness >= 70 ? "pass" : readiness >= 35 ? "warn" : "ink"}
-                />
-              </button>
-            );
-          })}
-        </section>
-
-        {/* Focused Subject Bento Row (up to 3 cards cleanly) */}
-        <section aria-label="Featured subjects">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {bentoSubjects.map((code) => {
-              const subjectMeta = SUBJECT_META[code];
-              const subjectObjs = objectives.filter((o) => o.subjectCode === code);
-              const mastered = subjectObjs.filter((o) => o.mastery === "exam_ready").length;
-              const win = examWindows.find((w) => w.subjectCode === code && w.isActive);
-              const isSelected = selectedSubject === code;
-
-              return (
-                <SubjectBentoCard
-                  key={code}
-                  subject={subjectMeta}
-                  unitName={subjectMeta.label}
-                  objectivesTotal={subjectObjs.length}
-                  objectivesMastered={mastered}
-                  daysLeft={win ? daysUntil(win.examDate) : undefined}
-                  ctaLabel={isSelected ? "Showing in Hit List" : "Filter Hit List"}
-                  className={isSelected ? "ring-2 ring-ink ring-offset-2 ring-offset-canvas" : ""}
-                  onDrill={() =>
-                    setSelectedSubject((current) => (current === code ? null : code))
-                  }
-                />
-              );
-            })}
-          </div>
-        </section>
+        </details>
 
         {/* Row 2: Desktop 65/35 asymmetric split */}
         <section className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,65fr)_minmax(0,35fr)]">
           {/* Left (65%): Granular Syllabus Hit List */}
           <div className="rounded-[24px] border border-black/[0.07] bg-surface p-5 sm:p-6">
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-black/[0.07] pb-4">
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-lg font-bold tracking-tight text-ink">
-                    Granular Syllabus Hit List
-                  </h2>
-                  <span className="rounded-full border border-black/[0.07] bg-surface-subtle px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink-muted">
-                    {filteredObjectives.length}
-                  </span>
-                </div>
-                <p className="mt-1 text-xs text-ink-muted">
-                  Read full lesson explanations, check Sniper Cards, or launch a cold recall drill.
-                </p>
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-xl font-bold tracking-tight">My topics ({filteredObjectives.length})</h2>
+                <PillButton variant="secondary" size="sm" onClick={() => setTriageOpen(true)}>
+                  <Sparkles className="h-4 w-4" aria-hidden="true" /> Quick diagnostic
+                </PillButton>
               </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <PillButton
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => setTriageOpen(true)}
-                >
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                  Run 3-Min Triage
-                </PillButton>
-                <PillButton href="/sync" variant="secondary" size="sm">
-                  <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-                  Rep Scope Sync
-                </PillButton>
+              <SearchCommandPill aria-label="Filter my topics" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search topics, pages or codes" containerClassName="min-h-11 w-full rounded-xl bg-surface-subtle" />
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <select aria-label="Subject group" value={categoryFilter}
+                  onChange={(e) => { setCategoryFilter(e.target.value as CategoryFilter); setSelectedSubject(null); }}
+                  className="rounded-xl border border-ink/15 bg-white p-2.5 text-sm">
+                  {CATEGORY_TABS.map(({id,label}) => <option value={id} key={id}>{label}</option>)}
+                </select>
+                <select aria-label="Subject" value={selectedSubject ?? ""}
+                  onChange={(e) => setSelectedSubject((e.target.value as SubjectCode) || null)}
+                  className="rounded-xl border border-ink/15 bg-white p-2.5 text-sm">
+                  <option value="">All subjects</option>
+                  {visibleSubjects.map((code) => <option key={code} value={code}>{SUBJECT_META[code].shortName}</option>)}
+                </select>
               </div>
             </div>
 
             {/* Segmented filter tabs */}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
               <div
-                role="tablist"
+                role="group"
                 aria-label="Filter objectives by mastery"
-                className="inline-flex rounded-full border border-black/[0.07] bg-surface-subtle p-1"
+                className="book-filter"
               >
                 {MASTERY_FILTER_TABS.map((tab) => {
                   const active = masteryFilter === tab.id;
@@ -531,8 +339,7 @@ export default function DashboardPage() {
                     <button
                       key={tab.id}
                       type="button"
-                      role="tab"
-                      aria-selected={active}
+                      aria-pressed={active}
                       onClick={() => setMasteryFilter(tab.id)}
                       className={cn(
                         "rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
@@ -577,7 +384,7 @@ export default function DashboardPage() {
                   return (
                     <li
                       key={obj.id}
-                      className="flex flex-col gap-3 py-3.5 first:pt-1 last:pb-1 sm:flex-row sm:items-center sm:justify-between"
+                      className="flex flex-col gap-3 py-5 first:pt-1 last:pb-1"
                     >
                       <div dir={obj.rtl ? "rtl" : "ltr"} className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
@@ -592,11 +399,9 @@ export default function DashboardPage() {
                               {obj.pages}
                             </span>
                           ) : null}
-                          {obj.pastPaperFrequency ? (
-                            <span className="font-mono text-[11px] font-semibold text-status-fail">
-                              {obj.pastPaperFrequency.pct}% Likely
-                            </span>
-                          ) : null}
+                          <span className="font-mono text-[11px] font-medium text-ink-muted">
+                            {obj.variants.length} practice questions
+                          </span>
                           {readLessons[obj.id] ? (
                             <CheckCircle2
                               className="h-3.5 w-3.5 text-status-pass"
@@ -604,7 +409,7 @@ export default function DashboardPage() {
                             />
                           ) : null}
                         </div>
-                        <p className="mt-1 truncate text-[15px] font-semibold text-ink">
+                        <p className="mt-1.5 text-base font-semibold text-ink">
                           {obj.title}
                         </p>
                       </div>
@@ -629,14 +434,14 @@ export default function DashboardPage() {
                           onClick={() => setSniperObjective(obj)}
                           className="rounded-full border border-black/[0.07] bg-surface px-2.5 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-surface-subtle"
                         >
-                          Sniper
+                          Key facts
                         </button>
                         <PillButton
                           href={`/arena/${obj.id}`}
                           size="sm"
                           className="h-8 px-3.5 text-xs"
                         >
-                          Drill →
+                          Practise
                         </PillButton>
                       </div>
                     </li>
@@ -646,22 +451,79 @@ export default function DashboardPage() {
             )}
           </div>
 
-          {/* Right (35%): Today's 90-Min Plan + Error Pattern Snapshot */}
+          {/* Right (35%): Today's 90-Min Plan + What to work on */}
           <div className="space-y-5">
+            {visibleExamWindows.length > 0 && (
+              <div className="space-y-3">
+                <h2 className="text-lg font-bold">Exam dates</h2>
+                <p className="text-xs leading-relaxed text-ink-muted">These are planning dates. Confirm them with your school timetable.</p>
+
+        <section aria-label="Exam countdowns" className="grid gap-3">
+          {visibleExamWindows.map((win) => {
+            const meta = SUBJECT_META[win.subjectCode];
+            const subjectObjectives = objectives.filter((o) => o.subjectCode === win.subjectCode);
+            const readiness = computeReadinessPercent(subjectObjectives);
+            const days = calendarDays(today, win.examDate);
+            const isSelected = selectedSubject === win.subjectCode;
+
+            return (
+              <button
+                key={win.id}
+                type="button"
+                onClick={() =>
+                  setSelectedSubject((current) =>
+                    current === win.subjectCode ? null : win.subjectCode,
+                  )
+                }
+                aria-pressed={isSelected}
+                className={cn(
+                  "flex items-center justify-between gap-3 rounded-[20px] border px-4 py-3 text-left transition-colors",
+                  isSelected
+                    ? "border-ink bg-surface"
+                    : "border-black/[0.07] bg-surface hover:bg-surface-subtle",
+                )}
+              >
+                <div className="min-w-0">
+                  <p className="font-mono text-xs font-medium text-ink-muted">
+                    {meta.shortName} · {days > 0 ? `${days} ${days === 1 ? "day" : "days"} left` : new Date(win.examDate).toLocaleDateString("en-GB", {day:"numeric",month:"short",timeZone:"Asia/Riyadh"})}
+                  </p>
+                  <p className="mt-0.5 text-sm font-semibold leading-snug text-ink">{win.title}</p>
+                  <p className="mt-0.5 text-xs text-ink-muted">
+                    {readiness}% ready · {subjectObjectives.length} topics
+                  </p>
+                </div>
+                <ReadinessRing
+                  value={readiness}
+                  size={44}
+                  tone={readiness >= 70 ? "pass" : readiness >= 35 ? "warn" : "ink"}
+                />
+              </button>
+            );
+          })}
+        </section>
+
+
+              </div>
+            )}
+            <div className="flex flex-wrap gap-2">
+              <PillButton href="/predict" variant="secondary" size="sm">Exam patterns</PillButton>
+              <PillButton href="/sync" variant="secondary" size="sm"><Upload size={15} /> Class updates</PillButton>
+            </div>
             <section className="rounded-[24px] border border-black/[0.07] bg-surface p-5">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <p className="text-xs font-medium text-ink-muted">
-                    Today&apos;s 90-Min Plan
+                    My schedule
                   </p>
                   <h2 className="mt-0.5 text-base font-bold text-ink">
-                    40 / 10 / 40 Sprint Blocks
+                    Today’s study blocks
                   </h2>
                 </div>
                 <Clock className="h-4 w-4 text-ink-subtle" aria-hidden="true" />
               </div>
 
               <ol className="mt-4 space-y-2.5">
+                {!todayBlocks.length && <li className="text-sm text-ink-muted">No blocks scheduled for today.</li>}
                 {todayBlocks.map((block) => {
                   const meta = block.subjectCode ? SUBJECT_META[block.subjectCode] : null;
                   const isReset = block.kind === "reset";
@@ -714,18 +576,18 @@ export default function DashboardPage() {
 
             <section className="rounded-[24px] border border-black/[0.07] bg-surface p-5">
               <p className="text-xs font-medium text-ink-muted">
-                Mistake Ledger Telemetry
+                My mistakes
               </p>
               <h2 className="mt-0.5 text-base font-bold text-ink">
                 Error Pattern Snapshot
               </h2>
               <p className="mt-1 text-xs text-ink-muted">
-                Top mark-dropping habits across active and quarantined redos.
+                These are the mistakes you repeat most often.
               </p>
 
               {topErrorTags.length === 0 ? (
                 <p className="mt-4 rounded-[14px] bg-surface-subtle p-4 text-xs text-ink-muted">
-                  Zero active errors logged yet.
+                  No mistakes to review yet.
                 </p>
               ) : (
                 <ul className="mt-4 space-y-3.5">
@@ -756,7 +618,7 @@ export default function DashboardPage() {
                   href="/mistakes"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink hover:underline"
                 >
-                  Open Mistake Ledger
+                  Review mistakes
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
@@ -792,7 +654,7 @@ export default function DashboardPage() {
       <TriageModal
         open={triageOpen}
         subjectLabel={
-          selectedSubject ? SUBJECT_META[selectedSubject].label : "Semester 1 Rapid Triage"
+          selectedSubject ? SUBJECT_META[selectedSubject].label : "Semester 1 topics"
         }
         objectives={triageObjectives}
         onClose={() => setTriageOpen(false)}

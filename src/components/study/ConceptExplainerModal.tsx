@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { ArrowRight, BookOpen, ExternalLink, X } from "lucide-react";
-import { StatusBadge } from "@/components/ui/PillPrimitives";
 import InteractiveLessonView from "@/components/study/InteractiveLessonView";
 import { SUBJECT_META } from "@/lib/data/alhussan-seed";
 import type { StudyObjective } from "@/lib/types/cryonex";
@@ -43,7 +42,6 @@ export default function ConceptExplainerModal({
 
   if (!open || !objective) return null;
 
-  const freq = objective.pastPaperFrequency;
   const bookId = SUBJECT_META[objective.subjectCode]?.bookId;
 
   return (
@@ -57,7 +55,7 @@ export default function ConceptExplainerModal({
         aria-labelledby="explainer-modal-title"
         dir="ltr"
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-t-[28px] border border-black/[0.08] bg-surface p-6 sm:rounded-[28px] sm:p-8"
+        className="max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-t-[28px] border border-black/[0.08] bg-surface p-6 sm:rounded-[28px] sm:p-8"
       >
         <div className="flex items-start justify-between gap-4 border-b border-black/[0.07] pb-5">
           <div className="min-w-0">
@@ -69,18 +67,6 @@ export default function ConceptExplainerModal({
                 <span className="rounded-full border border-black/[0.08] bg-surface-subtle px-2.5 py-0.5 font-mono text-[11px] text-ink-muted">
                   {objective.pages}
                 </span>
-              ) : null}
-              {freq ? (
-                <StatusBadge
-                  status={
-                    freq.rating === "Very High"
-                      ? "fail"
-                      : freq.rating === "High"
-                        ? "warn"
-                        : "neutral"
-                  }
-                  label={`${freq.pct}% Exam Frequency`}
-                />
               ) : null}
             </div>
             <h2
@@ -126,7 +112,7 @@ export default function ConceptExplainerModal({
               onClick={onClose}
               className="rounded-full border border-black/[0.08] bg-surface px-4 py-2 text-xs font-medium text-ink transition hover:bg-surface-subtle"
             >
-              Back to study list
+              Back to my plan
             </button>
             {bookId ? (
               <Link
@@ -134,7 +120,7 @@ export default function ConceptExplainerModal({
                 onClick={onClose}
                 className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-surface-subtle px-4 py-2 text-xs font-medium text-ink transition hover:bg-canvas"
               >
-                Open in Book Studio
+                Open full lesson
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </Link>
             ) : null}
@@ -145,7 +131,7 @@ export default function ConceptExplainerModal({
             onClick={onClose}
             className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-surface transition hover:bg-ink/90"
           >
-            Start Active Recall Drill
+            Test yourself
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

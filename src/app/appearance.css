@@ -1,0 +1,124 @@
+/* A single dialog, so opening settings never unloads the lesson or practice attempt. */
+.home-tools, .rail-settings, .settings-trigger, .cx-settings :is(header,footer,.reader-setting) {
+  display:flex; align-items:center; gap:10px;
+}
+.settings-trigger {
+  min-width:40px; min-height:40px; justify-content:center; flex-shrink:0;
+  border-radius:50%; background:var(--color-surface); border:1px solid var(--rule);
+}
+.settings-trigger:hover, .cx-settings header button:hover { background:var(--color-surface-subtle); }
+.rail-settings { justify-content:center; gap:5px; }
+.rail-settings .settings-trigger { flex:1; font-size:12px; gap:5px; font-weight:600; border-radius:12px; }
+.rail-settings .settings-trigger svg { width:16px; }
+.cx-settings {
+  width:min(440px, calc(100vw - 28px)); max-height:calc(100dvh - 36px); margin:auto;
+  padding:0; background:var(--color-surface); border:1px solid var(--rule);
+  border-radius:22px; box-shadow:0 12px 65px #080d2233; color:var(--ink);
+}
+.cx-settings > div { padding:clamp(18px,5vw,28px); }
+.cx-settings::backdrop { background:#0710218a; }
+body:has(.cx-settings[open]) { overflow:hidden; }
+.cx-settings :is(header,footer,.reader-setting) { justify-content:space-between; }
+.cx-settings header { margin-bottom:20px; }
+.cx-settings header button { width:42px; height:42px; display:grid; place-items:center; border-radius:50%; }
+.cx-settings h2 { font-size:28px; font-weight:700; letter-spacing:-.04em; }
+.cx-settings label, .cx-settings input { cursor:pointer; }
+.cx-settings legend, .reader-setting { font-weight:600; font-size:16px; }
+.cx-settings fieldset > div { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0 10px; }
+.cx-settings fieldset label {
+  display:grid; place-items:center; gap:7px; border:1px solid var(--rule); background:var(--color-surface-subtle);
+  position:relative; padding:15px 0 12px; border-radius:14px; font-size:14px; font-weight:600;
+}
+.cx-settings fieldset input { position:absolute; right:7px; top:7px; width:13px; height:13px; accent-color:var(--blue); }
+.cx-settings fieldset label:has(input:checked) { color:var(--blue); border-color:var(--blue); background:color-mix(in srgb, var(--blue) 10%, var(--color-surface)); }
+.cx-settings fieldset label:has(input:focus-visible) { outline:3px solid var(--blue); outline-offset:3px; }
+.cx-settings p { font-size:13px; line-height:1.55; color:var(--color-ink-muted); }
+.reader-setting { border-top:1px solid var(--rule); margin-top:20px; padding:16px 0 12px; min-height:50px; }
+.reader-setting input { width:22px; height:22px; accent-color:var(--blue); }
+.type-preview { background:var(--color-surface-subtle); border-radius:10px; font-size:17px; line-height:1.7; padding:12px 16px; }
+.cx-settings footer { margin-top:24px; gap:20px; }
+.cx-settings footer p { max-width:26ch; }
+[data-large] .type-preview, [data-large] .first-look { font-size:20px; line-height:1.78; }
+[data-large] .first-look[dir=rtl] { font-size:23px; }
+[data-large] .lesson-reader :is(p,li,dt,dd,legend), [data-large] .walk-answers button { font-size:max(18px,1em); line-height:1.75; }
+[data-large] .lesson-reader .first-look :is(p,li,legend) { font-size:inherit; }
+[data-large] .lesson-reader .first-look :is(input,strong) { font-size:18px; }
+@media (max-width:420px) {
+  .home-tools { gap:7px; }
+  .home-tools .cx-action svg { display:none; }
+  .cx-home nav .cx-action { padding-inline:10px; }
+}
+@media (max-width:365px) {
+  .cx-home nav .cx-mark { font-size:0; gap:0; }
+  .cx-settings fieldset input { position:static; grid-row:3; width:16px; height:16px; }
+}
+
+/* Dark ink and book paper. Semantic tokens cover Tailwind app components too. */
+:root[data-theme="light"] { color-scheme:light; }
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --color-canvas:#101723; --color-rail:#141e2c; --color-surface:#1b2637; --color-surface-subtle:#243247;
+  --color-ink:#f0f4ff; --color-ink-muted:#c3ccdb; --color-ink-subtle:#b4c1d3;
+  --color-physics-bg:#233857; --color-physics-bg-end:#2b3a5e; --color-physics-border:#435e84;
+  --color-math-bg:#432f30; --color-math-bg-end:#483137; --color-math-border:#784b47;
+  --color-english-bg:#163c32; --color-english-bg-end:#1e403b; --color-english-border:#396356;
+  --color-science-bg:#3c3426; --color-science-bg-end:#473c26; --color-science-border:#645337;
+  --color-status-pass:#96e7b4; --color-status-pass-bg:#163c32;
+  --color-status-warn:#ffd58d; --color-status-warn-bg:#443621;
+  --color-status-fail:#ffb7bc; --color-status-fail-bg:#482435;
+  --blue:#9bbfff; --ink:var(--color-ink); --paper:var(--color-canvas); --rule:#394a61;
+  background:var(--paper); color:var(--ink);
+}
+[data-theme=dark] :where(a,button,summary,input,select,textarea):focus-visible { outline-color:#9bbfff !important; }
+[data-theme=dark] ::-webkit-scrollbar-thumb { background:#a0b1cc60; }
+[data-theme=dark] :where([class*="border-black/"]) { border-color:#ffffff1c; }
+[data-theme=dark] :is(.bg-white,.hover\:bg-white:hover,.mobile-tabs,.mobile-tabs dialog,.plan-progress,.home-practice,.answer-line input,.library-mode [aria-pressed=true]) { background:var(--color-surface); }
+[data-theme=dark] :is(.bg-ink.text-white,.cx-action,.step-choices [aria-pressed=true],.book-filter [aria-pressed=true],.cx-rail nav a[aria-current=page],.answer-line button) { color:#101723; }
+[data-theme=dark] :is(.cx-action,.answer-line button,.cx-rail nav a[aria-current=page],.step-choices [aria-pressed=true],.book-filter [aria-pressed=true]) { background:var(--blue); }
+[data-theme=dark] :is(.cx-action,.answer-line button):enabled:hover, [data-theme=dark] a.cx-action:hover { background:#c2d8ff; }
+[data-theme=dark] :is(.cx-rail nav a,.home-hero h1 + p,.home-practice p,.step-bar,.library-head p,.study-counts,.book-filter,.library-mode,.plan-progress p,.outline-entry small,.part-picker,.walk-trap) { color:var(--color-ink-muted); }
+[data-theme=dark] .cx-rail nav a:not([title])::before { border-color:var(--rule); }
+[data-theme=dark] .cx-rail nav a:not([aria-current]):hover,
+[data-theme=dark] :is(.step-choices button:not([aria-pressed=true]),.answer-line button:disabled,.walk-answers button:not([data-result]):hover,.outline-entry:hover,.book-filter button:not([aria-pressed=true]):hover) { background:var(--color-surface-subtle); color:var(--ink); }
+[data-theme=dark] :is(.library-mode,.physics-ref dl > div) { background:#142032; }
+[data-theme=dark] :is(.part-picker label,.walk-actions button,.class-line,.plan-books summary,.book-resources summary,.first-look strong) { color:var(--blue); }
+[data-theme=dark] :is(.mobile-tabs .active,.mobile-tabs [aria-current=page],.outline-entry[aria-current]) { background:#294473; color:#dbeaff; }
+[data-theme=dark] .outline-entry > span { border-color:#758aab; }
+[data-theme=dark] .mobile-tabs { box-shadow:0 -1px 0 var(--rule); }
+[data-theme=dark] .part-track span { background:#445168; }
+[data-theme=dark] .part-track [data-current=true] { background:var(--blue); }
+[data-theme=dark] .cx-mark path:first-child { fill:#81acff; }
+[data-theme=dark] .example-strip { background:#1c3558; border-color:var(--blue); }
+[data-theme=dark] .physics-walk .example-strip li span { color:#d0e3ff; background:#34598f; }
+[data-theme=dark] .walk-actions .walk-reveal { color:#101723; background:var(--blue); }
+[data-theme=dark] :is(.answer-line input,.home-practice textarea,.walk-answers button,.library-head form) { border-color:#60728b; }
+[data-theme=dark] :is(.comparison,.walk-answers button[data-result=yes]) { background:#153b33; border-color:#62c493; }
+[data-theme=dark] :is(.comparison strong,.walk-answers button[data-result=yes]) { color:#a1edc0; }
+[data-theme=dark] :is(.rethink,.walk-answers button[data-result=no]) { background:#423327; border-color:#ecc185; }
+[data-theme=dark] :is(.rethink strong,.walk-answers button[data-result=no]) { color:#ffda99; }
+[data-theme=dark] :is(.plan-intro > *,.studio-sheet) { border-color:#ffffff1f; }
+[data-theme=dark] .study-intro { background:var(--color-physics-bg); }
+[data-theme=dark] .study-intro-mistakes { background:var(--color-math-bg); }
+[data-theme=dark] .study-intro-feynman { background:var(--color-english-bg); }
+[data-theme=dark] .study-intro-sync { background:#312d4d; }
+[data-theme=dark] .bg-\[\#F9F8F5\] { background:var(--color-surface-subtle); }
+[data-theme=dark] .hover\:bg-black:hover { background:#d9e5fb; }
+[data-theme=dark] .outline-entry[aria-current] > span { color:#101723; }
+[data-theme=dark] .balance-lab { background:#1c3050; color:#e0ebff; border-color:#345079; --beam:#85aaff; }
+[data-theme=dark] .balance-lab button { background:#344b70; border-color:#506995; }
+[data-theme=dark] .balance-lab button:hover { background:#486594; }
+[data-theme=dark] .lever { background-image:radial-gradient(#748dbd66 1px,transparent 1px); }
+[data-theme=dark] .lever > path:nth-child(2) { fill:#548afd; }
+[data-theme=dark] .lever > path:nth-child(3) { fill:#3368d6; }
+/* A few assets intentionally use print colors: preserve contrast inside
+   the diagrams, scratch paper, and existing subject-color chips. */
+[data-theme=dark] :is(.lesson-extras figure:not(.physics-motion),.dot-grid-paper,[style*="background-color:"]:not(.book-plate,.outline-heading,.home-books a,.plan-intro section)) {
+  color-scheme:light; --blue:#204fc4; --ink:#132337; --color-ink:#132337;
+  --color-surface:#fff; --color-surface-subtle:#f9f8f5; --color-ink-muted:#49566a; --color-ink-subtle:#556175;
+  --color-status-pass:#15803d; --color-status-warn:#9a5107; --color-status-fail:#be123c;
+  --color-status-pass-bg:#dcfce7; --color-status-warn-bg:#fef3c7; --color-status-fail-bg:#ffe4e6;
+  --color-physics-bg:#e6e8fb; --color-math-bg:#fce6df; --color-science-bg:#fbf0d9; --color-english-bg:#dfeee6;
+  color:#132337;
+}
+[data-theme=dark] .lesson-extras figure:not(.physics-motion) { background:#e9eef7; padding:14px; border-radius:18px; }
+[data-theme=dark] .dot-grid-paper { background-color:#fff; }

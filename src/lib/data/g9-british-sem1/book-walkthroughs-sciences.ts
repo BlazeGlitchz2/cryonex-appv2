@@ -51,14 +51,14 @@ export interface BookWalkthrough {
 export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
   /* ---------------- PHYSICS 0625 ---------------- */
   "phys-ch4-moments": {
-    bookTitle: "Physics for Cambridge IGCSE (3rd Ed) — David Sang, Mike Follows & Sheila Tarpey",
-    chapterLabel: "Ch. 4 Turning effects · 0625 [1.5.2] (p. 68–85)",
+    bookTitle: "Cambridge IGCSE Physics Coursebook · 3rd ed. (2021 reference; check your copy)",
+    chapterLabel: "Ch. 4 Turning effects · 0625 [1.5.2–1.5.3] (p. 68–85)",
     sections: [
       {
         section: "4.1 The moment of a force (Core)",
         pages: "p. 68–72",
         summary:
-          "A force applied away from a fixed pivot creates a turning effect called a moment. Pushing with the same force further from the hinge produces a larger turning effect, which is why door handles and long spanners sit far from the pivot.",
+          "A force turns a door only if its line of action misses the hinge. For the same perpendicular push, a bigger distance from the hinge means a larger moment.",
         keyIdeas: [
           "Formula: $\\text{moment} = F \\times d$, measured in newton metres ($\\text{N m}$) or $\\text{N cm}$.",
           "Distance $d$ must be the **perpendicular distance** from the pivot to the line of action of the force — never a slanted edge distance.",
@@ -66,21 +66,21 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         ],
         miniExample: {
           question:
-            "A mechanic pulls at $90^{\\circ}$ on a wrench $0.35\\text{ m}$ from the bolt with a force of $40\\text{ N}$. Calculate the moment.",
+            "A horizontal wrench points right from the bolt. A mechanic pulls vertically down with 40 N, 0.35 m from the bolt. Calculate the moment.",
           solution:
-            "$M = F \\times d = 40\\text{ N} \\times 0.35\\text{ m} = 14\\text{ N m}$ clockwise (or anticlockwise depending on turn direction).",
+            "The force is at right angles to the handle. $M = 40 \\times 0.35 = 14\\text{ N m}$ clockwise.",
         },
         commonMistake:
-          "Writing $M = \\text{force} \\times \\text{distance}$ without the word 'perpendicular' loses the [B1] definition mark.",
+          "Use the perpendicular distance to the line of action, not necessarily the full handle length.",
       },
       {
         section: "4.2 Calculating moments & equilibrium (Core & Extended)",
         pages: "p. 73–79",
         summary:
-          "To balance a beam horizontally, two opposing moments must cancel out around any chosen pivot, and the upward pivot reaction must balance all downward weights. This is the Principle of Moments.",
+          "For a horizontal beam with vertical loads, the support forces must balance the weights. Independently, clockwise and anticlockwise moments must balance about the same point.",
         keyIdeas: [
           "Principle of Moments: for an object in equilibrium, $\\sum M_{\\text{cw}} = \\sum M_{\\text{acw}}$ about any pivot.",
-          "Two conditions for full equilibrium: (1) **zero resultant force** (upward forces = downward forces) AND (2) **zero resultant turning moment**.",
+          "For equilibrium the **forces must cancel in every direction** and there must be **no overall turning effect**. For these beams, compare upward and downward forces.",
           "A **uniform beam** has its entire weight acting vertically downward at its exact geometric midpoint ($50\\text{ cm}$ on a $100\\text{ cm}$ rule).",
         ],
         miniExample: {
@@ -93,20 +93,20 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Measuring beam weight distance from the ruler end instead of from the pivot, or forgetting the beam's own weight when pivoted off-centre.",
       },
       {
-        section: "4.3 Stability and centre of gravity (Core & Extended)",
+        section: "4.3 Stability and centre of gravity (Core)",
         pages: "p. 80–85",
         summary:
           "The centre of gravity (CoG) is the single point where the total weight of an object may be considered to act. Its position relative to the support base determines whether a tilted object falls back upright or topples over.",
         keyIdeas: [
-          "To find the CoG of an irregular card lamina: hang it freely from two separate pinholes, hang a plumb line from each pinhole, draw the vertical lines, and mark where they intersect.",
+          "Suspend the card freely by one hole. Let it settle and trace a plumb line. Repeat from a second hole so the lines cross. Their intersection is the centre of gravity. Check with a third line.",
           "An object is more stable when it has a **wider base** and a **lower centre of gravity** (e.g. racing cars, Bunsen burner weighted base).",
           "Toppling condition: an object topples when the **vertical line downward from its centre of gravity falls outside its base**.",
         ],
         miniExample: {
           question:
-            "Explain why passengers are forbidden to stand on the upper deck of a double-decker bus during a steep tilt test.",
+            "Why is a bus less stable on a slope if passengers move to the upper deck?",
           solution:
-            "Standing passengers on the top deck raise the bus's **centre of gravity**. When tilted sideways, the vertical line through the raised CoG is more likely to fall **outside the wheel base**, creating a net toppling moment so the bus overturns at a smaller tilt angle.",
+            "Moving passengers up raises the centre of gravity. On a slope, the weight line can now pass outside the base between the wheels at a smaller angle. Weight then turns the bus about the downhill edge.",
         },
         commonMistake:
           "Explaining toppling by saying 'it gets too heavy' instead of tracking the vertical line through the CoG relative to the pivot edge of the base.",
@@ -116,12 +116,12 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
       "Never forget the beam's own weight when the pivot is off-centre, and always state 'perpendicular distance from the pivot' in definitions.",
     zeroToMastery: {
       bigPicture:
-        "Push a heavy door right beside its hinges and it barely budges. Push the handle at the far edge and it swings effortlessly with the exact same push. That turning power of a force around a hinge or see-saw pivot is called a moment — and once you learn how moments cancel out, balancing beams, cranes, and toppling buses all work on one simple rule.",
+        "Push a heavy door right beside its hinges and it barely budges. Push the handle at the far edge and it swings effortlessly with the exact same push. That turning effect of a force around a hinge or see-saw pivot is called a moment — and once you learn how moments cancel out, balancing beams, cranes, and toppling buses all work on one simple rule.",
       stepByStep: [
         {
           stepTitle: "1. What is a pivot and a turning effect?",
           plainExplain:
-            "Every time an object twists or swings around a fixed point, that point is the **pivot** (fulcrum). The turning effect produced by a push or pull is the **moment** of that force. Bigger force OR bigger distance from the pivot gives a bigger turning effect.",
+            "The pivot is the point about which the object turns. Increase the force while keeping the same perpendicular distance, or increase that distance while keeping the force fixed. Either way the moment increases.",
           checkYourself:
             "Why do mechanics use a long spanner on a rusted nut? Larger distance $d$ multiplies the same hand push $F$ into a much bigger moment.",
         },
@@ -135,7 +135,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           plainExplain:
             "Multiply the force $F$ by the **perpendicular ($90^{\\circ}$) distance** $d$ from the pivot to the line of action of the force: $M = F \\times d$. If distance is given in $\\text{cm}$, divide by $100$ to get metres for $\\text{N m}$ (or keep $\\text{cm}$ only if working in $\\text{N cm}$ consistently). Rearrange to find missing force $F = \\frac{M}{d}$ or missing distance $d = \\frac{M}{F}$.",
           checkYourself:
-            "A $20\\text{ N}$ force acts $25\\text{ cm}$ ($0.25\\text{ m}$) from a nut: $M = 20 \\times 0.25 = 5.0\\text{ N m}$.",
+            "A 20 N force acts at right angles to a handle 25 cm from the pivot. The moment is $20 \\times 0.25 = 5.0\\text{ N m}$.",
         },
         {
           stepTitle: "4. Balancing beams, the hidden beam weight & pivot reaction R",
@@ -167,18 +167,18 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           symbol: "$d$",
           standsFor: "Perpendicular distance",
           unit: "$\\text{m}$ (convert $\\text{cm} \\div 100$)",
-          plainMeaning: "Shortest $90^{\\circ}$ gap from the pivot to the force arrow.",
+          plainMeaning: "Shortest distance from the pivot to the entire straight line through the force arrow.",
         },
         {
           symbol: "$R$",
           standsFor: "Pivot reaction force",
           unit: "$\\text{N}$",
-          plainMeaning: "Upward support force from the fulcrum (= sum of all downward loads).",
+          plainMeaning: "For a balanced beam with a single upward support, the reaction equals the sum of all downward forces.",
         },
       ],
       howToSolveSteps: [
         "Sketch a clean straight beam line, mark the **pivot triangle**, and draw ALL downward arrows — including the uniform beam's weight at its midpoint if the pivot is off-centre.",
-        "Calculate every **distance from the pivot** ($|x_{\\text{force}} - x_{\\text{pivot}}|$) and tag each force arrow **CW** or **ACW**.",
+        "For vertical loads on a level beam, subtract the pivot reading from each load reading. Use the gap as the distance. Separately label each moment clockwise or anticlockwise.",
         "Set Total CW moments = Total ACW moments, substitute numbers, and solve for the unknown force or distance.",
         "If asked for the support force at the pivot, simply balance vertical forces: total upward $R$ = total downward weights.",
       ],
@@ -186,18 +186,18 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
   },
 
   "phys-ch5-matter": {
-    bookTitle: "Physics for Cambridge IGCSE (3rd Ed) — David Sang, Mike Follows & Sheila Tarpey",
+    bookTitle: "Cambridge IGCSE Physics Coursebook · 3rd ed. (2021 reference; check your copy)",
     chapterLabel: "Ch. 5 Forces and matter (excl. pressure) · 0625 [1.5.1] (p. 86–92)",
     sections: [
       {
-        section: "5.1 Forces acting on solids (Core)",
+        section: "5.1 Forces acting on solids (Core plus recovery example)",
         pages: "p. 86–87",
         summary:
           "Forces do more than accelerate objects — opposing pairs of forces can stretch (tensile), squash (compressive), or bend a solid. Whether a material recovers depends on how far it was deformed.",
         keyIdeas: [
           "At least **two forces** are needed to change shape without accelerating the object (one pulls/pushes while the clamp holds the other end).",
           "**Elastic deformation:** the object returns completely to its original shape and length once the load is removed.",
-          "**Plastic deformation:** intermolecular bonds slip permanently so the object remains bent or stretched after unloading.",
+          "Plastic deformation means a permanent change of shape after the load has been removed. This vocabulary is extra context here.",
         ],
         miniExample: {
           question:
@@ -209,14 +209,14 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Confusing 'doesn't bounce back' with stiffness — stiffness is spring constant $k$, whereas returning to original length is elasticity.",
       },
       {
-        section: "5.2 Stretching springs (Core practical)",
+        section: "5.2 Stretching springs (Core practical; Supplement calculation)",
         pages: "p. 88–89",
         summary:
-          "To investigate how load affects a spring accurately, you measure the change in length — not the ruler reading alone — while eliminating parallax errors at eye level.",
+          "To investigate a spring, measure the extra length for several loads. Fix the ruler next to the spring, use eye protection and keep clear of falling masses.",
         keyIdeas: [
           "Record the unstretched original length $L_0$ before adding any slotted masses.",
           "After each added load $F = mg$, wait for the spring to become stationary, read length $L$ horizontally at eye level (using a set square or pointer pin), and compute extension $x = L - L_0$.",
-          "Plot **load $F$ on the $y$-axis** against **extension $x$ on the $x$-axis** so gradient gives $k$ directly.",
+          "Repeat each load and average readings. Plot force vertically against extension horizontally. On the straight part through zero, gradient gives $k$. Read the axes before using a slope.",
         ],
         miniExample: {
           question:
@@ -231,11 +231,11 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         section: "5.3 Limit of proportionality & spring constant k (Extended)",
         pages: "p. 90–92",
         summary:
-          "In the straight-line region from the origin of a load–extension graph, extension is directly proportional to stretching force (Hooke's Law). Past the limit of proportionality, the graph curves as extra load produces disproportionately large stretch.",
+          "The straight line through the origin is the proportional region: doubling the force doubles the extension. Beyond it the ratio changes. To test for permanent stretch you must unload the spring.",
         keyIdeas: [
           "**Hooke's Law:** $F = kx$, where $F$ is load ($\\text{N}$), $k$ is spring constant ($\\text{N/m}$ or $\\text{N/cm}$), and $x$ is extension.",
           "Limit of proportionality: exact point where the $F$–$x$ graph ceases to be a straight line through the origin.",
-          "Stiffer springs have a steeper $F$–$x$ gradient (higher $k$); two springs in parallel halve extension for the same load, whereas in series they double extension.",
+          "A steeper straight line on a force-against-extension graph means higher stiffness. Extra example: two identical springs in parallel each carry half the load; in series each carries the full load. Stay in the proportional range.",
         ],
         miniExample: {
           question:
@@ -249,16 +249,16 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
       {
         section: "Study List Scope Exclusion",
         summary:
-          "Official Study List AH-AC-FM-081 explicitly specifies Chapter 5 excluding pressure — sections 5.4 and 5.5 are excluded from this Semester 1 exam.",
+          "In these school notes, pressure (5.4–5.5) is excluded for this semester. It is still part of full Cambridge 0625 section 1.8.",
         keyIdeas: [
-          "Sections 5.4 Pressure ($p = F/A$) and 5.5 Calculating pressure ($p = \\rho g h$) are **excluded** from Grade 9 Semester 1.",
+          "For the full course see 1.8: pressure is normal force divided by area. In a uniform liquid, the increase in pressure over depth $h$ is $\\Delta p = \\rho gh$.",
           "Focus all Ch. 5 practice strictly on elastic/plastic behaviour, measuring extension $x = L - L_0$, $F = kx$, and limit of proportionality.",
-          "Pressure appears only in later terms once Ch. 5 extension mastery is locked.",
+          "Confirm your actual test scope with your teacher. The list does not predict a later exam date.",
         ],
       },
     ],
     examinerNote:
-      "Subtract $L_0$ before using $F = kx$ — plugging total stretched length $L$ instead of extension $x$ is the #1 Ch. 5 mark killer.",
+      "Use the change in length, not the total length, when calculating a spring constant.",
     zeroToMastery: {
       bigPicture:
         "Imagine stretching a rubber band versus bending a metal paperclip. One snaps straight back; the other stays permanently crooked. Chapter 5 teaches how forces stretch and squash solids, why springs act like precision force gauges up to an exact limit, and why subtracting original length before calculating $F = kx$ is the one habit that saves almost every mark.",
@@ -266,7 +266,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         {
           stepTitle: "1. Why stretching needs TWO forces — Elastic vs Plastic",
           plainExplain:
-            "If you pull a loose spring lying on a table with a single force, it just slides across the table! To change an object's **shape or length**, at least **two opposing forces** must pull or push against each other (your hanging mass pulls down while the clamp holds the top). Solids that snap back to original length are **elastic**; solids that stay permanently deformed are **plastic**.",
+            "Hold one end of a spring fixed. Add a weight to the other end. At rest the support balances the pull but the spring can still change shape. Remove the weight: a full return is elastic recovery; a lasting change is permanent deformation.",
         },
         {
           stepTitle: "2. Original length L0, total length L, and Extension x",
@@ -278,7 +278,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         {
           stepTitle: "3. What Hooke's Law (F = kx) means in plain English",
           plainExplain:
-            "**Directly proportional** means if you hang $2\\times$ as much load, the extension $x$ doubles; hang $3\\times$ load and $x$ triples. Zero load gives zero extension, so on a graph of Load $F$ vs Extension $x$, Hooke's Law appears as a **straight line passing right through the origin** $(0, 0)$.",
+            "Within the proportional range, twice the load gives twice the extension. Zero load gives zero extension. The graph is straight and goes through the origin.",
         },
         {
           stepTitle: "4. What spring constant k tells you & how to rearrange",
@@ -286,9 +286,9 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
             "The spring constant $k$ tells you how stiff a spring is — specifically **how many newtons of force are needed to stretch it by $1\\text{ metre}$ (or $1\\text{ cm}$)**. A massive car-suspension spring has a huge $k$, whereas a clickable pen spring has a tiny $k$. Use $k = \\frac{F}{x}$ and $x = \\frac{F}{k}$ (divide extension in $\\text{cm}$ by $100$ first if $\\text{N/m}$ is required).",
         },
         {
-          stepTitle: "5. Limit of proportionality + official 2026 Scope Note",
+          stepTitle: "5. Where proportionality ends",
           plainExplain:
-            "Keep adding weights and eventually the metal coils begin unbending permanently. At that exact bend on the load–extension graph — the **limit of proportionality** — the line stops being straight and curves upward/sideways as extension grows faster per extra newton. **Note for this Semester 1 exam:** Sections 5.4 and 5.5 (Pressure) are **excluded** per AH-AC-FM-081.",
+            "At the **limit of proportionality**, the straight section of the graph ends. Force and extension stop growing in a fixed ratio. A bend alone does not show permanent stretching. Remove the load to test whether the spring returns to its original length. Pressure is outside this school study list.",
         },
       ],
       formulaDecoder: [
@@ -314,7 +314,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           symbol: "$F$",
           standsFor: "Stretching load (force)",
           unit: "$\\text{N}$",
-          plainMeaning: "Downward pull weight ($W = m \\times 9.8$) attached to the spring.",
+          plainMeaning: "Pull from the suspended load at rest. Its weight is $mg$; use the value of $g$ in the question.",
         },
         {
           symbol: "$k$",
@@ -333,18 +333,18 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
   },
 
   "phys-ch6-energy": {
-    bookTitle: "Physics for Cambridge IGCSE (3rd Ed) — David Sang, Mike Follows & Sheila Tarpey",
-    chapterLabel: "Ch. 6 Energy stores and transfers · 0625 [1.7.1] (p. 103–122)",
+    bookTitle: "Cambridge IGCSE Physics Coursebook · 3rd ed. (2021 reference; check your copy)",
+    chapterLabel: "Ch. 6 Energy stores and transfers · 0625 [1.7.1; efficiency 1.7.3] (p. 104–124)",
     sections: [
       {
         section: "6.1 Energy stores (Core — exact 7 syllabus stores)",
-        pages: "p. 103–107",
+        pages: "School list: Ch. 6, pp. 104–124",
         summary:
-          "The 2026–2028 Cambridge 0625 syllabus classifies all stored energy into **exactly seven named stores** rather than vague labels. Using the exact syllabus wording protects every [B1] energy-chain mark.",
+          "For 0625, learn these seven stores. Then say how energy is transferred between them. For example: light is a wave carrying energy, not a store.",
         keyIdeas: [
           "Motion & position stores (3): **kinetic** (moving mass), **gravitational potential** (raised height), **elastic (strain)** (stretched/compressed object).",
           "Matter & field stores (4): **chemical** (fuels, food, cells), **internal (thermal)** (temperature/particles), **nuclear** (atomic nuclei), and **electrostatic** (separated electric charges).",
-          "Sound and light are **NOT** stores — they are wave radiation/mechanical pathways transferring energy between stores.",
+          "Sound and light transfer energy by waves. Sound needs a material to travel through; light can travel through a vacuum.",
         ],
         miniExample: {
           question:
@@ -359,15 +359,15 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         section: "6.2 Energy transfers & 6.3 Conservation of energy (Core & Extended)",
         pages: "p. 108–116",
         summary:
-          "Energy is never created or destroyed — it moves between stores along four transfer pathways while keeping total system energy strictly constant. Sankey diagrams visually track where every joule goes.",
+          "The total energy of an isolated system stays constant. A device can store some of the energy it receives. Include any change in its stores as well as the energy it transfers out.",
         keyIdeas: [
-          "Four transfer pathways: **mechanical working** (forces), **electrical working** (electric current), **heating** (conduction/convection/IR), and **radiation** (EM waves / sound).",
+          "Trace transfers by a force doing work, an electric current, heating, or waves such as light and sound.",
           "In a **Sankey diagram**, arrow width is drawn strictly to scale proportional to energy/power; useful output stays horizontal while wasted energy (usually warming surroundings) branches downward.",
-          "Friction always dissipates kinetic energy into the **internal (thermal) store of the surroundings**, lowering mechanical efficiency.",
+          "Sliding friction transfers mechanical energy into the internal energy stores of the surfaces and their surroundings.",
         ],
         miniExample: {
           question:
-            "An LED streetlamp receives $400\\text{ J}$ via electrical working each second and transfers $140\\text{ J}$ usefully by visible light radiation. Calculate wasted thermal energy per second and efficiency.",
+            "In steady use a lamp receives 400 J each second. It transfers 140 J by useful light; the rest heats the surroundings. Find the wasted energy each second and the percentage efficiency.",
           solution:
             "By conservation of energy: wasted internal (thermal) energy $= 400 - 140 = 260\\text{ J}$ per second. Efficiency $= \\frac{140}{400} \\times 100\\% = 35\\%$.",
         },
@@ -376,7 +376,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
       },
       {
         section: "6.4 Energy calculations & efficiency (Extended)",
-        pages: "p. 117–122",
+        pages: "School list: Ch. 6, pp. 104–124",
         summary:
           "Conservation lets you equate lost gravitational potential energy directly to gained kinetic energy when air resistance is negligible, and compute percentage efficiency from useful versus total input.",
         keyIdeas: [
@@ -388,14 +388,14 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           question:
             "A $2.0\\text{ kg}$ stone drops $5.0\\text{ m}$ from rest (neglect air resistance, $g = 9.8\\text{ m/s}^2$). Find its impact speed $v$.",
           solution:
-            "$\\Delta E_p = mg\\Delta h = 2.0 \\times 9.8 \\times 5.0 = 98\\text{ J}$. Since all GPE becomes $E_k$: $\\frac{1}{2}(2.0)v^2 = 98 \\implies v^2 = 98 \\implies v = \\sqrt{98} \\approx 9.9\\text{ m/s}$.",
+            "Height change is $-5.0\\text{ m}$. Thus $\\Delta E_p=2.0\\times9.8\\times(-5.0)=-98\\text{ J}$. The loss is 98 J, so kinetic energy rises by 98 J. From rest, $\\frac12(2.0)v^2=98$ and $v=\\sqrt{98}\\approx9.9\\text{ m/s}$.",
         },
         commonMistake:
           "Leaving efficiency above $100\\%$ or forgetting to take the square root at the final step of $v = \\sqrt{2E_k/m}$.",
       },
     ],
     examinerNote:
-      "Notice mass cancels in $mgh = \\frac{1}{2}mv^2 \\implies v = \\sqrt{2gh}$, so falling speed without drag is independent of mass.",
+      "For a vertical drop from rest without air resistance, $v=\\sqrt{2gh}$. Here $h$ is the positive distance fallen. Mass cancels.",
     zeroToMastery: {
       bigPicture:
         "Think of energy like money that never gets created or destroyed — it simply moves from one bank account to another. Cambridge 0625 (2026) recognises **7 official bank accounts (stores)** and **4 couriers (transfer pathways)** that move money between them. When energy spreads out to warm the surrounding air, we call it wasted thermal energy — and Sankey diagrams show that split visually.",
@@ -403,22 +403,22 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         {
           stepTitle: "1. The exact 7 official 2026 Energy Stores ('bank accounts')",
           plainExplain:
-            "Every form of stored energy fits into one of these 7 names: (1) **Kinetic** — anything moving; (2) **Gravitational potential (GPE)** — anything lifted high; (3) **Chemical** — food, petrol, batteries; (4) **Elastic (strain)** — stretched spring or bow; (5) **Nuclear** — energy locked inside atomic nuclei; (6) **Electrostatic** — separated +/- charges; (7) **Internal (thermal)** — hotter vibrating particles. Do NOT write 'heat' or 'magnetic' as a store!",
+            "Learn these seven labels for this course: kinetic (motion), gravitational potential (height), chemical (food and fuels), elastic (an extended spring), nuclear (atomic nuclei), electrostatic (separated charges), and internal (particles’ motion and interactions).",
         },
         {
           stepTitle: "2. The 4 Energy Transfer Pathways ('couriers')",
           plainExplain:
-            "How does energy move between stores? Only along 4 pathways: (1) **Mechanical working** (a force pushing/lifting over distance); (2) **Electrical working** (current flowing in a circuit); (3) **Heating** (flowing from hotter to cooler object); (4) **Radiation** (light, infrared, or sound waves). Why aren't light or sound stores? Because waves travel across a room to carry energy from A to B — they cannot sit in a jar.",
+            "Follow the energy by asking four questions. Does a force do work? Is there an electric current? Does a hotter object heat a cooler one? Do waves carry energy away? Light and sound are examples of that last route.",
         },
         {
           stepTitle: "3. Conservation of energy & Sankey diagrams",
           plainExplain:
-            "Energy can change stores and spread out, yet **Total energy in = Total energy out** always. A **Sankey diagram** draws an input arrow whose thickness matches total energy. Useful output stays straight; wasted energy (almost always going to the **internal (thermal) store of the surroundings**) bends down. Count grid squares across arrow thickness to read energy ratios cleanly.",
+            "Input energy = energy transferred out + increase in stored energy. A lamp running steadily stores no extra energy, so all its input can be split between useful light and other outputs. Arrow widths show the amounts.",
         },
         {
-          stepTitle: "4. Step-by-step calculations: GPE = mgΔh and KE = ½mv²",
+          stepTitle: "4. Changes in height energy and kinetic energy",
           plainExplain:
-            "GPE gained or lost when height changes by $\\Delta h$: multiply mass $\\times$ gravitational strength ($9.8\\text{ N/kg}$) $\\times$ vertical height change ($\\Delta E_p = mg\\Delta h$). Kinetic energy of a moving mass: square ONLY speed $v$ first, then multiply by $\\frac{1}{2}m$ ($E_k = \\frac{1}{2}mv^2$). On frictionless drops, all lost GPE converts to KE, letting you rearrange $v = \\sqrt{\\frac{2E_k}{m}}$.",
+            "Use final height minus initial height for $\\Delta h$. Then $\\Delta E_p=mg\\Delta h$: it is negative on a descent. For a free fall without drag the kinetic energy gain equals the magnitude of that loss. Use $E_k=\\frac12mv^2$ and take the square root to get speed.",
           checkYourself:
             "A $2\\text{ kg}$ cart rolls at $5\\text{ m/s}$: square $5^2 = 25$ FIRST, then $\\frac{1}{2} \\times 2 \\times 25 = 25\\text{ J}$ (not $(0.5\\times 2\\times 5)^2$!).",
         },
@@ -450,7 +450,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         {
           symbol: "$g$",
           standsFor: "Gravitational field strength",
-          unit: "$9.8\\text{ N/kg}$ (2026 Earth)",
+          unit: "N/kg",
           plainMeaning: "Gravitational pull per kilogram near Earth's surface.",
         },
         {
@@ -461,26 +461,26 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         },
       ],
       howToSolveSteps: [
-        "Keep mass in $\\text{kg}$ (divide $\\text{g}$ by $1000$), height in $\\text{m}$, speed in $\\text{m/s}$, and use $g = 9.8\\text{ N/kg}$.",
+        "Convert grams to kilograms by dividing by 1000. Use height in metres and speed in m/s. Near Earth, use $g=9.8\\text{ N/kg}$ unless told otherwise.",
         "Write whether the question starts with height ($\\Delta E_p = mg\\Delta h$) or speed ($E_k = \\frac{1}{2}mv^2$).",
-        "If an object falls without air resistance, equate $\\text{GPE lost} = \\text{KE gained}$ and solve for $v = \\sqrt{2gh}$ (or $\\sqrt{2E_k/m}$).",
+        "For a fall from rest with no drag, use the positive drop distance $h$ in $v=\\sqrt{2gh}$. With a starting speed, add the initial kinetic energy first.",
         "For efficiency, divide ONLY the **useful** output by total input and multiply by $100\\%$; wasted energy $= \\text{Total in} - \\text{Useful out}$.",
       ],
     },
   },
 
   "phys-ch7-resources": {
-    bookTitle: "Physics for Cambridge IGCSE (3rd Ed) — David Sang, Mike Follows & Sheila Tarpey",
-    chapterLabel: "Ch. 7 Energy resources · 0625 [1.7.3] (p. 123–140)",
+    bookTitle: "Cambridge IGCSE Physics Coursebook · 3rd ed. (2021 reference; check your copy)",
+    chapterLabel: "Ch. 7 Energy resources · 0625 [1.7.3] (p. 125–140)",
     sections: [
       {
         section: "7.1 The energy we use (Core)",
-        pages: "p. 123–134",
+        pages: "School list: Ch. 7, pp. 125–140",
         summary:
           "Power grids balance dependable dispatchable fuel against low-carbon renewables that often vary with weather. Almost every electricity station converts thermal or fluid energy into kinetic rotation of a turbine driving a generator.",
         keyIdeas: [
-          "**Non-renewables:** Coal, oil, natural gas (burn to boil water → high-pressure steam turns turbine → generator; emit $\\text{CO}_2$ causing global warming) and **nuclear fission** (uranium splits without $\\text{CO}_2$, leaves radioactive waste).",
-          "**Renewables:** Solar PV cells (no moving parts), solar water panels, hydroelectric (fast start-up, floods valleys), wind, wave, **tidal** (predictable twice daily), **geothermal** (hot underground rocks), and biofuels (carbon-neutral only if crops replanted).",
+          "Coal, oil and gas release carbon dioxide when burned. A boiler can make steam to drive a turbine and generator. A gas turbine can also use hot gases directly. Nuclear fission releases energy without burning fuel, but produces radioactive waste.",
+          "**Renewables:** Solar PV cells (no moving parts), solar water panels, hydroelectric (fast start-up, floods valleys), wind, wave, **tidal** (predictable, with timing that depends on the site), **geothermal** (hot underground rocks), and biofuels (replanting can absorb carbon dioxide, but growing and transporting crops can still cause emissions).",
           "Compare resources across four criteria: **availability**, **reliability/weather dependence**, **scale**, and **environmental impact**.",
         ],
         miniExample: {
@@ -496,11 +496,11 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         section: "7.2 Energy from the Sun (Core & Extended)",
         pages: "p. 135–140",
         summary:
-          "The Sun radiates energy produced by **nuclear fusion** (light hydrogen nuclei fusing into helium), driving Earth's weather, water cycle, photosynthesis, and ancient fossil fuels. Only three energy resources on Earth do not originate from the Sun.",
+          "Fusion in the Sun releases energy. Sunlight drives winds, evaporation and photosynthesis, so even fossil fuels store energy that originally came from sunlight. Do not confuse the source of energy with renewability.",
         keyIdeas: [
           "Solar-origin resources: solar panels/cells, **wind** (unequal solar heating of atmosphere), **wave** (wind over ocean), **hydroelectric** (sun evaporates water for rain), **biofuels & fossil fuels** (ancient or current photosynthesis).",
-          "**Three non-solar exceptions:** **Nuclear** (heavy nuclei formed before Sun existed), **Geothermal** (radioactive decay inside Earth's crust/mantle), and **Tidal** (gravitational pull of the Moon and Sun).",
-          "Fusion conditions in the Sun's core require extreme temperature and pressure to overcome electrostatic repulsion between protons.",
+          "Three exceptions in this syllabus: geothermal (Earth’s internal heat), tidal (mainly the Moon’s gravity), and nuclear (energy from nuclei). The Sun’s gravity also affects tides; sunlight does not drive them.",
+          "Supplement: light nuclei combine in fusion. Scientists are researching how to sustain and control fusion to generate electricity. This is different from splitting heavy nuclei by fission.",
         ],
         miniExample: {
           question:
@@ -516,34 +516,34 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
       "Solar cells generate DC electricity directly from light without any boiler, steam, turbine, or rotating generator.",
     zeroToMastery: {
       bigPicture:
-        "Almost every power station on Earth works like a giant bicycle dynamo: something spins a **turbine**, which spins a **generator**, which sends electricity down the grid. Chapter 7 sorts out the energy sources that spin those turbines, traces nearly all of them back to the Sun's nuclear fusion, and teaches the exact 3 exceptions that appear on almost every Cambridge exam.",
+        "Trace the route from source to output. In a wind turbine, moving air turns blades and a generator. A solar cell needs no turbine. Compare how available and reliable each source is, how much demand it can meet and what it does to the environment.",
       stepByStep: [
         {
           stepTitle: "1. How electricity is made in most power stations",
           plainExplain:
-            "Fossil fuel (coal/oil/gas), nuclear, biofuel, and geothermal plants boil water into high-pressure steam to spin a turbine + generator. Hydroelectric, wind, wave, and tidal stations spin turbines directly with moving water or air. **Solar PV cells** are the big exception — light knocks electrons directly inside silicon with zero moving parts.",
+            "A boiler can make steam to spin a turbine linked to a generator. Moving air or water can drive a turbine directly. Wave devices capture the movement of water in several ways. Solar cells produce electricity directly; solar collectors heat water.",
         },
         {
           stepTitle: "2. Renewable vs Non-renewable sorted cleanly",
           plainExplain:
-            "**Non-renewable** sources take millions of years to form (coal, oil, natural gas) or exist in fixed mines (uranium for nuclear fission) — once burned/split, they are gone. **Renewable** sources are naturally topped up as fast as we use them: solar, wind, hydro, wave, tidal, geothermal, and replanted biofuels.",
+            "Coal, oil, natural gas and uranium are finite. Wind, waves, tides and sunlight are replenished. Biofuels can be renewable if new plants grow as quickly as the fuel is used.",
         },
         {
           stepTitle: "3. Why the Sun drives almost every resource",
           plainExplain:
-            "Deep inside the Sun, extreme heat and pressure slam light hydrogen nuclei together into helium — a reaction called **nuclear fusion**. Sunlight shines on solar panels, heats air unevenly to make **wind**, creates ocean **waves**, evaporates rain for **hydroelectric dams**, grows crops for **biofuels**, and grew ancient plants/animals that compressed into **fossil fuels**.",
+            "Fusion in the Sun releases energy. Uneven heating drives wind, which makes waves. Solar heating also evaporates water: rain at higher ground can supply reservoirs. Photosynthesis stores energy in plants. Ancient organisms are the source of fossil fuels.",
           checkYourself:
             "Careful! Even though coal and oil are non-renewable, their energy STILL originally came from ancient sunlight.",
         },
         {
           stepTitle: "4. Memorise the ONLY 3 non-solar exceptions",
           plainExplain:
-            "Only three Earth resources do NOT originate from the Sun: (1) **Nuclear** — heavy uranium nuclei formed in ancient exploding stars before our Sun; (2) **Geothermal** — radioactive decay heating rocks deep underground; (3) **Tidal** — gravitational pull from the orbiting Moon (and Sun) dragging ocean bulges twice a day.",
+            "Geothermal energy comes from heat inside Earth. Fission releases energy from atomic nuclei. Tides are driven by gravity, mainly from the Moon. All three are exceptions to the sunlight route.",
         },
         {
-          stepTitle: "5. How to score full marks on 4-mark comparison questions",
+          stepTitle: "5. Compare two sources using evidence",
           plainExplain:
-            "Examiners never award points for vague statements like `'wind is better for nature'`. Score 4/4 by comparing four concrete checklists: (1) **Renewable?** (2) **Reliable 24/7 or weather-dependent?** (3) $\\text{CO}_2$ **emissions vs radioactive waste?** (4) **Start-up speed, land flooding, or visual/noise impact?**",
+            "Compare the same feature on both sides. For instance, wind needs no fuel but output falls on calm days. Gas output can follow demand when fuel is available, but burning gas releases carbon dioxide. Link your choice to the place and the scale of demand.",
         },
       ],
       formulaDecoder: [
@@ -557,13 +557,13 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           symbol: "Nuclear Fission",
           standsFor: "Earth nuclear power plants",
           unit: "Non-renewable",
-          plainMeaning: "Splitting heavy uranium nuclei; zero $\\text{CO}_2$ gas, produces radioactive waste.",
+          plainMeaning: "Splitting heavy nuclei. No fuel is burned in fission; radioactive waste needs safe management.",
         },
         {
           symbol: "3 Non-Solar",
           standsFor: "Nuclear, Geothermal, Tidal",
           unit: "Exam checklist",
-          plainMeaning: "The ONLY three energy resources whose energy never came from sunlight.",
+          plainMeaning: "The three sources in this syllabus that do not rely on solar radiation.",
         },
       ],
       howToSolveSteps: [
@@ -576,7 +576,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
   },
 
   "phys-ch8-workpower": {
-    bookTitle: "Physics for Cambridge IGCSE (3rd Ed) — David Sang, Mike Follows & Sheila Tarpey",
+    bookTitle: "Cambridge IGCSE Physics Coursebook · 3rd ed. (2021 reference; check your copy)",
     chapterLabel: "Ch. 8 Work and power · 0625 [1.7.2 & 1.7.4] (p. 141–154)",
     sections: [
       {
@@ -586,8 +586,8 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "In physics, holding a heavy suitcase still or carrying it sideways on a flat floor does zero mechanical work against gravity because there is no vertical movement in the direction of the lifting force. Mechanical work equals total energy transferred.",
         keyIdeas: [
           "Equation: $W = F \\times d = \\Delta E$, measured in joules ($1\\text{ J} = 1\\text{ N m}$), where $d$ is distance moved **in the direction of force** $F$.",
-          "Lifting an object vertically through height $\\Delta h$: work done equals weight $\\times$ height $= mgh$.",
-          "Pushing a crate up a rough ramp does MORE work than $mgh$ because extra work goes against friction into thermal energy.",
+          "Work against gravity is $mg\\Delta h$ for a vertical rise $\\Delta h$ near Earth. At constant speed, without other vertical forces, the lifting force equals the weight.",
+          "At steady speed on a rough ramp the push does extra work against friction, in addition to the gain in gravitational potential energy.",
         ],
         miniExample: {
           question:
@@ -602,7 +602,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         section: "8.3 Power & 8.4 Calculating power (Core)",
         pages: "p. 148–154",
         summary:
-          "Two motors lifting the same crate to the same height do identical total work, yet the faster motor has greater power because power measures the **rate** of doing work or transferring energy every second.",
+          "Two motors lifting the same mass through the same height do equal work against gravity. The faster lift has higher useful average power. Input energy can differ if the motors have different efficiencies.",
         keyIdeas: [
           "Equation: $P = \\frac{W}{t} = \\frac{\\Delta E}{t}$, measured in watts ($1\\text{ W} = 1\\text{ J/s}$; $1\\text{ kW} = 1000\\text{ W}$).",
           "Staircase power practical: measure person's weight $W_p = mg$, measure vertical rise of one step $\\times$ number of steps for height $h$, time run up stairs in **seconds**, then $P = mgh / t$.",
@@ -619,7 +619,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
       },
     ],
     examinerNote:
-      "Always write $W = Fd$ then $P = W/t$ explicitly so method marks [M1] stay protected even if rounding slips.",
+      "Use one line for work in joules and another for average power in watts. Convert minutes to seconds before dividing.",
     zeroToMastery: {
       bigPicture:
         "In everyday English, standing still holding heavy shopping bags feels like hard 'work'. In physics, **work done is strictly** $0\\text{ J}$ unless a force actually moves something along the line you push or lift. Meanwhile, **power** simply measures **how fast** that work happens — sprinting vs walking up the same stairs transfers equal energy, yet sprinting develops way more power.",
@@ -627,19 +627,19 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         {
           stepTitle: "1. When is mechanical work done — and when is it ZERO?",
           plainExplain:
-            "Mechanical work happens ONLY when an object **moves in the direction of the applied force**: $W = F \\times d$. If you push against a brick wall that does not budge ($d = 0$), work $= 0\\text{ J}$. If you carry a box **horizontally** at steady height, your upward hand force is at $90^{\\circ}$ to horizontal motion, so vertical work against gravity $= 0\\text{ J}$!",
+            "A constant force does work according to the displacement along it. Push a fixed wall: no displacement, so no work. Carry a box horizontally: your upward force does zero work. A force opposing motion does negative work on the object.",
         },
         {
           stepTitle: "2. Computing Work Done (W = Fd) & vertical lifting (W = mgh)",
           plainExplain:
-            "Work done equals energy transferred, measured in **joules ($\\text{J}$)**: $1\\text{ J} = 1\\text{ N m}$. When lifting an object vertically by height $h$, the force needed equals its **weight** ($F = mg$, using $g = 9.8\\text{ N/kg}$). Remember to multiply mass in $\\text{kg}$ by $9.8$ BEFORE multiplying by height — never plug kilograms straight in as force.",
+            "For a steady vertical lift with no other resistance, the lifting force equals weight $mg$. If the object accelerates, these forces need not be equal. The work against gravity is still $mgh$ for a rise of height $h$.",
           checkYourself:
             "Lifting a $10\\text{ kg}$ crate up $2.0\\text{ m}$: first weight $F = 10 \\times 9.8 = 98\\text{ N}$, then $W = 98 \\times 2.0 = 196\\text{ J}$.",
         },
         {
           stepTitle: "3. What Power really measures (rate of energy transfer)",
           plainExplain:
-            "Two identical twins both climb the same $4\\text{ m}$ flight of stairs. Both do identical gravitational work $mgh$. Twin A walks in $10\\text{ s}$; Twin B sprints in $2.5\\text{ s}$. Twin B produces $4\\times$ **higher power** because she transferred the same joules in a quarter of the time.",
+            "Two people of equal mass climb the same stairs. One takes 10 s, the other 2.5 s. The second does the same work against gravity in a quarter of the time, so their useful average power is four times as large.",
         },
         {
           stepTitle: "4. Calculating & rearranging Power (P = W/t = ΔE/t)",
@@ -690,7 +690,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
 
   /* ---------------- BIOLOGY 0610 ---------------- */
   "bio-ch4-molecules": {
-    bookTitle: "Biology for Cambridge IGCSE (4th Ed) — Mary Jones & Geoff Jones",
+    bookTitle: "Cambridge IGCSE Biology Coursebook (4th ed. reference)",
     chapterLabel: "Ch. 4 Biological molecules (p. 68–77)",
     sections: [
       {
@@ -738,7 +738,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
   },
 
   "bio-ch5-enzymes": {
-    bookTitle: "Biology for Cambridge IGCSE (4th Ed) — Mary Jones & Geoff Jones",
+    bookTitle: "Cambridge IGCSE Biology Coursebook (4th ed. reference)",
     chapterLabel: "Ch. 5 Enzymes (p. 78–92)",
     sections: [
       {
@@ -779,7 +779,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
   },
 
   "bio-ch6-plant": {
-    bookTitle: "Biology for Cambridge IGCSE (4th Ed) — Mary Jones & Geoff Jones",
+    bookTitle: "Cambridge IGCSE Biology Coursebook (4th ed. reference)",
     chapterLabel: "Ch. 6 Plant nutrition (p. 93–115)",
     sections: [
       {
@@ -833,7 +833,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
   },
 
   "bio-ch7-human": {
-    bookTitle: "Biology for Cambridge IGCSE (4th Ed) — Mary Jones & Geoff Jones",
+    bookTitle: "Cambridge IGCSE Biology Coursebook (4th ed. reference)",
     chapterLabel: "Ch. 7 Human nutrition (p. 127–142)",
     sections: [
       {
@@ -889,7 +889,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
 
   /* ---------------- CHEMISTRY 0620 ---------------- */
   "chem-ch3-bonding": {
-    bookTitle: "Chemistry for Cambridge IGCSE (5th Ed) — Harwood, Millington & Lodge",
+    bookTitle: "Chemistry for Cambridge IGCSE Coursebook (5th ed. reference)",
     chapterLabel: "Ch. 3 Chemical bonding (p. 49–71)",
     sections: [
       {
@@ -943,7 +943,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
   },
 
   "chem-ch4-formulae": {
-    bookTitle: "Chemistry for Cambridge IGCSE (5th Ed) — Harwood, Millington & Lodge",
+    bookTitle: "Chemistry for Cambridge IGCSE Coursebook (5th ed. reference)",
     chapterLabel: "Ch. 4 Chemical formulae and equations (p. 72–100)",
     sections: [
       {
@@ -997,7 +997,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
   },
 
   "chem-ch5-calc": {
-    bookTitle: "Chemistry for Cambridge IGCSE (5th Ed) — Harwood, Millington & Lodge",
+    bookTitle: "Chemistry for Cambridge IGCSE Coursebook (5th ed. reference)",
     chapterLabel: "Ch. 5 Chemical calculations (p. 101–123)",
     sections: [
       {

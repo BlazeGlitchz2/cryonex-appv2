@@ -146,6 +146,8 @@ export interface RubricCriterion {
   type: "M" | "A" | "B";
   description: string;
   expectedKeywords: string[];
+  /** Each named keyword is required, but any of its explicitly listed synonyms is equivalent. */
+  keywordAlternatives?: Record<string, string[]>;
   requiredUnit?: string;
   numericTarget?: number;
   tolerance?: number;

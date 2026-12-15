@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CalendarClock, Flame, Target, TriangleAlert } from "lucide-react";
+import { calendarDays } from "@/lib/school-clock";
 import { cn } from "@/lib/utils";
 import type {
   ErrorTag,
@@ -295,21 +296,16 @@ const SUBJECT_FILTERS: Array<{ value: "all" | SubjectCode; label: string }> = [
   { value: "asl_ar", label: "ASL" },
 ];
 
-function daysUntil(fromIso: string, toIso: string): number {
-  const from = Date.parse(`${fromIso}T00:00:00.000Z`);
-  const to = Date.parse(toIso);
-  return Math.max(0, Math.ceil((to - from) / 86_400_000));
-}
-
 function formatRedo(iso: string, todayIso: string): string {
-  const days = daysUntil(todayIso, iso);
+  const days = calendarDays(todayIso, iso);
+  if (days < 0) return "Overdue";
   if (days === 0) return "Today";
   if (days === 1) return "Tomorrow";
   if (days <= 7) return `In ${days} d`;
   return new Date(iso).toLocaleDateString("en-GB", {
     day: "numeric",
     month: "short",
-    timeZone: "UTC",
+    timeZone: "Asia/Riyadh",
   });
 }
 
@@ -333,7 +329,7 @@ export default function MistakeLedgerTable({
   );
 
   const dueCount = activeEntries.filter(
-    (entry) => daysUntil(todayIso, entry.nextRedoAt) === 0,
+    (entry) => calendarDays(todayIso, entry.nextRedoAt) <= 0,
   ).length;
 
   const examReady = studyList.filter(
@@ -357,10 +353,10 @@ export default function MistakeLedgerTable({
   }, [activeEntries]);
 
   const nextExam = useMemo(() => {
-    return [...exams].sort(
+    return exams.filter(exam => exam.isActive && calendarDays(todayIso, exam.examDate) >= 0).sort(
       (a, b) => Date.parse(a.examDate) - Date.parse(b.examDate),
     )[0];
-  }, [exams]);
+  }, [exams, todayIso]);
 
   const breakdown = useMemo(() => {
     const counts = new Map<ErrorTag, number>();
@@ -392,27 +388,27 @@ export default function MistakeLedgerTable({
   }, [activeEntries]);
 
   return (
-    <div className={cn("w-full bg-canvas", className)}>
+    <div className={cn("w-full min-w-0 bg-canvas", className)}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle">
-            Mistake Ledger · FSRS-7
+            Review
           </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-ink">
-            Why you lose marks
-          </h1>
+          <h2 className="mt-1 text-2xl font-semibold tracking-tight text-ink">
+            What to work on
+          </h2>
         </div>
         {firstDue ? (
           <Link
             href={`/arena/${firstDue.objectiveId}`}
             className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-surface transition hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
-            Drill All Due Mistakes
+            Practise the next mistake
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         ) : (
           <span className="inline-flex items-center rounded-full bg-surface-subtle px-4 py-2.5 text-sm font-semibold text-ink-subtle">
-            Drill All Due Mistakes
+            No reviews due
           </span>
         )}
       </div>
@@ -420,32 +416,32 @@ export default function MistakeLedgerTable({
       <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <MetricCard
           icon={<Flame className="h-4 w-4 text-ink-muted" aria-hidden />}
-          label="Active Redos Due"
+          label="Ready for review"
           value={String(dueCount)}
-          note={`${activeEntries.length} in ledger`}
+          note={`${activeEntries.length} to review`}
         />
         <MetricCard
           icon={<Target className="h-4 w-4 text-ink-muted" aria-hidden />}
-          label="Exam-Ready Objectives"
+          label="Exam-ready topics"
           value={`${examReady}/${studyList.length}`}
-          note="Syllabus-mapped"
+          note="In your study list"
         />
         <MetricCard
           icon={<TriangleAlert className="h-4 w-4 text-ink-muted" aria-hidden />}
-          label="Top Mark Killer"
+          label="Most common mistake"
           value={topKiller ? topKiller.tag : "None yet"}
-          note={topKiller ? `${topKiller.share}% of dropped marks` : "Drill to populate"}
+          note={topKiller ? `${topKiller.share}% of active mistakes` : "Try a question"}
           tone={topKiller ? ERROR_STYLE[topKiller.tag].chip : undefined}
         />
         <MetricCard
           icon={<CalendarClock className="h-4 w-4 text-ink-muted" aria-hidden />}
-          label="Next Exam Clamp"
+          label="Next exam"
           value={
             nextExam
-              ? `${daysUntil(todayIso, nextExam.examDate)} days`
+              ? formatRedo(nextExam.examDate, todayIso)
               : "No window"
           }
-          note={nextExam ? nextExam.title : "Sync a class rep scope"}
+          note={nextExam ? nextExam.title : "Check class updates"}
         />
       </div>
 
@@ -504,7 +500,29 @@ export default function MistakeLedgerTable({
         </div>
       </div>
 
-      <section className="mt-3 overflow-hidden rounded-[24px] border border-black/[0.07] bg-surface">
+      <section className="mistake-results mt-3 overflow-hidden rounded-[24px] border border-black/[0.07] bg-surface" aria-label="Mistakes to review">
+        <ul className="mistake-list">
+          {visibleRows.length === 0 && <li>No mistakes match these filters.</li>}
+          {visibleRows.map((entry) => {
+            const style = SUBJECT_STYLE[entry.subjectCode];
+            return (
+              <li key={entry.id}>
+                <div>
+                  <span className={cn("rounded-full border px-3 py-1", style.pill)}>{style.short}</span>
+                  <span className={cn("rounded-full border px-3 py-1", ERROR_STYLE[entry.errorTag].chip)}>{entry.errorTag}</span>
+                </div>
+                <h3 dir="auto">{entry.objectiveTitle}</h3>
+                <p dir="auto">{entry.fixRule}</p>
+                <div>
+                  <span>Missed {entry.lapses} {entry.lapses === 1 ? "time" : "times"}<br />Review: {formatRedo(entry.nextRedoAt, todayIso)}</span>
+                  <Link className="cx-action" href={`/arena/${entry.objectiveId}`}>
+                    Try again <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[860px] border-collapse text-left">
             <thead>
@@ -524,13 +542,13 @@ export default function MistakeLedgerTable({
               {visibleRows.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="px-5 py-10 text-center text-sm text-ink-muted">
-                    No active mistakes for this filter. Clean ledger.
+                    No mistakes match these filters.
                   </td>
                 </tr>
               ) : (
                 visibleRows.map((entry) => {
                   const style = SUBJECT_STYLE[entry.subjectCode];
-                  const urgent = daysUntil(todayIso, entry.nextRedoAt) === 0;
+                  const urgent = calendarDays(todayIso, entry.nextRedoAt) <= 0;
                   return (
                     <tr
                       key={entry.id}
@@ -553,7 +571,7 @@ export default function MistakeLedgerTable({
                         </p>
                         {entry.lapses >= 3 ? (
                           <span className="mt-1 inline-block rounded-full bg-surface-subtle px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] text-ink-muted">
-                            Leech · quarantined
+                            Needs extra practice
                           </span>
                         ) : null}
                       </td>
@@ -568,7 +586,7 @@ export default function MistakeLedgerTable({
                         </span>
                       </td>
                       <td className="max-w-[320px] px-4 py-3.5">
-                        <span className="line-clamp-2 text-xs leading-relaxed text-ink-muted">
+                        <span className="text-sm leading-relaxed text-ink-muted">
                           {entry.fixRule}
                         </span>
                       </td>
@@ -597,7 +615,7 @@ export default function MistakeLedgerTable({
                           href={`/arena/${entry.objectiveId}`}
                           className="inline-flex items-center gap-1 rounded-full bg-ink px-3 py-1.5 text-[11px] font-semibold text-surface transition hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                         >
-                          Drill
+                          Try again
                           <ArrowRight className="h-3 w-3" aria-hidden />
                         </Link>
                       </td>

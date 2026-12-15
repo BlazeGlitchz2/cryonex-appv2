@@ -19,8 +19,8 @@ const FALLBACK_OBJECTIVE_ID = "phys-ch4-moments";
 
 const MASTERY_LABEL: Record<StudyObjective["mastery"], string> = {
   untested: "Untested",
-  shaky: "Shaky",
-  leech: "Leech",
+  shaky: "Learning",
+  leech: "Revisit",
   exam_ready: "Exam-Ready",
 };
 
@@ -86,7 +86,7 @@ function ArenaPicker() {
             No objectives loaded yet.
           </h1>
           <p className="mt-2 text-sm text-ink-muted">
-            Sync your class rep scope or open the study lists to seed the arena.
+            Choose your subjects to find questions for your study plan.
           </p>
           <PillButton href="/dashboard" className="mt-5">
             Open Study Lists
@@ -103,25 +103,24 @@ function ArenaPicker() {
       <header>
         <p className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.07] bg-surface px-3 py-1 text-[11px] font-semibold text-ink-muted">
           <Flame className="h-3.5 w-3.5 text-ink" strokeWidth={1.75} aria-hidden="true" />
-          Recall Arena
+          Practice
         </p>
         <h1 className="mt-4 max-w-[22ch] text-[28px] font-semibold leading-[1.12] tracking-[-0.02em] text-ink sm:text-[36px]">
-          Cold attempt first. Mark scheme second.
+          Try a question from memory.
         </h1>
         <p className="mt-3 max-w-[58ch] text-[14px] leading-relaxed text-ink-muted">
-          The arena locks the Examiner Autopsy until you show typed working,
-          Apple Pencil ink, or a photo of your steps.
+          Show your steps first. After you submit, you can see which steps earned marks and what to fix.
         </p>
       </header>
 
-      <div className="mt-7 grid gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
-        <section className="relative overflow-hidden rounded-[26px] border border-black/[0.07] bg-surface p-6 sm:p-7">
+      <div className="mt-7 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+        <section className="relative min-w-0 overflow-hidden rounded-[26px] border border-black/[0.07] bg-surface p-6 sm:p-7">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/assets/3d/arena-atom.png"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -right-10 -top-12 h-44 w-44 select-none object-contain opacity-80"
+            className="pointer-events-none absolute -right-10 -top-12 hidden h-44 w-44 select-none object-contain opacity-65 sm:block"
           />
 
           <div className="relative">
@@ -155,18 +154,17 @@ function ArenaPicker() {
               {recommended.title}
             </h2>
             <p className="mt-2 max-w-[46ch] text-[13px] leading-relaxed text-ink-muted">
-              {recommended.variants.length} variants ready. The 45-second scalpel
-              stays locked, so the first attempt is always cold.
+              If you get stuck, a hint is available after 45 seconds.
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <PillButton href={`/arena/${recommended.id}`} size="lg">
-                Enter Arena
+                Start this question
                 <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               </PillButton>
               <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-ink-muted">
                 <Clock3 className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                45s hint gate · {recommended.variants[0]?.marks ?? 0} marks
+                Hint after 45 seconds · {recommended.variants[0]?.marks ?? 0} marks
               </span>
             </div>
 
@@ -184,13 +182,13 @@ function ArenaPicker() {
           </div>
         </section>
 
-        <section className="rounded-[26px] border border-black/[0.07] bg-surface p-4 sm:p-5">
+        <section className="min-w-0 rounded-[26px] border border-black/[0.07] bg-surface p-4 sm:p-5">
           <div className="flex items-baseline justify-between gap-3">
             <h2 className="text-[14px] font-semibold text-ink">
-              Today&apos;s Queue
+              Up next
             </h2>
             <span className="font-mono text-[11px] tabular-nums text-ink-subtle">
-              {ordered.length} prioritised
+              {queue.length} to try
             </span>
           </div>
 
@@ -210,10 +208,10 @@ function ArenaPicker() {
                       style={{ backgroundColor: itemMeta.blockHex }}
                     />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[13px] font-semibold text-ink">
+                      <span className="block text-[13px] font-semibold text-ink">
                         {objective.title}
                       </span>
-                      <span className="mt-0.5 block truncate text-[11px] text-ink-muted">
+                      <span className="mt-0.5 block text-[11px] text-ink-muted">
                         {objective.syllabusCode} · {objective.unitName}
                       </span>
                     </span>

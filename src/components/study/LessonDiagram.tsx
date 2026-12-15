@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Sparkles } from "lucide-react";
+
 import {
   ElectrolysisCellDiagram,
   EnergyOriginDiagram,
@@ -129,13 +129,6 @@ export default function LessonDiagram({ objectiveId }: { objectiveId: string }) 
 
   return (
     <figure className="rounded-[22px] border border-black/[0.08] bg-surface-subtle p-4 sm:p-5">
-      <div className="mb-3 flex items-center justify-between gap-2 border-b border-black/[0.06] pb-2">
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-ink-muted">
-          <Sparkles className="h-3 w-3 text-ink" aria-hidden="true" />
-          Interactive visual diagram
-        </span>
-        <span className="font-mono text-[10px] text-ink-subtle">Tap or slide to explore</span>
-      </div>
       {renderDiagram()}
     </figure>
   );

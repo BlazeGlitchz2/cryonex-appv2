@@ -1,0 +1,51 @@
+.physics-motion {
+  --viz-blue:#2553ba; --viz-gold:#ad5302; --viz-green:#087653; --viz-rule:#bbc9df; --viz-bg:#f5f8fc;
+  margin:15px 0; padding:14px clamp(12px,3cqi,20px); width:100%; max-width:640px;
+  background:var(--viz-bg); border:1px solid var(--rule); border-radius:18px; text-align:start;
+  color:var(--ink); line-height:1.52; font-size:16px; font-weight:400; container-type:inline-size;
+}
+[data-theme=dark] .physics-motion {
+  --viz-blue:#91bbff; --viz-gold:#ffbf65; --viz-green:#81e2bc; --viz-rule:#49617f; --viz-bg:#142135;
+}
+.motion-heading,.motion-controls,.motion-controls button,.visual-note > button { display:flex; align-items:center; gap:8px; }
+.motion-heading { justify-content:space-between; font-size:15px; line-height:1.4; }
+.physics-motion .motion-heading strong { font-size:inherit; margin:0; color:inherit; }
+.motion-heading span { flex:none; font:600 12px var(--font-mono); color:var(--color-ink-muted); }
+.motion-art {
+  width:100%; max-width:460px; display:block; margin:8px auto 12px;
+  background:radial-gradient(circle,color-mix(in srgb,var(--viz-rule) 50%,transparent) .75px,transparent 1px) center / 16px 16px;
+}
+.motion-art :is(g,rect,line,circle,path,polygon,ellipse,polyline) { transition:stroke-dashoffset .75s ease,transform 820ms ease,opacity .38s ease,fill .4s ease,stroke .4s ease,width .8s ease,height .8s ease,x .8s ease,y .8s ease,cx .8s ease,cy .8s ease; }
+.motion-controls { margin-bottom:12px; }
+.motion-controls button { min-height:42px; min-width:42px; justify-content:center; font-size:14px; font-weight:600; padding:8px 12px; border-radius:11px; border:1px solid var(--viz-rule); }
+.motion-controls button:first-child { margin-inline-end:auto; background:var(--ink); color:var(--color-surface); min-width:98px; }
+.motion-controls button:not(:disabled):hover { background:var(--viz-blue); color:var(--color-surface); }
+.motion-controls :disabled { opacity:.5; }
+.physics-motion figcaption { padding-top:11px; border-top:1px solid var(--rule); min-height:4em; }
+.visual-note > button { font-size:14px; font-weight:600; padding:8px 0; color:var(--blue); }
+.visual-note > button:hover { text-decoration:underline; text-underline-offset:4px; }
+[data-large] .physics-motion { font-size:19px; }
+[data-large] .motion-heading { font-size:17px; }
+@container (max-width:255px) {
+  .motion-controls { gap:4px; }
+  .motion-controls button, .motion-controls button:first-child { min-width:36px; font-size:13px; padding-inline:8px; gap:4px; }
+  .motion-controls button:last-child svg { display:none; }
+  .motion-heading { font-size:14px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .motion-art * { transition:none!important; }
+}
+
+/* Animate only in response to a frame change. */
+@media (prefers-reduced-motion:no-preference) {
+  .motion-art .motion-compare { animation:bring-in .55s ease both; }
+  .physics-motion:not([data-frame="1"]) .energy-pulse { animation:move-energy 1.45s ease both; }
+}
+.motion-art .energy-pulse { opacity:0; }
+.physics-motion[data-frame="1"] .motion-compare { animation:none; }
+@keyframes move-energy {
+  0% { transform:translateX(0); opacity:0; }
+  12%,80% { opacity:1; }
+  100% { transform:translateX(var(--travel)); opacity:0; }
+}
+@keyframes bring-in { from { transform:translateY(7px); opacity:.35; } to { transform:translateY(0); opacity:1; } }

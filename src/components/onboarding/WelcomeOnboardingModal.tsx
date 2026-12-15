@@ -24,49 +24,49 @@ const SLIDES = [
   {
     id: "books",
     stepLabel: "1 of 3",
-    title: "Start with your exact Al-Hussan textbook",
+    title: "Pick just one topic",
     summary:
-      "Every lesson from form AH-AC-FM-081 (all 12 Grade 9 British subjects) is already mapped to exact page numbers, interactive diagrams, worked examples, and your own private PDF viewer.",
+      "Open your library and choose a lesson. Start with the short explanation, then try the question in your own words.",
     accentBg: "#E6E8FB",
     accentBorder: "#D4D7F5",
     image: "/assets/3d/physics-saturn.png",
     Icon: BookOpen,
     highlights: [
-      "43 full lessons with step-by-step worked examples",
-      "Side-by-side local PDF reader — stays 100% on your device",
-      "Built-in 30-second Quick Check before you drill",
+      "Need another example? Choose Example.",
+      "Want the whole chapter? Open Full notes.",
+      "Ready to test yourself? Choose Check.",
     ],
   },
   {
     id: "predict",
     stepLabel: "2 of 3",
-    title: "Know what actually shows up on Semester 1 exams",
+    title: "Decide what to review",
     summary:
-      "Past papers follow recurring patterns. Cryonex ranks every syllabus objective by past-paper likelihood so you spend midnight hours on high-yield marks instead of guessing.",
+      "Your study plan suggests one lesson at a time. If a deadline is close, open the exam dates to filter your topics.",
     accentBg: "#FCE6DF",
     accentBorder: "#F4D2C7",
     image: "/assets/3d/math-torus.png",
     Icon: Flame,
     highlights: [
-      "85–95% probability breakdown by topic & command word",
-      "Side-by-side 'Don't write vs Examiner awards marks for' rules",
-      "Instant transition from any prediction to its full lesson",
+      "Use Exam patterns to find common questions.",
+      "An estimate is a guide, not a promise.",
+      "Use the lesson link to revisit a difficult idea.",
     ],
   },
   {
     id: "recall",
     stepLabel: "3 of 3",
-    title: "Prove you know it before the mark scheme unlocks",
+    title: "Try it from memory",
     summary:
-      "Passive reading creates false confidence. In Recall Arena, you type, sketch with Apple Pencil, or snap paper working first — then get strict [M1][A1][B1] grading and FSRS-7 redos clamped before exam day.",
+      "Close your notes. In Practice, try one question before checking the solution.",
     accentBg: "#DFEEE6",
     accentBorder: "#C7DFD3",
     image: "/assets/3d/english-prism.png",
     Icon: Swords,
     highlights: [
-      "Cold-Attempt Gate blocks spoilers until real working is entered",
-      "Automatic Mistake Ledger flags unit errors & missing keywords",
-      "FSRS-7 schedules every redo strictly before your exam date",
+      "Type your steps, sketch them or add a photo.",
+      "Check which steps earned marks.",
+      "Open My mistakes to practise what you missed.",
     ],
   },
 ] as const;
@@ -114,7 +114,7 @@ export default function WelcomeOnboardingModal({
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 420, damping: 34 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl overflow-hidden rounded-t-[28px] border border-black/[0.08] bg-surface sm:rounded-[28px]"
+            className="max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-[28px] border border-black/[0.08] bg-surface sm:rounded-[28px]"
           >
             {/* Top pastel visual header */}
             <div
@@ -148,7 +148,7 @@ export default function WelcomeOnboardingModal({
                   <button
                     type="button"
                     onClick={onDismiss}
-                    aria-label="Close welcome tour"
+                    autoFocus aria-label="Close welcome tour"
                     className="grid h-8 w-8 place-items-center rounded-full border border-black/[0.08] bg-surface/90 text-ink-muted transition hover:text-ink"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
@@ -218,7 +218,7 @@ export default function WelcomeOnboardingModal({
                     onClick={handleSetup}
                     className="ml-2 text-xs font-medium text-ink-muted underline-offset-4 hover:text-ink hover:underline"
                   >
-                    Customize campus &amp; subjects
+                    School setup
                   </button>
                 </div>
 
@@ -240,7 +240,7 @@ export default function WelcomeOnboardingModal({
                       onClick={onDismiss}
                       className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold text-surface transition hover:bg-ink/90"
                     >
-                      Start Exploring Cryonex
+                      Start studying
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   ) : (

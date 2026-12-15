@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
+import "./appearance.css";
+import "./physics-motion.css";
+import { appearanceBoot } from "@/lib/appearance";
 import { Providers } from "./providers";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -26,9 +29,9 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: "Cryonex v2 — School-Synced Active Recall",
+  title: "Cryonex | My study plan",
   description:
-    "Pre-loaded Al-Hussan study lists, attempt-locked active recall, and ruthless mark-scheme autopsy grading.",
+    "Learn a topic from your school list, work through an example and test yourself from memory.",
 };
 
 export const viewport: Viewport = {
@@ -45,8 +48,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${plusJakarta.variable} ${jetbrainsMono.variable} ${ibmPlexArabic.variable}`}
     >
+      <head><script dangerouslySetInnerHTML={{ __html: appearanceBoot }} /></head>
       <body className="min-h-screen bg-canvas font-sans text-ink antialiased selection:bg-ink selection:text-surface">
         <Providers>{children}</Providers>
       </body>

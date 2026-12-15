@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { ArrowRight, Brain } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import {
@@ -22,8 +21,8 @@ const MIN_EXPLANATION_LENGTH = 10;
 
 const MASTERY_BADGE: Record<MasteryState, { tone: StatusTone; label: string }> = {
   untested: { tone: "neutral", label: "Untested" },
-  shaky: { tone: "warn", label: "Shaky" },
-  leech: { tone: "fail", label: "Leech" },
+  shaky: { tone: "warn", label: "Learning" },
+  leech: { tone: "fail", label: "Revisit" },
   exam_ready: { tone: "pass", label: "Exam-Ready" },
 };
 
@@ -189,7 +188,7 @@ function FeynmanPageContent() {
           payload !== null &&
           "error" in payload
             ? String((payload as { error: unknown }).error)
-            : "The syllabus diff failed. Try again.";
+            : "We couldn’t check this answer. Try again.";
         throw new Error(message);
       }
 
@@ -209,27 +208,12 @@ function FeynmanPageContent() {
 
   return (
     <div className="flex flex-col gap-5">
-      <section className="relative overflow-hidden rounded-[24px] border border-black/[0.07] bg-surface">
-        <Image
-          src="/assets/3d/english-prism.png"
-          alt=""
-          width={168}
-          height={168}
-          aria-hidden
-          className="pointer-events-none absolute -right-5 -top-5 select-none opacity-90"
-        />
-        <div className="grid gap-4 p-5 sm:p-6 lg:grid-cols-[minmax(0,65fr)_minmax(0,35fr)] lg:items-center">
+      <section className="study-intro study-intro-feynman">
+        <div>
           <div className="min-w-0">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle">
-              Feynman Gate · Reverse summary
-            </p>
-            <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-              Teach it from memory, then let the syllabus check you
-            </h1>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-muted">
-              The Sniper Card stays hidden. Explain the idea in your own words
-              and the diff names the mandatory keywords you missed.
-            </p>
+            <p>Explain it back</p>
+            <h1>How would you teach this to a friend?</h1>
+            <p>Choose a topic. Explain it without notes, then compare your answer with the key ideas you may have missed.</p>
           </div>
           <div className="flex items-center gap-2 lg:justify-self-end">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.07] bg-surface-subtle px-3 py-1.5 text-[11px] font-medium text-ink-muted">
@@ -319,7 +303,7 @@ function FeynmanPageContent() {
         >
           {!objective ? (
             <p className="py-10 text-center text-sm text-ink-muted">
-              Sync a study list to open the Feynman Gate.
+              Add a subject to practise explaining it.
             </p>
           ) : (
             <>
