@@ -25,6 +25,8 @@ import GuidedLessonView from "./GuidedLessonView";
 import { CHALLENGE_CHECKS } from "@/lib/data/g9-british-sem1/challenge-checks";
 import { GUIDED_LESSONS } from "@/lib/data/g9-british-sem1/guided-lessons";
 import { FirstLook } from "./FirstLook";
+import FocusLesson from "./FocusLesson";
+import { FOCUS_LESSONS } from "@/lib/data/g9-british-sem1/focus-lessons";
 import LessonDiagram from "@/components/study/LessonDiagram";
 import {
   getBookWalkthrough,
@@ -64,6 +66,7 @@ function QuickCheckCard({
   rtl,
   onSelect,
   onReset,
+  hintBeforeAnswer,
 }: {
   index: number;
   question: QuickCheckQuestion;
@@ -73,8 +76,11 @@ function QuickCheckCard({
   rtl: boolean;
   onSelect: (optIndex: number) => void;
   onReset: () => void;
+  hintBeforeAnswer: boolean;
 }) {
+  const [solutionOpen, setSolutionOpen] = useState(false);
   const answeredCorrectly = selected === question.correctIndex;
+  const showSolution = !hintBeforeAnswer || answeredCorrectly || solutionOpen;
   const mistake = selected !== null ? question.mistakes?.[selected] : undefined;
 
   return (
@@ -86,7 +92,7 @@ function QuickCheckCard({
         {selected !== null ? (
           <button
             type="button"
-            onClick={onReset}
+            onClick={() => { setSolutionOpen(false); onReset(); }}
             className="inline-flex items-center gap-1 rounded-full border border-black/[0.08] bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink-muted hover:text-ink"
           >
             <RotateCcw className="h-3 w-3" aria-hidden="true" />
@@ -117,7 +123,7 @@ function QuickCheckCard({
                 rtl ? "text-right" : "text-left",
                 !reveal &&
                   "border-black/[0.08] bg-surface text-ink hover:border-ink/40",
-                reveal &&
+                reveal && showSolution &&
                   isCorrect &&
                   "border-status-pass/40 bg-status-pass-bg text-ink font-medium",
                 reveal &&
@@ -153,11 +159,16 @@ function QuickCheckCard({
           )}
         >
           <strong className="font-semibold">
-            {answeredCorrectly ? "Correct. " : `The answer is ${String.fromCharCode(65 + question.correctIndex)}. `}
+            {answeredCorrectly ? "Correct. " : showSolution ? `The answer is ${String.fromCharCode(65 + question.correctIndex)}. ` : "Not quite."}
           </strong>
           {mistake && <p className="my-2">{mistake}</p>}
-          <MathText text={question.explanation} />
-          <VisualNote scene={visual} />
+          {showSolution ? <>
+            <MathText text={question.explanation} />
+            <VisualNote scene={visual} />
+          </> : <>
+            {!mistake && <p>Try again before revealing the worked answer.</p>}
+            <button type="button" className="cx-action mt-2" onClick={() => setSolutionOpen(true)}>Reveal worked answer</button>
+          </>}
         </div>
       ) : null}
     </div>
@@ -182,6 +193,8 @@ export default function InteractiveLessonView({
   const contentDir = objective.rtl ? "rtl" : "ltr";
 
   const [guidedMode, setGuidedMode] = useState(true);
+  const [skipStarter, setSkipStarter] = useState(false);
+  const starterJump = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState<LessonStage>("learn");
   const totalSteps = exp?.workedExample.steps.length ?? 0;
   const [revealedSteps, setRevealedSteps] = useState<number>(1);
@@ -191,6 +204,7 @@ export default function InteractiveLessonView({
   const example = useRef<HTMLElement>(null);
   const [showBeginnerGuide, setShowBeginnerGuide] = useState(true);
   const [answers, setAnswers] = useState<Record<number, number | null>>({});
+  const [firstAnswers, setFirstAnswers] = useState<Record<number, number>>({});
   const questions = enhancement
     ? [enhancement.quickCheck, enhancement.secondCheck, CHALLENGE_CHECKS[objective.id]].filter(Boolean)
     : [];
@@ -199,21 +213,26 @@ export default function InteractiveLessonView({
     const stepsLen = objective.explanation?.workedExample.steps.length ?? 0;
     setPart(0);
     setStage("learn");
+    setSkipStarter(false);
     setRevealedSteps(Math.min(1, stepsLen));
     setFlippedTerms({});
     setOpenSections(guide ? { 0: true } : {});
     setShowBeginnerGuide(true);
     setAnswers({});
+    setFirstAnswers({});
   }, [objective.id, objective.explanation?.workedExample.steps.length, compact, guide]);
 
   const showLearn = !guidedMode || stage === "learn";
-  const showNotes = guide ? !guidedMode || stage === "notes" : showLearn;
+  const hasStarter = !!FOCUS_LESSONS[objective.id];
+  const showStarter = hasStarter && guidedMode && stage === "learn" && !skipStarter;
+  const showNotes = guide ? !guidedMode || stage === "notes" : showLearn && !showStarter;
   const showExample = !guidedMode || stage === "example";
   const showTraps = !guidedMode || stage === "traps";
   const showCheck = !guidedMode || stage === "check";
 
-  const checkScore = questions.filter((question, index) => answers[index] === question.correctIndex).length;
-  const answered = questions.filter((_, index) => answers[index] != null).length;
+  const checkResults = hasStarter ? firstAnswers : answers;
+  const checkScore = questions.filter((question, index) => checkResults[index] === question.correctIndex).length;
+  const answered = questions.filter((_, index) => checkResults[index] != null).length;
   const flippedCount = Object.values(flippedTerms).filter(Boolean).length;
   const totalTerms = enhancement?.keyTerms.length ?? 0;
 
@@ -252,7 +271,7 @@ export default function InteractiveLessonView({
             {STAGES.filter(s => guide || s.id !== "notes").map((s, index) => (
               <button key={s.id} type="button" data-step={s.id}
                 aria-pressed={stage === s.id} onClick={() => goToStage(s.id)}>
-                <span>{index + 1}</span>{!guide && s.id === "learn" ? "Idea" : s.label}
+                <span>{index + 1}</span>{hasStarter && s.id === "learn" ? "Learn" : !guide && s.id === "learn" ? "Idea" : s.label}
               </button>
             ))}
           </div>
@@ -262,8 +281,22 @@ export default function InteractiveLessonView({
         </button>
       </div>
 
+      {showStarter && (
+        <FocusLesson key={objective.id} id={objective.id} fullGuide={guide ? "Open full guide" : "Open chapter notes"}
+          openGuide={() => { setSkipStarter(true); requestAnimationFrame(() => starterJump.current?.focus()); }}
+          openCheck={() => goToStage("check")} />
+      )}
+      {hasStarter && guidedMode && showLearn && skipStarter && (
+        <div ref={starterJump} tabIndex={-1} className="lesson-focus-return">
+          <button type="button" data-focus-link onClick={() => {
+            setSkipStarter(false);
+            stageBar.current?.querySelector<HTMLButtonElement>('[data-step="learn"]')?.focus({ preventScroll: true });
+          }}><ArrowRight size={16} aria-hidden="true" />Return to quick start</button>
+        </div>
+      )}
+
       {guide && (
-        <div hidden={!showLearn} className="mb-6">
+        <div hidden={!showLearn || showStarter} className="mb-6">
           <GuidedLessonView key={objective.id} objective={objective} guide={guide}
             onNotes={guidedMode ? () => goToStage("notes") : undefined} />
         </div>
@@ -951,7 +984,7 @@ export default function InteractiveLessonView({
                         Try it from memory
                       </h3>
                       <p className="text-xs text-ink-muted">
-                        Choose an answer for feedback. Retry any question.
+                        {hasStarter ? "Retry with feedback. Only first attempts count in this score." : "Choose an answer for feedback. Retry any question."}
                       </p>
                     </div>
                     <span
@@ -975,7 +1008,11 @@ export default function InteractiveLessonView({
                       selected={answers[index] ?? null}
                       contentDir={contentDir}
                       rtl={Boolean(objective.rtl)}
-                      onSelect={answer => setAnswers(prev => ({ ...prev, [index]: answer }))}
+                      hintBeforeAnswer={hasStarter}
+                      onSelect={answer => {
+                        setAnswers(prev => ({ ...prev, [index]: answer }));
+                        if (hasStarter) setFirstAnswers(prev => prev[index] == null ? { ...prev, [index]: answer } : prev);
+                      }}
                       onReset={() => setAnswers(prev => ({ ...prev, [index]: null }))}
                     />
                   ))}

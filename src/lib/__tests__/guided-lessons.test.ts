@@ -6,13 +6,13 @@ import { GUIDED_LESSONS } from "@/lib/data/g9-british-sem1/guided-lessons";
 import { getSyllabus } from "@/lib/data/g9-british-sem1/syllabus-catalog";
 import { hasLessonDiagram } from "@/components/study/LessonDiagram";
 
-const courses = ["physics_0625", "biology_0610", "chemistry_0620", "math_0580", "english_0500"];
+const courses = ["physics_0625", "biology_0610", "chemistry_0620", "math_0580", "combined_0653", "english_0500"];
 const lessons = publicLessons.filter(o => courses.includes(o.subjectCode));
 
 describe("Grade 9 guided lessons", () => {
-  it("covers the five courses and uses their 2026 exam documents", () => {
+  it("covers the six courses and uses their 2026 exam documents", () => {
     expect(Object.keys(GUIDED_LESSONS).sort()).toEqual(lessons.map(o => o.id).sort());
-    expect(lessons).toHaveLength(21);
+    expect(lessons).toHaveLength(24);
     for (const code of courses) {
       const course = getSyllabus(code)!;
       const [start, end] = course.governs.match(/20\d\d/g)!.map(Number);

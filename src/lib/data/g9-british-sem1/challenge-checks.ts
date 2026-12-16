@@ -85,6 +85,27 @@ export const CHALLENGE_CHECKS: Record<string, QuickCheckQuestion> = {
     mistakes: { 0: "This uses all 0.15 mol of oxygen, which would need 0.30 mol of Mg.", 1: "The ratio of Mg to MgO is 2 to 2. Only the oxygen amount is halved.", 2: "Some oxygen remains in excess. Its mass cannot count towards the product." },
     explanation: "4.8 ÷ 24 = 0.20 mol Mg needs 0.10 mol O₂. Mg runs out first. The product is 0.20 mol MgO, with mass 0.20 × 40 = 8.0 g.",
   },
+  "comb-p2-work": {
+    prompt: "Two motors lift the same box through the same height. A takes 4 s and B takes 8 s. Compare useful work and average useful power.",
+    options: ["Same work; A has twice B’s power", "Same work; B has twice A’s power", "A does twice the work; same power", "Same work and same power"],
+    correctIndex: 0,
+    mistakes: { 1: "For the same work, a longer time reduces average power.", 2: "The same load moves through the same vertical distance.", 3: "You identified the work. Now compare the times." },
+    explanation: "Useful work is weight × height, so it is equal. Average power is work ÷ time; A takes half as long and delivers twice the useful power.",
+  },
+  "comb-b45-bio": {
+    prompt: "At constant temperature and light, a plant photosynthesises faster after the carbon dioxide level is raised. What conclusion is supported?",
+    options: ["The enzymes had denatured", "Light was the only limiting factor", "Carbon dioxide was limiting before the change", "Temperature had increased"],
+    correctIndex: 2,
+    mistakes: { 0: "There is no evidence here of heat damage to the enzymes.", 1: "Light was held fixed. Which changed variable increased the rate?", 3: "The question keeps temperature constant." },
+    explanation: "Raising just the carbon dioxide level sped up photosynthesis. Under the starting conditions the carbon dioxide supply limited the rate.",
+  },
+  "comb-c34-chem": {
+    prompt: "During electrolysis of molten lead(II) bromide, which description correctly follows charge and particles?",
+    options: ["Electrons travel through the melt to form bromine at the cathode", "Positive lead ions move to the anode", "Neutral lead atoms carry current through the melt", "Bromide ions go to the anode and lose electrons"],
+    correctIndex: 3,
+    mistakes: { 0: "Moving ions carry charge in the melt. Negative ions move to the positive electrode.", 1: "The anode is positive in this cell. Which electrode attracts positive ions?", 2: "Neutral atoms do not carry electric charge through the melt." },
+    explanation: "Bromide ions move to the positive anode and release electrons as bromine forms. Lead ions head to the negative cathode.",
+  },
   "math-ch3-angles": {
     prompt: "A regular hexagon and a square share an edge. At one endpoint, a third regular polygon fills the remaining angle exactly. How many sides does it have?",
     options: ["6", "12", "8", "15"],

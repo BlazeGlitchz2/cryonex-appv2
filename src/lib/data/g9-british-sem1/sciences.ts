@@ -1006,9 +1006,9 @@ export const SCIENCE_OBJECTIVES: StudyObjective[] = [
       overview:
         "Combines enzyme lock-and-key denaturation (B-4) with leaf adaptations and photosynthesis limiting factors (B-5).",
       keyPoints: [
-        "Enzymes are biological catalysts; denatured above optimum as active site loses shape.",
+        "Enzymes are biological catalysts. High temperatures can denature an enzyme by changing the shape of its active site.",
         "Photosynthesis equation: carbon dioxide + water -> glucose + oxygen (light + chlorophyll).",
-        "Waxy cuticle prevents water loss; palisade layer maximises light absorption.",
+        "The waxy cuticle reduces water loss. The palisade layer is well placed to absorb light.",
       ],
       workedExample: {
         problem: "Why does boiling catalase stop oxygen bubbles forming with hydrogen peroxide?",
@@ -1076,7 +1076,7 @@ export const SCIENCE_OBJECTIVES: StudyObjective[] = [
     pages: "p. 303–320, p. 328–338",
     explanation: {
       overview:
-        "C3 covers relative molecular mass $M_r$, balanced equations, and mole ratios; C4 covers electrolysis of molten ionic compounds (e.g. molten $\\text{PbBr}_2$) and aqueous solutions.",
+        "C3.1 covers formulae and balanced equations; C4.1 covers electrolysis of molten ionic compounds (e.g. molten $\\text{PbBr}_2$) and aqueous solutions.",
       keyPoints: [
         "PANIC: Positive Anode (attracts anions, oxidation), Negative Is Cathode (attracts cations, reduction).",
         "Molten $\\text{PbBr}_2$: Cathode forms silvery lead ($\\text{Pb}^{2+} + 2e^- \\to \\text{Pb}$); Anode forms brown bromine vapour ($2\\text{Br}^- \\to \\text{Br}_2 + 2e^-$).",
@@ -1099,7 +1099,7 @@ export const SCIENCE_OBJECTIVES: StudyObjective[] = [
     },
     sniperCard: {
       formulaOrDefinition: "Positive Anode attracts anions; Negative Cathode attracts cations. Electrolyte must be molten/aqueous so ions move.",
-      siUnits: "Molar mass $M_r$ in g/mol",
+      siUnits: "Relative formula mass has no unit; molar mass is measured in g/mol.",
       commonTrap: "Mixing up anode and cathode products or writing 'electrons move through the electrolyte'.",
       commandWordHint: "EXPLAIN electrolysis: specify ion movement to opposite electrode and electron gain/loss.",
     },

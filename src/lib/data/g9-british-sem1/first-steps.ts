@@ -15,22 +15,22 @@ export const FIRST_STEPS: Record<string, FirstStep> = {
     "Why is the handle far from the hinge?",
     "A push turns a door more easily when you push farther from the hinge. The turning effect is called a moment.",
     "Push at right angles with 10 N. At 0.2 m from the hinge, the moment is 10 × 0.2 = 2 N m. At 0.8 m, it’s 8 N m. Same push, four times the turning effect.",
-    "Move the same push to 0.5 m. What moment do you get?",
-    "10 N × 0.5 m = 5 N m. Use the perpendicular distance from the pivot to the force’s line of action."
+    "A 12 N push acts at right angles 0.50 m from a hinge. What moment does it produce?",
+    "12 N × 0.50 m = 6.0 N m. Use the perpendicular distance from the pivot to the force’s line of action."
   ),
   "phys-ch5-matter": step(
     "How much did the spring stretch?",
     "Extension is the extra length. Subtract the spring’s length before you hung the weight.",
     "A spring grows from 12 cm to 15 cm. Its extension is 3 cm, or 0.03 m. With a 6 N pull, its stiffness is 6 ÷ 0.03 = 200 N/m.",
-    "The pull doubles within the proportional range. What’s the new length?",
-    "18 cm. The extension doubles to 6 cm. The original 12 cm stays the same."
+    "A 10 cm spring measures 13 cm with a 4 N pull. If you raise the pull to 8 N and stay in the proportional range, what is the new length?",
+    "16 cm. The original extension was 13 − 10 = 3 cm. At twice the force it doubles to 6 cm, added to the original 10 cm."
   ),
   "phys-ch6-energy": step(
     "Where does a falling ball’s energy go?",
     "As the ball loses height, its gravitational energy falls and its movement energy rises.",
     "If it loses 50 J and gains 45 J of kinetic energy, 5 J went elsewhere, for instance into heating the air.",
-    "What percentage of the 50 J became kinetic energy?",
-    "45 ÷ 50 × 100 = 90%. Compare the useful transfer with the total input."
+    "A falling object loses 60 J of gravitational energy and gains 42 J of kinetic energy. What percentage became kinetic energy?",
+    "42 ÷ 60 × 100 = 70%. Compare the gain in kinetic energy with the total gravitational energy lost."
   ),
   "phys-ch7-resources": step(
     "Can a wind turbine run on sunlight?",
@@ -43,8 +43,8 @@ export const FIRST_STEPS: Record<string, FirstStep> = {
     "Same stairs. Why is running harder?",
     "Climbing the same height takes the same work against gravity. Doing it faster takes more power.",
     "A 500 N person climbs 3 m. That’s 500 × 3 = 1,500 J of work. In 5 s, the average power is 1,500 ÷ 5 = 300 W.",
-    "How much power would the same climb need in 10 s?",
-    "150 W. The work stays at 1,500 J and the time doubles, so the power halves."
+    "A person weighing 450 N climbs through a vertical height of 4 m in 10 s. What is the average power against gravity?",
+    "180 W. The work is 450 × 4 = 1,800 J. Divide by 10 s to find the average power."
   ),
   "bio-ch4-molecules": step(
     "What turned the iodine blue-black?",
@@ -64,7 +64,7 @@ export const FIRST_STEPS: Record<string, FirstStep> = {
     "Why didn’t a brighter lamp help?",
     "A plant needs light, water and carbon dioxide to make sugars. Whichever supply holds the rate back is the limiting factor.",
     "A pond plant stops producing extra oxygen when the lamp gets closer. More light alone no longer speeds up photosynthesis.",
-    "What could you change next while keeping the light constant?",
+    "A pond plant’s photosynthesis rate levels off as you increase the light. What could you change next, keeping light and temperature constant?",
     "Try increasing carbon dioxide at the same temperature. If the rate rises, carbon dioxide was limiting it."
   ),
   "bio-ch7-human": step(
@@ -92,15 +92,15 @@ export const FIRST_STEPS: Record<string, FirstStep> = {
     "How do you count particles with a balance?",
     "A mole is a fixed number of particles. Molar mass tells you what one mole weighs in grams.",
     "Water has a molar mass of 18 g/mol. A 36 g sample contains 36 ÷ 18 = 2 mol of water.",
-    "How many moles of water are in 9 g?",
-    "9 ÷ 18 = 0.5 mol. Half the mass of one mole means half a mole."
+    "You have 27 g of water. Water’s molar mass is 18 g/mol. How many moles do you have?",
+    "27 ÷ 18 = 1.5 mol. That is one full mole (18 g) plus half a mole (9 g)."
   ),
   "comb-p2-work": step(
     "Can a strong push do no work?",
     "A force transfers energy by doing work when an object moves in the force’s direction.",
     "Push a box with 20 N for 3 m along the floor and you do 60 J of work. Push a wall that doesn’t move and you do no mechanical work on it.",
-    "If the box moves those 3 m in 4 s, what’s the average power?",
-    "60 J ÷ 4 s = 15 W. Power is energy transferred each second."
+    "A 24 N force moves a box 5 m in the direction of the force in 6 s. What average power does the force deliver?",
+    "24 × 5 = 120 J of work. Divide by 6 s to get 20 W. Power is energy transferred each second."
   ),
   "comb-b45-bio": step(
     "Why can a hot greenhouse slow growth?",
@@ -120,15 +120,15 @@ export const FIRST_STEPS: Record<string, FirstStep> = {
     "What stays the same when a line crosses parallel lines?",
     "Look at both crossings. Angles in the same relative corner are corresponding angles, and they’re equal.",
     "The top-right angle at the first crossing is 65°. The top-right angle at the second crossing is also 65°.",
-    "What is the angle next to that 65° on a straight line?",
-    "180° − 65° = 115°. Neighbours on a straight line add to 180°."
+    "An angle is 58°. Its neighbour forms a straight line with it. How large is the neighbouring angle?",
+    "180° − 58° = 122°. Neighbours on a straight line add to 180°."
   ),
   "math-ch3-circles": step(
     "How much of a circle is one slice?",
     "The angle at the centre tells you the fraction of the whole circle. Divide that angle by 360°.",
     "A 90° slice is one quarter. If the whole rim measures 40 cm, the curved edge of the slice is 10 cm.",
-    "How long is a 180° arc on the same circle?",
-    "20 cm. 180° is half a turn. Only include the two radii if you need the sector’s entire perimeter."
+    "A circle has a circumference of 36 cm. How long is an arc that spans 180°?",
+    "18 cm. 180° is half a turn. Only include the two radii if you need the sector’s entire perimeter."
   ),
   "math-ch5-fractions": step(
     "What was the price before the sale?",
@@ -139,7 +139,7 @@ export const FIRST_STEPS: Record<string, FirstStep> = {
   ),
   "math-ch5-stdform": step(
     "Which way should the power of ten go?",
-    "Start with a number from 1 up to, but not including, 10. The power of ten puts the decimal point back.",
+    "The first number must be at least 1 but less than 10. The power of ten tells you how to move the decimal point.",
     "0.0042 = 4.2 × 10⁻³. Start at 4.2 and move the point three places left to get the original number.",
     "Write 42,000 in standard form.",
     "4.2 × 10⁴. Move four places right to recover 42,000, so the power is positive."

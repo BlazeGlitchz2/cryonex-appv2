@@ -509,3 +509,56 @@ button:enabled, summary { cursor: pointer; }
   .guide-steps li > span { float:left; margin-right:8px; }
   .guide-steps li::before { display:none; }
 }
+
+.lesson-focus {
+  max-width: 760px;
+  padding: clamp(17px,4cqi,34px);
+  border-radius: 20px;
+  border: 1px solid var(--rule);
+  background: var(--color-surface);
+  font-size: 16px;
+  color: var(--color-ink);
+}
+.lesson-focus-head {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;
+  gap: 0 16px; padding-bottom: 5px; border-bottom: 1px solid var(--rule); font-weight: 700;
+}
+.lesson-focus-step { margin: 16px 0 4px; color: var(--color-ink-muted); font-weight: 650; }
+.lesson-focus h3 {
+  margin: 0 0 12px; max-width: 25ch; font-size: clamp(24px,5cqi,37px);
+  letter-spacing: -.035em; font-weight: 720; line-height: 1.12;
+}
+.lesson-focus p, .lesson-focus label { max-width: 64ch; }
+.lesson-focus-example {
+  padding: 13px 16px; border-inline-start: 3px solid var(--blue); border-radius: 0 9px 9px 0;
+  margin: 15px 0 12px; background: var(--color-surface-subtle);
+}
+.lesson-focus-example h4 { font-weight: 700; margin-bottom: 4px; }
+.lesson-focus details { margin-bottom: 12px; }
+.lesson-focus details > p { margin: 0 0 10px; color: var(--color-ink-muted); }
+.lesson-focus details figure { overflow-x: auto; }
+.lesson-focus details summary, [data-focus-primary], [data-focus-link] {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+  font-weight: 680; font-size: 14px;
+}
+.lesson-focus details summary { cursor: pointer; }
+.lesson-focus details summary::-webkit-details-marker { display: none; }
+.lesson-focus details[open] summary svg { transform: rotate(180deg); }
+[data-focus-link] { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; }
+[data-focus-primary] {
+  padding: 8px 14px; border-radius: 9px; background: var(--blue); color: white;
+  border: 1px solid transparent; text-align: left;
+}
+[data-focus-primary]:hover { filter: brightness(.9); }
+.lesson-focus textarea {
+  display: block; width: 100%; padding: 10px 12px; margin: 8px 0 4px; border: 1px solid var(--color-ink-subtle);
+  border-radius: 10px; background: var(--color-surface); font-size: 16px;
+}
+.lesson-focus-note { margin: 5px 0 10px; color: var(--color-ink-muted); }
+.lesson-focus-back { display: flex; margin-top: 7px; }
+.lesson-focus-return { margin-bottom: 10px; }
+@container(max-width: 370px) {
+  .lesson-focus { padding: 15px; }
+  .lesson-focus-head { align-items: center; }
+}
+.lesson-focus > [data-focus-primary] + details { margin-top: 5px; margin-bottom: 0; }
