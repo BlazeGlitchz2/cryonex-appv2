@@ -4,7 +4,7 @@
 
 **Personalize → Voice & sound** and the lesson **Listen** row offer browser narration, a voice picker, six playback speeds and a voice sample. Use Pause, Resume, Stop or Replay. Changing the passage, speed or voice stops the old reading. When no suitable voice is installed, try another browser or install a speech voice in system settings. The default prefers a matching local voice, but browser voices are not guaranteed to work offline.
 
-The music button starts or stops sound independently. Drift is an original six-chord instrumental bed, Rain is modulated filtered noise, and White noise is unfiltered. Web Audio produces all three locally. Sound starts **off**, softens to 12% of the selected volume during speech, and stops after 25 minutes by default. Change the timer to 10, 15, 25, 45 or 60 minutes, or no timer. Preferences persist in this browser, not playback state. No Brain.fm tracks, algorithms or efficacy claims are involved. See [evidence and tradeoffs](study-audio-evidence.md).
+The music button starts or stops sound independently. Drift is an original six-chord instrumental bed, Rain is modulated filtered noise, Pink noise has approximately even energy per octave, and White noise is unfiltered. Web Audio produces all four locally. Sound starts **off**, softens to 12% of the selected volume during speech, and stops after 25 minutes by default. Change the timer to 10, 15, 25, 45 or 60 minutes, or no timer. Preferences persist in this browser, not playback state. No Brain.fm tracks, algorithms or efficacy claims are involved. See [evidence and tradeoffs](study-audio-evidence.md).
 
 ## Fish Audio on the live site: paired browsers only
 

@@ -106,6 +106,9 @@ export function startReading(input: ReaderInput, notify: (s: ReaderStatus) => vo
         body: JSON.stringify({ ...passage, chunk, voice }),
         signal: signal.signal,
         cache: "no-store",
+        mode: "same-origin",
+        redirect: "error",
+        referrerPolicy: "same-origin",
       });
       return result.ok && result.headers.get("content-type")?.includes("audio/mpeg") ? await result.blob() : null;
     } catch { return null; }

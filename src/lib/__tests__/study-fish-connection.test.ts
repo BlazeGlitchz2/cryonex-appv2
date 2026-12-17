@@ -32,7 +32,7 @@ describe("Fish Audio browser pairing", () => {
 
   it("limits all pairing requests to the current origin without caching or following redirects", () => {
     expect(FISH_CONNECTION_REQUEST).toEqual({
-      cache: "no-store", credentials: "same-origin", mode: "same-origin", redirect: "error", referrerPolicy: "no-referrer",
+      cache: "no-store", credentials: "same-origin", mode: "same-origin", redirect: "error", referrerPolicy: "same-origin",
     });
   });
 });

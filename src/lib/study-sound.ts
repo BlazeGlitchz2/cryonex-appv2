@@ -36,12 +36,37 @@ function driftingChords(ctx: AudioContext, output: GainNode) {
   return () => window.clearInterval(id);
 }
 
-function noise(ctx: AudioContext, output: GainNode, rain: boolean) {
+/** Pinking by summing uncorrelated white streams updated at octave-spaced
+ * rates (Voss–McCartney), plus one white sample to fill the top octave.
+ * Approximately flat power per octave, not a low-passed white hiss. */
+export function fillPinkNoise(samples: Float32Array, random = Math.random) {
+  const white = () => random() * 2 - 1;
+  const bands = Float32Array.from({ length: 12 }, white);
+  let sum = bands.reduce((acc, band) => acc + band, 0);
+  let dc = 0;
+  for (let i = 1; i <= samples.length; i++) {
+    const octave = 31 - Math.clz32(i & -i);
+    if (octave < bands.length) {
+      const next = white();
+      sum += next - bands[octave];
+      bands[octave] = next;
+    }
+    const sample = (sum + white()) * 0.018;
+    samples[i - 1] = sample;
+    dc += sample;
+  }
+  const mean = dc / samples.length;
+  for (let i = 0; i < samples.length; i++) samples[i] -= mean;
+}
+
+function noise(ctx: AudioContext, output: GainNode, kind: Exclude<SoundName, "drift">) {
+  const rain = kind === "rain";
   const source = ctx.createBufferSource();
   source.buffer = ctx.createBuffer(2, 7 * ctx.sampleRate, ctx.sampleRate);
   for (let ear = 0; ear < 2; ear++) {
     const samples = source.buffer.getChannelData(ear);
-    for (let i = 0; i < samples.length; i++) samples[i] = (Math.random() * 2 - 1) * (rain ? 0.26 : 0.074);
+    if (kind === "pink") fillPinkNoise(samples);
+    else for (let i = 0; i < samples.length; i++) samples[i] = (Math.random() * 2 - 1) * (rain ? 0.26 : 0.074);
   }
   source.loop = true;
   if (rain) {
@@ -68,7 +93,7 @@ export function startStudySound(name: SoundName) {
   mixer.connect(timer).connect(ctx.destination);
   const ready = ctx.resume();
   const stopSchedule = name === "drift" ? driftingChords(ctx, mixer) : undefined;
-  if (name !== "drift") noise(ctx, mixer, name === "rain");
+  if (name !== "drift") noise(ctx, mixer, name);
   return {
     ready,
     setVolume(percent: number, duck: boolean) {

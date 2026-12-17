@@ -12,7 +12,7 @@ These are design recommendations, not evidence that Cryonex improves grades or t
 
 Start silent. Offer quiet, lyric-free sound with independent volume and a one-tap stop. Lower it automatically during speech. [Lyrics impaired reading and recall](https://pubmed.ncbi.nlm.nih.gov/37152835/); instrumental lo-fi did not reliably beat silence.
 
-[Noise research](https://pmc.ncbi.nlm.nih.gov/articles/PMC11283987/) found a small short-term task benefit among 335 participants with ADHD or elevated symptoms (g = 0.25), but a small disadvantage in comparison groups. Twelve studies tested white noise, one pink, none brown. Effect sizes are in standard deviations, not percentage gains.
+[Noise research](https://pmc.ncbi.nlm.nih.gov/articles/PMC11283987/) found a small short-term task benefit among 335 participants with ADHD or elevated symptoms (g = 0.25), but a small disadvantage in comparison groups. Twelve studies tested white noise, one pink, none brown. White and pink noise are separate listening options; the pooled result cannot establish how much pink noise helps, whether it helps a particular student, or whether it improves long-term learning. Effect sizes are in standard deviations, not percentage gains.
 
 [Brain.fm-linked research](https://www.nature.com/articles/s42003-024-07026-3) tested specific modulated music on sustained attention, not lesson retention or Cryonex audio. An [author correction](https://www.nature.com/articles/s42003-026-10015-3) disclosed commercial ties. Avoid “proven frequencies” claims.
 

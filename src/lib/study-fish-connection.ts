@@ -5,14 +5,17 @@ export const FISH_INVITE_MAX_LENGTH = 850;
 export type FishAccess = { fish: boolean; pairing: "available" | "paired" | null };
 export const NO_FISH_ACCESS: FishAccess = { fish: false, pairing: null };
 
-export type FishLinkResult = "connected" | "disconnected" | "invalid" | "unavailable" | "rate_limited" | "disconnect_failed";
+export type FishLinkResult = "connected" | "disconnected" | "invalid" | "unavailable" | "rate_limited" | "disconnect_failed" | "cookies_blocked";
 
 export const FISH_CONNECTION_REQUEST = {
   cache: "no-store",
   credentials: "same-origin",
   mode: "same-origin",
   redirect: "error",
-  referrerPolicy: "no-referrer",
+  // WebKit may serialize the Origin of a write as null with no-referrer.
+  // Same-origin keeps the real Origin and sends no referrer off-site. The
+  // invitation fragment is removed before fetch and never goes in a referrer.
+  referrerPolicy: "same-origin",
 } as const satisfies RequestInit;
 
 export function readFishAccess(input: unknown): FishAccess {

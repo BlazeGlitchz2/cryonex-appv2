@@ -209,8 +209,8 @@ export default function PersonalizePage() {
               <summary>Does background sound help?</summary>
               <p>Try a question in silence, then a similar one with quiet sound. Turn it off if you find yourself rereading.</p>
               <p>
-                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11283987/" target="_blank" rel="noreferrer">A review of noise studies</a>{" "}
-                found a small benefit for some students with attention difficulties, but others did better in silence.{" "}
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11283987/" target="_blank" rel="noreferrer">A review of 13 studies</a>{" "}
+                found a small benefit on short attention tasks for young people with ADHD symptoms. Twelve studies tested white noise and one tested pink noise. People without those symptoms did worse on average. This does not establish better grades or a treatment effect.{" "}
                 <a href="https://pubmed.ncbi.nlm.nih.gov/37152835/" target="_blank" rel="noreferrer">A study of background music</a>{" "}
                 found lyrics could distract readers. Neither tested Cryonex.
               </p>

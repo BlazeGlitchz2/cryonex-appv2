@@ -101,7 +101,13 @@ export function StudyAudioProvider({ children }: { children: ReactNode }) {
       const data: unknown = await response.json();
       if (!response.ok) return token === null ? "disconnect_failed" : fishLinkError(data);
       const access = readFishAccess(data);
-      if (token !== null && (!access.fish || access.pairing !== "paired")) return "unavailable";
+      if (token !== null) {
+        if (!access.fish || access.pairing !== "paired") return "unavailable";
+        // Confirm the browser accepted the cookie before showing "Connected."
+        const check = await fetch("/api/study-audio", FISH_CONNECTION_REQUEST);
+        if (!check.ok) return "unavailable";
+        if (readFishAccess(await check.json()).pairing !== "paired") return "cookies_blocked";
+      }
       if (token === null && (access.fish || access.pairing === "paired")) return "disconnect_failed";
       fishRevision.current++;
       setFishAccess(access);
@@ -309,7 +315,8 @@ const connectionStatusCopy = {
   connected: "Fish Audio is ready in this browser.",
   disconnected: "Fish Audio disconnected. Browser voices still work.",
   invalid: "This Fish Audio link is invalid or expired. Ask for a new link.",
-  unavailable: "Couldn’t connect to Fish Audio. Try this link again when you’re online.",
+  unavailable: "Couldn’t connect to Fish Audio. Reopen your setup link in Safari and try again.",
+  cookies_blocked: "This browser didn’t keep the connection. Open your setup link in a regular Safari tab.",
   rate_limited: "Too many attempts. Wait a minute, then open your link again.",
   disconnect_failed: "Couldn’t disconnect. Try again.",
 };
