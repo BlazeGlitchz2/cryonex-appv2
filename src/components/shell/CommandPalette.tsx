@@ -119,6 +119,15 @@ export default function CommandPalette({
         keywords: "mistakes errors leech fsrs",
       },
       {
+        id: "page-personalize",
+        kind: "page",
+        title: "Personalize",
+        subtitle: "Style, lesson layout, voice and focus sound",
+        href: "/personalize",
+        badge: "Settings",
+        keywords: "preferences settings sound narration voice music focus appearance layout style dark light large text",
+      },
+      {
         id: "page-schedule",
         kind: "page",
         title: "Schedule",

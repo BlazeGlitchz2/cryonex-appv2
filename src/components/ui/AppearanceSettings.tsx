@@ -1,11 +1,23 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { Monitor, Moon, Settings, Sun, X } from "lucide-react";
-import { appearanceKey, defaultAppearance, parseAppearance, resolveTheme, type Appearance } from "@/lib/appearance";
+import Link from "next/link";
+import { MotionConfig } from "framer-motion";
+import { ArrowUpRight, Monitor, Moon, Settings, Sun, X } from "lucide-react";
+import { appearanceKey, defaultStudyAppearance, parseStudyAppearance, resolveTheme, type StudyAppearance } from "@/lib/appearance";
+
+const ReadingPreferences = createContext<{
+  prefs: StudyAppearance;
+  change: (patch: Partial<StudyAppearance>) => void;
+  saved: boolean;
+}>({ prefs: defaultStudyAppearance, change: () => {}, saved: true });
+
+export function useStudyPreferences() {
+  return useContext(ReadingPreferences);
+}
 
 const openSettings = createContext<() => void>(() => {});
-const modes = [
+export const modes = [
   { value: "light", icon: Sun, name: "Light" },
   { value: "dark", icon: Moon, name: "Dark" },
   { value: "system", icon: Monitor, name: "System" },
@@ -21,24 +33,28 @@ export function SettingsButton({ label = false }: { label?: boolean }) {
   );
 }
 
-function apply(prefs: Appearance) {
+function apply(prefs: StudyAppearance) {
   const root = document.documentElement;
   const current = resolveTheme(prefs, window.matchMedia("(prefers-color-scheme: dark)").matches);
   root.dataset.theme = current;
+  root.dataset.style = prefs.style;
+  if (prefs.reduceMotion) root.dataset.reduceMotion = "true";
+  else delete root.dataset.reduceMotion;
   if (prefs.large) root.dataset.large = "true";
   else delete root.dataset.large;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", current === "dark" ? "#101723" : "#f4f3ef");
+  const canvas = getComputedStyle(root).getPropertyValue("--color-canvas").trim();
+  if (canvas) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", canvas);
 }
 
 export function AppearanceProvider({ children }: { children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [prefs, setPrefs] = useState(defaultAppearance);
+  const [prefs, setPrefs] = useState(defaultStudyAppearance);
   const [saved, setSaved] = useState(true);
 
   useEffect(() => {
-    let initial = defaultAppearance;
+    let initial = defaultStudyAppearance;
     try {
-      initial = parseAppearance(localStorage.getItem(appearanceKey));
+      initial = parseStudyAppearance(localStorage.getItem(appearanceKey));
     } catch {
       setSaved(false);
     }
@@ -46,7 +62,7 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
     apply(initial);
     function sync(event: StorageEvent) {
       if (event.key !== appearanceKey && event.key !== null) return;
-      const next = parseAppearance(event.newValue);
+      const next = parseStudyAppearance(event.newValue);
       setPrefs(next);
       apply(next);
     }
@@ -62,7 +78,7 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
     return () => media.removeEventListener("change", update);
   }, [prefs]);
 
-  function update(next: Appearance) {
+  function update(next: StudyAppearance) {
     setPrefs(next);
     apply(next);
     try {
@@ -74,6 +90,8 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
   }
 
   return (
+    <MotionConfig reducedMotion={prefs.reduceMotion ? "always" : "user"}>
+    <ReadingPreferences.Provider value={{ prefs, change: patch => update({ ...prefs, ...patch }), saved }}>
     <openSettings.Provider value={() => dialog.current?.showModal()}>
       {children}
       <dialog ref={dialog} aria-labelledby="settings-heading" className="cx-settings"
@@ -101,6 +119,9 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
             <input type="checkbox" checked={prefs.large} onChange={(e) => update({ ...prefs, large: e.target.checked })} />
           </label>
           <div className="type-preview">A force is a push or a pull.</div>
+          <Link className="cx-more-preferences" href="/personalize" onClick={() => dialog.current?.close()}>
+            Personalize style, layout & audio <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
           <footer>
             <p role="status">{saved ? "Saved on this device. Study progress stays separate." : "Storage is unavailable. Changes last until you reload."}</p>
             <button type="button" className="cx-action" onClick={() => dialog.current?.close()}>Done</button>
@@ -108,5 +129,7 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
         </div>
       </dialog>
     </openSettings.Provider>
+    </ReadingPreferences.Provider>
+    </MotionConfig>
   );
 }

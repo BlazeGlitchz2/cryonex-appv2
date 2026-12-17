@@ -17,11 +17,13 @@ import {
   RotateCcw,
   Search,
   Sparkles,
+  SlidersHorizontal,
   Swords,
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { SettingsButton } from "@/components/ui/AppearanceSettings";
+import { FocusAudioButton } from "@/components/study/StudyAudio";
+import { SettingsButton, useStudyPreferences } from "@/components/ui/AppearanceSettings";
 import { Wordmark } from "@/components/ui/StudyMark";
 import { cn } from "@/lib/utils";
 import { useCryonexStore } from "@/lib/data/store";
@@ -38,6 +40,7 @@ interface NavItem {
 const NAV_ITEMS: readonly NavItem[] = [
   { href: "/dashboard", label: "My study plan", Icon: BookOpen },
   { href: "/books", label: "Library", Icon: Library },
+  { href: "/personalize", label: "Personalize", Icon: SlidersHorizontal },
   { href: "/schedule", label: "Schedule", Icon: CalendarDays },
   { href: "/arena", label: "Practice", Icon: Swords },
   { href: "/mistakes", label: "My mistakes", Icon: NotebookPen },
@@ -310,11 +313,12 @@ function MobileTopBar({
   return (
     <header className="sticky top-0 z-20 border-b border-black/[0.07] bg-canvas/85 backdrop-blur-md md:hidden">
       <div className="flex items-center justify-between gap-2 px-4 py-3">
-        <Link href="/dashboard" className="inline-flex items-center gap-1.5">
+        <Link href="/dashboard" aria-label="My study plan" className="inline-flex shrink-0 items-center gap-1.5">
           <Wordmark />
         </Link>
 
         <div className="flex min-w-0 items-center gap-1.5">
+          <FocusAudioButton />
           <SettingsButton />
           <button
             type="button"
@@ -352,6 +356,8 @@ export function AppShell({ children, compact = false }: AppShellProps) {
   const pathname = usePathname() ?? "/";
   const { profile, campuses, hydrated, tourSeen, markTourSeen, reopenTour } = useCryonexStore();
   const [paletteOpen, setPaletteOpen] = React.useState(false);
+  const { prefs } = useStudyPreferences();
+  const grid = prefs.style === "grid" && !compact;
 
   const campusName = React.useMemo(() => {
     const campus = campuses.find((c) => c.id === profile.campusId);
@@ -360,12 +366,14 @@ export function AppShell({ children, compact = false }: AppShellProps) {
     return `${shortCampus} · G${gradeNum}-${profile.section}`;
   }, [campuses, profile.campusId, profile.grade, profile.section]);
 
-  const showTourModal = hydrated && !tourSeen && pathname !== "/onboarding";
+  const [requestedTour, setRequestedTour] = React.useState(false);
+  const showTourModal = hydrated && !tourSeen && pathname !== "/onboarding" && (pathname !== "/personalize" || requestedTour);
+  const startTour = () => { setRequestedTour(true); reopenTour(); };
 
   return (
     <div
       className={cn(
-        "min-h-screen bg-canvas",
+        "cx-app min-h-screen bg-canvas", grid && "cx-grid-rail", compact && "cx-compact",
         compact ? "md:pl-[72px]" : "md:pl-[240px]",
       )}
     >
@@ -383,7 +391,7 @@ export function AppShell({ children, compact = false }: AppShellProps) {
         )}
       >
         <RailHeader
-          compact={compact}
+          compact={compact || grid}
           pathname={pathname}
           campusLabel={campusName}
           onOpenSearch={() => setPaletteOpen(true)}
@@ -421,21 +429,24 @@ export function AppShell({ children, compact = false }: AppShellProps) {
           })}
         </nav>
 
-        <div className="space-y-2 pt-3">
+        <div className="cx-rail-base space-y-2 pt-3">
           <div className="rail-settings">
-            <SettingsButton label={!compact} />
+            <FocusAudioButton />
+            <SettingsButton label={!compact && !grid} />
             {!compact ? (
             <button
               type="button"
-              onClick={reopenTour}
+              aria-label="Study tour"
+              title="Study tour"
+              onClick={startTour}
               className="settings-trigger"
             >
               <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span className="truncate">Study tour</span>
+              {!grid && <span className="truncate">Study tour</span>}
             </button>
             ) : null}
           </div>
-          <SprintTimer compact={compact} />
+          <SprintTimer compact={compact || grid} />
         </div>
       </aside>
 
@@ -459,7 +470,7 @@ export function AppShell({ children, compact = false }: AppShellProps) {
         open={paletteOpen}
         onOpen={() => setPaletteOpen(true)}
         onClose={() => setPaletteOpen(false)}
-        onStartTour={reopenTour}
+        onStartTour={startTour}
       />
 
       <WelcomeOnboardingModal

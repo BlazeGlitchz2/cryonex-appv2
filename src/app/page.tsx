@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, GraduationCap, RotateCcw } from "lucide-react";
+import { FocusAudioButton } from "@/components/study/StudyAudio";
 import { SettingsButton } from "@/components/ui/AppearanceSettings";
 import { SubjectPlate, Wordmark, subjectInk } from "@/components/ui/StudyMark";
 import type { SubjectCode } from "@/lib/types/cryonex";
@@ -105,9 +106,10 @@ export default function HomePage() {
         <div className="home-navlinks">
           <a href="#school-sync">Subjects</a>
           <Link href="/schedule">Schedule</Link>
+          <Link href="/personalize">Personalize</Link>
           <Link href="/onboarding">School setup</Link>
         </div>
-        <div className="home-tools"><SettingsButton /><Link href="/dashboard" className="cx-action">My study plan <ArrowUpRight size={17} /></Link></div>
+        <div className="home-tools"><FocusAudioButton /><SettingsButton /><Link href="/dashboard" className="cx-action">My study plan <ArrowUpRight size={17} /></Link></div>
       </nav>
       <main>
         <section className="home-hero">
@@ -142,7 +144,7 @@ export default function HomePage() {
       </main>
       <footer>
         <Wordmark />
-        <Link href="/dashboard">My study plan</Link><Link href="/sync">Class updates</Link><Link href="/onboarding">School setup</Link>
+        <Link href="/dashboard">My study plan</Link><Link href="/personalize">Personalize</Link><Link href="/sync">Class updates</Link><Link href="/onboarding">School setup</Link>
       </footer>
     </div>
   );

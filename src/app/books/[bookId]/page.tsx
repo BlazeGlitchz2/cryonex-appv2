@@ -20,6 +20,7 @@ import {
 import { SUBJECT_META } from "@/lib/data/alhussan-seed";
 import { SubjectPlate, subjectInk } from "@/components/ui/StudyMark";
 import { AppShell } from "@/components/shell/AppShell";
+import { useStudyPreferences } from "@/components/ui/AppearanceSettings";
 import { MathText } from "@/components/math/MathText";
 import InteractiveLessonView from "@/components/study/InteractiveLessonView";
 import { PhysicsCramSheet } from "@/components/study/PhysicsCramSheet";
@@ -95,7 +96,8 @@ export default function BookStudioPage() {
   );
   const [activeTab, setActiveTab] = useState<StudioTab>("explanation");
   const [splitPdf, setSplitPdf] = useState(false);
-  const [focusMode, setFocusMode] = useState(false);
+  const { prefs, change } = useStudyPreferences();
+  const focusMode = prefs.focus;
   const [revealedHints, setRevealedHints] = useState<Record<string, boolean>>({});
   const [localPdfUrl, setLocalPdfUrl] = useState<string | null>(null);
   const [localPdfName, setLocalPdfName] = useState<string>("");
@@ -227,7 +229,8 @@ export default function BookStudioPage() {
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setFocusMode((prev) => !prev)}
+              onClick={() => change({ focus: !focusMode })}
+              aria-pressed={focusMode}
               className={cn(
                 "hidden items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors lg:inline-flex",
                 focusMode

@@ -4,6 +4,7 @@ import "katex/dist/katex.min.css";
 import "./globals.css";
 import "./appearance.css";
 import "./physics-motion.css";
+import "./personalize.css";
 import { appearanceBoot } from "@/lib/appearance";
 import { Providers } from "./providers";
 

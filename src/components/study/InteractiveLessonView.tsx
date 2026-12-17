@@ -37,6 +37,9 @@ import {
 } from "@/lib/data/g9-british-sem1/lesson-enhancements";
 import type { StudyObjective } from "@/lib/types/cryonex";
 import { cn } from "@/lib/utils";
+import { LessonAudio } from "./StudyAudio";
+import { getNarrationText, type NarrationSection } from "@/lib/study-narration";
+import { useStudyPreferences } from "@/components/ui/AppearanceSettings";
 
 type LessonStage = "learn" | "notes" | "example" | "traps" | "check";
 
@@ -192,7 +195,10 @@ export default function InteractiveLessonView({
   const walkthrough = getBookWalkthrough(objective.id);
   const contentDir = objective.rtl ? "rtl" : "ltr";
 
-  const [guidedMode, setGuidedMode] = useState(true);
+  const { prefs, change } = useStudyPreferences();
+  const guidedMode = prefs.layout === "steps";
+  const [starterPart, setStarterPart] = useState(0);
+  const [readFrom, setReadFrom] = useState<NarrationSection | null>(null);
   const [skipStarter, setSkipStarter] = useState(false);
   const starterJump = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState<LessonStage>("learn");
@@ -214,6 +220,8 @@ export default function InteractiveLessonView({
     setPart(0);
     setStage("learn");
     setSkipStarter(false);
+    setStarterPart(0);
+    setReadFrom(null);
     setRevealedSteps(Math.min(1, stepsLen));
     setFlippedTerms({});
     setOpenSections(guide ? { 0: true } : {});
@@ -222,6 +230,12 @@ export default function InteractiveLessonView({
     setFirstAnswers({});
   }, [objective.id, objective.explanation?.workedExample.steps.length, compact, guide]);
 
+  useEffect(() => {
+    if (!guidedMode && walkthrough) {
+      setOpenSections(Object.fromEntries(walkthrough.sections.map((_, index) => [index, true])));
+    }
+  }, [guidedMode, walkthrough]);
+
   const showLearn = !guidedMode || stage === "learn";
   const hasStarter = !!FOCUS_LESSONS[objective.id];
   const showStarter = hasStarter && guidedMode && stage === "learn" && !skipStarter;
@@ -229,6 +243,24 @@ export default function InteractiveLessonView({
   const showExample = !guidedMode || stage === "example";
   const showTraps = !guidedMode || stage === "traps";
   const showCheck = !guidedMode || stage === "check";
+
+  // Read only author-supplied passages. Neither the draft nor a hidden
+  // solution is part of the narration contract.
+  const introduction: NarrationSection = guide ? "guide" : physics ? "notes" : "idea";
+  const available: { id: NarrationSection; title: string }[] = [
+    { id: introduction, title: guide ? "Guide" : physics ? "Notes" : "Idea" },
+    ...(guide ? [{ id: "notes" as const, title: "Notes" }] : []),
+    ...(exp ? [{ id: "example" as const, title: "Example" }] : []),
+    { id: "traps", title: "Pitfalls" },
+    ...(enhancement ? [{ id: "check" as const, title: "First question" }] : []),
+  ];
+  const section: NarrationSection = !guidedMode ? readFrom ?? introduction
+    : showStarter ? (["idea", "prompt", "recall"] as const)[starterPart]
+    : stage === "learn" ? introduction : stage;
+  const narrationStep = section === "notes" ? part : section === "example" ? revealedSteps : 0;
+  const passage = getNarrationText(objective.id, section, narrationStep);
+  const language = objective.id.startsWith("urdu-") ? "ur" : objective.rtl ? "ar"
+    : objective.subjectCode === "french_0520" && section !== "idea" ? "fr" : "en";
 
   const checkResults = hasStarter ? firstAnswers : answers;
   const checkScore = questions.filter((question, index) => checkResults[index] === question.correctIndex).length;
@@ -256,10 +288,7 @@ export default function InteractiveLessonView({
   }
 
   function toggleMode() {
-    setGuidedMode(!guidedMode);
-    if (guide && guidedMode && walkthrough) {
-      setOpenSections(Object.fromEntries(walkthrough.sections.map((_, index) => [index, true])));
-    }
+    change({ layout: guidedMode ? "full" : "steps" });
     scrollToLesson();
   }
 
@@ -275,16 +304,27 @@ export default function InteractiveLessonView({
               </button>
             ))}
           </div>
-        ) : <span>Full lesson</span>}
+        ) : (
+          <label className="reader-from">
+            Narrate
+            <select aria-label="Narration section" value={section} onChange={e => setReadFrom(e.target.value as NarrationSection)}>
+              {available.map(({id, title}) => <option key={id} value={id}>{title}</option>)}
+            </select>
+          </label>
+        )}
         <button type="button" className="read-mode" onClick={toggleMode}>
           {guidedMode ? "Full lesson" : "One step at a time"}
         </button>
       </div>
 
-      {showStarter && (
-        <FocusLesson key={objective.id} id={objective.id} fullGuide={guide ? "Open full guide" : "Open chapter notes"}
-          openGuide={() => { setSkipStarter(true); requestAnimationFrame(() => starterJump.current?.focus()); }}
-          openCheck={() => goToStage("check")} />
+      <LessonAudio lessonId={objective.id} section={section} text={passage} step={narrationStep} lang={language} />
+      {hasStarter && (
+        <div hidden={!showStarter}>
+          <FocusLesson key={objective.id} id={objective.id} part={starterPart} setPart={setStarterPart}
+            fullGuide={guide ? "Open full guide" : "Open chapter notes"}
+            openGuide={() => { setSkipStarter(true); requestAnimationFrame(() => starterJump.current?.focus()); }}
+            openCheck={() => goToStage("check")} />
+        </div>
       )}
       {hasStarter && guidedMode && showLearn && skipStarter && (
         <div ref={starterJump} tabIndex={-1} className="lesson-focus-return">
@@ -302,7 +342,7 @@ export default function InteractiveLessonView({
         </div>
       )}
 
-      <div key={guidedMode ? stage : "full"} className="space-y-6">
+      <div className="space-y-6">
           {/* STAGE 1: LEARN */}
           {showNotes ? (
             <div className="space-y-6">

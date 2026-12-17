@@ -8,7 +8,9 @@ import LessonDiagram, { hasLessonDiagram } from "./LessonDiagram";
 
 const PANELS = ["See it", "Try it", "Recall it"] as const;
 
-export default function FocusLesson({ id, fullGuide, openGuide, openCheck }: {
+export default function FocusLesson({ id, fullGuide, openGuide, openCheck, part, setPart }: {
+  part: number;
+  setPart: (part: number) => void;
   id: string;
   fullGuide: string;
   openGuide: () => void;
@@ -18,7 +20,6 @@ export default function FocusLesson({ id, fullGuide, openGuide, openCheck }: {
   const focus = FOCUS_LESSONS[id];
   const label = useId();
   const heading = useRef<HTMLHeadingElement>(null);
-  const [part, setPart] = useState(0);
   const [diagram, setDiagram] = useState(false);
   const [answer, setAnswer] = useState("");
   const [compared, setCompared] = useState(false);
