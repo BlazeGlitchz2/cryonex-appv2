@@ -27,7 +27,7 @@ function requestHost(request: Request) {
 function configuredKey() { return Boolean(process.env.FISH_AUDIO_API_KEY?.trim()); }
 
 export function localFish(request: Request) {
-  if (process.env.CRYONEX_FISH_LOCAL !== "1" || process.env.VERCEL || !configuredKey()) return false;
+  if (process.env.CRYONEX_FISH_LOCAL?.trim() !== "1" || process.env.VERCEL || !configuredKey()) return false;
   // Host/Origin is not authentication. Keep the personal process bound to
   // 127.0.0.1, without a local tunnel or reverse proxy.
   const host = requestHost(request);
@@ -39,17 +39,33 @@ export function localFish(request: Request) {
   return sameOrigin(request, "http://" + host) || sameOrigin(request, "https://" + host);
 }
 
+type Gate = "opt-in" | "provider-config" | "not-production" | "host-header" |
+  "host-allowlist" | "https" | "same-origin" | "signer-config";
+const diagnosed = new Set<Gate>();
+
+function blockHosted(gate: Gate) {
+  // One fixed code per warm Vercel instance. Never log request headers,
+  // cookies, token/body, origin, host value, or any environment value.
+  if (process.env.VERCEL && !diagnosed.has(gate)) {
+    diagnosed.add(gate);
+    console.warn("[study-fish-gate]", gate);
+  }
+  return null;
+}
+
 export function hostedFish(request: Request) {
-  if (process.env.CRYONEX_FISH_HOSTED !== "1" || !configuredKey() ||
-    (process.env.VERCEL && process.env.VERCEL_ENV !== "production")) return null;
+  if (process.env.CRYONEX_FISH_HOSTED?.trim() !== "1") return blockHosted("opt-in");
+  if (!configuredKey()) return blockHosted("provider-config");
+  if (process.env.VERCEL && process.env.VERCEL_ENV !== "production") return blockHosted("not-production");
   const host = requestHost(request);
-  const trustedHost = canonicalFishHost(host);
-  if (!host || trustedHost !== host || !configuredFishHosts(process.env.STUDY_FISH_HOSTS).has(host)) return null;
+  if (!host) return blockHosted("host-header");
+  if (canonicalFishHost(host) !== host || !configuredFishHosts(process.env.STUDY_FISH_HOSTS).has(host))
+    return blockHosted("host-allowlist");
   const proto = request.headers.get("x-forwarded-proto");
-  if (proto ? proto !== "https" : new URL(request.url).protocol !== "https:") return null;
-  if (!sameOrigin(request, "https://" + host)) return null;
+  if (proto ? proto !== "https" : new URL(request.url).protocol !== "https:") return blockHosted("https");
+  if (!sameOrigin(request, "https://" + host)) return blockHosted("same-origin");
   const key = pairingKey(process.env.STUDY_FISH_PAIRING_SECRET);
-  return key ? { host, key } : null;
+  return key ? { host, key } : blockHosted("signer-config");
 }
 
 export function hasFishSession(request: Request, config: NonNullable<ReturnType<typeof hostedFish>>) {
