@@ -57,7 +57,14 @@ export function hostedFish(request: Request) {
   if (process.env.CRYONEX_FISH_HOSTED?.trim() !== "1") return blockHosted("opt-in");
   if (!configuredKey()) return blockHosted("provider-config");
   if (process.env.VERCEL && process.env.VERCEL_ENV !== "production") return blockHosted("not-production");
-  const host = requestHost(request);
+  // Vercel's edge supplies the public client-facing host; a worker or proxy
+  // can give the request a different internal Host. Ignore Forwarded; if
+  // the runtime omits x-forwarded-host, Host still must be an exact public
+  // allowlist match (an internal or deployment hostname will not pass).
+  // Outside Vercel use the strict incoming Host; no proxy overrides.
+  const host = process.env.VERCEL
+    ? (request.headers.get("x-forwarded-host") ?? request.headers.get("host"))?.toLowerCase()
+    : requestHost(request);
   if (!host) return blockHosted("host-header");
   if (canonicalFishHost(host) !== host || !configuredFishHosts(process.env.STUDY_FISH_HOSTS).has(host))
     return blockHosted("host-allowlist");

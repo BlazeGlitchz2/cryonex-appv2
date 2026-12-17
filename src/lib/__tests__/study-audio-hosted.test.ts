@@ -70,6 +70,28 @@ describe("hosted owner access reserved for paired browsers", () => {
     }
     expect(upstream).not.toHaveBeenCalled();
   });
+  it("binds the session to the canonical host forwarded by Vercel, not its worker Host", async () => {
+    const worker = {
+      host: "worker.internal.example",
+      "x-forwarded-host": domain,
+      "x-forwarded-proto": "https",
+      forwarded: "for=192.0.2.1;proto=https",
+      origin: "https://" + domain,
+    };
+    const response = await pair(req("POST", { token: invite() }, worker));
+    expect(response.status).toBe(200);
+    const cookie = response.headers.get("set-cookie")!.split(";")[0];
+    expect(await GET(req("GET", undefined, { ...worker, cookie })).json()).toEqual({ fish: true, pairing: "paired" });
+    for (const headers of [
+      { ...worker, "x-forwarded-host": "" },
+      { ...worker, "x-forwarded-host": domain + ", " + second },
+      { ...worker, "x-forwarded-host": "worker.internal.example" },
+      { ...worker, origin: "https://worker.internal.example" },
+    ]) expect((await pair(req("POST", { token: invite() }, headers))).status).toBe(403);
+    vi.stubEnv("VERCEL", "");
+    expect((await pair(req("POST", { token: invite() }, worker))).status).toBe(403);
+    expect((await pair(req("POST", { token: invite() }))).status).toBe(200);
+  });
   it("never turns unsigned, expired, cross-domain or wrong-purpose claims into sessions", async () => {
     const valid = invite();
     const [body, sig] = valid.split(".");
