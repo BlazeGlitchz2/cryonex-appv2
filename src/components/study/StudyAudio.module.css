@@ -85,3 +85,37 @@
   .controls .stop + .quick + .voice { flex:0 0 44px; justify-content:center; }
   .controls .stop + .quick + .voice svg { display:none; }
 }
+.connection {
+  border:1px solid color-mix(in srgb,var(--blue) 32%,var(--rule));
+  border-radius:10px;
+  background:color-mix(in srgb,var(--blue) 6%,var(--color-surface));
+  padding:7px 12px;
+}
+.connection[data-visible=false] {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+.connectionRow { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 12px; }
+.connectionRow strong { display:inline-flex; align-items:center; gap:8px; color:var(--color-ink); font-size:13px; }
+.connectionRow strong svg { color:var(--blue); flex:none; }
+.connection .note { padding-block:5px; }
+.connection .note:empty { display:block; padding:0; }
+.disconnect {
+  min-height:44px;
+  padding-inline:10px;
+  border-radius:8px;
+  color:var(--color-ink);
+  font-size:13px;
+  font-weight:650;
+}
+.disconnect:hover { background:var(--color-surface-subtle); }
+.disconnect:disabled { cursor:wait; opacity:.65; }
+:global([data-style=grid]) :is(.connection,.disconnect) { border-radius:4px; }
+:global([data-style=folio]) :is(.connection,.disconnect) { border-radius:20px; }

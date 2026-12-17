@@ -3,11 +3,15 @@
 import {
   createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode, type RefObject,
 } from "react";
-import { AudioLines, ChevronDown, Headphones, Music2, Pause, Play, RotateCcw, Square, Volume2 } from "lucide-react";
+import { AudioLines, CheckCircle2, ChevronDown, Headphones, Music2, Pause, Play, RotateCcw, Square, Volume2 } from "lucide-react";
 import {
   AUDIO_PREFS_KEY, DEFAULT_AUDIO, FISH_VOICES, RATES, SOUND_NAMES, TIMERS, VOICE_SAMPLE,
   isFishVoice, parseAudioPreferences, type AudioPreferences, type NarrationSection, type Passage, type SoundName,
 } from "@/lib/study-audio";
+import {
+  FISH_CONNECTION_REQUEST, FISH_INVITE_MAX_LENGTH, NO_FISH_ACCESS,
+  fishLinkError, isSecureStudyOrigin, readFishAccess, takeFishInvite, type FishAccess, type FishLinkResult,
+} from "@/lib/study-fish-connection";
 import { startStudySound } from "@/lib/study-sound";
 import { browserVoice, startReading, type ReaderStatus } from "@/lib/study-speech";
 import css from "./StudyAudio.module.css";
@@ -17,6 +21,8 @@ type AudioStore = {
   update: (patch: Partial<AudioPreferences>) => void;
   voices: SpeechSynthesisVoice[];
   fish: boolean;
+  fishPairing: FishAccess["pairing"];
+  changeFishConnection: (token: string | null) => Promise<FishLinkResult>;
   soundOn: boolean;
   toggleSound: () => void;
   soundError: string;
@@ -35,7 +41,9 @@ function useAudio() {
 export function StudyAudioProvider({ children }: { children: ReactNode }) {
   const [prefs, setPrefs] = useState(DEFAULT_AUDIO);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
-  const [fish, setFish] = useState(false);
+  const [fishAccess, setFishAccess] = useState(NO_FISH_ACCESS);
+  const fishRevision = useRef(0);
+  const prefValue = useRef(DEFAULT_AUDIO);
   const [reading, setReading] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
   const [soundError, setSoundError] = useState("");
@@ -44,18 +52,28 @@ export function StudyAudioProvider({ children }: { children: ReactNode }) {
   const choice = useRef(false);
   const readerOwner = useRef<(() => void) | null>(null);
 
+  const setCurrentPrefs = useCallback((next: AudioPreferences, save = false) => {
+    prefValue.current = next;
+    setPrefs(next);
+    if (save) {
+      choice.current = true;
+      try { localStorage.setItem(AUDIO_PREFS_KEY, JSON.stringify(next)); } catch { /* Session only. */ }
+    }
+  }, []);
+
   useEffect(() => {
     let saved: string | null = null;
     try { saved = localStorage.getItem(AUDIO_PREFS_KEY); } catch { /* Private browsing. */ }
-    const data = parseAudioPreferences(saved);
-    setPrefs(data);
+    setCurrentPrefs(parseAudioPreferences(saved));
     const controller = new AbortController();
-    if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
-      void fetch("/api/study-audio", { cache: "no-store", signal: controller.signal })
+    const revision = fishRevision.current;
+    if (isSecureStudyOrigin()) {
+      void fetch("/api/study-audio", { ...FISH_CONNECTION_REQUEST, signal: controller.signal })
         .then(r => r.ok ? r.json() : null).then(info => {
-          if (controller.signal.aborted || info?.fish !== true) return;
-          setFish(true);
-          if (!saved && !choice.current) setPrefs(old => ({ ...old, voice: "adam" }));
+          if (controller.signal.aborted || revision !== fishRevision.current) return;
+          const access = readFishAccess(info);
+          setFishAccess(access);
+          if (access.fish && !saved && !choice.current) setCurrentPrefs({ ...prefValue.current, voice: "adam" });
         }).catch(() => {});
     }
     const speech = window.speechSynthesis;
@@ -66,7 +84,35 @@ export function StudyAudioProvider({ children }: { children: ReactNode }) {
       controller.abort();
       speech?.removeEventListener?.("voiceschanged", refresh);
     };
-  }, []);
+  }, [setCurrentPrefs]);
+
+  const changeFishConnection = useCallback(async (token: string | null): Promise<FishLinkResult> => {
+    if (!isSecureStudyOrigin()) return token === null ? "disconnect_failed" : "unavailable";
+    if (token !== null && (!token || token.length > FISH_INVITE_MAX_LENGTH || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]{43}$/.test(token))) return "invalid";
+    try {
+      const response = await fetch("/api/study-audio/pair", {
+        ...FISH_CONNECTION_REQUEST,
+        ...(token === null ? { method: "DELETE" } : {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token }),
+        }),
+      });
+      const data: unknown = await response.json();
+      if (!response.ok) return token === null ? "disconnect_failed" : fishLinkError(data);
+      const access = readFishAccess(data);
+      if (token !== null && (!access.fish || access.pairing !== "paired")) return "unavailable";
+      if (token === null && (access.fish || access.pairing === "paired")) return "disconnect_failed";
+      fishRevision.current++;
+      setFishAccess(access);
+      const current = prefValue.current;
+      if (token !== null && !isFishVoice(current.voice)) setCurrentPrefs({ ...current, voice: "adam" }, true);
+      if (token === null && isFishVoice(current.voice)) setCurrentPrefs({ ...current, voice: "" }, true);
+      return token === null ? "disconnected" : "connected";
+    } catch {
+      return token === null ? "disconnect_failed" : "unavailable";
+    }
+  }, [setCurrentPrefs]);
 
   const silence = useCallback(() => {
     sound.current?.stop();
@@ -108,10 +154,8 @@ export function StudyAudioProvider({ children }: { children: ReactNode }) {
 
   function deadline(p: AudioPreferences) { return p.minutes ? Date.now() + p.minutes * 60_000 : null; }
   function update(patch: Partial<AudioPreferences>) {
-    const next = { ...prefs, ...patch };
-    choice.current = true;
-    setPrefs(next);
-    try { localStorage.setItem(AUDIO_PREFS_KEY, JSON.stringify(next)); } catch { /* Session only. */ }
+    const next = { ...prefValue.current, ...patch };
+    setCurrentPrefs(next, true);
     if (!sound.current) return;
     const until = patch.minutes !== undefined ? deadline(next) : endTime;
     if (next.sound !== prefs.sound) start(next, until);
@@ -123,7 +167,8 @@ export function StudyAudioProvider({ children }: { children: ReactNode }) {
 
   return (
     <AudioContextStore.Provider value={{
-      prefs, update, voices, fish, soundOn, soundError, endTime, setReading, readerOwner,
+      prefs, update, voices, fish: fishAccess.fish, fishPairing: fishAccess.pairing, changeFishConnection,
+      soundOn, soundError, endTime, setReading, readerOwner,
       toggleSound: () => soundOn ? silence() : start(prefs, deadline(prefs)),
     }}>
       {children}
@@ -206,7 +251,7 @@ function Reader({ text, lessonId, section, step, lang = "en" }: ReaderProps) {
       window.removeEventListener("pagehide", stop);
       stop();
     };
-  }, [text, lessonId, section, step, lang, prefs.voice, prefs.rate, stop]);
+  }, [text, lessonId, section, step, lang, prefs.voice, prefs.rate, cloudVoice, stop]);
 
   function read() {
     if (status?.phase === "paused") return player.current?.resume();
@@ -258,9 +303,63 @@ export function LessonAudio(props: ReaderProps) {
   return <Reader {...props} />;
 }
 
+const connectionStatusCopy = {
+  connecting: "Connecting Fish Audio…",
+  disconnecting: "Disconnecting Fish Audio…",
+  connected: "Fish Audio is ready in this browser.",
+  disconnected: "Fish Audio disconnected. Browser voices still work.",
+  invalid: "This Fish Audio link is invalid or expired. Ask for a new link.",
+  unavailable: "Couldn’t connect to Fish Audio. Try this link again when you’re online.",
+  rate_limited: "Too many attempts. Wait a minute, then open your link again.",
+  disconnect_failed: "Couldn’t disconnect. Try again.",
+};
+
+function FishConnection() {
+  const { fishPairing, changeFishConnection } = useAudio();
+  const [status, setStatus] = useState<keyof typeof connectionStatusCopy>();
+  const working = useRef(false);
+
+  const change = useCallback(async (token: string | null) => {
+    if (working.current) return;
+    working.current = true;
+    setStatus(token === null ? "disconnecting" : "connecting");
+    const result = await changeFishConnection(token);
+    working.current = false;
+    setStatus(result);
+  }, [changeFishConnection]);
+
+  useEffect(() => {
+    const consume = () => {
+      let token: string | null;
+      try { token = takeFishInvite(window.location, window.history); }
+      catch {
+        setStatus("unavailable");
+        return;
+      }
+      if (token === null) return;
+      document.getElementById("sound")?.scrollIntoView({ block: "start" });
+      void change(token);
+    };
+    consume();
+    window.addEventListener("hashchange", consume);
+    return () => window.removeEventListener("hashchange", consume);
+  }, [change]);
+
+  const linked = fishPairing === "paired";
+  return <div className={css.connection} data-visible={linked || Boolean(status)}>
+    {linked && <div className={css.connectionRow}>
+      <strong><CheckCircle2 size={16} aria-hidden /> Fish Audio connected</strong>
+      <button type="button" className={css.disconnect} disabled={status === "disconnecting"}
+        onClick={() => void change(null)}>Disconnect</button>
+    </div>}
+    <p className={css.note} role="status">{status ? connectionStatusCopy[status] : ""}</p>
+  </div>;
+}
+
 export function StudyAudioSettings() {
   const { prefs, update, soundOn, toggleSound, soundError, endTime } = useAudio();
   return <div className={css.settings}>
+    <FishConnection />
     <NarrationControls lang="en" />
     <Reader text={VOICE_SAMPLE} lessonId="phys-ch4-moments" section="preview" />
     <div className={css.divider}>

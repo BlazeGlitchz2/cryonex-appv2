@@ -18,15 +18,16 @@ describe("personal-only Fish route", () => {
     vi.stubGlobal("fetch", upstream.mockReset());
     vi.stubEnv("FISH_AUDIO_API_KEY", "unit-test-only");
     vi.stubEnv("CRYONEX_FISH_LOCAL", "1");
+    vi.stubEnv("CRYONEX_FISH_HOSTED", "");
     vi.stubEnv("VERCEL", "");
   });
   afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
   it("exposes only a capability and is off without both local opt-in and a key", async () => {
     const probe = new Request(origin, { headers: local });
-    expect(await GET(probe).json()).toEqual({ fish: true });
+    expect(await GET(probe).json()).toEqual({ fish: true, pairing: null });
     vi.stubEnv("CRYONEX_FISH_LOCAL", "");
-    expect(await GET(probe).json()).toEqual({ fish: false });
+    expect(await GET(probe).json()).toEqual({ fish: false, pairing: null });
     expect((await POST(request(lesson))).status).toBe(403);
     vi.stubEnv("CRYONEX_FISH_LOCAL", "1");
     vi.stubEnv("FISH_AUDIO_API_KEY", "");
