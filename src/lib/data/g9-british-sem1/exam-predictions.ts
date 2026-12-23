@@ -20,7 +20,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "Re-read lines 12–24. **Explain** two reasons the writer gives for the narrator's change of mood, and support each reason with a quotation from the passage.",
     examinerStrategy:
       "Two reasons, two quotations. Quote only the decisive words (3–8 words), then state the effect. No credit for paraphrase without evidence.",
-    bookPages: "Pack pp. 1–14",
+    bookPages: "Unseen",
   },
   {
     id: "pred-eng-figurative-1",
@@ -37,7 +37,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "**Explain** how the writer uses language in lines 30–42 to create a sense of unease. Select **three** words or phrases and analyse the effect of each.",
     examinerStrategy:
       "Name the device, quote it, then link to reader effect. A device without effect scores 0. Use 'suggests', 'implies', 'connotes'.",
-    bookPages: "Pack pp. 23–34",
+    bookPages: "External resources",
   },
   {
     id: "pred-eng-writing-1",
@@ -54,7 +54,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "**Write** a discursive piece for a school magazine arguing that students should be allowed to choose their own study timetable. Aim for 400–600 words.",
     examinerStrategy:
       "Balance both sides, then commit to a clear stance. Vary sentence length and paragraph structure deliberately. Two pages maximum.",
-    bookPages: "Pack pp. 47–62",
+    bookPages: "Unseen",
   },
 
   // ------------------------------------------------------------------- Math
@@ -73,7 +73,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "A car's value decreases by 18% to $12,300. **Calculate** the original value of the car. Give your answer to 3 significant figures. Then express your answer in standard form.",
     examinerStrategy:
       "Reverse percentage: divide by 0.82 (not multiply by 1.18). Show the division line for the M1; standard form needs one digit before the decimal point.",
-    bookPages: "pp. 152–176 (Ex 5.9–5.14)",
+    bookPages: "p. 169–176",
   },
   {
     id: "pred-math-fractions-1",
@@ -90,7 +90,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "**Show** that (3x + 6) / (x² − 4) simplifies to 3 / (x − 2), stating the value of x for which the original expression is undefined.",
     examinerStrategy:
       "Factorise numerator and denominator fully before cancelling. The undefined-value mark needs the restriction stated explicitly, not just the cancelled form.",
-    bookPages: "pp. 152–176 (Ex 5.1–5.6)",
+    bookPages: "p. 152–167",
   },
   {
     id: "pred-math-circles-1",
@@ -107,7 +107,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "In the diagram, A, B, C and D lie on a circle with centre O. Angle ABC = 118°. **Calculate** angle ADC and angle AOC, giving a geometrical reason for each answer.",
     examinerStrategy:
       "Every angle mark needs its reason on the same line. 'Opposite angles of a cyclic quadrilateral sum to 180°' must be quoted, not abbreviated.",
-    bookPages: "pp. 77–102 (Ex 3.5–3.9)",
+    bookPages: "p. 97–102",
   },
 
   // --------------------------------------------------------------- Combined
@@ -143,7 +143,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "A potometer is used to measure water uptake by a leafy shoot. **Explain** how increasing wind speed affects the rate of transpiration, using the terms diffusion, water potential and stomata.",
     examinerStrategy:
       "Chain the mechanism: faster evaporation → steeper water-potential gradient → more diffusion out of stomata. Three linked steps, each worth its own mark.",
-    bookPages: "pp. 76–104",
+    bookPages: "p. 42–52, p. 54–72",
   },
   {
     id: "pred-comb-chem-1",
@@ -160,7 +160,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "Sodium chloride and carbon dioxide both contain strong bonds. **Explain** why sodium chloride conducts electricity when molten but carbon dioxide does not conduct in any state.",
     examinerStrategy:
       "Name the mobile charge carrier: ions for NaCl, none for CO₂. 'Free electrons' scores zero here — this is not a metal.",
-    bookPages: "pp. 168–201",
+    bookPages: "p. 303–320, p. 328–338",
   },
 
   // -------------------------------------------------------------------- ICT
@@ -179,7 +179,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "A bank sends customer statements by email. **Explain** the difference between authentication and encryption, and state which one protects the statement if the email is intercepted. Justify your choice.",
     examinerStrategy:
       "Authentication proves identity; encryption protects data in transit. Two marks for the distinction, two for the correct choice with justification.",
-    bookPages: "pp. 58–82",
+    bookPages: "pp. 87–98",
   },
   {
     id: "pred-ict-micro-1",
@@ -196,7 +196,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "A greenhouse uses a microprocessor to control temperature. **Describe** how the microprocessor uses a sensor and an actuator to keep the temperature within range, including one advantage of using a feedback loop.",
     examinerStrategy:
       "Name the sensor (thermistor), the ADC, the comparison with the stored value, the actuator (heater/vent). The feedback advantage must mention continuous automatic adjustment.",
-    bookPages: "pp. 83–104",
+    bookPages: "pp. 99–109",
   },
   {
     id: "pred-ict-db-1",
@@ -213,7 +213,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "A library table has fields BookID, Title, Author, Genre and YearPublished. **Write** the query criteria to select Science books published after 2015, and list the fields needed in a report sorted by Author.",
     examinerStrategy:
       "Criteria go on one line: `Genre = \"Science\" AND YearPublished > 2015`. Sorting is a separate instruction from selection and earns its own mark.",
-    bookPages: "pp. 246–276",
+    bookPages: "pp. 359–383",
   },
 
   // ---------------------------------------------------------------- Biology
@@ -232,7 +232,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "The graph shows the rate of reaction of an enzyme between 0 °C and 80 °C, peaking at 37 °C. **Explain** the shape of the curve before and after the optimum, using the terms active site and denaturation.",
     examinerStrategy:
       "Before optimum: more kinetic energy → more collisions. After: bonds break, active site changes shape, substrate no longer fits. Never say the enzyme is 'killed'.",
-    bookPages: "pp. 71–88",
+    bookPages: "p. 83–91",
   },
   {
     id: "pred-bio-human-1",
@@ -249,7 +249,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "The diagram shows a mammalian heart. **Explain** why the wall of the left ventricle is thicker than the wall of the right ventricle, and why valves are needed in the heart.",
     examinerStrategy:
       "Thicker wall → higher pressure → blood travels further round the body. Valves prevent backflow. Two distinct mechanisms, two mark clusters.",
-    bookPages: "pp. 117–148",
+    bookPages: "p. 127–142",
   },
   {
     id: "pred-bio-plant-1",
@@ -266,7 +266,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "**Describe** two differences between xylem and phloem vessels in a flowering plant, and state the substance transported by each.",
     examinerStrategy:
       "One mark per difference, one for each substance. Xylem: dead, lignified, water and minerals upward. Phloem: living, sieve plates, sucrose and amino acids both directions.",
-    bookPages: "pp. 89–116",
+    bookPages: "p. 98–116",
   },
 
   // ---------------------------------------------------------------- Physics
@@ -372,7 +372,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "8.0 g of magnesium reacts with 200 cm³ of 1.0 mol/dm³ hydrochloric acid. **Calculate** the number of moles of each reactant, identify the limiting reactant, and calculate the mass of magnesium chloride formed. (Mr MgCl₂ = 95)",
     examinerStrategy:
       "n = m/Mr for Mg, n = cV/1000 for HCl. Divide by the stoichiometric ratio before naming the limiting reactant. Product mass uses the limiting value only.",
-    bookPages: "pp. 97–128",
+    bookPages: "p. 101–123",
   },
   {
     id: "pred-chem-bonding-1",
@@ -389,7 +389,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "Diamond and graphite are both giant covalent structures of carbon. **Explain** why graphite conducts electricity but diamond does not, and why graphite is softer than diamond.",
     examinerStrategy:
       "Graphite: one delocalised electron per carbon, layers slide. Diamond: all four outer electrons in covalent bonds, no free charge, rigid tetrahedral network.",
-    bookPages: "pp. 44–72",
+    bookPages: "p. 49–71",
   },
   {
     id: "pred-chem-formulae-1",
@@ -406,7 +406,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "**Show** the formula of aluminium sulfate using the ions Al³⁺ and SO₄²⁻, then write the balanced equation for the reaction of aluminium with dilute sulfuric acid.",
     examinerStrategy:
       "Cross the charges: Al₂(SO₄)₃. Balance the equation by inspection — check Al, S, O and H. State symbols are worth a mark if asked.",
-    bookPages: "pp. 73–96",
+    bookPages: "p. 75–97",
   },
 
   // --------------------------------------------------------------- Business
@@ -425,7 +425,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "A growing retailer needs a new branch manager. **Explain** one advantage and one disadvantage of internal recruitment, and recommend whether on-the-job or off-the-job training is more suitable. Justify your answer.",
     examinerStrategy:
       "Two-sided balance earns the evaluation marks. Link each point to this business: cost of external advertising, speed of internal promotion, lost production during off-the-job training.",
-    bookPages: "pp. 71–98",
+    bookPages: "p. 61–80",
   },
   {
     id: "pred-bus-objectives-1",
@@ -442,7 +442,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "A café owner wants 'to do better next year'. **Explain** how this aim could be rewritten as a SMART objective, and explain one possible conflict between the owner and employees over that objective.",
     examinerStrategy:
       "Give the rewritten objective in full, with a number and a date. The conflict must name both stakeholder groups and the specific clash of interests.",
-    bookPages: "pp. 48–70",
+    bookPages: "p. 47–58",
   },
   {
     id: "pred-bus-org-1",
@@ -459,7 +459,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "An organisation chart shows one director with eight department managers, each with two team leaders. **Explain** the span of control of the director and one effect of delayering this structure.",
     examinerStrategy:
       "Span of control = number of direct subordinates (eight). Delayering effect must be specific: wider spans, faster communication, but heavier managerial workload.",
-    bookPages: "pp. 99–120",
+    bookPages: "p. 81–99",
   },
 
   // ----------------------------------------------------------------- French
@@ -478,7 +478,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "**Write** a short dialogue at the market. Your customer buys bread, cheese and apples, and asks for quantities. Use the partitive article correctly at least four times.",
     examinerStrategy:
       "Watch the negative form: 'Je ne veux pas de fromage.' After a quantity, use de: 'beaucoup de pommes'. One mark per correct article in context.",
-    bookPages: "pp. 34–52",
+    bookPages: "Unité 1 et 2",
   },
   {
     id: "pred-fr-repas-1",
@@ -495,7 +495,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "**Write** 90–120 words in French describing a meal you shared with your family last weekend. Mention what you ate, where you were, and your opinion of the meal.",
     examinerStrategy:
       "Use the passé composé consistently: 'j'ai mangé', 'nous sommes allés'. Cover all three content points, then add opinions with 'c'était délicieux'.",
-    bookPages: "pp. 87–96",
+    bookPages: "Unité 1–2",
   },
   {
     id: "pred-fr-demonstratifs-1",
@@ -512,7 +512,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "**Write** out the five sentences, choosing the correct demonstrative adjective: (1) ___ homme, (2) ___ femme, (3) ___ livres, (4) ___ école, (5) ___ hôtel.",
     examinerStrategy:
       "Agreement with the noun's gender and number is the only rule. 'Cet' before a vowel or silent h. No accents needed on 'cette'.",
-    bookPages: "pp. 71–86",
+    bookPages: "Worksheets",
   },
 
   // ------------------------------------------------------------------- Urdu
@@ -531,7 +531,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "دیے گئے اقتباس کو پڑھ کر اس کا مفہوم اپنے الفاظ میں **بیان** کریں اور مصنف کا مرکزی خیال واضح کریں۔",
     examinerStrategy:
       "پہلے اقتباس کا مفہوم، پھر مصنف کا مقصد۔ اپنے الفاظ میں لکھیں، اقتباس نقل نہ کریں۔ ہر نکتے پر ایک نمبر۔",
-    bookPages: "ص. 12–44",
+    bookPages: "ان دیکھی عبارت",
     rtl: true,
   },
   {
@@ -549,7 +549,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
       "**لکھیں**: 'تعلیم اور سماجی ترقی' — کم از کم 250 الفاظ میں۔ تمہید، متن اور نتیجہ واضح رکھیں۔",
     examinerStrategy:
       "تمہید مختصر، متن میں تین سے چار دلائل، نتیجہ میں خلاصہ۔ محاورے اور مثالوں سے نمرات بڑھیں۔",
-    bookPages: "ص. 45–68",
+    bookPages: "ان دیکھا",
     rtl: true,
   },
 

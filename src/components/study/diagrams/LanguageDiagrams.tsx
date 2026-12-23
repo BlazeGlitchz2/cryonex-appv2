@@ -203,7 +203,7 @@ export function ArabicSalmanChecklistDiagram() {
   const versesData = BOOK_WALKTHROUGHS["ar-reading-salman"]?.memorizeVerses ?? [];
   const [activeIdx, setActiveIdx] = useState(0);
   const [hiddenVerse, setHiddenVerse] = useState(false);
-  const [memorized, setMemorized] = useState<boolean[]>([true, true, false, false, false]);
+  const [memorized, setMemorized] = useState(() => versesData.map(() => false));
   const doneCount = memorized.filter(Boolean).length;
   const activeVerse = versesData[activeIdx];
 

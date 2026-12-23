@@ -15,7 +15,7 @@ actually present so the library grid only shows a **PDF** badge for real files.
 | `ict-0417-3e.pdf` | Cambridge IGCSE ICT 2nd ed. (Brown/Sargent/Watson) | archive.org | Ch.4 pp.87–98 · Ch.5 pp.99–109 · Ch.18 pp.359–383 |
 | `bio-david-sang-4e.pdf` | Cambridge IGCSE Biology Coursebook (3rd ed.) | papacambridge | Ch.4 pp.68–77 · Ch.5 pp.83–91 · Ch.6 pp.98–116 · Ch.7 pp.127–142 |
 | `physics-david-sang-3e.pdf` | Cambridge IGCSE Physics Coursebook (Sang) | turingsebook | Ch.4 pp.68–85 · Ch.5 pp.86–92 · Ch.6 pp.104–124 · Ch.7 pp.125–140 · Ch.8 pp.141–154 |
-| `chem-5e.pdf` | Complete Chemistry for Cambridge IGCSE (Gallagher/Ingram) | archive.org | Ch.3 pp.49–71 · Ch.4 pp.75–97 · Ch.5 pp.101–123 |
+| `chem-5e.pdf` (legacy local filename) | *Complete Chemistry for Cambridge IGCSE*, Gallagher & Ingram, 2nd edition | Older local reference (not the assigned book) | Do not use this copy with the assigned page numbers; attach your own Cambridge 5th-edition PDF in Book Studio. |
 | `business-cambridge.pdf` | Cambridge IGCSE Business Studies 5th ed. (Borrington/Stimpson) | archive.org | Ch.4 pp.47–58 · Ch.5 pp.61–80 · Ch.6 pp.81–99 |
 | `french-0520-livre.pdf` | French 0520 — Unités 1–2 revision pack | **built in-repo** | Unités 1–2 (items 1–7) |
 | `urdu-0539-salim.pdf` | Urdu 0539 — تفہیم و مضمون نگاری revision pack | **built in-repo** | items 1–2 |
@@ -35,3 +35,7 @@ If you own the book, swap your own file in — same filename, same folder.
 Official Cambridge syllabus PDFs live in `public/syllabus/` and are served from
 the `/syllabus` page (paper structure, weightings, assessment objectives, and
 the past-paper bank each forecast is weighted from).
+
+### Chemistry lesson references
+
+The guided Chemistry 0620 lessons follow the school list and the assigned Harwood, Lodge & Millington Cambridge fifth edition: printed pp. 49–71, 75–97 and 101–123. In the verified local scan the corresponding 1-based PDF pages are 61–83, 87–109 and 113–135. These are reference ranges, not copied pages. Keep the personal PDF local and uncommitted.

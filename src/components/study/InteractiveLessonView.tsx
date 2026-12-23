@@ -21,10 +21,13 @@ import { chapterVisuals, type SceneId } from "@/lib/data/g9-british-sem1/physics
 import { PhysicsMotion, VisualNote } from "./PhysicsMotion";
 import { PHYSICS_PATHS } from "@/lib/data/g9-british-sem1/physics-path";
 import { PhysicsWalk, PhysicsReference } from "./PhysicsWalk";
+import ChemistryWalk from "./ChemistryWalk";
 import GuidedLessonView from "./GuidedLessonView";
 import { CHALLENGE_CHECKS } from "@/lib/data/g9-british-sem1/challenge-checks";
 import { GUIDED_LESSONS } from "@/lib/data/g9-british-sem1/guided-lessons";
-import { FirstLook } from "./FirstLook";
+import LessonBasics from "./LessonBasics";
+import BiologyVisualReview from "./BiologyVisualReview";
+import { BASICS } from "@/lib/data/g9-british-sem1/basics";
 import LessonDiagram from "@/components/study/LessonDiagram";
 import {
   getBookWalkthrough,
@@ -39,7 +42,7 @@ import { cn } from "@/lib/utils";
 type LessonStage = "learn" | "notes" | "example" | "traps" | "check";
 
 const STAGES: Array<{ id: LessonStage; label: string }> = [
-  { id: "learn", label: "Guide" },
+  { id: "learn", label: "Basics" },
   { id: "notes", label: "Notes" },
   { id: "example", label: "Example" },
   { id: "traps", label: "Pitfalls" },
@@ -172,9 +175,12 @@ export default function InteractiveLessonView({
   onToggleRead,
   compact = false,
 }: InteractiveLessonViewProps) {
+  const basics = BASICS[objective.id];
   const guide = GUIDED_LESSONS[objective.id];
   const exp = objective.explanation;
   const physics = PHYSICS_PATHS[objective.id];
+  const chemistry = objective.subjectCode === "chemistry_0620";
+  const defaultStage: LessonStage = chemistry && basics ? "notes" : "learn";
   const visuals = chapterVisuals[objective.id];
   const [part, setPart] = useState(0);
   const enhancement = getLessonEnhancement(objective.id);
@@ -182,11 +188,11 @@ export default function InteractiveLessonView({
   const contentDir = objective.rtl ? "rtl" : "ltr";
 
   const [guidedMode, setGuidedMode] = useState(true);
-  const [stage, setStage] = useState<LessonStage>("learn");
+  const [stage, setStage] = useState<LessonStage>(defaultStage);
   const totalSteps = exp?.workedExample.steps.length ?? 0;
   const [revealedSteps, setRevealedSteps] = useState<number>(1);
   const [flippedTerms, setFlippedTerms] = useState<Record<number, boolean>>({});
-  const [openSections, setOpenSections] = useState<Record<number, boolean>>(guide ? { 0: true } : {});
+  const [openSections, setOpenSections] = useState<Record<number, boolean>>({ 0: true });
   const stageBar = useRef<HTMLDivElement>(null);
   const example = useRef<HTMLElement>(null);
   const [showBeginnerGuide, setShowBeginnerGuide] = useState(true);
@@ -198,16 +204,16 @@ export default function InteractiveLessonView({
   useEffect(() => {
     const stepsLen = objective.explanation?.workedExample.steps.length ?? 0;
     setPart(0);
-    setStage("learn");
+    setStage(defaultStage);
     setRevealedSteps(Math.min(1, stepsLen));
     setFlippedTerms({});
-    setOpenSections(guide ? { 0: true } : {});
+    setOpenSections({ 0: true });
     setShowBeginnerGuide(true);
     setAnswers({});
-  }, [objective.id, objective.explanation?.workedExample.steps.length, compact, guide]);
+  }, [objective.id, objective.explanation?.workedExample.steps.length, compact, defaultStage]);
 
   const showLearn = !guidedMode || stage === "learn";
-  const showNotes = guide ? !guidedMode || stage === "notes" : showLearn;
+  const showNotes = basics ? !guidedMode || stage === "notes" : showLearn;
   const showExample = !guidedMode || stage === "example";
   const showTraps = !guidedMode || stage === "traps";
   const showCheck = !guidedMode || stage === "check";
@@ -238,21 +244,21 @@ export default function InteractiveLessonView({
 
   function toggleMode() {
     setGuidedMode(!guidedMode);
-    if (guide && guidedMode && walkthrough) {
+    if (guidedMode && walkthrough) {
       setOpenSections(Object.fromEntries(walkthrough.sections.map((_, index) => [index, true])));
     }
     scrollToLesson();
   }
 
   return (
-    <div dir="ltr" className={cn("lesson-reader", guide && "guided-reader", compact && "compact-reader")}>
+    <div dir="ltr" className={cn("lesson-reader", basics && "guided-reader", compact && "compact-reader")}>
       <div ref={stageBar} className="step-bar">
         {guidedMode ? (
           <div role="group" aria-label="Lesson steps" className="step-choices">
-            {STAGES.filter(s => guide || s.id !== "notes").map((s, index) => (
+            {STAGES.filter(s => basics || s.id !== "notes").map((s, index) => (
               <button key={s.id} type="button" data-step={s.id}
                 aria-pressed={stage === s.id} onClick={() => goToStage(s.id)}>
-                <span>{index + 1}</span>{!guide && s.id === "learn" ? "Idea" : s.label}
+                <span>{index + 1}</span>{chemistry && s.id === (basics ? "notes" : "learn") ? "Guided" : !basics && s.id === "learn" ? "Idea" : s.label}
               </button>
             ))}
           </div>
@@ -262,10 +268,29 @@ export default function InteractiveLessonView({
         </button>
       </div>
 
-      {guide && (
+      {basics && (
         <div hidden={!showLearn} className="mb-6">
-          <GuidedLessonView key={objective.id} objective={objective} guide={guide}
+          {objective.subjectCode === "biology_0610" && guidedMode && (
+            <div className="mb-5"><BiologyVisualReview key={objective.id} objectiveId={objective.id} /></div>
+          )}
+          <LessonBasics key={objective.id} objective={objective}
             onNotes={guidedMode ? () => goToStage("notes") : undefined} />
+          <div className="lesson-extras mt-5">
+            <details>
+              <summary>{walkthrough?.memorizeVerses ? "تدرّب على الأبيات" : "Explore the diagram"}</summary>
+              {guide && <p className="mb-3">{guide.explore}</p>}
+              <LessonDiagram objectiveId={objective.id} />
+            </details>
+          </div>
+        </div>
+      )}
+
+      {guide && (
+        <div hidden={!showNotes} className="lesson-extras mb-4">
+          <details open={!guidedMode}>
+            <summary>Guided practice · {guide.title}</summary>
+            <GuidedLessonView key={objective.id} objective={objective} guide={guide} />
+          </details>
         </div>
       )}
 
@@ -276,30 +301,26 @@ export default function InteractiveLessonView({
               {physics ? (
                 <PhysicsWalk key={objective.id} path={physics} visuals={visuals} index={part} onMove={setPart}
                   onComplete={() => goToStage("example")} />
-              ) : guide ? null : <FirstLook key={objective.id} id={objective.id} rtl={Boolean(objective.rtl)} />}
+              ) : chemistry ? (
+                <ChemistryWalk key={objective.id} lessonId={objective.id} />
+              ) : null}
+
+              {objective.subjectCode === "biology_0610" && <BiologyVisualReview key={objective.id} objectiveId={objective.id} />}
 
               <div className="lesson-extras">
                 {physics && <PhysicsReference path={physics} visuals={visuals} />}
-                {physics && !guide && (
-                  <details open={!guidedMode}>
-                    <summary>Write an answer in your own words</summary>
-                    <div className="pb-5">
-                      <FirstLook id={objective.id} rtl={false} />
-                      <VisualNote scene={objective.id === "phys-ch8-workpower" ? "stairs" : visuals.ideas[0]} />
-                    </div>
-                  </details>
-                )}
-                {!guide && <details open={!guidedMode}>
-                  <summary>Explore the diagram</summary>
-                  <LessonDiagram objectiveId={objective.id} />
-                </details>}
-                <details open={Boolean(guide) || !guidedMode}>
+                <details open>
                   <summary>Read the full explanation</summary>
                   <div className="space-y-5 py-4">
                     {enhancement && (
                       <div className="space-y-2 text-sm text-ink-muted">
                         <p>{enhancement.studyListRef} · About {enhancement.readingMinutes} min</p>
-                        <p dir={contentDir}>{enhancement.subTopics.join(" · ")}</p>
+                        <details>
+                          <summary>Topics on your study list</summary>
+                          <ul dir={contentDir} className="list-disc space-y-1 ps-5">
+                            {enhancement.subTopics.map(topic => <li key={topic}>{topic}</li>)}
+                          </ul>
+                        </details>
                       </div>
                     )}
 
@@ -312,7 +333,7 @@ export default function InteractiveLessonView({
                         Step by step
                       </h3>
                       <p className="mt-0.5 text-xs text-ink-muted">
-                        Read the steps, check units, then try the method.
+                        Read each step, then try the method yourself.
                       </p>
                     </div>
                     <button
@@ -485,7 +506,7 @@ export default function InteractiveLessonView({
                             onClick={() =>
                               setOpenSections((prev) => ({ ...prev, [idx]: !prev[idx] }))
                             }
-                            className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-surface-subtle/60"
+                            className="flex w-full items-center justify-between gap-3 px-4 py-3 text-start transition-colors hover:bg-surface-subtle/60"
                           >
                             <div
                               dir={contentDir}
@@ -515,7 +536,7 @@ export default function InteractiveLessonView({
                           {isOpen ? (
                             <div
                               dir={contentDir}
-                              className="space-y-3 border-t border-black/[0.06] bg-surface-subtle/40 px-4 py-4 text-sm leading-relaxed text-ink"
+                              className="space-y-3 border-t border-black/[0.06] bg-surface-subtle/40 px-4 py-4 text-base leading-relaxed text-ink"
                             >
                               <div className="leading-relaxed text-ink-muted">
                                 <MathText text={sec.summary} />
@@ -527,7 +548,7 @@ export default function InteractiveLessonView({
                                   {sec.keyIdeas.map((idea, ideaIdx) => (
                                     <li
                                       key={ideaIdx}
-                                      className="flex items-start gap-2.5 text-xs leading-relaxed text-ink sm:text-[13px]"
+                                      className="flex items-start gap-2.5 text-base leading-relaxed text-ink"
                                     >
                                       <span
                                         className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink-subtle"

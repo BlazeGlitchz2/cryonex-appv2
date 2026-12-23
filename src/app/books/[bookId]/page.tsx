@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, type ChangeEvent } from "react";
-import { motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -23,6 +22,7 @@ import { AppShell } from "@/components/shell/AppShell";
 import { MathText } from "@/components/math/MathText";
 import InteractiveLessonView from "@/components/study/InteractiveLessonView";
 import { PhysicsCramSheet } from "@/components/study/PhysicsCramSheet";
+import ChemistryReport from "@/components/study/ChemistryReport";
 import { type StatusTone } from "@/components/ui/PillPrimitives";
 import { useToast } from "@/components/ui/ToastProvider";
 import { G9_BOOKS_CATALOG, bookPdfPath } from "@/lib/data/g9-british-sem1/books-catalog";
@@ -42,6 +42,11 @@ const MASTERY_TONE: Record<MasteryState, { tone: StatusTone; label: string }> = 
 };
 
 export default function BookStudioPage() {
+  const params = useParams<{ bookId: string }>();
+  return params?.bookId === "chem-5e" ? <ChemistryReport /> : <OriginalBookStudioPage />;
+}
+
+function OriginalBookStudioPage() {
   const params = useParams<{ bookId: string }>();
   const { toast } = useToast();
   const {
@@ -99,7 +104,8 @@ export default function BookStudioPage() {
   const [revealedHints, setRevealedHints] = useState<Record<string, boolean>>({});
   const [localPdfUrl, setLocalPdfUrl] = useState<string | null>(null);
   const [localPdfName, setLocalPdfName] = useState<string>("");
-  const bundledPdfPath = bookPdfPath(book.id);
+  // The legacy local Chemistry PDF is a different edition; use a student-attached copy.
+  const bundledPdfPath = book.id === "chem-5e" ? null : bookPdfPath(book.id);
   const [hasBundledPdf, setHasBundledPdf] = useState(false);
 
   // Sync ?lesson=<objectiveId> without triggering Next.js Suspense bailout
@@ -113,6 +119,10 @@ export default function BookStudioPage() {
 
   useEffect(() => {
     let cancelled = false;
+    if (!bundledPdfPath) {
+      setHasBundledPdf(false);
+      return;
+    }
     fetch(bundledPdfPath, { method: "HEAD" })
       .then((res) => {
         const isPdf = res.headers.get("content-type")?.includes("application/pdf") ?? false;
@@ -189,6 +199,10 @@ export default function BookStudioPage() {
   function handlePdfUpload(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.type !== "application/pdf") {
+      toast("Choose a PDF file.", "warn");
+      return;
+    }
     if (localPdfUrl) {
       URL.revokeObjectURL(localPdfUrl);
     }
@@ -196,7 +210,7 @@ export default function BookStudioPage() {
     setLocalPdfUrl(url);
     setLocalPdfName(file.name);
     setActiveTab("pdf");
-    toast(`Loaded ${file.name} locally in this tab`, "pass");
+    toast("PDF opened locally in this tab.", "pass");
   }
 
   const activeObj = activeLesson?.objective ?? null;
@@ -436,18 +450,11 @@ export default function BookStudioPage() {
                           onClick={() => setActiveTab(tab.id)}
                           aria-pressed={active}
                           className={cn(
-                            "relative rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
-                            active ? "text-surface" : "text-ink-muted hover:text-ink",
+                            "rounded-lg px-3 py-1.5 text-xs font-medium",
+                            active ? "bg-ink text-surface" : "text-ink-muted hover:text-ink",
                           )}
                         >
-                          {active ? (
-                            <motion.span
-                              layoutId="book-studio-tab"
-                              className="absolute inset-0 rounded-lg bg-ink"
-                              transition={{ duration: 0.16, ease: "easeOut" }}
-                            />
-                          ) : null}
-                          <span className="relative z-10">{tab.label}</span>
+                          {tab.label}
                         </button>
                       );
                     })}
@@ -597,13 +604,22 @@ export default function BookStudioPage() {
                       <div>
                         {pdfUrl ? (
                           <div className="space-y-3">
-                            <div className="flex items-center justify-between rounded-2xl bg-surface-subtle px-4 py-2.5 text-xs">
-                              <span className="font-medium text-ink">
-                                Viewing local PDF: {pdfName}
-                              </span>
-                              <span className="text-ink-muted">
-                                Target pages: {activeObj.pages || activeLesson?.chapterPages}
-                              </span>
+                            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-surface-subtle px-4 py-3 text-sm">
+                              <div className="min-w-0 flex-1 basis-56">
+                                <p className="break-all font-medium text-ink">{pdfName}</p>
+                                <p className="text-ink-muted">{activeObj.pages || activeLesson?.chapterPages}</p>
+                                {(book.subjectCode === "biology_0610" || book.subjectCode === "chemistry_0620") && (
+                                  <p className="mt-1 text-ink-muted">
+                                    Notes use the printed pages in {book.authorOrPublisher}, {book.edition}.
+                                    If the pages differ, choose the matching edition from your device.
+                                  </p>
+                                )}
+                              </div>
+                              <label className="cx-action cursor-pointer focus-within:outline-2 focus-within:outline-offset-2">
+                                <FileUp size={16} aria-hidden="true" />
+                                Choose local PDF
+                                <input type="file" accept="application/pdf" onChange={handlePdfUpload} className="sr-only" />
+                              </label>
                             </div>
                             <iframe
                               src={pdfUrl}
@@ -618,9 +634,8 @@ export default function BookStudioPage() {
                               Open your own textbook PDF side-by-side
                             </h3>
                             <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-ink-muted">
-                              Cryonex never hosts copyrighted textbook PDFs. Attach your personal copy of{" "}
-                              <strong>{book.title}</strong> here to read alongside your synced lessons, or place your PDF at{" "}
-                              <code className="font-mono">public/books/{book.id}.pdf</code> and reload.
+                              Attach your personal copy of{" "}<strong>{book.title}</strong> to read alongside these lessons.{" "}
+                              {book.id === "chem-5e" && "Choose the assigned Cambridge fifth edition. The older bundled edition has different page numbers."}
                             </p>
                             <label className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-medium text-surface transition hover:bg-ink/90">
                               <FileUp className="h-4 w-4" aria-hidden="true" />
@@ -661,7 +676,7 @@ export default function BookStudioPage() {
                       type="button"
                       disabled={!prevLesson}
                       onClick={() => prevLesson && goToLesson(prevLesson.objective.id)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-surface px-3.5 py-2 text-xs font-medium text-ink transition hover:bg-surface-subtle disabled:pointer-events-none disabled:opacity-40"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-surface px-3.5 py-2 text-xs font-medium text-ink transition hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                       Previous lesson
@@ -670,7 +685,7 @@ export default function BookStudioPage() {
                       type="button"
                       disabled={!nextLesson}
                       onClick={() => nextLesson && goToLesson(nextLesson.objective.id)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-surface px-3.5 py-2 text-xs font-medium text-ink transition hover:bg-surface-subtle disabled:pointer-events-none disabled:opacity-40"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-surface px-3.5 py-2 text-xs font-medium text-ink transition hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       Next lesson
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

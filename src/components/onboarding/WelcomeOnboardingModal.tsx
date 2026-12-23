@@ -26,14 +26,14 @@ const SLIDES = [
     stepLabel: "1 of 3",
     title: "Pick just one topic",
     summary:
-      "Open your library and choose a lesson. Start with the short explanation, then try the question in your own words.",
+      "Choose a lesson in your library. Start with Basics, read one idea, then hide the notes and explain it in your own words.",
     accentBg: "#E6E8FB",
     accentBorder: "#D4D7F5",
     image: "/assets/3d/physics-saturn.png",
     Icon: BookOpen,
     highlights: [
       "Need another example? Choose Example.",
-      "Want the whole chapter? Open Full notes.",
+      "Want the whole chapter? Open Full lesson.",
       "Ready to test yourself? Choose Check.",
     ],
   },

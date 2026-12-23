@@ -207,10 +207,10 @@ export const CORE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
   /* ---------------- MATHEMATICS 0580 ---------------- */
   "math-ch3-angles": {
     bookTitle: "Cambridge IGCSE Mathematics Core and Extended — Karen Morrison & Nick Hamshaw",
-    chapterLabel: "Ch. 3.1–3.4 & 3.6 Lines, Angles, Polygons & Constructions (Ex 3.1–3.7 · p. 77–97)",
+    chapterLabel: "Ch. 3.1–3.4 Lines, angles and polygons (Ex 3.1–3.6 · p. 77–94)",
     sections: [
       {
-        section: "3.1 Lines & parallel angles (Ex 3.1–3.2 · p. 77–81)",
+        section: "3.1 Lines & parallel angles (Ex 3.1–3.2 · p. 77–79)",
         summary:
           "Geometric proofs on Paper 2 and Paper 4 require exact angle calculation AND precise formal names for the rule used. Two parallel lines crossed by a transversal generate three signature angle patterns.",
         keyIdeas: [
@@ -222,7 +222,7 @@ export const CORE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Writing 'Z angles' or 'F angles' on an exam script — examiners strictly reject letter nicknames; write **alternate** or **corresponding**.",
       },
       {
-        section: "3.2–3.3 Triangles & Quadrilaterals (Ex 3.3–3.5)",
+        section: "3.2–3.3 Triangles & Quadrilaterals (Ex 3.3–3.4)",
         summary:
           "Combine symmetry properties of triangles and quadrilaterals with exterior-angle theorems to chase unknown angles step by step.",
         keyIdeas: [
@@ -234,7 +234,7 @@ export const CORE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Assuming the marked angle at the top vertex of an isosceles triangle is one of the two equal base angles — always trace which two sides carry the equal tick marks.",
       },
       {
-        section: "3.4 Polygons & 3.6 Constructions (Ex 3.6–3.7 · p. 88–97)",
+        section: "3.4 Polygons (Ex 3.5–3.6 · p. 90–94)",
         summary:
           "Every convex polygon obeys clean sum rules: interior angles grow linearly with side count $n$, while exterior angles ALWAYS wrap around one full $360^{\\circ}$ circle.",
         keyIdeas: [
@@ -258,11 +258,11 @@ export const CORE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
 
   "math-ch3-circles": {
     bookTitle: "Cambridge IGCSE Mathematics Core and Extended — Karen Morrison & Nick Hamshaw",
-    chapterLabel: "Ch. 3.5 Circles, Arcs & Sectors (Ex 3.8–3.9 · p. 98–102)",
+    chapterLabel: "Ch. 3.5–3.6 Circles and constructions (Ex 3.7–3.9 · p. 97–102)",
     sections: [
       {
-        section: "3.5 Circle terminology, circumference & area (Ex 3.8)",
-        pages: "p. 98–100",
+        section: "3.5 Circle terminology, circumference & area (Ex 3.7)",
+        pages: "p. 97",
         summary:
           "Master the formal geometry names of every line and slice across a circle before scaling circumference and area formulas by central sector angle $\\theta$.",
         keyIdeas: [
@@ -274,8 +274,8 @@ export const CORE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Substituting diameter $d$ into $A = \\pi r^2$ instead of halving to get $r$ first (which makes area $4\\times$ too big).",
       },
       {
-        section: "3.5 Arc length, sector area & perimeter (Ex 3.9)",
-        pages: "p. 101–102",
+        section: "3.5 Arc length, sector area & perimeter (Ex 3.8)",
+        pages: "p. 98–99",
         summary:
           "A sector of central angle $\\theta$ is simply the fraction $\\frac{\\theta}{360}$ of a full circle. When asked for the **perimeter** of a sector, trace the entire boundary around the pizza slice — curved edge PLUS both straight cuts.",
         keyIdeas: [
@@ -293,7 +293,8 @@ export const CORE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Giving the curved arc length alone as the answer when the question asks for the **perimeter** of the sector (loses the $+2r$ [M1]+[A1] marks).",
       },
       {
-        section: "Construct a triangle given three sides",
+        section: "3.6 Construct a triangle given three sides (Ex 3.9)",
+        pages: "p. 102",
         summary: "A compass marks every point a fixed distance from its centre. Two arcs locate a vertex that satisfies two distance conditions at once. This is the construction required by 0580 section 4.2.",
         keyIdeas: [
           "For AB = 7 cm, AC = 5 cm and BC = 4 cm, draw the base AB with a ruler. Set the compass opening to 5 cm and draw an arc centred at A.",
@@ -312,11 +313,11 @@ export const CORE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
 
   "math-ch5-fractions": {
     bookTitle: "Cambridge IGCSE Mathematics Core and Extended — Karen Morrison & Nick Hamshaw",
-    chapterLabel: "Ch. 5.1–5.3 Fractions & Percentages (Ex 5.1–5.11 · p. 152–170)",
+    chapterLabel: "Ch. 5.1–5.3 Fractions & Percentages (Ex 5.1–5.10 · p. 152–167)",
     sections: [
       {
         section: "5.1–5.2 Operations on fractions & mixed numbers (Ex 5.1–5.5)",
-        pages: "p. 152–160",
+        pages: "p. 152–158",
         summary:
           "Non-calculator Paper 1/2 questions test exact written fraction arithmetic. Converting mixed numbers to improper fractions at line 1 prevents carry and sign mistakes during subtraction and division.",
         keyIdeas: [
@@ -334,8 +335,8 @@ export const CORE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Subtracting whole numbers and fractions separately ($3\\frac{1}{4} - 1\\frac{3}{4} = 2\\frac{2}{4}$ wrong!), or flipping the first fraction instead of the divisor.",
       },
       {
-        section: "5.3 Percentages, multipliers & reverse percentage (Ex 5.6–5.11)",
-        pages: "p. 161–170",
+        section: "5.3 Percentages, multipliers & reverse percentage (Ex 5.6–5.10)",
+        pages: "p. 159–167",
         summary:
           "Decimal multipliers unify percentage increase, decrease, compound interest, and reverse-percentage backtracking into one clean multiplicative relationship.",
         keyIdeas: [
@@ -359,16 +360,16 @@ export const CORE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
 
   "math-ch5-stdform": {
     bookTitle: "Cambridge IGCSE Mathematics Core and Extended — Karen Morrison & Nick Hamshaw",
-    chapterLabel: "Ch. 5.4 Standard Form (Ex 5.12–5.14 · p. 171–176)",
+    chapterLabel: "Ch. 5.4 Standard Form (Ex 5.11–5.14 · p. 169–176)",
     sections: [
       {
-        section: "5.4 Writing & ordering numbers in standard form (Ex 5.12)",
-        pages: "p. 171–173",
+        section: "5.4 Writing & ordering numbers in standard form (Ex 5.11–5.12)",
+        pages: "p. 169–172",
         summary:
           "Standard form packs astronomical or microscopic numbers into $A \\times 10^n$. The lead coefficient $A$ is strictly trapped between $1$ and $10$, and $n$ counts decimal shifts from that anchor.",
         keyIdeas: [
           "Strict rule: $A \\times 10^n$ where $1 \\le A < 10$ and $n$ is an integer.",
-          "Large numbers ($\ge 10$) have **positive** $n$ (e.g. $450\\,000 = 4.5 \\times 10^5$); small decimals ($0 < x < 1$) have **negative** $n$ (e.g. $0.00072 = 7.2 \\times 10^{-4}$).",
+          "Large numbers ($\\ge 10$) have **positive** $n$ (e.g. $450\\,000 = 4.5 \\times 10^5$); small decimals ($0 < x < 1$) have **negative** $n$ (e.g. $0.00072 = 7.2 \\times 10^{-4}$).",
           "To compare/order standard-form numbers rapidly, rank powers of $10$ first ($10^{-3} > 10^{-4}$!), then compare $A$ only on ties.",
         ],
         commonMistake:
@@ -376,7 +377,7 @@ export const CORE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
       },
       {
         section: "5.4 Calculating in standard form & re-normalising (Ex 5.13–5.14)",
-        pages: "p. 174–176",
+        pages: "p. 173–176",
         summary:
           "Multiplying and dividing standard-form numbers combines index laws with ordinary arithmetic, whereas addition and subtraction require aligning both numbers to the same power of ten first.",
         keyIdeas: [

@@ -17,7 +17,9 @@ export async function GET() {
     const entries = await readdir(dir);
     const ids = entries
       .filter((name) => name.toLowerCase().endsWith(".pdf"))
-      .map((name) => name.slice(0, -4));
+      .map((name) => name.slice(0, -4))
+      // The legacy Chemistry file does not match the assigned coursebook.
+      .filter((id) => id !== "chem-5e");
     return NextResponse.json({ ids });
   } catch {
     return NextResponse.json({ ids: [] });

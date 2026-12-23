@@ -277,7 +277,7 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
     readingMinutes: 5,
     subTopics: [
       "Ch. 4 Biological molecules · p. 68–77",
-      "Monomers: glucose, amino acids, fatty acids + glycerol",
+      "Building blocks of carbohydrates, proteins and lipids",
       "Food tests: Iodine, Benedict's, Biuret, Ethanol, DCPIP",
       "DNA double helix & A–T / C–G base pairing",
     ],
@@ -596,7 +596,7 @@ export const SCIENCE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
     readingMinutes: 7,
     subTopics: [
       "Ch. 5 Chemical calculations · p. 101–123",
-      "Relative formula mass Mr & Avogadro mole n = m / Mr",
+      "Relative formula mass, molar mass and amount in moles (n = m / M)",
       "Molar gas volume (24 dm³ at r.t.p.)",
       "Concentration n = cV (dm³) & empirical formula",
       "Percentage yield & limiting reactant",

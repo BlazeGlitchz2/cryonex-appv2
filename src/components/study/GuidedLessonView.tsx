@@ -1,18 +1,15 @@
 "use client";
 
 import { useId, useState, type CSSProperties } from "react";
-import { ArrowRight, BookOpen, ChevronDown, ExternalLink, Lightbulb, PencilLine, SlidersHorizontal } from "lucide-react";
+import { ChevronDown, ExternalLink, Lightbulb, PencilLine } from "lucide-react";
 import { subjectInk } from "@/components/ui/StudyMark";
 import type { GuidedLesson } from "@/lib/data/g9-british-sem1/guided-lessons";
 import { SYLLABUS_BY_SUBJECT } from "@/lib/data/g9-british-sem1/syllabus-catalog";
 import type { StudyObjective } from "@/lib/types/cryonex";
-import { FirstLook } from "./FirstLook";
-import LessonDiagram from "./LessonDiagram";
 
-export default function GuidedLessonView({ objective, guide, onNotes }: {
+export default function GuidedLessonView({ objective, guide }: {
   objective: StudyObjective;
   guide: GuidedLesson;
-  onNotes?: () => void;
 }) {
   const [attempt, setAttempt] = useState("");
   const [revealed, setRevealed] = useState(false);
@@ -37,18 +34,6 @@ export default function GuidedLessonView({ objective, guide, onNotes }: {
         <h3>{guide.title}</h3>
         <p>{guide.problem}</p>
       </div>
-      <div className="guide-tools lesson-extras">
-        <details>
-          <summary><SlidersHorizontal size={17} aria-hidden="true" />Explore the diagram</summary>
-          <p className="mb-3">{guide.explore}</p>
-          <LessonDiagram objectiveId={objective.id} />
-        </details>
-        <details>
-          <summary><BookOpen size={17} aria-hidden="true" />Start with a simpler example</summary>
-          <FirstLook id={objective.id} rtl={false} />
-        </details>
-      </div>
-
       <ol className="guide-steps">
         {guide.steps.map(([title, explanation, result], index) => (
           <li key={title}>
@@ -87,14 +72,6 @@ export default function GuidedLessonView({ objective, guide, onNotes }: {
           )}
         </div>
       </div>
-      {onNotes && (
-        <div className="mt-5 flex justify-end">
-          <button type="button" className="cx-action" onClick={onNotes}>
-            {objective.subjectCode === "physics_0625" ? "Explore the physics walkthrough" : "Study the chapter notes"}
-            <ArrowRight size={17} aria-hidden="true" />
-          </button>
-        </div>
-      )}
     </section>
   );
 }

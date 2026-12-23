@@ -690,23 +690,44 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
 
   /* ---------------- BIOLOGY 0610 ---------------- */
   "bio-ch4-molecules": {
-    bookTitle: "Cambridge IGCSE Biology Coursebook (4th ed. reference)",
+    bookTitle: "Biology for Cambridge IGCSE · Jones & Jones, 4th ed.",
     chapterLabel: "Ch. 4 Biological molecules (p. 68–77)",
+    zeroToMastery: {
+      bigPicture: "Start with a potato. It looks like one object, but inside its cells are water, starch, proteins and more. A molecule is a group of atoms joined together. What the atoms build matters: a single sugar and a long chain of sugars behave differently.",
+      stepByStep: [
+        {
+          stepTitle: "Zoom in: potato → cell → molecule",
+          plainExplain: "Glucose is a small sugar molecule. A starch molecule is a chain containing many joined glucose units. Both are carbohydrates, but a test for a whole chain is not the same as a test for a small sugar.",
+          checkYourself: "Picture a bag of necklaces and loose beads. Finding a necklace is evidence for a chain, not proof that there are loose beads too. Could starch be present even when no free glucose is detected? Yes.",
+        },
+        {
+          stepTitle: "Use two portions to ask two different questions",
+          plainExplain: "A reagent is a test chemical. Add iodine solution to the first portion: blue-black detects starch. On the second portion, heated Benedict’s solution can turn green, yellow, orange or brick-red when a reducing sugar is present. These are not steps performed in the same tube.",
+          checkYourself: "Sample A turns iodine blue-black while heated Benedict’s stays blue. What can you name? Starch was detected; reducing sugar was not detected. You cannot name the original food.",
+        },
+        {
+          stepTitle: "Read across DNA before reading along it",
+          plainExplain: "DNA stores information. Think of a twisted ladder. Across each rung A pairs with T and C pairs with G. Along one side, the order of these letters carries instructions for the order of amino acids, the building blocks of a protein.",
+          checkYourself: "One strand reads A–C–G–T from top to bottom. What goes directly opposite each letter? T–G–C–A in the same drawn order. A pair is read across, not down.",
+        },
+      ],
+      howToSolveSteps: ["Identify what the question is asking about: a building block, a test result or a DNA base.", "For a test, give the reagent and any condition needed, then describe the visible change.", "State only what that observation supports. One positive test does not reveal every substance in a mixture."],
+    },
     sections: [
       {
         section: "4.1 Carbohydrates, fats and proteins (+ Food Tests)",
-        pages: "p. 68–74",
+        pages: "p. 70–76",
         summary:
-          "Large biological macromolecules are built by condensing small soluble subunits (monomers) into long chains. Specific colour-change chemical tests detect each nutrient class in food samples.",
+          "Starch and proteins are long chains of small units. A typical fat has three fatty acids joined to glycerol. Food tests help distinguish these molecules in a mixture.",
         keyIdeas: [
           "**Elements & monomers:** Carbohydrates (C, H, O): glucose $\\to$ starch/glycogen/cellulose. Fats/oils (C, H, O): 3 fatty acids + 1 glycerol. Proteins (C, H, O, **N**): long folded chains of **amino acids**.",
           "**Starch:** Add **iodine solution** (yellow-brown $\\to$ **blue-black** if starch present).",
           "**Reducing sugars (e.g. glucose):** Add **Benedict's solution** and heat in a water bath at $80\\,^{\\circ}\\text{C}$ (blue $\\to$ green/yellow/orange/**brick-red** precipitate).",
-          "**Proteins & Lipids & Vit C:** **Biuret** test (blue $\\to$ **purple/lilac** for protein); **Ethanol emulsion** test (dissolve in ethanol + pour into water $\\to$ **cloudy white emulsion** for lipids); **DCPIP** test (blue dye turns **colourless** with vitamin C).",
+          "**Proteins & Lipids & Vit C:** **Biuret** test (blue $\\to$ **purple/lilac** for protein); **Ethanol emulsion** test (dissolve in ethanol + pour into water $\\to$ **cloudy white emulsion** for lipids); **DCPIP** test (blue-purple dye turns **colourless** with vitamin C).",
         ],
         miniExample: {
           question:
-            "A student crushes milk and tests separate samples with Benedict's (heated), Biuret, and ethanol/water. Describe the positive observations expected.",
+            "A student takes full-fat milk and tests separate samples with Benedict's (heated), Biuret, and ethanol/water. Describe the positive observations expected.",
           solution:
             "Benedict's turns **blue to orange/brick-red** (reducing sugar lactose present); Biuret turns **blue to purple** (milk protein casein present); Ethanol + water forms a **cloudy white emulsion** (milk fats present).",
         },
@@ -715,7 +736,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
       },
       {
         section: "4.2 The structure of DNA",
-        pages: "p. 75–77",
+        pages: "p. 77",
         summary:
           "DNA stores genetic instructions inside the nucleus as a double helix whose complementary bases lock together across the middle like rungs of a twisted ladder.",
         keyIdeas: [
@@ -734,21 +755,42 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
       },
     ],
     examinerNote:
-      "Always state BOTH the starting reagent colour and final positive colour in food-test mark schemes.",
+      "A strong test description gives the reagent, the procedure and the positive observation. Give the negative result too if the question asks for it.",
   },
 
   "bio-ch5-enzymes": {
-    bookTitle: "Cambridge IGCSE Biology Coursebook (4th ed. reference)",
-    chapterLabel: "Ch. 5 Enzymes (p. 78–92)",
+    bookTitle: "Biology for Cambridge IGCSE · Jones & Jones, 4th ed.",
+    chapterLabel: "Ch. 5 Enzymes (p. 83–91)",
+    zeroToMastery: {
+      bigPicture: "Think of milk sugar as two smaller sugars joined together. Lactase is an enzyme: a protein that speeds up the reaction separating them without being used up. The milk sugar, lactose, is its substrate. Keep track of what changes and what can be used again.",
+      stepByStep: [
+        {
+          stepTitle: "Label the “before”, “during” and “after”",
+          plainExplain: "Before: lactose approaches a groove on lactase called the active site. During: the shapes fit and a temporary enzyme–substrate complex forms. After: the products glucose and galactose leave. Lactase is still there, with a free active site.",
+          checkYourself: "If 20 lactose molecules are split one after another, do you need 20 separate lactase molecules? Not necessarily. The same enzyme can work repeatedly when products leave.",
+        },
+        {
+          stepTitle: "Two slow reactions can have different causes",
+          plainExplain: "In the cold, particles move slowly. As temperature rises, successful collisions happen more often, so more product forms each second. Too much heat can change the protein’s shape: its active site no longer fits well. This loss of its working shape is denaturation.",
+          checkYourself: "Two tubes are slow, one after chilling and one after boiling. Return both to a suitable temperature. Which is more likely to recover? The chilled one: slow movement is not the same as losing shape.",
+        },
+        {
+          stepTitle: "Separate a fast measurement from a true optimum",
+          plainExplain: "Rate tells you how much changes per unit time. Suppose two equal samples reach the same endpoint in 60 and 20 seconds. The second is three times as fast because 60 ÷ 20 = 3. A pH graph compares acidity instead of temperature.",
+          checkYourself: "If pH 7 is fastest out of pH 5, 7 and 9, have you proved the optimum is exactly 7? No. It is the fastest value tested; try values nearby while keeping temperature and amounts fixed.",
+        },
+      ],
+      howToSolveSteps: ["Name what you changed, what you measured and what you kept the same.", "Compare like with like: for equal amounts and the same endpoint, a shorter time means a faster average rate.", "Explain why: use collisions for warming below the optimum, and loss of active-site fit for excessive heat."],
+    },
     sections: [
       {
         section: "5.1 Biological catalysts",
-        pages: "p. 78–82",
+        pages: "p. 84–85",
         summary:
-          "Enzymes are folded protein molecules that lower the energy barrier of metabolic reactions inside cells so life-sustaining chemistry proceeds rapidly at body temperature without the enzyme being consumed.",
+          "A catalyst speeds up a reaction without being used up. Enzymes are protein catalysts made by living cells. Some work inside cells; others, like digestive enzymes, work outside them.",
         keyIdeas: [
           "Enzymes are **proteins** functioning as **biological catalysts** — they speed up reactions without being permanently changed or used up.",
-          "Each enzyme has a uniquely shaped groove called the **active site** that fits only one **complementary substrate** shape (lock-and-key specificity).",
+          "The **active site** is the region where a substrate binds. Only a substrate with a **complementary** (matching) shape can bind effectively. This explains enzyme specificity.",
           "Binding forms a temporary **enzyme–substrate complex**, converts substrate to products, releases products, and leaves the active site free to repeat.",
         ],
         commonMistake:
@@ -756,9 +798,9 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
       },
       {
         section: "5.2 Factors that affect enzymes (Temperature & pH)",
-        pages: "p. 83–92",
+        pages: "p. 86–91",
         summary:
-          "Enzyme rate depends strongly on kinetic energy for collisions and on preserving the delicate 3D bonds holding the active site together. Beyond tolerance limits, the protein unfolds irreversibly.",
+          "Temperature changes how often molecules collide and how many enzyme molecules keep a working active site. pH also affects how well the enzyme works.",
         keyIdeas: [
           "**Below the optimum** particles gain kinetic energy as temperature rises. More effective collisions form more enzyme–substrate complexes per second.",
           "**Above the optimum** the rate falls as more enzyme molecules denature and fewer active sites fit the substrate. The optimum depends on the enzyme and the conditions.",
@@ -768,7 +810,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           question:
             "Explain why boiling amylase before mixing it with starch gives a blue-black iodine result even after cooling back to $37\\,^{\\circ}\\text{C}$.",
           solution:
-            "Boiling **denatured** amylase — high temperature permanently altered its **active site shape** so starch no longer fits as a complementary substrate. Because denaturation is irreversible, starch stays unbroken and turns iodine blue-black.",
+            "Boiling **denatured** amylase — high temperature permanently altered its **active site shape** so starch no longer fits as a complementary substrate. Cooling does not restore the working shape after boiling in this example. Starch remains, so iodine turns blue-black.",
         },
         commonMistake:
           "An enzyme is a molecule. Chilling usually reduces activity temporarily. Excessive heating can permanently alter the active site.",
@@ -779,14 +821,35 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
   },
 
   "bio-ch6-plant": {
-    bookTitle: "Cambridge IGCSE Biology Coursebook (4th ed. reference)",
-    chapterLabel: "Ch. 6 Plant nutrition (p. 93–115)",
+    bookTitle: "Biology for Cambridge IGCSE · Jones & Jones, 4th ed.",
+    chapterLabel: "Ch. 6 Plant nutrition (p. 98–116)",
+    zeroToMastery: {
+      bigPicture: "How can a growing leaf make food without eating? Its cells build sugar from carbon dioxide in air and water from the roots. Chlorophyll, a green pigment inside tiny structures called chloroplasts, absorbs the light energy needed to make the sugar.",
+      stepByStep: [
+        {
+          stepTitle: "Trace what enters, not just what points at the leaf",
+          plainExplain: "A stoma is a pore. Carbon dioxide moves through this doorway, through air spaces inside the leaf and into cells. A vein carries water in tubes called xylem. Light takes a different route: it passes through the leaf surface and reaches the chloroplasts.",
+          checkYourself: "Which supplies carbon atoms for glucose: water, carbon dioxide or light? Carbon dioxide. Light supplies energy; water and carbon dioxide supply matter.",
+        },
+        {
+          stepTitle: "Read a flat graph as a clue, not an answer",
+          plainExplain: "Imagine oxygen output rises from 2 to 5 units as light increases, then stays at 5 despite brighter light. More light no longer helps under those conditions. Hold light and temperature steady. If adding carbon dioxide raises output to 8, it was restricting the earlier rate.",
+          checkYourself: "A flat line alone does not tell you which other factor was limiting. What comparison identified carbon dioxide here? The rate increased when that was the only supply changed.",
+        },
+        {
+          stepTitle: "Follow the sugar after it is made",
+          plainExplain: "The plant can use glucose in respiration, a process that releases energy. It can make insoluble starch for storage, or soluble sucrose for transport in tubes called phloem. Roots also supply mineral ions: nitrate provides nitrogen for amino acids, and magnesium helps the plant make chlorophyll.",
+          checkYourself: "At night, does the plant stop releasing energy? No. Photosynthesis needs light, but respiration continues using sugars the plant already has.",
+        },
+      ],
+      howToSolveSteps: ["Separate raw materials, the source of energy and the products before writing the equation.", "For a leaf feature, trace its job: a pore lets gas enter; air spaces give gas access to many cells.", "For a graph, state what increased or stopped changing. Identify the limiting factor only if a comparison supports it."],
+    },
     sections: [
       {
         section: "6.1 Making carbohydrates using light energy",
-        pages: "p. 93–98",
+        pages: "p. 99–102",
         summary:
-          "Photosynthesis traps light energy inside chlorophyll to combine carbon dioxide and water into glucose and oxygen. Glucose immediately feeds respiration, polymerises into starch/cellulose, or combines with soil mineral ions.",
+          "Chlorophyll absorbs light energy. During photosynthesis a plant uses that energy to make carbohydrate from carbon dioxide and water, releasing oxygen. The plant can use the glucose or turn it into materials for growth, storage and transport.",
         keyIdeas: [
           "Word & balanced equation: $6\\text{CO}_2 + 6\\text{H}_2\\text{O} \\xrightarrow{\\text{light, chlorophyll}} \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2$.",
           "Five fates of glucose: **respiration**, **starch** storage (insoluble, does not upset osmosis), **sucrose** translocation in phloem, **cellulose** cell walls, and **nectar** to attract pollinators.",
@@ -797,9 +860,9 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
       },
       {
         section: "6.2 Leaves (Structure & adaptations)",
-        pages: "p. 99–104",
+        pages: "p. 103–106",
         summary:
-          "Every tissue layer in a dicot leaf cross-section is engineered to maximise light absorption, deliver water, vent oxygen, and speed carbon dioxide diffusion to chloroplasts.",
+          "Imagine slicing a leaf across its thickness. Cells near the lit surface absorb light; air spaces connect the pores to cells farther inside. Veins supply water to the living leaf.",
         keyIdeas: [
           "**Waxy cuticle & transparent upper epidermis:** reduces water evaporation while letting sunlight reach the palisade layer cleanly.",
           "**Palisade mesophyll:** tall tightly packed vertical cells right near the upper surface packed with chloroplasts for maximum light capture.",
@@ -810,7 +873,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
       },
       {
         section: "6.3 Factors affecting photosynthesis",
-        pages: "p. 105–115",
+        pages: "p. 107–116",
         summary:
           "Increasing one input speeds photosynthesis only while that input is in short supply. Once the curve levels off horizontally, a different environmental variable has become the **limiting factor**.",
         keyIdeas: [
@@ -820,9 +883,9 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         ],
         miniExample: {
           question:
-            "A pondweed lamp experiment levels off at $32\\text{ bubbles/min}$ at $20\\,^{\\circ}\\text{C}$, then jumps to $48\\text{ bubbles/min}$ when $\\text{NaHCO}_3$ is added. Identify what limited the first plateau.",
+            "At constant temperature, a pondweed lamp experiment levels off at $32\\text{ bubbles/min}$ at $20\\,^{\\circ}\\text{C}$, then jumps to $48\\text{ bubbles/min}$ when $\\text{NaHCO}_3$ is added. Identify what limited the first plateau.",
           solution:
-            "Adding $\\text{NaHCO}_3$ raised dissolved **carbon dioxide concentration** and lifted the rate, proving $\\text{CO}_2$ **concentration** was the limiting factor on the $32\\text{ bubbles/min}$ plateau.",
+            "Adding $\\text{NaHCO}_3$ raised dissolved **carbon dioxide concentration** and lifted the rate, supporting the conclusion that $\\text{CO}_2$ **concentration** had been limiting the rate on the $32\\text{ bubbles/min}$ plateau.",
         },
         commonMistake:
           "Claiming light intensity is still limiting on a flat horizontal plateau — a flat line explicitly shows increasing the $x$-axis factor no longer helps.",
@@ -846,17 +909,38 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
   },
 
   "bio-ch7-human": {
-    bookTitle: "Cambridge IGCSE Biology Coursebook (4th ed. reference)",
+    bookTitle: "Biology for Cambridge IGCSE · Jones & Jones, 4th ed.",
     chapterLabel: "Ch. 7 Human nutrition (p. 127–142)",
+    zeroToMastery: {
+      bigPicture: "Follow one bite of toast, not a list of organ names. The gut is a tube. Until nutrients cross its lining, they are not in your blood. Digestion changes large food molecules into small ones; absorption moves those small molecules across the lining.",
+      stepByStep: [
+        {
+          stepTitle: "Follow a starch chain, not just the mouthful",
+          plainExplain: "Teeth break toast into pieces. The molecules in those pieces are still starch. Salivary amylase starts splitting starch into maltose, a smaller sugar. In the small intestine, pancreatic amylase continues this job and maltase splits maltose into glucose.",
+          checkYourself: "Imagine chewing with no digestive enzymes present. Would the toast get easier to swallow? Yes. Would chewing alone turn its starch into glucose? No: smaller pieces do not mean smaller molecules.",
+        },
+        {
+          stepTitle: "What happens to butter on the toast?",
+          plainExplain: "Bile is a fluid, not an enzyme. It spreads a large fat droplet into many smaller droplets; this is emulsification. More fat surface touches lipase at once. Lipase is the enzyme that changes fat molecules into fatty acids and glycerol.",
+          checkYourself: "After bile alone, the droplets are smaller, but the fat molecules have not been chemically digested. Which step makes fatty acids? Lipase acting on the exposed fat.",
+        },
+        {
+          stepTitle: "Follow glucose across the boundary",
+          plainExplain: "A villus is one finger-like projection of the small intestine lining. Many villi give a large area for absorption. Glucose crosses a lining one cell thick into a nearby tiny blood vessel. Later a body cell may use glucose in respiration. This later use is assimilation.",
+          checkYourself: "Which is absorption: making glucose, crossing the gut lining or using glucose in a cell? Crossing the lining. Most absorbed fat takes a different route, first entering a lymph vessel called a lacteal.",
+        },
+      ],
+      howToSolveSteps: ["Identify the material, then point to where it starts and ends.", "Ask what actually changes: piece size, molecule type, location across the lining, or use inside a cell?", "Link a feature to its benefit: a thin lining shortens the distance to cross; many villi provide more area."],
+    },
     sections: [
       {
         section: "7.1 Diet & deficiencies",
-        pages: "p. 127–131",
+        pages: "p. 128–131",
         summary:
           "A balanced diet provides carbohydrates, fats, proteins, vitamins, mineral ions, fibre, and water in the right proportions for a person's age, activity level, and pregnancy/growth state.",
         keyIdeas: [
           "**Vitamin C** (citrus fruits): makes collagen/healthy skin & gums $\\to$ deficiency causes **scurvy** (bleeding gums).",
-          "**Vitamin D** (sunlight, oily fish) & **Calcium** (dairy): strong bones and teeth $\\to$ deficiency causes **rickets** (soft/bowed leg bones).",
+          "**Vitamin D** (the skin can make it in sunlight; oily fish supplies it in food) & **Calcium** (dairy): strong bones and teeth $\\to$ deficiency causes **rickets** (soft/bowed leg bones).",
           "**Iron** (red meat, spinach): builds haemoglobin in red blood cells $\\to$ deficiency causes **anaemia** (fatigue, reduced $\\text{O}_2$ transport). **Fibre** stimulates peristalsis.",
         ],
         commonMistake:
@@ -864,7 +948,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
       },
       {
         section: "7.2 The human digestive system & 7.3 Digestion",
-        pages: "p. 132–138",
+        pages: "p. 132–139",
         summary:
           "Digestion breaks large insoluble food molecules into small soluble ones ready to cross the gut wall, pairing physical crushing/emulsification with region-specific chemical enzymes.",
         keyIdeas: [
@@ -884,9 +968,9 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
       },
       {
         section: "7.4 Absorption and assimilation",
-        pages: "p. 139–142",
+        pages: "p. 140–142",
         summary:
-          "Once digested into tiny soluble monomers, nutrients cross the folded wall of the **ileum** (small intestine) into blood and lymph, while remaining water is reclaimed before egestion.",
+          "Nutrients such as glucose and amino acids cross the wall of the small intestine into the blood. Most absorbed fat first travels in lymph, a separate fluid. Absorption is this movement across the lining, not the breakdown of food.",
         keyIdeas: [
           "**Villi & microvilli** create an enormous internal surface area for rapid diffusion and active transport.",
           "The villus epithelium is **one cell thick**, giving a short diffusion distance. A dense capillary network carries away glucose and amino acids. A central **lacteal** transports absorbed fat in lymph.",
@@ -923,17 +1007,30 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
       },
     ],
     examinerNote:
-      "Always pair the four adaptations of a villus (microvilli surface area, 1-cell wall, blood capillaries, lacteal) with the exact molecules absorbed into each.",
+      "For a villus question, link each feature to how it helps absorption. Name the nutrients entering blood or lymph if the question asks where they go.",
   },
 
   /* ---------------- CHEMISTRY 0620 ---------------- */
   "chem-ch3-bonding": {
-    bookTitle: "Chemistry for Cambridge IGCSE Coursebook (5th ed. reference)",
+    bookTitle: "Chemistry for Cambridge IGCSE · Harwood, Millington & Lodge, 5th ed.",
     chapterLabel: "Ch. 3 Chemical bonding (p. 49–71)",
     sections: [
       {
-        section: "3.1 Elements, compounds & ionic bonding",
-        pages: "p. 49–55",
+        section: "3.1 Elements, compounds and covalent bonding",
+        pages: "p. 49–56",
+        summary:
+          "Non-metal atoms achieve full outer shells by sharing pairs of electrons. Although the covalent bonds inside each molecule are strong, neighbours attract each other only weakly.",
+        keyIdeas: [
+          "Draw dot-and-cross outer shells cleanly for single bonds ($\\text{H}_2, \\text{Cl}_2, \\text{HCl}, \\text{H}_2\\text{O}, \\text{CH}_4, \\text{NH}_3$), double bonds ($\\text{O}_2, \\text{CO}_2, \\text{C}_2\\text{H}_4$), and triple bonds ($\\text{N}_2$).",
+          "**Low melting/boiling points:** melting and boiling only overcome **weak intermolecular forces** between molecules — strong covalent bonds inside molecules do NOT break.",
+          "**Non-conductors:** neutral molecules contain **no mobile ions and no delocalised electrons**.",
+        ],
+        commonMistake:
+          "Claiming covalent bonds break when water boils into steam — boiling only separates intact $\\text{H}_2\\text{O}$ molecules from one another.",
+      },
+      {
+        section: "3.2 Ions and ionic bonding",
+        pages: "p. 57–61",
         summary:
           "When metals react with non-metals, outer-shell electrons transfer completely to achieve noble-gas outer shells, generating positively charged cations and negatively charged anions packed into a giant crystal lattice.",
         keyIdeas: [
@@ -951,24 +1048,12 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Saying ionic liquids conduct because of 'free electrons' — ionic electrolytes conduct via **mobile ions**, never free electrons.",
       },
       {
-        section: "3.2 Simple covalent molecules",
-        pages: "p. 56–62",
+        section: "3.3 Giant ionic, covalent and metallic structures",
+        pages: "p. 62–71",
         summary:
-          "Non-metal atoms achieve full outer shells by sharing pairs of electrons. Although the covalent bonds inside each molecule are strong, neighbours attract each other only weakly.",
+          "In a giant structure the pattern of bonds extends throughout a crystal. To explain a property, identify the particles, what holds them together and which particles can move.",
         keyIdeas: [
-          "Draw dot-and-cross outer shells cleanly for single bonds ($\\text{H}_2, \\text{Cl}_2, \\text{HCl}, \\text{H}_2\\text{O}, \\text{CH}_4, \\text{NH}_3$), double bonds ($\\text{O}_2, \\text{CO}_2, \\text{C}_2\\text{H}_4$), and triple bonds ($\\text{N}_2$).",
-          "**Low melting/boiling points:** melting and boiling only overcome **weak intermolecular forces** between molecules — strong covalent bonds inside molecules do NOT break.",
-          "**Non-conductors:** neutral molecules contain **no mobile ions and no delocalised electrons**.",
-        ],
-        commonMistake:
-          "Claiming covalent bonds break when water boils into steam — boiling only separates intact $\\text{H}_2\\text{O}$ molecules from one another.",
-      },
-      {
-        section: "3.3 Giant covalent structures & 3.4 Metallic bonding",
-        pages: "p. 63–71",
-        summary:
-          "Unlike molecular gases, giant covalent macromolecules and metallic lattices hold millions of atoms together through extended continuous bonding, producing extreme melting points and distinctive mechanical properties.",
-        keyIdeas: [
+          "**Ionic lattices** contain alternating positive and negative ions. If a layer shifts and like charges line up, repulsion can split the crystal. This explains brittleness.",
           "**Diamond & $\\text{SiO}_2$:** each C joins 4 others tetrahedrally (each Si joins 4 O, each O joins 2 Si) $\\to$ very hard, very high m.p., **non-conductor** (no free electrons).",
           "**Graphite:** each C forms **3 covalent bonds** in flat hexagonal sheets; layers held by weak forces **slide** over each other (lubricant), and **1 delocalised electron per C** moves along layers to **conduct electricity**.",
           "**Metallic bonding:** regular giant lattice of **positive metal ions** surrounded by a **sea of delocalised electrons** $\\to$ conducts heat/electricity and is **malleable/ductile** as ion layers slide without breaking metallic attraction.",
@@ -995,12 +1080,12 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
   },
 
   "chem-ch4-formulae": {
-    bookTitle: "Chemistry for Cambridge IGCSE Coursebook (5th ed. reference)",
-    chapterLabel: "Ch. 4 Chemical formulae and equations (p. 72–100)",
+    bookTitle: "Chemistry for Cambridge IGCSE · Harwood, Millington & Lodge, 5th ed.",
+    chapterLabel: "Ch. 4 Chemical formulae and equations (p. 75–97)",
     sections: [
       {
         section: "4.1 Chemical names & formulae",
-        pages: "p. 72–79",
+        pages: "p. 75–82",
         summary:
           "An ionic formula shows the simplest whole-number ratio of ions whose total positive and negative charges add up to zero. Polyatomic ions stay intact inside brackets whenever multiplied.",
         keyIdeas: [
@@ -1013,7 +1098,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
       },
       {
         section: "4.2 Word, balanced symbol & ionic equations",
-        pages: "p. 80–89",
+        pages: "p. 83–86",
         summary:
           "Balanced equations obey conservation of atoms by adjusting big coefficients in front of complete formulae, adding state symbols, and stripping unchanged spectator ions in aqueous reactions.",
         keyIdeas: [
@@ -1025,10 +1110,47 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Leaving soluble ionic compounds un-split or cancelling ions that changed state (such as $\\text{Ag}^+(aq)$ forming solid $\\text{AgCl}(s)$).",
       },
       {
-        section: "4.3 Relative masses & empirical formula",
-        pages: "p. 90–100",
+        section: "4.3 Relative masses and reacting masses",
+        pages: "p. 87–97",
         summary:
-          "By summing periodic-table $A_r$ numbers you obtain $M_r$ and percentage composition by mass, and by dividing element masses by $A_r$ you convert raw lab mass data into simplest empirical and true molecular formulae.",
+          "Relative atomic mass is a weighted average that accounts for isotopes. Add the relative masses of all atoms in one formula to get the relative molecular or formula mass.",
+        keyIdeas: [
+          "Use the periodic table’s relative atomic mass, not the proton number. Relative masses have no units.",
+          "Count every atom in a bracketed group. In Ca(OH)₂, the two OH groups contribute 2 × (16 + 1) = 34 to a total of 74.",
+          "Include water of crystallisation. In CuSO₄·5H₂O the five waters contribute 90 to a total of 250 when Cu = 64.",
+          "Multiply each relative mass by its coefficient to compare reacting masses. In a closed system the total mass stays the same.",
+        ],
+        miniExample: {
+          question: "CaCO₃ breaks down into CaO and CO₂. How much solid remains after 25 g of pure CaCO₃ decomposes completely?",
+          solution: "CaCO₃ has relative mass 100, CaO has 56 and CO₂ has 44. A quarter of 100 g gives a quarter of 56 g, so 14 g remains. The other 11 g is carbon dioxide.",
+        },
+      },
+    ],
+    examinerNote:
+      "Check both atom counts and total charge. For reacting masses include every product, even a gas that escapes.",
+  },
+
+  "chem-ch5-calc": {
+    bookTitle: "Chemistry for Cambridge IGCSE · Harwood, Millington & Lodge, 5th ed.",
+    chapterLabel: "Ch. 5 Chemical calculations (p. 101–123)",
+    sections: [
+      {
+        section: "5.1 The mole & Avogadro's constant",
+        pages: "p. 101–106",
+        summary:
+          "Chemists count particles in moles because atoms are too tiny to count one by one. One mole contains about $6.02 \\times 10^{23}$ specified particles. Name the particles first. One mole of oxygen molecules contains two moles of oxygen atoms.",
+        keyIdeas: [
+          "Avogadro's constant $N_A = 6.02 \\times 10^{23}\\text{ particles/mol}$.",
+          "Divide mass in grams by molar mass in g/mol to find the amount in moles. $n = \\frac{m}{M}$ and $m = n \\times M$.",
+          "Double-check diatomic gases ($\\text{H}_2, \\text{N}_2, \\text{O}_2, \\text{Cl}_2$): $M_r(\\text{O}_2) = 32$, not $16$.",
+        ],
+        commonMistake:
+          "Using $A_r = 16$ instead of $M_r = 32$ for oxygen gas $\\text{O}_2$.",
+      },
+      {
+        section: "Find empirical and molecular formulae",
+        pages: "p. 105–106",
+        summary: "The empirical formula gives the simplest whole-number ratio of atoms. The molecular formula counts the atoms in one molecule. Use relative molecular mass to find the multiplier.",
         keyIdeas: [
           "Percentage by mass $= \\frac{\\text{total } A_r \\text{ of element in formula}}{M_r \\text{ of compound}} \\times 100\\%$.",
           "Empirical formula steps: (1) list masses or percentages $\\to$ (2) divide each by element $A_r$ to get moles $\\to$ (3) divide all by the smallest mole number $\\to$ (4) scale up if decimal equals $.5$ ($\\times 2$) or $.33$ ($\\times 3$).",
@@ -1043,35 +1165,14 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
         commonMistake:
           "Dividing by atomic number instead of relative atomic mass $A_r$, or rounding $1.5$ to $2$ instead of multiplying all elements by $2$.",
       },
-    ],
-    examinerNote:
-      "Always write the four-row empirical formula table cleanly (Mass → ÷ $A_r$ → ÷ smallest → simplest ratio) to secure method marks even on calculator slips.",
-  },
-
-  "chem-ch5-calc": {
-    bookTitle: "Chemistry for Cambridge IGCSE Coursebook (5th ed. reference)",
-    chapterLabel: "Ch. 5 Chemical calculations (p. 101–123)",
-    sections: [
       {
-        section: "5.1 The mole & Avogadro's constant",
-        pages: "p. 101–104",
-        summary:
-          "Chemists count particles in moles because atoms are too tiny to count one by one. One mole contains about $6.02 \\times 10^{23}$ specified particles. Name the particles first. One mole of oxygen molecules contains two moles of oxygen atoms.",
-        keyIdeas: [
-          "Avogadro's constant $N_A = 6.02 \\times 10^{23}\\text{ particles/mol}$.",
-          "Mass–mole bridge: $n = \\frac{m}{M_r}$ and $m = n \\times M_r$.",
-          "Double-check diatomic gases ($\\text{H}_2, \\text{N}_2, \\text{O}_2, \\text{Cl}_2$): $M_r(\\text{O}_2) = 32$, not $16$.",
-        ],
-        commonMistake:
-          "Using $A_r = 16$ instead of $M_r = 32$ for oxygen gas $\\text{O}_2$.",
-      },
-      {
-        section: "5.2 Reacting masses & limiting reactants",
-        pages: "p. 105–111",
+        section: "5.2 Reacting masses, limiting reactants and gas volumes",
+        pages: "p. 107–115",
         summary:
           "Balanced coefficients give exact mole ratios between reactants and products. Compare the amounts with the ratio in the equation. In exact proportions both reactants run out together. Otherwise the one used up first sets the maximum product.",
         keyIdeas: [
-          "Follow the 3-step mole bridge: (1) Moles of known $n = m/M_r$ $\\to$ (2) Use balanced ratio to find moles of target $\\to$ (3) Convert back to mass $m = n \\times M_r$.",
+          "**Molar gas volume (r.t.p.):** $1\\text{ mol}$ of ANY gas $= 24\\text{ dm}^3 = 24\\,000\\text{ cm}^3$ $\\implies V(\\text{dm}^3) = n \\times 24$.",
+          "Convert grams to moles using $n = m/M$. Apply the ratio from the balanced equation. Convert back with $m = nM$, using the product’s molar mass.",
           "Limiting test: compute $n / \\text{equation coefficient}$ for BOTH reactants; the smaller result is the **limiting reactant** that decides product moles.",
           "Excess reactant remaining $= \\text{initial moles} - \\text{moles consumed by the limiting reactant}$.",
         ],
@@ -1085,14 +1186,14 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
           "Thinking the smaller mass in grams is automatically limiting — always compare **moles divided by coefficients**.",
       },
       {
-        section: "5.3 Molar gas volume & 5.4 Concentration, titrations, % yield & purity",
-        pages: "p. 112–123",
+        section: "5.3 Solution concentration and titration",
+        pages: "p. 115–123",
         summary:
-          "Equal moles of any gas occupy equal volume under identical room conditions, while solution stoichiometry converts $\\text{cm}^3$ titration burette readings into $\\text{dm}^3$ to solve unknown concentrations.",
+          "A titration measures how much of one solution reacts with a measured volume of another. Convert both volumes to cubic decimetres before using concentrations in mol/dm³.",
         keyIdeas: [
-          "**Molar gas volume (r.t.p.):** $1\\text{ mol}$ of ANY gas $= 24\\text{ dm}^3 = 24\\,000\\text{ cm}^3$ $\\implies V(\\text{dm}^3) = n \\times 24$.",
-          "**Solution concentration:** $c = \\frac{n}{V}$ in $\\text{mol/dm}^3$ (convert $\\text{cm}^3 \\div 1000 \\to \\text{dm}^3$); $\\text{conc in g/dm}^3 = c(\\text{mol/dm}^3) \\times M_r$.",
-          "**Yield & Purity:** $\\%\\text{ yield} = \\frac{\\text{actual mass}}{\\text{theoretical mass}} \\times 100\\%$; $\\%\\text{ purity} = \\frac{\\text{mass of pure substance}}{\\text{total impure sample mass}} \\times 100\\%$.",
+          "**Concentration** is amount divided by final solution volume. For mol/dm³ use moles and dm³. Multiply by molar mass in g/mol to convert to g/dm³.",
+          "**Read the burette twice.** The final reading minus the initial reading gives the volume delivered. Repeat and average closely matching results.",
+          "**Calculate the known amount** by multiplying concentration by volume in dm³. Use the balanced equation to convert to moles of the other substance, then divide by its own volume.",
         ],
         miniExample: {
           question:
@@ -1105,8 +1206,10 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
       },
       {
         section: "Composition, purity or yield?",
+        pages: "p. 111–113",
         summary: "All three percentages compare a part with a reference amount. Write down what would count as 100% before reaching for the calculator.",
         keyIdeas: [
+          "**Yield & Purity:** $\\%\\text{ yield} = \\frac{\\text{actual mass}}{\\text{theoretical mass}} \\times 100\\%$; $\\%\\text{ purity} = \\frac{\\text{mass of pure substance}}{\\text{total impure sample mass}} \\times 100\\%$.",
           "**Composition** compares the mass of one element with the mass of the entire compound. Include every atom of that element in the formula.",
           "**Purity** compares the mass of the desired substance with the total mass of a sample containing impurities.",
           "**Yield** compares the amount of pure product obtained with the maximum predicted by the balanced equation. An apparent result above 100% suggests wet product, contamination or a calculation error.",
@@ -1165,11 +1268,11 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
 
   "comb-b45-bio": {
     bookTitle: "Cambridge IGCSE Combined & Co-ordinated Sciences — Coursebook",
-    chapterLabel: "B-4 Enzymes & B-5 Plant Nutrition (p. 54–78)",
+    chapterLabel: "B-4 Enzymes & B-5 Plant Nutrition (p. 42–52 and 54–72)",
     sections: [
       {
         section: "B-4 Biological catalysts & enzyme denaturation",
-        pages: "p. 54–62",
+        pages: "p. 42–52",
         summary:
           "Enzymes are protein catalysts inside living organisms whose 3D active site matches a specific substrate. Reaction rate rises with kinetic collisions up to an optimum, then plunges when bonds snap.",
         keyIdeas: [
@@ -1182,7 +1285,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
       },
       {
         section: "B-5 Photosynthesis, leaf tissues & the starch test",
-        pages: "p. 63–78",
+        pages: "p. 54–72",
         summary:
           "Chloroplasts convert $\\text{CO}_2$ and water into glucose + oxygen using light. Testing leaves with iodine proves whether starch was made in regions having light, chlorophyll, and $\\text{CO}_2$.",
         keyIdeas: [
@@ -1206,14 +1309,15 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
 
   "comb-c34-chem": {
     bookTitle: "Cambridge IGCSE Combined & Co-ordinated Sciences — Coursebook",
-    chapterLabel: "C3 Stoichiometry (L1–3) & C4 Electrochemistry (L1–2 · p. 303–320)",
+    chapterLabel: "C3 Stoichiometry (L1–3) & C4 Electrochemistry (L1–2 · p. 303–320 and 328–338)",
     sections: [
       {
         section: "C3 Stoichiometry (Formulae, balancing & reacting masses)",
+        pages: "p. 303–320",
         summary:
           "Write correct neutral chemical formulae from ion charges, balance equations by tuning front coefficients only, and calculate formula mass $M_r$ and simple reacting-mass ratios.",
         keyIdeas: [
-          "Balance ionic compound charges first: $\\text{Ca}^{2+} + \\text{NO}_3^- \\to \\text{Ca(NO}_3)_2$.",
+          "Balance ionic compound charges first: $\\text{Ca}^{2+} + 2\\text{NO}_3^- \\to \\text{Ca(NO}_3)_2$.",
           "Apply state symbols $(s), (l), (g), (aq)$ and never change subscripts while balancing.",
           "Use $n = m/M_r$ to scale reacting masses cleanly.",
         ],
@@ -1222,7 +1326,7 @@ export const SCIENCE_WALKTHROUGHS: Record<string, BookWalkthrough> = {
       },
       {
         section: "C4 Electrochemistry (Molten & aqueous electrolysis)",
-        pages: "p. 303–320",
+        pages: "p. 328–338",
         summary:
           "Electrolysis passes direct electric current through a molten or dissolved ionic compound (electrolyte) using inert carbon/platinum electrodes, splitting it back into its elements.",
         keyIdeas: [

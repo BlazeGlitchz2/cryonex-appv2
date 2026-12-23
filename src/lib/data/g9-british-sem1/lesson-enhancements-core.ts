@@ -362,12 +362,12 @@ export const CORE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       "Always check whether a question states radius $r$ or diameter $d$ before writing $\\pi r^2$!",
   },
   "math-ch5-fractions": {
-    studyListRef: "Subject 2 · Mathematics 0580 · Ch. 5 (5.1–5.3) · Ex 5.1–5.9 (p. 152–164)",
+    studyListRef: "Subject 2 · Mathematics 0580 · Ch. 5 (5.1–5.3) · Ex 5.1–5.10 (p. 152–167)",
     readingMinutes: 6,
     subTopics: [
-      "5.1 Revisiting & 5.2 Operations on fractions (Ex 5.1–5.4, p. 152–157)",
-      "5.3 Percentages, compound & reverse % (Ex 5.5–5.9, p. 158–164)",
-      "Improper fractions + KFC division",
+      "5.1 Revisiting & 5.2 Operations on fractions (Ex 5.1–5.5, p. 152–158)",
+      "5.3 Percentages, compound & reverse % (Ex 5.6–5.10, p. 159–167)",
+      "Improper fractions and division by a fraction",
       "Multiplier decimals",
     ],
     intuition:
@@ -408,11 +408,11 @@ export const CORE_ENHANCEMENTS: Record<string, LessonEnhancement> = {
       "Write '$80\\% = 120$' explicitly on Reverse % problems so your brain never accidentally multiplies by $1.20$.",
   },
   "math-ch5-stdform": {
-    studyListRef: "Subject 2 · Mathematics 0580 · Ch. 5 (5.4) · Ex 5.10–5.14 (p. 166–176)",
+    studyListRef: "Subject 2 · Mathematics 0580 · Ch. 5 (5.4) · Ex 5.11–5.14 (p. 169–176)",
     readingMinutes: 5,
     subTopics: [
       "5.4 Standard form a × 10ⁿ (1 ≤ a < 10)",
-      "Ex 5.10–5.14 (p. 166–176)",
+      "Ex 5.11–5.14 (p. 169–176)",
       "Multiplying & dividing with index laws",
       "Adding/subtracting aligned powers & bounds",
     ],

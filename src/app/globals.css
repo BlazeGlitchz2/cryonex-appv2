@@ -464,9 +464,7 @@ button:enabled, summary { cursor: pointer; }
   padding:clamp(16px,4cqi,26px);
 }
 .guide-problem h3 { color:var(--lesson-ink); font-size:clamp(21px,4.4cqi,28px); line-height:1.25; letter-spacing:-.035em; margin-bottom:10px; font-weight:700; }
-.guide-tools { margin:12px 0 24px; border-top:0; border-bottom:1px solid var(--rule); }
-.guide-tools > details > summary { justify-content:start; gap:9px; color:var(--blue); }
-.guide-tools > details > summary::after { margin-left:auto; }
+.guide-steps { margin-top:24px; }
 .guide-steps li { display:grid; grid-template-columns:auto 1fr; gap:14px; position:relative; padding-bottom:26px; }
 .guide-steps li > span {
   display:grid; place-items:center; width:30px; height:30px; font-weight:700;
@@ -508,4 +506,32 @@ button:enabled, summary { cursor: pointer; }
   .guide-steps li { display:block; }
   .guide-steps li > span { float:left; margin-right:8px; }
   .guide-steps li::before { display:none; }
+}
+
+.lesson-basics { max-width:64ch; margin-inline:auto; }
+.idea-nav, .idea-nav label, .idea-nav > div, .basic-idea .idea-source {
+  display:flex; align-items:center; gap:8px;
+}
+.idea-nav { gap:18px; margin-bottom:12px; scroll-margin-top:105px; }
+.idea-nav label { position:relative; min-height:44px; color:var(--lesson-ink); font-size:15px; font-weight:700; }
+.idea-nav label:focus-within { outline:2px solid var(--blue); outline-offset:3px; }
+.idea-nav select { cursor:pointer; position:absolute; inset:0; width:100%; opacity:0; font-size:16px; }
+.idea-nav > div { flex:1; gap:4px; }
+.idea-nav span { flex:1; height:5px; border-radius:3px; background:var(--rule); }
+.idea-nav span[data-active=true] { background:var(--lesson-ink); }
+.basic-idea + .basic-idea, .basic-practice {
+  border-top:1px solid var(--rule); padding-block-start:24px; margin-block-start:24px;
+}
+.lesson-basics .example-strip {
+  background:color-mix(in srgb,var(--lesson-paper) 62%,var(--color-surface));
+  border-color:var(--lesson-ink);
+}
+.lesson-basics .first-look strong { color:var(--lesson-ink); }
+.lesson-basics .first-look p strong { display:inline; font-size:inherit; color:inherit; }
+.basic-idea .idea-source { color:var(--color-ink-muted); font-size:14px; margin-top:8px; }
+.idea-answer summary { min-height:44px; padding-block:9px; width:fit-content; color:var(--blue); font-size:0.95em; font-weight:600; }
+.idea-answer .comparison { margin-top:4px; }
+.lesson-basics .walk-footer { border-top:1px solid var(--rule); padding-top:16px; }
+@media (max-width:767px) {
+  .lesson-reader:not(.compact-reader) .idea-nav { scroll-margin-top:170px; }
 }
