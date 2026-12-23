@@ -1,0 +1,67 @@
+.notes { --guide-edge: color-mix(in srgb, currentColor 18%,transparent); --guide-accent: var(--nb-blue,#477e97); margin-inline:auto; max-width:74ch; min-width:0; color:inherit; overflow-wrap:break-word; }
+.notes h2,.notes h3,.notes p { margin:0; }
+.notes .why { margin:.65rem 0 1rem; max-width:67ch; }
+.notes h2 { font-family:var(--nb-font,inherit); font-size:clamp(1.55rem, 3.25vw, 2.55rem); line-height:1.12; letter-spacing:-.045em; text-wrap:balance; font-weight:690; max-width:25ch; }
+.notes p { line-height:1.66; }
+.notes .opening { margin:0 0 1.15rem; }
+.notes .opening p { margin:.75rem 0 0; max-width:67ch; }
+.notes .opening .lede { font-size:1.08rem; line-height:1.62; }
+.rule { margin:1.3rem 0 .65rem; padding:.8rem 1rem .85rem; border-inline-start:3px solid var(--guide-accent); background:color-mix(in srgb,currentColor 4%,transparent); }
+.smallHeading { font-weight:650; font-size:.78rem; letter-spacing:.025em; }
+.notes .equation { font-size:clamp(1.03rem,2.2vw,1.25rem); font-weight:690; line-height:1.45; margin:.34rem 0; font-variant-numeric:tabular-nums; }
+.notes .rule p:last-child,.notes .micro { font-size:.9rem; }
+.read { margin:0 0 1.4rem; }
+.read summary,.finish summary,.hintButton { cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.21em; padding:.65rem 0; font-size:.91rem; font-weight:630; line-height:1.55; min-height:44px; }
+.notes summary:focus-visible,.notes button:focus-visible { outline:3px solid currentColor;outline-offset:3px; }
+.notes h3 { font-size:1.08rem; line-height:1.42; font-weight:700; }
+.example { margin-top:1.4rem; padding-block:.2rem .45rem; }
+.notes .scenario { margin:.5rem 0 .35rem; font-weight:580; }
+.notes .finish p { border-inline-start:2px solid var(--guide-edge); padding-inline-start:.78rem; margin:.25rem 0 .25rem .15rem; }
+.caution { margin:1rem 0; padding:.65rem 0 .65rem .85rem; border-inline-start:2px solid color-mix(in srgb,#c18d4a 70%,currentColor); }
+.caution strong { font-size:.85rem; }
+.notes .caution p { margin:.18rem 0 0; }
+.practice { border-top:1px solid var(--guide-edge); margin:1.2rem 0 .2rem; padding-top:.75rem; }
+.notes button { color:inherit; }
+.transferToggle { display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:.65rem .88rem;border:1px solid var(--guide-edge);border-radius:.55rem;background:color-mix(in srgb,currentColor 5%,transparent);font-weight:650;min-height:44px;cursor:pointer; }
+.transfer { padding-top:1rem; }
+.notes [hidden] { display:none!important; }
+.notes .micro { margin:.35rem 0 .7rem; }
+.choices { display:grid; gap:.45rem; }
+.choices button { cursor:pointer; text-align:start;display:flex;align-items:baseline;gap:.7rem; padding:.55rem .75rem;min-height:44px;border:1px solid var(--guide-edge);border-radius:.45rem;background:transparent;line-height:1.45;font-weight:565; }
+.choices button>span { font-size:.8rem; font-weight:750; }
+.choices button[aria-pressed=true] { box-shadow:inset 3px 0 var(--guide-accent); background:color-mix(in srgb,currentColor 7%,transparent);border-color:currentColor; }
+.notes .feedback,.notes .success,.notes .hint { padding:.55rem .8rem;margin:.63rem 0 .15rem;border-inline-start:2px solid currentColor; }
+.notes .success { border-inline-start-color:var(--guide-accent); }
+.hintButton { border:0; background:none; text-align:start; }
+@media(max-width:560px){.notes .opening .lede{font-size:1.01rem;}.notes .rule{padding:.65rem .75rem;}.transferToggle{width:100%;}.notes .choices button{padding:.6rem;}}
+
+.notes[data-guided-walkthrough=true] { max-width:none; container-type:inline-size; }
+.notes[data-guided-walkthrough=true] .rule,
+.notes[data-guided-walkthrough=true] .practice,
+.notes[data-guided-walkthrough=true] .caution { max-width:67ch; }
+.walkthrough { display:flex; flex-direction:column; scroll-margin-top:5.25rem; padding:.8rem .92rem .74rem; background:var(--nb-paper,Canvas); border:1px solid var(--guide-edge); border-radius:8px; }
+.stageEyebrow { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.4rem; color:var(--guide-accent); font-size:.78rem; font-weight:680; padding-bottom:.58rem; border-bottom:1px solid var(--guide-edge); }
+.stage { display:grid; grid-template-areas:"visual" "copy"; gap:.62rem; align-items:start; margin-block:.8rem .45rem; }
+.stageCopy { min-width:0; grid-area:copy; }
+.notes .beatTitle { font-size:1.15rem; margin-top:.52rem; }
+.stageCopy p { margin:.45rem 0 .35rem; line-height:1.55; }
+.notes .cue { font-size:.9rem; }
+.notes .cause { border-inline-start:2px solid var(--guide-accent); padding-inline-start:.55rem; margin:.55rem 0 .2rem; }
+.visualFrame { min-width:0; grid-area:visual; }
+.visualFrame figure { margin:0; }
+.stepButtons { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:stretch; gap:.4rem; margin-top:.55rem; }
+.notes .stepButtons button { cursor:pointer; min-height:44px; padding:.5rem .65rem; border-radius:.42rem; border:1px solid var(--guide-edge); font-size:.91rem; font-weight:660; background:color-mix(in srgb,currentColor 5%,transparent); }
+.notes .stepButtons button:last-child { color:var(--guide-accent); border-color:color-mix(in srgb,var(--guide-accent) 52%,transparent); }
+.notes .stepButtons button:disabled { opacity:.5; cursor:default; }
+.exampleWalkthrough { margin-top:.5rem; padding:.72rem .82rem; border-inline-start:2px solid var(--guide-accent); background:color-mix(in srgb,currentColor 4%,transparent); }
+.notes .stepTag { font-size:.8rem; font-weight:660; color:var(--guide-accent); margin-bottom:.35rem; }
+.exampleWalkthrough ol { list-style:decimal; padding-inline-start:1.25rem; }
+.exampleWalkthrough li { padding-block:.22rem; }
+.commit { display:flex; flex-wrap:wrap; gap:.35rem 1rem; }
+.notes .setup { margin-bottom:.75rem; }
+@container (min-width:650px) { .walkthrough > .stepButtons { order:1; } .stage { grid-template-columns:minmax(0,.82fr) minmax(0,1fr); grid-template-areas:"copy visual"; gap:.9rem; } }
+:global([data-large=true]) .notes .lede,
+:global([data-large=true]) .notes .why,
+:global([data-large=true]) .stageCopy p,
+:global([data-large=true]) .stepCopy>p:last-child,
+:global([data-large=true]) .notes .setup { font-size:1.17rem; }

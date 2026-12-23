@@ -1,0 +1,1238 @@
+[
+  {
+    "number": 4,
+    "title": "Moments, stability and equilibrium",
+    "questions": [
+      {
+        "label": "Q1",
+        "skill": "Where does a body's weight act?",
+        "hint": "Picture replacing all the small gravitational pulls by one arrow.",
+        "steps": [
+          "Every part has weight.",
+          "For predicting the motion of the whole body, one downward force can represent their combined effect."
+        ],
+        "answer": "A · Centre of gravity."
+      },
+      {
+        "label": "Q2",
+        "skill": "Which metal block is hardest to tip?",
+        "hint": "Look for a broad footprint and a low G; their weights are identical.",
+        "steps": [
+          "Block C is only 2 cm tall and has a 6 cm × 3 cm base.",
+          "Its weight line remains over the supporting base through a larger tilt."
+        ],
+        "answer": "C · The low, broad block."
+      },
+      {
+        "label": "Q3",
+        "skill": "What makes equilibrium complete?",
+        "hint": "There are two ways an object can accelerate: translation and rotation.",
+        "steps": [
+          "Balanced forces prevent linear acceleration.",
+          "Balanced moments prevent angular acceleration.",
+          "Real forces can still act."
+        ],
+        "answer": "C · Zero resultant force AND zero resultant moment."
+      },
+      {
+        "label": "Q4",
+        "skill": "Balance three loads on a ruler.",
+        "hint": "Trace each weight's perpendicular distance all the way back to the pivot.",
+        "steps": [
+          "P is x to the left.",
+          "Q is y to the right; R is another z beyond Q, so R's arm is y + z.",
+          "Match left- and right-turning moments."
+        ],
+        "answer": "A · Px = Qy + R(y + z)."
+      },
+      {
+        "label": "Q5",
+        "skill": "Which force and moment equations fit the support?",
+        "hint": "P is the pivot reaction; it still counts for force balance.",
+        "steps": [
+          "Vertically, P balances Q, R and S together.",
+          "Taking moments about P removes P itself.",
+          "S is two intervals from the pivot; Q and R are one each."
+        ],
+        "answer": "B · P = Q + R + S; Qa = Ra + 2Sa."
+      },
+      {
+        "label": "Q6",
+        "skill": "Choose the strongest twist on a bar.",
+        "hint": "For each arrow, imagine that it acts alone and predict the rotation.",
+        "steps": [
+          "In A, the opposite forces act at the two far ends.",
+          "Both spin the bar the same way, with the largest available moment arms."
+        ],
+        "answer": "A · Opposed end forces."
+      },
+      {
+        "label": "Q7",
+        "skill": "Which ladder position strains the shoulder most?",
+        "hint": "Draw a vertical line down from the ladder's midpoint.",
+        "steps": [
+          "The ladder weighs the same in all four pictures.",
+          "In B, its centre is horizontally farthest from the shoulder, so weight × horizontal offset is greatest."
+        ],
+        "answer": "B · Horizontal ladder held out in front."
+      },
+      {
+        "label": "Q8",
+        "skill": "How can the same push give a stronger twist?",
+        "hint": "Change the perpendicular lever arm, not the friction.",
+        "steps": [
+          "A downward force applied at the handle tip has a longer arm than at the marked point.",
+          "A force along the handle has little or no turning effect."
+        ],
+        "answer": "A · Push at the far right end."
+      },
+      {
+        "label": "Q9",
+        "skill": "Find the least force for the torque wrench.",
+        "hint": "Convert the 600 mm handle to metres before dividing.",
+        "steps": [
+          "A perpendicular push at the end gives the greatest torque per newton.",
+          "F = 50 N·m ÷ 0.600 m = 83.3 N."
+        ],
+        "answer": "C · About 83 N."
+      },
+      {
+        "label": "Q10",
+        "skill": "What does “moment” measure?",
+        "hint": "Think about opening a door, not how far the door moves.",
+        "steps": [
+          "A moment describes how strongly a force tends to rotate an object about a pivot.",
+          "Rotation need not actually happen."
+        ],
+        "answer": "D · The turning effect of a force."
+      },
+      {
+        "label": "Q11",
+        "skill": "Which standing letter tips most easily?",
+        "hint": "Separate the width touching the table from the maximum width higher up.",
+        "steps": [
+          "The upright T rests on its narrow stem, with much of its mass above it.",
+          "A slight tilt can move the weight line outside this narrow support."
+        ],
+        "answer": "C · The T."
+      },
+      {
+        "label": "Q12",
+        "skill": "Compare the two sand containers.",
+        "hint": "Compare the heights of X, not just the quantities of sand.",
+        "steps": [
+          "The footprints match, but X sits lower in P.",
+          "A larger tilt is needed for P's weight line to pass beyond its base."
+        ],
+        "answer": "A · P, because its centre of gravity is lower."
+      },
+      {
+        "label": "Q13",
+        "skill": "Which way does the bridge hinge push?",
+        "hint": "Resolve the cable force, then balance moments and forces.",
+        "steps": [
+          "The cable pulls up and left, so the hinge must push right.",
+          "The cable acts farther from the hinge than the bridge's weight does.",
+          "For moment balance its upward component is less than the weight, so the hinge must also push up."
+        ],
+        "answer": "D · Up and right."
+      },
+      {
+        "label": "Q14",
+        "skill": "Select the correct arms for F₁ and F₂.",
+        "hint": "Measure from the pivot to each force line, not from the end of the beam.",
+        "steps": [
+          "F₂ pushes the right side down: clockwise, arm d₄.",
+          "F₁ pushes the left side down: anticlockwise, arm d₃."
+        ],
+        "answer": "D · Clockwise F₂d₄; anticlockwise F₁d₃."
+      },
+      {
+        "label": "Q15",
+        "skill": "Which item is unnecessary for a hanging-card test?",
+        "hint": "You need lines of action, not swing times.",
+        "steps": [
+          "Suspend the card from a pin and mark the vertical with a plumb line and pencil.",
+          "Repeat from another point.",
+          "The two lines cross at the centre of gravity."
+        ],
+        "answer": "D · Stopwatch."
+      },
+      {
+        "label": "Q16",
+        "skill": "Can two equal forces leave a body in equilibrium?",
+        "hint": "Check the arrow directions AND whether they lie on one line.",
+        "steps": [
+          "In A, both 1.0 N arrows face inward along the same horizontal line.",
+          "Their sum is zero and there is no couple.",
+          "Offsetting the lines can cause a twist even at zero net force."
+        ],
+        "answer": "A · Equal, opposite, collinear forces."
+      },
+      {
+        "label": "Q17",
+        "skill": "Where does a freely hung plate's centre settle?",
+        "hint": "A sideways offset would leave a turning moment.",
+        "steps": [
+          "The plate swings until gravity has no lever arm about O.",
+          "At stable rest the centre is below O; a slight displacement gives a restoring moment."
+        ],
+        "answer": "D · Vertically below O."
+      },
+      {
+        "label": "Q18",
+        "skill": "Write the signed moment balance for P, Q and R.",
+        "hint": "Check arrow direction as well as which side it acts on.",
+        "steps": [
+          "Downward P on the left is anticlockwise with arm d.",
+          "Upward Q on the left and downward R on the right are both clockwise: Pd = Qb + Ra."
+        ],
+        "answer": "D · Pd − Qb = Ra."
+      },
+      {
+        "label": "Q19",
+        "skill": "Which change must reduce the rope tension?",
+        "hint": "Look for two changes that reduce the same moment.",
+        "steps": [
+          "The box contributes weight × distance from P.",
+          "A lighter box closer to P reduces both factors, so the balancing rope at fixed Q needs less tension."
+        ],
+        "answer": "A · Reduce the box mass and move it toward P."
+      },
+      {
+        "label": "Q20",
+        "skill": "Can a loose rod balance on its support?",
+        "hint": "The pivot underneath can push up, but it cannot pull the rod down.",
+        "steps": [
+          "In A the two downward 100 N loads have equal and opposite moments.",
+          "An upward 200 N support force balances them.",
+          "The mirrored upward pair would lift the rod off the pivot."
+        ],
+        "answer": "A · Equal downward end forces."
+      },
+      {
+        "label": "Q21",
+        "skill": "Which two quantities set a rider's seesaw moment?",
+        "hint": "Identify the force and its perpendicular arm.",
+        "steps": [
+          "The force is the rider's weight.",
+          "With a horizontal board, the horizontal distance from the pivot to the line of that weight is the arm; height above ground is not."
+        ],
+        "answer": "D · Weight and distance from the pivot."
+      },
+      {
+        "label": "Q22",
+        "skill": "Rank the three weighted toys for stability.",
+        "hint": "P marks where the weight acts in each toy.",
+        "steps": [
+          "On these identical shells, X has the lowest P and Z the highest.",
+          "Moving the same centre of gravity upward makes tipping easier."
+        ],
+        "answer": "B · X most stable; Z least stable."
+      },
+      {
+        "label": "Q23",
+        "skill": "Identify the moment arm for an oblique force.",
+        "hint": "Extend the force line backward and seek a right angle.",
+        "steps": [
+          "A runs straight from P to the extended force line and meets it at 90°.",
+          "A length along the beam is not necessarily perpendicular to the force."
+        ],
+        "answer": "A · Distance A."
+      },
+      {
+        "label": "Q24",
+        "skill": "Which beam has an unbalanced turning effect?",
+        "hint": "Multiply each load by its distance from the marked pivot.",
+        "steps": [
+          "In C the left moment is 3 × 1 = 3 N·m, but the right moment is 3 × 2 = 6 N·m.",
+          "Equal forces do not balance unequal arms."
+        ],
+        "answer": "C · Net 3 N·m clockwise."
+      },
+      {
+        "label": "Q25",
+        "skill": "Rebalance after adding a small mass.",
+        "hint": "First find which side the added downward force helps.",
+        "steps": [
+          "The added mass is left of the pivot alongside X.",
+          "Reduce that side's moment by shifting X inward.",
+          "Moving Y inward reduces the side already too weak."
+        ],
+        "answer": "B · Move X towards the pivot."
+      },
+      {
+        "label": "Q26",
+        "skill": "Which lever modifications reduce the effort?",
+        "hint": "A lighter effort needs a longer effort arm or a shorter load arm.",
+        "steps": [
+          "P lengthens the effort arm.",
+          "Q turns the effort perpendicular to the lever, maximizing its arm at that point.",
+          "R increases the load's arm, which works against you."
+        ],
+        "answer": "B · P and Q only."
+      },
+      {
+        "label": "Q27",
+        "skill": "Find the model plane's counterweight.",
+        "hint": "The rod's own weight is left of the support, so it helps the counterweight.",
+        "steps": [
+          "Take moments in N·cm: the plane gives 3.5 × 15 = 52.5.",
+          "The rod gives 0.50 × 5 = 2.5 in opposition.",
+          "The counterweight acts 15 + 5 = 20 cm from the support."
+        ],
+        "answer": "A · (52.5 − 2.5) ÷ 20 = 2.5 N."
+      },
+      {
+        "label": "Q28",
+        "skill": "Why does a standing upper-deck passenger reduce stability?",
+        "hint": "Standing changes the height of mass, not its amount.",
+        "steps": [
+          "The passenger's mass shifts upward, raising the combined centre of mass of bus and passengers.",
+          "When tilted, the weight line reaches the edge of the base sooner."
+        ],
+        "answer": "C · The centre of mass rises."
+      },
+      {
+        "label": "Q29",
+        "skill": "What is the net moment at the ends of a stationary ruler?",
+        "hint": "Include the upward reactions, not just the downward loads.",
+        "steps": [
+          "For a body in static equilibrium the total moment of all forces is zero about any point.",
+          "Choosing M or N changes individual arms but not the balance."
+        ],
+        "answer": "D · Zero about both M and N."
+      },
+      {
+        "label": "Q30",
+        "skill": "Balance the rod supported by two cords.",
+        "hint": "Each hanging mass sets a cord tension; measure both distances from O.",
+        "steps": [
+          "Each 0.10 kg hanger gives about 1 N tension.",
+          "The upward arms are 20 cm and 80 − 20 = 60 cm.",
+          "The rod's downward weight acts at 40 cm, so W × 40 = 1 × 20 + 1 × 60."
+        ],
+        "answer": "C · About 2.0 N (1.96 N with g = 9.8 N/kg)."
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "title": "Turning effects: worked problems",
+    "questions": [
+      {
+        "label": "Q1(a)",
+        "skill": "Show the turning effect at the brake pedal.",
+        "hint": "Find the line at right angles to the 14 N force.",
+        "steps": [
+          "Use M = Fd.",
+          "The marked perpendicular arm is 19.6 cm, so M = 14 × 19.6 = 274.4 N·cm.",
+          "Keep the unrounded result for the next part."
+        ],
+        "answer": "About 270 N·cm (2 significant figures)."
+      },
+      {
+        "label": "Q1(b)",
+        "skill": "How far from the pivot does the piston force act?",
+        "hint": "A stationary pedal has zero resultant moment.",
+        "steps": [
+          "The piston's 72 N acts in opposition to the driver's moment: 72d = 274.4 N·cm.",
+          "Using centimetres for the first arm gives centimetres for d."
+        ],
+        "answer": "d ≈ 3.8 cm."
+      },
+      {
+        "label": "Q2(a)",
+        "skill": "Define a moment and explain what it measures.",
+        "hint": "A complete definition needs the force, a point and a right angle.",
+        "steps": [
+          "Pick the pivot.",
+          "Measure the shortest distance from it to the entire line of action of the force, not just to the point of application.",
+          "Multiply force by that perpendicular distance."
+        ],
+        "answer": "M = Fd⊥; the moment measures turning effect about the chosen point (N·m)."
+      },
+      {
+        "label": "Q2(b)(i)",
+        "skill": "Interpret G on the stone block.",
+        "hint": "Think of replacing gravity on every small part with one equivalent force.",
+        "steps": [
+          "The block has weight distributed throughout it.",
+          "For its overall turning effect we can represent that weight by one downward force through G."
+        ],
+        "answer": "G is the point through which the block's resultant weight acts."
+      },
+      {
+        "label": "Q2(b)(ii)",
+        "skill": "Find the weight's moment about corner X.",
+        "hint": "Weight acts vertically, so use the horizontal separation.",
+        "steps": [
+          "The uniform block's centre is half the 3.4 m base width from X: d = 1.7 m.",
+          "M = (1.3 × 10⁷) × 1.7 = 2.21 × 10⁷ N·m."
+        ],
+        "answer": "2.2 × 10⁷ N·m anticlockwise about X."
+      },
+      {
+        "label": "Q2(c)",
+        "skill": "State both conditions for the block to be in equilibrium.",
+        "hint": "One condition concerns motion in a line, the other rotation.",
+        "steps": [
+          "All the force vectors must sum to zero.",
+          "Around any chosen point the clockwise moments must sum to the anticlockwise moments."
+        ],
+        "answer": "Resultant force = 0; resultant moment = 0."
+      },
+      {
+        "label": "Q3(a)(i)",
+        "skill": "Find the barrier arm's clockwise moment.",
+        "hint": "Locate the marked centre of gravity rather than the tip.",
+        "steps": [
+          "The 60 N weight acts 1.7 m to the right of the pivot.",
+          "Multiply 60 N by 1.7 m."
+        ],
+        "answer": "102 N·m clockwise (about 100 N·m to 2 significant figures)."
+      },
+      {
+        "label": "Q3(a)(ii)",
+        "skill": "How far from the pivot must the iron bar hang?",
+        "hint": "23 kg is a mass: convert it to newtons before balancing.",
+        "steps": [
+          "Using g = 9.8 N/kg, its weight is 23 × 9.8 = 225.4 N.",
+          "Match its moment to the unrounded 102 N·m: d = 102 ÷ 225.4.",
+          "If instructed to use g = 10 N/kg, calculate 102 ÷ 230 instead."
+        ],
+        "answer": "d ≈ 0.45 m with g = 9.8; 0.44 m with g = 10."
+      },
+      {
+        "label": "Q4(a)",
+        "skill": "Find the climber's weight from her mass.",
+        "hint": "The excerpt does not print g; state your assumption and keep it throughout Q4.",
+        "steps": [
+          "Use W = mg.",
+          "With the 10 N/kg approximation, 62 × 10 = 620 N.",
+          "Using 9.8 N/kg gives 607.6 N instead."
+        ],
+        "answer": "620 N downward for g = 10 N/kg (about 610 N for g = 9.8)."
+      },
+      {
+        "label": "Q4(b)",
+        "skill": "What does equilibrium require for the climber?",
+        "hint": "Standing still is the observation; name the two physical conditions.",
+        "steps": [
+          "The wall, rope and weight forces balance as vectors.",
+          "The clockwise and anticlockwise moments about her feet also balance."
+        ],
+        "answer": "Zero resultant force and zero resultant moment."
+      },
+      {
+        "label": "Q4(c)(i)",
+        "skill": "Find the moment of the climber's weight about her feet.",
+        "hint": "Use the 0.90 m horizontal arm, not a distance along the body.",
+        "steps": [
+          "Weight acts down through her centre of mass, to the right of her feet.",
+          "M = 620 × 0.90 = 558 N·m using g = 10 N/kg."
+        ],
+        "answer": "About 560 N·m clockwise; about 550 N·m if using g = 9.8."
+      },
+      {
+        "label": "Q4(c)(ii)",
+        "skill": "Use the rope angle to find tension.",
+        "hint": "The vertical component of tension is T sin 60°; the 1.2 m arm is horizontal.",
+        "steps": [
+          "Take moments at the feet: 1.2 × T sin 60° = 0.90 × W.",
+          "Divide 558 N·m by 1.2 sin 60°; 1.2 m alone is not the perpendicular arm of the full tension."
+        ],
+        "answer": "T ≈ 540 N for g = 10, or 530 N for g = 9.8."
+      },
+      {
+        "label": "Q5(a)",
+        "skill": "Find the diver's moment on the platform.",
+        "hint": "The 1100 N given is already a force; do not multiply by g.",
+        "steps": [
+          "From the pivot to the diver's vertical weight line is 1.8 m.",
+          "M = 1100 × 1.8 = 1980 N·m."
+        ],
+        "answer": "1980 N·m clockwise (about 2.0 × 10³ N·m)."
+      },
+      {
+        "label": "Q5(b)",
+        "skill": "Find the platform's weight without the diver.",
+        "hint": "Compare the spring's long arm with the weight's short arm.",
+        "steps": [
+          "Spring moment = 62 × 1.2 N·m.",
+          "The platform weight has a 0.40 m arm on the opposite side.",
+          "W = (62 × 1.2) ÷ 0.40 = 186 N."
+        ],
+        "answer": "186 N (about 190 N)."
+      },
+      {
+        "label": "Q6",
+        "skill": "Read the two weights on the balanced beam.",
+        "hint": "Look closely at which arrow is actually labelled 3.9 N.",
+        "steps": [
+          "As printed, the right-hand cylinder's own arrow says 3.9 N.",
+          "The unknown is the left block; if that was the intended question, Wblock × 42 = 3.9 × 25 in N·cm.",
+          "Do not attach that calculated value to the cylinder."
+        ],
+        "answer": "Cylinder: 3.9 N as labelled. If the intended unknown is the block: about 2.3 N."
+      },
+      {
+        "label": "Q7",
+        "skill": "Find the cupboard handle's moment in N·cm.",
+        "hint": "Keep the marked distance in centimetres to match the answer line.",
+        "steps": [
+          "The 60 N downward line is 20 cm from the pivot.",
+          "Its perpendicular direction makes the arm the full 20 cm, so M = 60 × 20."
+        ],
+        "answer": "1200 N·cm clockwise (12 N·m)."
+      },
+      {
+        "label": "Q8",
+        "skill": "Find the winch's turning moment.",
+        "hint": "The picture shows an upward pull on the right of the pivot.",
+        "steps": [
+          "The arm perpendicular to the force is 30 cm.",
+          "Multiply 200 N by 30 cm; the requested unit is N·cm, not N·m."
+        ],
+        "answer": "6000 N·cm anticlockwise (60 N·m)."
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "title": "Energy resources and efficiency",
+    "questions": [
+      {
+        "label": "Q1",
+        "skill": "Identify the fuel whose useful energy release is not chemical.",
+        "hint": "Ask whether the nuclei change or substances react chemically.",
+        "steps": [
+          "Coal, oil and biofuel can release energy through combustion.",
+          "Nuclear fuel is used for changes within nuclei rather than burning."
+        ],
+        "answer": "C · Nuclear fuel (relevant store: nuclear)."
+      },
+      {
+        "label": "Q2",
+        "skill": "Which store increases in air inside a hotter tyre?",
+        "hint": "Look at the particles, not the motion of the whole tyre.",
+        "steps": [
+          "A rise in temperature means average molecular kinetic energy rises.",
+          "This microscopic energy contributes to the internal store."
+        ],
+        "answer": "C · Internal energy."
+      },
+      {
+        "label": "Q3",
+        "skill": "Put the stages of a fission station in order.",
+        "hint": "A generator must be driven; what makes the shaft turn?",
+        "steps": [
+          "Fission releases energy in the reactor and water is heated to produce steam.",
+          "The steam spins a turbine; the turbine turns the generator."
+        ],
+        "answer": "D · Fuel → reactor/boiler → turbine → generator."
+      },
+      {
+        "label": "Q4",
+        "skill": "Distinguish a finite fuel from renewable flows.",
+        "hint": "Does nature replenish it as fast as people use it?",
+        "steps": [
+          "Natural gas took geological time to form and burning uses up a finite reserve.",
+          "The other listed resources tap ongoing flows."
+        ],
+        "answer": "B · Natural gas."
+      },
+      {
+        "label": "Q5",
+        "skill": "What happens when a metal object is heated?",
+        "hint": "Think about energy per particle and average spacing.",
+        "steps": [
+          "The metal gains internal energy.",
+          "In an unconstrained metal that stays solid, heating usually increases average spacing, so the object expands; individual particles do not grow."
+        ],
+        "answer": "D · Both volume and internal energy increase."
+      },
+      {
+        "label": "Q6",
+        "skill": "Which station here needs steam?",
+        "hint": "Distinguish a turning water or wind turbine from a steam turbine.",
+        "steps": [
+          "Fission heats coolant and supplies heat for steam production.",
+          "The water flow in a tidal or hydro station instead turns machinery directly."
+        ],
+        "answer": "D · Nuclear."
+      },
+      {
+        "label": "Q7",
+        "skill": "Which generator relies on a finite resource?",
+        "hint": "The turbine is equipment; consider the energy source being used up.",
+        "steps": [
+          "A fission plant consumes fissile fuel from finite reserves.",
+          "Wind, waves and flowing water can be replenished naturally."
+        ],
+        "answer": "B · Nuclear fission."
+      },
+      {
+        "label": "Q8",
+        "skill": "Which listed station produces the most air pollution while operating?",
+        "hint": "Look for direct fuel combustion.",
+        "steps": [
+          "Burning gas for electricity releases CO₂ and can produce air pollutants such as nitrogen oxides.",
+          "The other listed stations do not burn fossil fuel as their operating energy source."
+        ],
+        "answer": "A · Gas-fired station."
+      },
+      {
+        "label": "Q9",
+        "skill": "Match a benefit and drawback of wind.",
+        "hint": "Separate clean operation from reliable supply.",
+        "steps": [
+          "A running wind turbine burns no fuel and gives no direct combustion exhaust.",
+          "Output changes as wind speed changes; it cannot guarantee constant supply."
+        ],
+        "answer": "C · No direct harmful gas emissions in operation; variable supply."
+      },
+      {
+        "label": "Q10",
+        "skill": "Which electricity-source description fits?",
+        "hint": "Check both the renewal and the emissions columns.",
+        "steps": [
+          "Hydroelectric stations use water replenished by the water cycle.",
+          "No fuel is burned to operate the turbines: the table refers to power generation, not full life-cycle emissions."
+        ],
+        "answer": "A · Hydroelectric: renewable, no direct combustion CO₂."
+      },
+      {
+        "label": "Q11",
+        "skill": "Which resource here needs a boiler?",
+        "hint": "Is this a directly moving fluid or fuel that first supplies heat?",
+        "steps": [
+          "Coal burns to heat water.",
+          "Steam from the boiler drives the turbine; wind and moving water need no boiling stage."
+        ],
+        "answer": "A · Coal."
+      },
+      {
+        "label": "Q12",
+        "skill": "Which process in the list is not a conventional electricity source in the worksheet?",
+        "hint": "Do not confuse fusion with fission.",
+        "steps": [
+          "Fission is used in conventional nuclear stations; fusion research is not the same as commercial grid generation.",
+          "The worksheet contrasts fusion with established solar, wave and tidal technologies."
+        ],
+        "answer": "A · Nuclear fusion (the worksheet's intended comparison)."
+      },
+      {
+        "label": "Q13",
+        "skill": "Which source can provide electricity with no rotating generator?",
+        "hint": "Look for a device that converts radiation directly.",
+        "steps": [
+          "Photovoltaic cells supply electrical energy when illuminated.",
+          "The other three pathways normally use a rotating turbine and generator."
+        ],
+        "answer": "A · Solar radiation, using photovoltaic cells."
+      },
+      {
+        "label": "Q14",
+        "skill": "How does energy reach Earth across space?",
+        "hint": "Conduction and convection both require matter.",
+        "steps": [
+          "Electromagnetic radiation can travel through a vacuum.",
+          "Sunlight reaches Earth this way; there need not be air between them."
+        ],
+        "answer": "D · Radiation."
+      },
+      {
+        "label": "Q15",
+        "skill": "Which energy resource is non-renewable?",
+        "hint": "A finite stock is different from a naturally replenished flow.",
+        "steps": [
+          "Conventional nuclear fuel uses finite reserves.",
+          "Solar radiation and the water cycle are replenished; sustainably grown biomass can regrow."
+        ],
+        "answer": "C · Nuclear fuel."
+      },
+      {
+        "label": "Q16",
+        "skill": "Choose a solar collector's absorbing surface.",
+        "hint": "Distinguish an absorber from a shiny reflector.",
+        "steps": [
+          "A dark, dull surface absorbs incident radiation well.",
+          "A shiny, light-coloured surface tends to reflect more radiation instead of heating the collector."
+        ],
+        "answer": "A · Dull black."
+      },
+      {
+        "label": "Q17",
+        "skill": "Which two resources trace back to solar energy?",
+        "hint": "Trace the chain backward for BOTH entries in the pair.",
+        "steps": [
+          "Ancient plants captured sunlight before fossil fuels formed.",
+          "Uneven solar heating drives winds that produce surface waves.",
+          "Tides are driven chiefly by gravity, not sunlight."
+        ],
+        "answer": "D · Fossil fuels and waves."
+      },
+      {
+        "label": "Q18",
+        "skill": "What supplies energy in a nuclear fuel station?",
+        "hint": "Heating water is a later stage, not the original release.",
+        "steps": [
+          "Splitting heavy nuclei by fission releases energy.",
+          "That can then heat water for turbines; “no environmental impact” is not correct."
+        ],
+        "answer": "D · Fission."
+      },
+      {
+        "label": "Q19",
+        "skill": "Read both percentages on the filament-lamp diagram.",
+        "hint": "The sheet gives choices but omits which percentage to find.",
+        "steps": [
+          "From 100 J supplied, 20 J goes to light, so light efficiency = 20 ÷ 100 × 100%.",
+          "The 80 J thermal branch is 80% of the input.",
+          "These are different questions; the diagram's numbers matter more than the arrow lengths."
+        ],
+        "answer": "If useful light efficiency is intended: B, 20%. If the wasted fraction is intended: C, 80%. No unique choice is explicitly asked for."
+      },
+      {
+        "label": "Q20",
+        "skill": "Find gas-station efficiency from energy each second.",
+        "hint": "Both quantities cover one second; the time cancels.",
+        "steps": [
+          "Useful electrical transfer = 220 MJ each second; fuel supplies 500 MJ each second.",
+          "220 ÷ 500 × 100% = 44%."
+        ],
+        "answer": "B · 44%."
+      },
+      {
+        "label": "Q21",
+        "skill": "Which renewable resource is not powered by sunlight?",
+        "hint": "Do not confuse gravity-driven tides with wind-driven surface waves.",
+        "steps": [
+          "Tides are driven principally by the Moon's gravitational effects, with a solar gravitational contribution.",
+          "That is not energy from sunlight or solar fusion."
+        ],
+        "answer": "C · Tidal."
+      },
+      {
+        "label": "Q22",
+        "skill": "Interpret a scaled Sankey arrow.",
+        "hint": "Read its thickness, not its length or bend.",
+        "steps": [
+          "If 1 mm represents a fixed amount of energy or power, a twice-as-wide arrow shows twice as much.",
+          "At a branch, outgoing widths sum to the incoming width."
+        ],
+        "answer": "B · Quantity of energy transferred, or power if the diagram represents a rate."
+      },
+      {
+        "label": "Q23",
+        "skill": "Find the wasted rather than useful share of motor energy.",
+        "hint": "The 75% is useful; use its complement for waste.",
+        "steps": [
+          "100% − 75% = 25% wasted.",
+          "One-quarter of 1200 J is 300 J.",
+          "The remaining 900 J is useful output."
+        ],
+        "answer": "A · 300 J wasted."
+      },
+      {
+        "label": "Q24",
+        "skill": "Trace a hydro station's energy changes.",
+        "hint": "Start with water stored above the turbine.",
+        "steps": [
+          "Releasing raised water decreases its gravitational store and increases the kinetic energy of moving water and machinery.",
+          "The generator transfers energy electrically."
+        ],
+        "answer": "B · Gravitational potential → kinetic → electrical."
+      },
+      {
+        "label": "Q25",
+        "skill": "Why can't a machine exceed 100% efficiency?",
+        "hint": "Compare useful output to ALL energy supplied.",
+        "steps": [
+          "Energy is conserved.",
+          "Even a lossless machine could at most turn all its input into useful output.",
+          "Real friction commonly makes the useful fraction smaller."
+        ],
+        "answer": "B · Useful output cannot exceed the input."
+      },
+      {
+        "label": "Q26",
+        "skill": "Which limitation distinguishes solar cells from a fuelled station?",
+        "hint": "Look at when the energy source is available.",
+        "steps": [
+          "Clouds reduce incident light and night removes sunlight entirely.",
+          "Unlike a fuelled station, panels cannot simply be run on demand after sunset."
+        ],
+        "answer": "C · Weather-dependent daytime output and no solar output at night."
+      },
+      {
+        "label": "Q27",
+        "skill": "Calculate both turbine loss and efficiency.",
+        "hint": "Subtraction gives a power; division gives a fraction.",
+        "steps": [
+          "Unused power = 800 − 280 = 520 kW.",
+          "Electrical efficiency = 280 ÷ 800 × 100% = 35%.",
+          "Do not report the unused fraction as efficiency."
+        ],
+        "answer": "B · 520 kW wasted and 35% efficient."
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "title": "Sankey diagrams and useful energy",
+    "questions": [
+      {
+        "label": "Q1(a)(i)",
+        "skill": "Follow every branch to find exported power.",
+        "hint": "The small 40 MW and 25 MW branches also leave the main flow.",
+        "steps": [
+          "Start with 3400 MW.",
+          "Subtract thermal loss, station use and transmission use: 3400 − 2200 − 40 − 25 = 1135 MW."
+        ],
+        "answer": "1135 MW, or about 1100 MW as requested."
+      },
+      {
+        "label": "Q1(a)(ii)",
+        "skill": "Find efficiency without rounding too early.",
+        "hint": "Use useful output divided by input, not by wasted power.",
+        "steps": [
+          "From part (i), use 1135 rather than the rounded 1100.",
+          "Efficiency = 1135 ÷ 3400 = 0.334.",
+          "Multiply by 100 only if giving a percentage."
+        ],
+        "answer": "0.334, or about 33%."
+      },
+      {
+        "label": "Q1(b)",
+        "skill": "Explain how geothermal heat can be useful.",
+        "hint": "Start with hot rock below ground and finish with a useful output.",
+        "steps": [
+          "Water passing through hot underground rock gains thermal energy.",
+          "Return hot water for heating, or use steam to turn a turbine connected to a generator."
+        ],
+        "answer": "Earth's internal heat → hot water for heating, or steam → turbine → electricity."
+      },
+      {
+        "label": "Q2(a)",
+        "skill": "What does conservation of energy mean?",
+        "hint": "A waste arrow is still an energy transfer.",
+        "steps": [
+          "Choose the complete system and its surroundings.",
+          "Transfers change where the energy is stored, not the total amount."
+        ],
+        "answer": "Energy cannot be created or destroyed; it is transferred between stores."
+      },
+      {
+        "label": "Q2(b)(i)",
+        "skill": "Find the petrol car's useful share.",
+        "hint": "The 70% branch in the petrol diagram is waste, not motion.",
+        "steps": [
+          "The input is 100%.",
+          "Only two output branches are shown, so the percentage in the kinetic store is 100 − 70."
+        ],
+        "answer": "30% goes to the kinetic store."
+      },
+      {
+        "label": "Q2(b)(ii)",
+        "skill": "Which car directs more of its input into motion?",
+        "hint": "Compare percentages of the SAME useful output.",
+        "steps": [
+          "For each 100 J supplied, the diagrams say 70 J becomes motion in the electric car versus 30 J in the petrol car.",
+          "Do not swap the 70% label between diagrams."
+        ],
+        "answer": "The electric car: 70% useful, compared with 30%."
+      },
+      {
+        "label": "Q3(a)",
+        "skill": "Give two operating advantages of tidal power over coal.",
+        "hint": "Pick two different ideas; avoid cost because the question excludes it.",
+        "steps": [
+          "Tidal cycles recur without using up a fossil fuel.",
+          "The turbine does not burn coal to run, avoiding the direct exhaust from combustion."
+        ],
+        "answer": "Renewable resource; no fuel-burning air pollution during operation."
+      },
+      {
+        "label": "Q3(b)",
+        "skill": "Give two limitations of tidal generation.",
+        "hint": "Predictable does not mean continuous.",
+        "steps": [
+          "Current weakens near slack tide, so output varies with the tide rather than demand.",
+          "Productive sites also need suitable geography and strong tidal flows."
+        ],
+        "answer": "Variable output plus limited suitable sites."
+      },
+      {
+        "label": "Q4(a)",
+        "skill": "Why is wind a renewable resource?",
+        "hint": "Distinguish supplying turbines with wind from manufacturing them.",
+        "steps": [
+          "Using the wind's kinetic energy does not consume a finite stock of fuel.",
+          "Differential heating continues to drive air movements naturally."
+        ],
+        "answer": "Renewable: wind is naturally replenished on a human timescale."
+      },
+      {
+        "label": "Q4(b)",
+        "skill": "Name two sources whose primary energy is not sunlight.",
+        "hint": "Trace an energy source to its origin, not the machine that uses it.",
+        "steps": [
+          "Geothermal energy uses heat within Earth.",
+          "Fission uses energy released from atomic nuclei.",
+          "Wind and water moving downhill are usually indirectly solar."
+        ],
+        "answer": "Geothermal energy and nuclear fission."
+      },
+      {
+        "label": "Q4(c)",
+        "skill": "Identify energy stores in fuel and in reservoir water.",
+        "hint": "A store belongs to a system; electricity is not already inside the dam.",
+        "steps": [
+          "Fuel releases energy in chemical reactions.",
+          "Raised water can release energy as it falls relative to Earth."
+        ],
+        "answer": "Fossil fuels: chemical. Raised water–Earth system: gravitational potential."
+      },
+      {
+        "label": "Q5(a)",
+        "skill": "Read the heater's wasted power and efficiency.",
+        "hint": "The labelled heating branch is the useful one for THIS device.",
+        "steps": [
+          "Wasted = 2000 − 1500 = 500 W.",
+          "Efficiency = 1500 ÷ 2000 × 100%, not 500 ÷ 2000."
+        ],
+        "answer": "500 W wasted; efficiency 75%."
+      },
+      {
+        "label": "Q5(b)",
+        "skill": "Where does the heater's “wasted” energy go?",
+        "hint": "Energy is conserved even when its usefulness is lost.",
+        "steps": [
+          "In this diagram light and sound spread into the surroundings.",
+          "When absorbed their energy ultimately adds to internal energy; it becomes spread out and difficult to recover usefully."
+        ],
+        "answer": "Dissipated to the surroundings, not destroyed."
+      },
+      {
+        "label": "Q6(a)",
+        "skill": "Compute the store of the pumped water.",
+        "hint": "Use vertical lift, not the distance along a pipe.",
+        "steps": [
+          "ΔE = mgh = (4.0 × 10⁵ kg) × (9.8 N/kg) × (180 m) = 705,600,000 J."
+        ],
+        "answer": "7.1 × 10⁸ J (unrounded 7.056 × 10⁸ J)."
+      },
+      {
+        "label": "Q6(b)",
+        "skill": "What efficiency can these two figures actually determine?",
+        "hint": "Compare generated electrical energy to stored gravitational energy.",
+        "steps": [
+          "5.3 × 10⁸ ÷ 7.056 × 10⁸ × 100% = 75.1%.",
+          "This is the release-stage efficiency.",
+          "A true pumping-and-generation round trip would need the electrical energy used by the pumps, which is not supplied."
+        ],
+        "answer": "About 75% from stored water to electricity; full round-trip efficiency is undetermined unless ideal pumping is assumed."
+      },
+      {
+        "label": "Q7(a)",
+        "skill": "Identify the useful transfer in a photovoltaic panel.",
+        "hint": "Photovoltaic is different from a water-heating collector.",
+        "steps": [
+          "The cell takes incoming solar radiation and transfers energy electrically to a circuit.",
+          "It needs no steam turbine."
+        ],
+        "answer": "Sunlight → electrical output."
+      },
+      {
+        "label": "Q7(b)",
+        "skill": "Why back up a grid relying heavily on solar?",
+        "hint": "Think about matching supply to demand after sunset.",
+        "steps": [
+          "Clouds change output, and at night panels provide no solar power, even though demand can continue.",
+          "Stored daytime energy or controllable generation fills the shortfall."
+        ],
+        "answer": "To supply demand during low sunlight or darkness."
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "title": "Mechanical energy and oscillations",
+    "questions": [
+      {
+        "label": "Q1",
+        "skill": "Track a mass bouncing vertically on a spring.",
+        "hint": "Watch height, speed AND deformation throughout one cycle.",
+        "steps": [
+          "Height changes the gravitational store, speed changes the kinetic store, and changing spring extension changes the elastic store.",
+          "A steadily increasing thermal loss is not one of these oscillating stores."
+        ],
+        "answer": "A · Gravitational potential, kinetic and elastic."
+      },
+      {
+        "label": "Q2",
+        "skill": "Which store grows in a compressed mattress?",
+        "hint": "What changes in the springs even when the person stops moving?",
+        "steps": [
+          "Lying on the bed changes the springs' shapes.",
+          "Energy is stored in their elastic deformation until they expand again."
+        ],
+        "answer": "C · Elastic potential energy."
+      },
+      {
+        "label": "Q3",
+        "skill": "Why is oxygen easier to compress than iron?",
+        "hint": "Compare space between particles, not the size of a particle.",
+        "steps": [
+          "Gas particles are far apart, so the gaps can shrink.",
+          "In solid iron the particles are already closely packed; there is little space to remove."
+        ],
+        "answer": "A · Iron particles are closer together."
+      },
+      {
+        "label": "Q4",
+        "skill": "Find one period from a stopwatch that was not reset.",
+        "hint": "Take the difference of readings before dividing.",
+        "steps": [
+          "Elapsed time = 25.16 − 5.64 = 19.52 s.",
+          "For 15 complete oscillations, T = 19.52 ÷ 15 = 1.301… s."
+        ],
+        "answer": "B · 1.30 s."
+      },
+      {
+        "label": "Q5",
+        "skill": "Average repeated timings for ten oscillations.",
+        "hint": "The measurements cover 30 swings altogether.",
+        "steps": [
+          "Add 10.12 + 10.48 + 10.24 = 30.84 s.",
+          "Divide by 30 for one swing; dividing only by 3 would give the average time for ten."
+        ],
+        "answer": "A · 1.028 s."
+      },
+      {
+        "label": "Q6",
+        "skill": "Heat a fixed volume of trapped gas.",
+        "hint": "Think of particles hitting the same wall area.",
+        "steps": [
+          "Warmer gas particles have greater average kinetic energy.",
+          "They hit the walls more frequently and transfer more momentum per collision on average, increasing pressure."
+        ],
+        "answer": "A · Both average kinetic energy and pressure increase."
+      },
+      {
+        "label": "Q7",
+        "skill": "Improve a manual pendulum timing.",
+        "hint": "How can the same reaction-time error become a smaller percentage?",
+        "steps": [
+          "Use the same reference point and direction for start and finish.",
+          "Timing 100 full swings spreads a roughly fixed start/stop uncertainty over 100 periods; then divide by 100."
+        ],
+        "answer": "B · Time 100 swings and divide by 100."
+      },
+      {
+        "label": "Q8",
+        "skill": "Separate energy stores from transfer pathways.",
+        "hint": "Light carries energy between systems; it is not a store on this syllabus.",
+        "steps": [
+          "Stored energy can be associated with separated charges, motion or atomic nuclei.",
+          "A list containing light mixes storage with transfer by radiation."
+        ],
+        "answer": "B · Electrostatic, kinetic and nuclear."
+      },
+      {
+        "label": "Q9",
+        "skill": "Choose the correct rearranged mass equation.",
+        "hint": "Start with the definition of density.",
+        "steps": [
+          "Density = mass ÷ volume.",
+          "Multiply both sides by volume: mass = density × volume.",
+          "For instance, kg/m³ times m³ gives kg."
+        ],
+        "answer": "B · m = ρV."
+      },
+      {
+        "label": "Q10",
+        "skill": "Follow the energy of a dropped tennis ball through compression.",
+        "hint": "The second drawing is during contact, not just before contact.",
+        "steps": [
+          "As height falls, gravitational potential energy becomes kinetic.",
+          "When the ball deforms, some of its kinetic energy is temporarily stored elastically."
+        ],
+        "answer": "B · Gravitational potential → kinetic → elastic."
+      },
+      {
+        "label": "Q11",
+        "skill": "Define absolute zero.",
+        "hint": "Think of a lower bound on the temperature scale.",
+        "steps": [
+          "Absolute zero is 0 kelvin, about −273 °C.",
+          "It is not a statement about a particle's weight, gravity, or the temperature at which vibration starts."
+        ],
+        "answer": "A · Lowest possible temperature."
+      },
+      {
+        "label": "Q12",
+        "skill": "Which force resists sliding at a solid contact?",
+        "hint": "Identify the contact force acting along the interface.",
+        "steps": [
+          "Friction opposes relative sliding (or the tendency to slide) between the two surfaces. “Kinetic” describes motion, not a force by itself."
+        ],
+        "answer": "A · Friction."
+      },
+      {
+        "label": "Q13",
+        "skill": "Find one period from twenty cycles.",
+        "hint": "Period is time per cycle, not cycles per second.",
+        "steps": [
+          "T = total time ÷ count = 30 s ÷ 20 = 1.5 s.",
+          "The inverse, 20 ÷ 30, would be the frequency in Hz."
+        ],
+        "answer": "C · 1.5 s."
+      },
+      {
+        "label": "Q14",
+        "skill": "What happens to a falling stone's energy stores?",
+        "hint": "Track height and speed separately.",
+        "steps": [
+          "As height decreases, the gravitational potential store decreases.",
+          "While the stone speeds up, its kinetic store increases."
+        ],
+        "answer": "B · Gravitational potential decreases; kinetic increases."
+      },
+      {
+        "label": "Q15",
+        "skill": "Choose the pair of energy changes for falling toward Earth.",
+        "hint": "Picture a falling object gaining speed under gravity.",
+        "steps": [
+          "Gravity does positive work as the object moves down.",
+          "Height and gravitational potential energy fall, while the speeding object gains kinetic energy."
+        ],
+        "answer": "B · Less gravitational potential energy, more kinetic energy."
+      },
+      {
+        "label": "Q16",
+        "skill": "Which store is used up when biofuel runs a generator?",
+        "hint": "Start at the fuel, not at the spinning shaft.",
+        "steps": [
+          "A combustion reaction reduces the chemical energy stored in the fuel/oxygen system.",
+          "Heat and turbine motion are later transfers in the process."
+        ],
+        "answer": "A · Chemical."
+      },
+      {
+        "label": "Q17",
+        "skill": "Allow for the work done against air resistance.",
+        "hint": "Not all the decrease in gravitational potential becomes motion.",
+        "steps": [
+          "Available decrease is 46 J.",
+          "Air resistance takes 21 J, so kinetic energy gained is 46 − 21 J, not the sum."
+        ],
+        "answer": "B · 25 J."
+      },
+      {
+        "label": "Q18",
+        "skill": "Track energy in a stream running downhill.",
+        "hint": "Look for both useful motion and dissipation.",
+        "steps": [
+          "Descending water loses gravitational potential energy.",
+          "It gains kinetic energy, while friction and turbulence also transfer energy to internal stores."
+        ],
+        "answer": "B · Gravitational potential → kinetic + internal."
+      },
+      {
+        "label": "Q19",
+        "skill": "Calculate the kinetic store of a trolley.",
+        "hint": "Square the speed first.",
+        "steps": [
+          "Eₖ = ½mv² = 0.5 × 4.0 × 5.0² = 50 J.",
+          "Do not double the speed in place of squaring it."
+        ],
+        "answer": "C · 50 J."
+      },
+      {
+        "label": "Q20",
+        "skill": "Predict how doubling speed affects kinetic energy.",
+        "hint": "Mass stays fixed; only the squared factor changes.",
+        "steps": [
+          "Compare ½m(2v)² with ½mv².",
+          "The ratio is 2² = 4; doubling speed does not merely double the energy."
+        ],
+        "answer": "D · Four times the original kinetic energy."
+      },
+      {
+        "label": "Q21",
+        "skill": "Calculate energy gained when lifting a parcel.",
+        "hint": "Use vertical height gained and g from the question.",
+        "steps": [
+          "ΔE = mgh = 2.5 × 9.8 × 4.0.",
+          "The units combine as kg × N/kg × m = N·m = J."
+        ],
+        "answer": "C · 98 J."
+      },
+      {
+        "label": "Q22",
+        "skill": "Find impact speed using energy conservation.",
+        "hint": "With no losses, mgh becomes ½mv².",
+        "steps": [
+          "Cancel mass to get v = √(2gh). √(2 × 9.8 × 5.0) = √98 ≈ 9.9.",
+          "Stop after taking the square root, not at v²."
+        ],
+        "answer": "B · 9.9 m/s."
+      },
+      {
+        "label": "Q23",
+        "skill": "What stays constant in an ideal swinging pendulum?",
+        "hint": "The two stores change; compare their sum.",
+        "steps": [
+          "At the highest point the bob is momentarily at rest.",
+          "At the bottom it moves fastest.",
+          "With negligible losses, energy moves between gravitational and kinetic stores without changing their total."
+        ],
+        "answer": "C · Total mechanical energy stays constant."
+      },
+      {
+        "label": "Q24",
+        "skill": "Work backward from kinetic energy to cyclist speed.",
+        "hint": "First isolate v², then take a square root.",
+        "steps": [
+          "v² = 2Eₖ/m = (2 × 2400) ÷ 75 = 64 m²/s².",
+          "Therefore v = √64."
+        ],
+        "answer": "C · 8.0 m/s."
+      },
+      {
+        "label": "Q25",
+        "skill": "Track a ball on its upward flight.",
+        "hint": "Gravity acts down while the ball moves up.",
+        "steps": [
+          "The ball slows, so its kinetic store decreases.",
+          "Its increasing height adds gravitational potential energy.",
+          "Without drag these changes have equal magnitudes."
+        ],
+        "answer": "A · Kinetic decreases; gravitational potential increases."
+      },
+      {
+        "label": "Q26",
+        "skill": "Find the energy gained partway through a dive.",
+        "hint": "The diver has not dropped all 10 m.",
+        "steps": [
+          "From 10 m to 4.0 m, the height lost is 6.0 m.",
+          "Gain in kinetic energy = 60 × 9.8 × 6.0 = 3528 J."
+        ],
+        "answer": "B · About 3530 J."
+      },
+      {
+        "label": "Q27",
+        "skill": "Compare two falling masses from equal height.",
+        "hint": "Compare v = √(2gh) first, then Eₖ = ½mv².",
+        "steps": [
+          "No air resistance means the impact speed does not depend on mass.",
+          "At that same speed a ball of twice the mass has twice the kinetic energy."
+        ],
+        "answer": "A · Same speed; Y has twice X's kinetic energy."
+      }
+    ]
+  }
+]

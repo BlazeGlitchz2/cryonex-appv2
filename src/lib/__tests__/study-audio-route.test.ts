@@ -91,6 +91,21 @@ describe("personal-only Fish route", () => {
     expect(JSON.parse(upstream.mock.calls[1][1]?.body as string).reference_id).toBe("933563129e564b19a115bedd57b7406a");
   });
 
+  it("synthesises a fixed worksheet stage with either Fish voice, never a student's draft", async () => {
+    const entry={lessonId:"worksheet-9-q1", section:"worksheet", step:1, voice:"sarah", chunk:0};
+    upstream.mockImplementation(async () => audio());
+    expect((await POST(request({...entry, text:"notices or private answers"}))).status).toBe(400);
+    expect((await POST(request({...entry,step:63}))).status).toBe(400);
+    expect(upstream).not.toHaveBeenCalled();
+    for(const voice of ["sarah","adam"]){
+      expect((await POST(request({...entry,voice}))).status).toBe(200);
+      const init=upstream.mock.calls.at(-1)?.[1];
+      expect(JSON.parse(String(init?.body)).text).toContain("Sketch the ball");
+      expect(JSON.parse(String(init?.body)).text).not.toMatch(/1.764|5.27/);
+      expect(init?.headers).toMatchObject({model:"s3-pro-free"});
+    }
+  });
+
   it("bounds concurrency and never returns upstream non-audio", async () => {
     const { promise, resolve } = Promise.withResolvers<Response>();
     upstream.mockReturnValueOnce(promise);

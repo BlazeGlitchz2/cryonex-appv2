@@ -120,6 +120,7 @@ export default function HomePage() {
             <p className="mt-2 text-xs text-ink-muted">Demo mode · progress stays in this browser; account sync and legacy imports are unavailable.</p>
             <div className="home-actions">
               <Link href="/books" className="cx-action">Choose a subject <ArrowRight size={18} /></Link>
+              <Link href="/physics/worksheets">Open the physics notebook <ArrowRight size={17} /></Link>
               <Link href="/onboarding">Set up my class</Link>
             </div>
           </div>

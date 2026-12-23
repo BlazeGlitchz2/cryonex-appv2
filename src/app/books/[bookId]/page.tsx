@@ -23,6 +23,8 @@ import { AppShell } from "@/components/shell/AppShell";
 import { useStudyPreferences } from "@/components/ui/AppearanceSettings";
 import { MathText } from "@/components/math/MathText";
 import InteractiveLessonView from "@/components/study/InteractiveLessonView";
+import { PhysicsBookOpening, PhysicsBookContents } from "@/components/books/PhysicsBookOpening";
+import { chapterOpenings } from "@/components/books/physics-reader-data";
 import { PhysicsCramSheet } from "@/components/study/PhysicsCramSheet";
 import { type StatusTone } from "@/components/ui/PillPrimitives";
 import { useToast } from "@/components/ui/ToastProvider";
@@ -188,6 +190,15 @@ export default function BookStudioPage() {
     );
   }, [activeLesson]);
 
+  function openBookSection(tab: StudioTab) {
+    setActiveTab(tab);
+    requestAnimationFrame(() => {
+      const target = document.getElementById("book-reading-title");
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+
   function handlePdfUpload(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -205,6 +216,8 @@ export default function BookStudioPage() {
   const bookReadCount = lessonList.filter((l) => Boolean(readLessons[l.objective.id])).length;
   const bookReadPct =
     lessonList.length === 0 ? 0 : Math.round((bookReadCount / lessonList.length) * 100);
+
+  const ReadingTitle = book.subjectCode === "physics_0625" && !focusMode ? "h2" : "h1";
 
   if (!bookExists) {
     return <AppShell><div role="alert" className="mx-auto max-w-[900px] rounded-3xl border border-black/[0.08] bg-surface p-8"><h1 className="text-xl font-semibold">Book not found.</h1><p className="mt-2 text-sm text-ink-muted">This link does not match a book in the study catalog.</p><Link className="mt-4 inline-flex underline" href="/books">Browse books</Link></div></AppShell>;
@@ -283,9 +296,17 @@ export default function BookStudioPage() {
           </div>
         </div>
 
+        {book.subjectCode === "physics_0625" && activeObj && !focusMode && (
+          <PhysicsBookOpening id={activeObj.id}
+            onRead={() => openBookSection("explanation")}
+            onPractice={() => openBookSection("practice")}/>
+        )}
         <details className="book-resources">
           <summary>{book.subjectCode === "physics_0625" ? "Formula sheet, textbook & syllabus" : "Textbook, PDF & syllabus"}</summary>
-          {book.subjectCode === "physics_0625" ? <PhysicsCramSheet /> : null}
+          {book.subjectCode === "physics_0625" ? <>
+            <Link href="/physics/worksheets" className="inline-flex items-center gap-2 py-2 text-sm font-semibold underline underline-offset-4">Physics exam worksheets 4–13 <ArrowRight size={14} aria-hidden/></Link>
+            <PhysicsCramSheet />
+          </> : null}
           <div className="flex flex-col gap-4 pl-2 lg:flex-row lg:items-center lg:justify-between">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-ink-muted tabular-nums">
@@ -358,11 +379,11 @@ export default function BookStudioPage() {
         </details>
 
         <label className={cn("flex items-center gap-3", !splitPdf && "lg:hidden")}>
-          <span className="shrink-0 text-sm font-semibold">Lesson</span>
+          <span className="shrink-0 text-sm font-semibold">{book.subjectCode === "physics_0625" ? "Chapter" : "Lesson"}</span>
           <select className="min-w-0 flex-1 rounded-xl border border-ink/15 bg-white p-2.5 text-sm"
             value={activeObj?.id} onChange={(e) => goToLesson(e.currentTarget.value)}>
             {lessonList.map(({objective: o}, i) => (
-              <option key={o.id} value={o.id}>{readLessons[o.id] ? "✓ " : ""}{i+1}. {o.title}</option>
+              <option key={o.id} value={o.id}>{readLessons[o.id] ? "✓ " : ""}{book.subjectCode === "physics_0625" && chapterOpenings[o.id] ? chapterOpenings[o.id].number + ". " + chapterOpenings[o.id].title : (i+1) + ". " + o.title}</option>
             ))}
           </select>
         </label>
@@ -377,7 +398,12 @@ export default function BookStudioPage() {
           {/* Left Sticky Lesson Outline Rail (hidden in Focus Mode) */}
           {!focusMode && !splitPdf ? (
             <aside className="hidden min-w-0 lg:block">
-              <div className="sticky top-5 max-h-[calc(100dvh-40px)] overflow-y-auto rounded-2xl border border-ink/10 bg-white p-3">
+              {book.subjectCode === "physics_0625" ? (
+                <div className="sticky top-5 max-h-[calc(100dvh-40px)] overflow-y-auto">
+                  <PhysicsBookContents lessons={lessonList.map(({ objective }) => ({ id: objective.id, read: Boolean(readLessons[objective.id]) }))}
+                    active={activeObj?.id} go={goToLesson} />
+                </div>
+              ) : <div className="sticky top-5 max-h-[calc(100dvh-40px)] overflow-y-auto rounded-2xl border border-ink/10 bg-white p-3">
                 <div className="outline-heading" style={subjectInk(book.subjectCode)}>
                   <div>
                     <h2 className="text-xl font-bold tracking-tight">{SUBJECT_META[book.subjectCode].shortName}</h2>
@@ -410,7 +436,7 @@ export default function BookStudioPage() {
                     );
                   })}
                 </div>
-              </div>
+              </div>}
             </aside>
           ) : null}
 
@@ -457,9 +483,9 @@ export default function BookStudioPage() {
                   </div>
                 </div>
 
-                <h1 className="mt-4 text-2xl font-bold leading-tight tracking-tight sm:text-[29px]" dir={activeObj.rtl ? "rtl" : "ltr"}>
+                <ReadingTitle id="book-reading-title" tabIndex={-1} className="mt-4 scroll-mt-20 text-2xl font-bold leading-tight tracking-tight sm:text-[29px]" dir={activeObj.rtl ? "rtl" : "ltr"}>
                   {activeObj.title}
-                </h1>
+                </ReadingTitle>
 
                 {/* Split-screen wrapper on desktop when Split PDF is toggled */}
                 <div

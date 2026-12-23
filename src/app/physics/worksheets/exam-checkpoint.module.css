@@ -1,0 +1,45 @@
+.root{--line:var(--nb-line,color-mix(in srgb,currentColor 20%,transparent));--wash:var(--nb-tint,color-mix(in srgb,#708be6 9%,transparent));min-width:0;overflow-wrap:break-word;border:1px solid var(--line);border-radius:1rem;overflow:hidden;color:inherit;background:var(--nb-paper,transparent)}
+.root :is(h2,h3,p){margin:0}
+.root .banner{padding:clamp(1rem,3vw,1.65rem);background:var(--wash);border-bottom:1px solid var(--line)}
+.root .metarow,.root .actions,.root .end,.root .summary>li{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.root .kicker,.root .count{font-family:var(--font-mono,ui-monospace,monospace);font-size:.73rem;font-weight:680;letter-spacing:.065em}
+.root .kicker{text-transform:uppercase}
+.root .count{white-space:nowrap;font-variant-numeric:tabular-nums;padding:.2rem .5rem;border:1px solid var(--line);border-radius:.28rem}
+.root .banner h2{font-family:var(--nb-font,Georgia,serif);font-weight:500;font-size:clamp(1.45rem,3.4vw,2.55rem);line-height:1.1;letter-spacing:-.043em;margin:.65rem 0 .5rem;outline-offset:4px}
+.root .banner p,.root .foot,.root .end p,.root .attempt{max-width:67ch;font-size:.89rem;line-height:1.55}
+.root .progress{display:flex;gap:.35rem;list-style:none;margin:.75rem 0 1.1rem;padding:0}
+.root .progress li{flex:1;height:.27rem;border-radius:3px;background:var(--line)}
+.root .progress [data-state="current"]{background:#6389ee}
+.root .progress [data-state="correct"]{background:#399378}
+.root .progress [data-state="review"]{background:repeating-linear-gradient(120deg,#9b7632 0 4px,transparent 4px 6px);border:1px solid #9b7632}
+.root .body,.root .end,.root .summary{padding:clamp(1rem,3vw,1.65rem)}
+.root .stem,.root .ask{max-width:64ch;font-size:clamp(1rem,2vw,1.12rem);line-height:1.58}
+.root .ask{font-weight:715;margin-top:.5rem}
+.root .inputs{display:grid;grid-template-columns:minmax(90px,1.7fr) minmax(85px,1fr);gap:.65rem;max-width:29rem;margin-top:1.2rem}
+.root .inputs label{display:grid;gap:.32rem;font-size:.85rem;font-weight:650}
+.root .inputs :is(input,select){display:block;width:100%;min-width:0;background:var(--nb-paper,Canvas);color:var(--nb-ink,CanvasText);font:inherit;font-size:1rem;border:1px solid var(--line);border-radius:.45rem;padding:.58rem;min-height:44px}
+.root .actions{justify-content:flex-start;margin-top:.9rem}
+.root button{font:inherit;cursor:pointer;min-height:44px}
+.root button.primary{color:white;background:#244d9e;border:1px solid #244d9e;border-radius:.5rem;padding:.55rem .85rem;font-weight:650;font-size:.9rem}
+.root button.primary:hover{background:#153875}
+.root button.link{color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:.45rem .3rem;font-size:.88rem}
+.root .error{color:var(--error,#a52629);font-size:.9rem;margin:.6rem 0}
+.root .feedback{margin:1.1rem 0 0;border-left:.2rem solid #b38a41;border-inline-start:.2rem solid #b38a41;padding:.25rem 0 .25rem .95rem}
+.root .feedback[data-ok="true"]{border-color:#31886f}
+.root .feedback h3{font:700 1.6rem/1.2 var(--font-mono,ui-monospace,monospace);margin:.4rem 0}
+.root .feedback p:not(.kicker){margin:.34rem 0;line-height:1.55;max-width:68ch}
+.root .feedback button{margin-top:.65rem}
+.root .foot{padding:0 clamp(1rem,3vw,1.65rem) 1rem;font-size:.77rem}
+.root .summary{margin:0;list-style:none}
+.root .summary>li{padding:.72rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.root .summary>li:first-child{padding-top:0}
+.root .summary h3{font-weight:700;line-height:1.35}
+.root .summary p{font-size:.86rem;line-height:1.5;margin-top:.17rem}
+.root .end{padding-top:0}
+.root :is(button,select,input):focus-visible{outline:3px solid #6d94f2;outline-offset:2px}
+@media(max-width:420px){.root .kicker{font-size:.65rem}.root .actions{gap:.4rem}.root .inputs{max-width:100%}}
+.root .revisit{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6rem 1rem;padding:.9rem clamp(1rem,3vw,1.65rem);margin-bottom:1rem;border-block:1px solid var(--line);background:var(--wash)}
+.root .revisit h3{margin:.16rem 0;font-size:1rem;font-weight:700}
+.root .revisit p:not(.kicker),.root .revisit li {font-size:.84rem;line-height:1.45}
+.root .revisit ul{margin:0;padding-left:1rem;grid-column:1/-1;list-style:disc}
+@media(max-width:580px){.root .revisit{grid-template-columns:minmax(0,1fr);justify-items:start}}

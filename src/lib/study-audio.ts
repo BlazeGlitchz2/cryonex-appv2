@@ -1,5 +1,5 @@
 // Shared, intentionally free of server configuration and curriculum imports.
-export const NARRATION_SECTIONS = ["idea", "prompt", "recall", "guide", "notes", "example", "traps", "check", "preview"] as const;
+export const NARRATION_SECTIONS = ["idea", "prompt", "recall", "guide", "notes", "example", "traps", "check", "preview", "worksheet"] as const;
 export type NarrationSection = typeof NARRATION_SECTIONS[number];
 export const VOICE_SAMPLE = "Push a door near its hinge. Now push at the handle. Same force, different turning effect.";
 export const FISH_VOICES = { adam: "Adam", sarah: "Sarah" } as const;

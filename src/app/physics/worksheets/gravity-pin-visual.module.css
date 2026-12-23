@@ -1,0 +1,13 @@
+.figure{min-width:0;margin:0;}
+.header{padding:1rem 1rem .7rem;}
+.figureTag{font-size:.75rem;font-weight:730;letter-spacing:.025em;}
+.header h4{font-size:1.14rem;line-height:1.15;margin:.3rem 0 .35rem;letter-spacing:-.035em;}
+.header p{font-size:.92rem;margin:0;line-height:1.4;}
+.scene{display:block;width:100%;height:auto;max-height:min(28rem,75svh);min-width:0;background:#f5f7ef;border-radius:.5rem;border:1px solid #c7d3c7;}
+.caption{display:grid;gap:.22rem;padding:.73rem .2rem .15rem;font-size:.89rem;line-height:1.48;}
+.caption strong{font-size:.9rem;color:inherit;}
+.choices{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0 .35rem;padding:.15rem .2rem;}
+.choices button{appearance:none;min-height:44px;background:transparent;color:inherit;border:1px solid color-mix(in srgb,currentColor 36%,transparent);border-radius:.45rem;padding:.4rem .6rem;font:inherit;font-size:.82rem;font-weight:650;cursor:pointer;}
+.choices button[aria-pressed=true]{background:#146360;color:white;border-color:#146360;}
+.choices button:focus-visible{outline:3px solid #416cc7;outline-offset:2px;}
+@media(forced-colors:active){.scene{forced-color-adjust:none}.choices button[aria-pressed=true]{border:3px double ButtonText}}
