@@ -1,0 +1,221 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Welcome to a step-by-step walkthrough of a Cambridge IGCSE alternative to practical exam question.
+
+2
+00:00:07.000 --> 00:00:13.000
+We are going to take a set of raw spring measurements and extract a final calculated weight.
+
+3
+00:00:13.000 --> 00:00:15.000
+Here is our experimental setup.
+
+4
+00:00:15.000 --> 00:00:19.000
+On the left, we have a clamped vertically hanging spring.
+
+5
+00:00:19.000 --> 00:00:23.000
+On the right, an empty data table with columns for load in newtons,
+
+6
+00:00:23.000 --> 00:00:27.000
+length in millimeters, and extension in millimeters.
+
+7
+00:00:27.000 --> 00:00:32.000
+Before we hang any weights from this spring, we need to record its unstretched length.
+
+8
+00:00:32.000 --> 00:00:36.000
+This is our baseline measurement, often labeled as L0.
+
+9
+00:00:36.000 --> 00:00:40.000
+And for this spring, it is exactly 55 millimeters.
+
+10
+00:00:40.000 --> 00:00:44.000
+To process any further data, we use a straightforward equation.
+
+11
+00:00:44.000 --> 00:00:49.000
+Extension equals the new total length minus the original unstretched length,
+
+12
+00:00:49.000 --> 00:00:52.000
+or E equals L minus L0.
+
+13
+00:00:52.000 --> 00:00:57.000
+Correctly identifying this baseline and using the extension formula is a strict requirement.
+
+14
+00:00:57.000 --> 00:01:03.000
+Without them, any data you plot later will distort the actual physical behavior of the spring.
+
+15
+00:01:03.000 --> 00:01:07.000
+Let's shift focus to the data table and process our first measurement.
+
+16
+00:01:07.000 --> 00:01:13.000
+When applying a 1.0 newton load, the spring stretches to 59 millimeters total length.
+
+17
+00:01:13.000 --> 00:01:20.000
+Applying our formula, we subtract the 55 millimeter baseline from the 59 millimeter total length.
+
+18
+00:01:20.000 --> 00:01:24.000
+This gives us an actual extension of 4 millimeters.
+
+19
+00:01:24.000 --> 00:01:27.000
+This is where candidates frequently lose marks.
+
+20
+00:01:27.000 --> 00:01:30.000
+You must graph the extension, not the total length.
+
+21
+00:01:30.000 --> 00:01:35.000
+Plotting the raw length column will yield an incorrect intercept and ruin your analysis.
+
+22
+00:01:35.000 --> 00:01:37.000
+Pause the video here.
+
+23
+00:01:37.000 --> 00:01:43.000
+Use the E equals L minus L0 equation to calculate the actual extension for the remaining loads,
+
+24
+00:01:43.000 --> 00:01:47.000
+from 2.0 all the way to 5.0 newtons.
+
+25
+00:01:47.000 --> 00:01:49.000
+Let's check your calculations.
+
+26
+00:01:49.000 --> 00:01:55.000
+Your extension column should read 9, 14, 19, and 23 millimeters.
+
+27
+00:01:55.000 --> 00:02:04.000
+Generating this fully accurate, processed column of data ensures that your subsequent graph will correctly reflect the material's physical properties.
+
+28
+00:02:04.000 --> 00:02:08.000
+This chart shows the relationship between our two variables.
+
+29
+00:02:08.000 --> 00:02:14.000
+We set up our Cartesian plane by assigning extension to the y-axis and load to the x-axis.
+
+30
+00:02:14.000 --> 00:02:18.000
+Next, we map the pairs of data from our completed table directly onto this grid.
+
+31
+00:02:18.000 --> 00:02:20.000
+Plotting all five coordinates.
+
+32
+00:02:20.000 --> 00:02:23.000
+Look closely at this sample exam paper.
+
+33
+00:02:23.000 --> 00:02:29.000
+This candidate plotted their points correctly, but then connected each point to the next, creating a jagged line.
+
+34
+00:02:29.000 --> 00:02:34.000
+The examiner's comments show why this dot-to-dot method loses marks.
+
+35
+00:02:34.000 --> 00:02:38.000
+Cambridge strictly requires a single line of best fit for this experiment.
+
+36
+00:02:38.000 --> 00:02:44.000
+To do this correctly, use a ruler to draw a single continuous straight line that passes exactly through
+
+37
+00:02:44.000 --> 00:02:48.000
+or evenly balances between all of your plotted points.
+
+38
+00:02:48.000 --> 00:02:51.000
+A line of best fit is essential in physics.
+
+39
+00:02:51.000 --> 00:02:58.000
+It smooths out minor experimental errors and visually represents the overarching physical law governing the system.
+
+40
+00:02:58.000 --> 00:03:01.000
+The exam will usually present a final challenge.
+
+41
+00:03:01.000 --> 00:03:10.000
+We need to determine the weight of an unknown load, labeled x, which stretches the spring to a total length of 72 millimeters.
+
+42
+00:03:10.000 --> 00:03:13.000
+We cannot use 72 millimeters directly on our graph.
+
+43
+00:03:13.000 --> 00:03:22.000
+We apply our baseline formula one last time, subtracting 55 from 72, giving us an extension of 17 millimeters.
+
+44
+00:03:22.000 --> 00:03:28.000
+With the true extension calculated, we locate the 17 millimeter mark on our y-axis.
+
+45
+00:03:28.000 --> 00:03:32.000
+You must visually prove your data extraction to the examiner.
+
+46
+00:03:32.000 --> 00:03:38.000
+Draw a horizontal dashed line from the 17 millimeter mark until it intersects your line of best fit,
+
+47
+00:03:38.000 --> 00:03:42.000
+and then draw a vertical dashed line straight down to the x-axis.
+
+48
+00:03:42.000 --> 00:03:46.000
+Reading the scale at that exact landing point gives us our answer.
+
+49
+00:03:46.000 --> 00:03:50.000
+The weight of the unknown load is 3.6 newtons.
+
+50
+00:03:50.000 --> 00:03:54.000
+Let's lock in the three non-negotiable rules for graphing practicals.
+
+51
+00:03:54.000 --> 00:03:58.000
+Number one, plot the extension, not the total length.
+
+52
+00:03:58.000 --> 00:04:01.000
+Number two, draw a smooth line of best fit.
+
+53
+00:04:01.000 --> 00:04:05.000
+And number three, always draw dashed tracking lines to prove your work.
+
+54
+00:04:05.000 --> 00:04:08.000
+Memorizing the physics formulas will only get you halfway.
+
+55
+00:04:08.000 --> 00:04:13.000
+Mastering these specific methods of visual proof will guarantee you full marks on paper six.

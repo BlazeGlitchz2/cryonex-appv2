@@ -121,6 +121,7 @@ export default function HomePage() {
             <div className="home-actions">
               <Link href="/books" className="cx-action">Choose a subject <ArrowRight size={18} /></Link>
               <Link href="/physics/worksheets">Open the physics notebook <ArrowRight size={17} /></Link>
+              <Link href="/physics/resources">Physics video & slides <ArrowRight size={17} /></Link>
               <Link href="/onboarding">Set up my class</Link>
             </div>
           </div>
