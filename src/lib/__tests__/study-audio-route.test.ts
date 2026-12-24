@@ -84,6 +84,7 @@ describe("personal-only Fish route", () => {
     expect(init?.redirect).toEqual("error");
     const body = JSON.parse(init?.body as string);
     expect(body.text).toMatch(/^Why is the handle/);
+    expect(body).toMatchObject({ format: "mp3", language: "en", latency: "balanced" });
     expect(Buffer.byteLength(body.text)).toBeLessThanOrEqual(200);
     expect(body.reference_id).toBe("722523118ee94709b661502c76b016b7");
     upstream.mockResolvedValueOnce(audio());

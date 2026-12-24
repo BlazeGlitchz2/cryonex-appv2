@@ -44,7 +44,7 @@ export async function POST(request: Request) {
   } catch { return fail(400); }
 
   const { lessonId, section, step, voice, chunk } = input;
-  if (/^(ar|asl|urdu)-/.test(lessonId)) return fail(400);
+  if (/^(ar|asl|urdu)-/.test(lessonId) || (lessonId.startsWith("fr-") && section !== "idea")) return fail(400);
   const text = narrationChunks(getNarrationText(lessonId, section, step))[chunk];
   if (!text || new TextEncoder().encode(text).length > 200) return fail(400);
   const key = voice + ":" + text;
@@ -65,7 +65,9 @@ export async function POST(request: Request) {
         Accept: "audio/mpeg",
         model: "s3-pro-free",
       },
-      body: JSON.stringify({ text, reference_id: references[voice], format: "mp3", latency: "normal" }),
+      // Short physics passages contain symbols and units; do not guess the
+      // language independently for every approved English clip.
+      body: JSON.stringify({ text, reference_id: references[voice], language: "en", format: "mp3", latency: "balanced" }),
       cache: "no-store",
       redirect: "error",
       signal: AbortSignal.any([request.signal, AbortSignal.timeout(18_000)]),

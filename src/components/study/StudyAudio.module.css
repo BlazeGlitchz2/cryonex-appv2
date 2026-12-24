@@ -119,3 +119,14 @@
 .disconnect:disabled { cursor:wait; opacity:.65; }
 :global([data-style=grid]) :is(.connection,.disconnect) { border-radius:4px; }
 :global([data-style=folio]) :is(.connection,.disconnect) { border-radius:20px; }
+.follow {
+  padding:10px 12px;
+  border-inline-start:3px solid var(--blue);
+  background:var(--color-surface-subtle);
+  border-radius:4px;
+}
+.followMeta,.partActions { display:flex; align-items:center; gap:8px 14px; flex-wrap:wrap; }
+.followMeta { justify-content:space-between; font-size:12px; color:var(--color-ink-muted); }
+.followMeta strong { color:var(--color-ink); }
+.follow p { margin:6px 0 0; line-height:1.5; overflow-wrap:anywhere; }
+.partActions button { min-height:44px; color:var(--blue); font-weight:650; text-decoration:underline; text-underline-offset:3px; }

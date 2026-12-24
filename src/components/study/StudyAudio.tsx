@@ -237,7 +237,7 @@ function Reader({ text, lessonId, section, step, lang = "en" }: ReaderProps) {
   const preview = section === "preview";
   const cloudVoice = fish && lang.startsWith("en") && isFishVoice(prefs.voice) ? prefs.voice : null;
   const browser = browserVoice(voices, prefs.voice, lang);
-  const voiceName = cloudVoice ? FISH_VOICES[cloudVoice] + " · Fish Audio" : browser?.name || "Browser voice";
+  const voiceName = cloudVoice && status?.source === "device" && status.phase !== "done" ? "On-device voice" : cloudVoice ? FISH_VOICES[cloudVoice] + " · Fish Audio" : browser?.name || "Browser voice";
   const active = status && ["loading", "playing", "paused"].includes(status.phase);
 
   const stop = useCallback(function stopReader() {
@@ -268,6 +268,7 @@ function Reader({ text, lessonId, section, step, lang = "en" }: ReaderProps) {
     readerOwner.current = stop;
     player.current = startReading({
       passage, text, lang, rate: prefs.rate, voice: cloudVoice ?? (isFishVoice(prefs.voice) ? "" : prefs.voice),
+      localOnly: !cloudVoice && isFishVoice(prefs.voice),
     }, state => {
       if (readerOwner.current !== stop) return;
       if (state.phase === "done" || state.phase === "unavailable") readerOwner.current = null;
@@ -297,10 +298,18 @@ function Reader({ text, lessonId, section, step, lang = "en" }: ReaderProps) {
         <span>{voiceName}</span> <b>{prefs.rate}×</b> <ChevronDown size={15} aria-hidden />
       </button>}
     </div>
-    {active && status && (loading || status.count > 1) && <p className={css.note}>
-      {loading ? "Getting voice…" : paused ? "Paused" : "Reading"} {status.index + 1} / {status.count}
-    </p>}
-    <div role="status" className={css.note}>{status?.message}</div>
+    {active && status && !preview && <div className={css.follow} aria-label="Narration transcript">
+      <div className={css.followMeta}>
+        <strong>{loading ? "Getting voice…" : paused ? "Paused" : "Now reading"}</strong>
+        <span>Part {status.index + 1} of {status.count}</span>
+      </div>
+      <p lang={lang} dir="auto">{status.line}</p>
+      {!loading && <div className={css.partActions}>
+        <button type="button" onClick={() => player.current?.replayPart()}>Replay this part</button>
+        {status.index + 1 < status.count && <button type="button" onClick={() => player.current?.nextPart()}>Next part</button>}
+      </div>}
+    </div>}
+    <div role="status" className={css.note}>{status?.message}{status?.message && active && status.source === "device" ? " Using an on-device voice." : ""}</div>
     {expanded && <NarrationControls lang={lang} />}
   </div>;
 }
@@ -315,8 +324,8 @@ const connectionStatusCopy = {
   connected: "Fish Audio is ready in this browser.",
   disconnected: "Fish Audio disconnected. Browser voices still work.",
   invalid: "This Fish Audio link is invalid or expired. Ask for a new link.",
-  unavailable: "Couldn’t connect to Fish Audio. Reopen your setup link in Safari and try again.",
-  cookies_blocked: "This browser didn’t keep the connection. Open your setup link in a regular Safari tab.",
+  unavailable: "Couldn’t connect to Fish Audio. Reopen your private setup link in this browser and try again.",
+  cookies_blocked: "This browser didn’t keep the connection. Open your setup link in a regular browser tab with cookies enabled.",
   rate_limited: "Too many attempts. Wait a minute, then open your link again.",
   disconnect_failed: "Couldn’t disconnect. Try again.",
 };
@@ -353,7 +362,11 @@ function FishConnection() {
   }, [change]);
 
   const linked = fishPairing === "paired";
-  return <div className={css.connection} data-visible={linked || Boolean(status)}>
+  return <div className={css.connection} data-visible={fishPairing === "available" || linked || Boolean(status)}>
+    {fishPairing === "available" && !status && <div className={css.connectionRow}>
+      <strong><Headphones size={16} aria-hidden /> Fish Audio is not connected</strong>
+      <p className={css.note}>Open your private setup link in this browser to use Fish voices. You can use a browser voice without linking.</p>
+    </div>}
     {linked && <div className={css.connectionRow}>
       <strong><CheckCircle2 size={16} aria-hidden /> Fish Audio connected</strong>
       <button type="button" className={css.disconnect} disabled={status === "disconnecting"}
