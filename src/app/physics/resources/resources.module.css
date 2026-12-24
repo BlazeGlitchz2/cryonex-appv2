@@ -25,6 +25,7 @@
 .practice { padding-top:1.35rem; }
 .recallHead { display:flex; align-items:center; justify-content:space-between; gap:.7rem; }
 .recallHead button,.options button { cursor:pointer; padding:.55rem .8rem; border:1px solid var(--rule,#c8c8be); border-radius:.55rem; background:var(--color-surface-subtle); color:var(--color-ink); font-weight:600; font-size:.86rem; }
+.recallHead button { flex-shrink:0; white-space:nowrap; }
 .recallHead button:hover,.options button:hover { border-color:var(--color-ink); }
 .question { margin:1rem 0; padding-top:.7rem; border:0; border-top:1px solid var(--rule,#d7d7d0); min-width:0; }
 .question legend { font-weight:600; padding:0 .3rem; line-height:1.45; font-size:.91rem; max-width:100%; }
