@@ -1,0 +1,73 @@
+.lab {
+  --ink:var(--color-ink,#172b39);--muted:var(--color-ink-muted,#4f625f);--line:var(--rule,#cbd5ce);--link:var(--blue,#224db8);
+  --serif:Georgia,'Iowan Old Style','Times New Roman',serif;--mono:var(--font-mono,ui-monospace,monospace);
+  max-width:66rem;margin-inline:auto;color:var(--ink);min-width:0;
+}
+.lab * {box-sizing:border-box;min-width:0}
+.lab :is(a,button):focus-visible {outline:3px solid var(--link);outline-offset:3px}
+.back {display:inline-flex;gap:.45rem;align-items:center;color:var(--muted);font-size:.85rem;min-height:40px}
+.back:hover {text-decoration:underline;text-underline-offset:.2em}
+.header {margin:.65rem 0 1.65rem}
+.eyebrow,.plateName {font-family:var(--mono);font-size:.71rem;font-weight:650;letter-spacing:.065em;text-transform:uppercase}
+.eyebrow {color:var(--muted);margin:0}
+.header h1,.stationHead h2 {font-family:var(--serif);letter-spacing:-.05em;font-weight:500;line-height:1.05}
+.header h1 {font-size:clamp(2.8rem,6vw,5.1rem);margin:.18rem 0 .5rem}
+.header h1 span {color:var(--link)}
+.header>p:last-child,.stationHead>p:last-child {font-size:1rem;line-height:1.55;max-width:66ch;color:var(--muted);margin:.45rem 0 0}
+.stations {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin-bottom:1.7rem}
+.stations a {min-height:54px;display:flex;align-items:center;gap:.7rem;padding:.8rem .65rem;position:relative;text-decoration:none;color:var(--muted)}
+.stations a[aria-current] {color:var(--link)}
+.stations a[aria-current]::after {content:"";position:absolute;inset:auto 0 -1px;height:3px;background:currentColor}
+.stations a:hover strong {text-decoration:underline;text-underline-offset:3px}
+.number {font-family:var(--serif);font-size:1.55rem;line-height:1}
+.stations strong,.stations small {display:block}
+.stations strong {font-size:.93rem;line-height:1.25}
+.stations small {font-size:.76rem;margin-top:.17rem}
+.stationHead h2 {font-size:clamp(1.6rem,3.4vw,2.6rem);margin:.22rem 0}
+.spread {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(15rem,1fr);align-items:start;gap:clamp(.9rem,2vw,1.65rem);margin-top:1.1rem}
+.plate {background:#f5f6ec;border:1px solid #bacac0;border-radius:5px;overflow:hidden;margin:0;color:#213d42}
+.plateName {display:flex;gap:1rem;justify-content:space-between;color:#344f4c;border-bottom:1px solid #cbd7ca;padding:.55rem .85rem}
+.plateName span {white-space:nowrap}
+.diagram {display:block;width:100%;max-height:320px;color:#223e45;fill:#223e45}
+.diagram text {font:600 13.5px system-ui,sans-serif}
+.diagram .tick {font:500 12px system-ui,sans-serif}
+.doublePlot {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;padding:.45rem .2rem}
+.doublePlot svg + svg {border-left:1px solid #ced8cb}
+.plate figcaption {background:#edf0e5;padding:.68rem .9rem;font-size:.85rem;line-height:1.5;color:#384f4c;border-top:1px solid #d0d9cb}
+.controls {display:grid;gap:.85rem;align-content:start}
+.control {border:none;margin:0;padding:0}
+.control legend,.readout dt {font-size:.79rem;font-weight:660;line-height:1.4;color:var(--muted);margin-bottom:.3rem}
+.control>div,.answers {display:flex;gap:.34rem;flex-wrap:wrap}
+.lab button {cursor:pointer}
+.control button,.answers button {border:1px solid var(--line);border-radius:5px;padding:.41rem .63rem;min-height:40px;background:var(--color-surface,#fff);color:var(--ink);font-size:.84rem;text-align:left;line-height:1.28}
+.control button[aria-pressed=true],.answers button[aria-pressed=true] {border-color:var(--link);background:color-mix(in srgb,var(--link) 8%,var(--color-surface,#fff));color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+.readout {margin:0;padding:.65rem 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.readout dt {margin:0}
+.readout dd {font:500 clamp(1.5rem,2.4vw,2.05rem)/1.2 var(--serif);font-variant-numeric:tabular-nums;margin:.13rem 0 0}
+.working,.margin,.feedback {font-size:.92rem;line-height:1.55}
+.working {margin:-.1rem 0 0;color:var(--ink)}
+.margin {border-left:3px solid var(--link);padding:.15rem 0 .15rem .85rem;margin:1.25rem 0;color:var(--muted);max-width:80ch}
+.margin strong {color:var(--ink)}
+.check {border-top:1px solid var(--line);padding:1.05rem 0}
+.check h3 {font-size:1.12rem;font-weight:650;line-height:1.45;margin:.2rem 0 .65rem}
+.feedback {color:var(--muted);margin:.55rem 0}
+@media(max-width:930px){.spread{grid-template-columns:minmax(0,1.18fr) minmax(13rem,1fr)}.doublePlot{grid-template-columns:minmax(0,1fr)}.doublePlot svg{max-height:230px}.doublePlot svg+svg{border-left:0;border-top:1px solid #ced8cb}}
+@media(max-width:730px){.spread{grid-template-columns:1fr}.doublePlot{grid-template-columns:repeat(2,minmax(0,1fr))}.doublePlot svg+svg{border:0;border-left:1px solid #ced8cb}.header{margin:.4rem 0 1rem}.stations{margin-bottom:1.2rem}}
+@media(max-width:620px){.doublePlot{grid-template-columns:1fr}.doublePlot svg+svg{border:0;border-top:1px solid #ced8cb}.stations a{display:block;padding:.5rem .3rem}.stations strong{font-size:.79rem}.stations small{display:none}.number{font-size:.92rem;display:block;margin-bottom:.35rem}}
+@media(prefers-contrast:more){.plate,.plateName,.plate figcaption,.control button,.answers button{border-color:currentColor}}
+
+.textLink {color:var(--link);text-decoration:underline;text-underline-offset:.15em}
+
+/* At narrow figure widths show one readable figure at a time, keeping the load
+   controls within reach rather than stacking two full-page illustrations. */
+.plate[data-spring-panel] {container-type:inline-size}
+.plotSwitch {display:none;--color-surface:#f5f6ec;--ink:#223e45;--muted:#384f4c;--line:#92a89e;--link:#00695f}
+@container(max-width:430px) {
+  .plotSwitch {display:block;padding:.45rem .7rem 0}
+  .plotSwitch fieldset {display:flex;align-items:center;gap:.6rem}
+  .plotSwitch legend {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  .plotSwitch button {min-height:36px}
+  .doublePlot {display:block;padding:.15rem .2rem}
+  .doublePlot svg,.doublePlot svg+svg {max-height:208px;border:0}
+  [data-spring-panel=ruler] .doublePlot svg:last-child,[data-spring-panel=graph] .doublePlot svg:first-child {display:none}
+}

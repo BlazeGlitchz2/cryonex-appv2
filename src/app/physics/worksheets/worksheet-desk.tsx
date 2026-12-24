@@ -99,6 +99,8 @@ export function WorksheetDesk(){
     <header className={s.masthead}><div><h1>Physics notebook<span aria-hidden="true">.</span></h1><p>Learn the idea, move the model, then try it on your worksheet.</p></div>
       <div className={s.edition}><BookOpen size={22} strokeWidth={1.6} aria-hidden="true"/><div><strong>Physics 0625</strong><span>Worksheets 04–13</span></div></div>
     </header>
+    <nav className={s.companions} aria-label="Physics study companions"><Link className={s.visualBenchLink} href="/physics/lab"><FlaskConical size={18} aria-hidden="true"/><span><strong>Open the visual lab</strong> <small>Forces · Springs · Motion graphs</small></span><ArrowRight size={16} aria-hidden="true"/></Link>
+    <Link className={s.visualBenchLink} href="/physics/resources"><BookOpen size={18} aria-hidden="true"/><span><strong>Practical resources</strong> <small>Video · Presentation</small></span><ArrowRight size={16} aria-hidden="true"/></Link></nav>
     <nav className={s.modes} aria-label="Study mode">{modes.map(({id:mid,name,Icon})=><button type="button" key={mid} aria-current={mode===mid?"page":undefined} onClick={()=>go({mode:mid})}><Icon size={17} strokeWidth={1.75} aria-hidden="true"/>{name}</button>)}</nav>
     <div className={s.view} tabIndex={-1} ref={viewStart} data-mode={mode} aria-label={mode==="notes"?"Study notes":mode==="practice"?"Worksheet practice":"Exam check"}>
     {mode==="exam" ? <ExamCheckpoint onOpenWorksheet={n=>go({mode:"practice",sheet:n,index:0},true)}/> : <>

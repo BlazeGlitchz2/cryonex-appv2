@@ -107,3 +107,13 @@
 .notebook[data-inline-lesson=true] .location{padding-block:.65rem}
 .spread[data-walkthrough=inline]{padding-top:clamp(.8rem,1.8vw,1.65rem)}
 @media(max-width:640px){.notebook[data-inline-lesson=true] .location{padding-block:.42rem}}
+
+.visualBenchLink {display:inline-flex;align-items:center;gap:.6rem;min-height:42px;max-width:100%;margin:.15rem 0 .6rem;color:var(--nb-blue);line-height:1.35}
+.visualBenchLink svg {flex:none}
+.visualBenchLink strong {font-size:.87rem}
+.visualBenchLink small {margin-left:.45rem;color:var(--nb-muted);font-size:.76rem}
+.visualBenchLink:hover strong {text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:480px){.visualBenchLink small {display:block;margin:0}}
+
+.companions {display:flex;align-items:center;flex-wrap:wrap;column-gap:clamp(1rem,3vw,2.5rem);row-gap:.15rem}
+@media(max-width:480px){.companions{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}.companions .visualBenchLink>svg:last-child{display:none}}
