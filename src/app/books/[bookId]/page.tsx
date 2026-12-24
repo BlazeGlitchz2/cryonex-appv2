@@ -24,6 +24,7 @@ import { useStudyPreferences } from "@/components/ui/AppearanceSettings";
 import { MathText } from "@/components/math/MathText";
 import InteractiveLessonView from "@/components/study/InteractiveLessonView";
 import { PhysicsBookOpening, PhysicsBookContents } from "@/components/books/PhysicsBookOpening";
+import { PhysicsBookWorkbench } from "@/components/books/PhysicsBookWorkbench";
 import { chapterOpenings } from "@/components/books/physics-reader-data";
 import { PhysicsCramSheet } from "@/components/study/PhysicsCramSheet";
 import { type StatusTone } from "@/components/ui/PillPrimitives";
@@ -296,6 +297,7 @@ export default function BookStudioPage() {
           </div>
         </div>
 
+        {book.subjectCode === "physics_0625" && !focusMode && <PhysicsBookWorkbench onRead={()=>openBookSection("explanation")}/>}
         {book.subjectCode === "physics_0625" && activeObj && !focusMode && (
           <PhysicsBookOpening id={activeObj.id}
             onRead={() => openBookSection("explanation")}
@@ -305,7 +307,6 @@ export default function BookStudioPage() {
           <summary>{book.subjectCode === "physics_0625" ? "Formula sheet, textbook & syllabus" : "Textbook, PDF & syllabus"}</summary>
           {book.subjectCode === "physics_0625" ? <>
             <Link href="/physics/worksheets" className="inline-flex items-center gap-2 py-2 text-sm font-semibold underline underline-offset-4">Physics exam worksheets 4–13 <ArrowRight size={14} aria-hidden/></Link>
-            <Link href="/physics/resources" className="inline-flex items-center gap-2 py-2 text-sm font-semibold underline underline-offset-4">Hooke’s law video & physics revision slides <ArrowRight size={14} aria-hidden/></Link>
             <PhysicsCramSheet />
           </> : null}
           <div className="flex flex-col gap-4 pl-2 lg:flex-row lg:items-center lg:justify-between">

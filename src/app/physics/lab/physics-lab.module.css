@@ -71,3 +71,9 @@
   .doublePlot svg,.doublePlot svg+svg {max-height:208px;border:0}
   [data-spring-panel=ruler] .doublePlot svg:last-child,[data-spring-panel=graph] .doublePlot svg:first-child {display:none}
 }
+
+.stations button {min-height:54px;display:flex;align-items:center;gap:.7rem;padding:.8rem .65rem;position:relative;text-align:left;color:var(--muted)}
+.stations button[aria-pressed=true] {color:var(--link)}
+.stations button[aria-pressed=true]::after {content:"";position:absolute;inset:auto 0 -1px;height:3px;background:currentColor}
+.stations button:hover strong {text-decoration:underline;text-underline-offset:3px}
+@media(max-width:620px){.stations button{display:block;padding:.5rem .3rem}}

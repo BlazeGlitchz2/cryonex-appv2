@@ -55,7 +55,7 @@ export function PhysicsBookOpening({ id, onRead, onPractice }: { id: string; onR
   return <section className={styles.spread} aria-labelledby="chapter-frontispiece">
     <div className={styles.copy}>
       <p className={styles.kicker}>PHYSICS NOTEBOOK <span>/</span> CHAPTER {c.number}</p>
-      <h1 id="chapter-frontispiece" tabIndex={-1}>{c.question}</h1>
+      <h2 id="chapter-frontispiece" tabIndex={-1}>{c.question}</h2>
       <p className={styles.lede}>{c.note}</p>
       <div className={styles.actions}>
         <button type="button" onClick={onRead}>Read chapter {c.number} <ArrowDown size={16} aria-hidden/></button>
