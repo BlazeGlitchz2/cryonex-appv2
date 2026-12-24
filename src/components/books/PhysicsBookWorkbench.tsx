@@ -6,7 +6,7 @@ import { RevisionDeck, SpringVideo } from "@/app/physics/resources/physics-media
 import s from "./PhysicsBookWorkbench.module.css";
 
 /** Always open in the normal reading view, with the actual media and interactive
- * controls, not navigation cards. Focus mode deliberately removes extras. */
+ * controls, not navigation cards. Focus mode only hides the chapter outline, not these essential physics resources. */
 export function PhysicsBookWorkbench({onRead}:{onRead?:()=>void}){
   return <section className={s.workbench} aria-labelledby="physics-study-workshop">
     <header className={s.heading}>

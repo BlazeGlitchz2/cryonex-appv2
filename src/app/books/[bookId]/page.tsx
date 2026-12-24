@@ -218,7 +218,7 @@ export default function BookStudioPage() {
   const bookReadPct =
     lessonList.length === 0 ? 0 : Math.round((bookReadCount / lessonList.length) * 100);
 
-  const ReadingTitle = book.subjectCode === "physics_0625" && !focusMode ? "h2" : "h1";
+  const ReadingTitle = book.subjectCode === "physics_0625" ? "h2" : "h1";
 
   if (!bookExists) {
     return <AppShell><div role="alert" className="mx-auto max-w-[900px] rounded-3xl border border-black/[0.08] bg-surface p-8"><h1 className="text-xl font-semibold">Book not found.</h1><p className="mt-2 text-sm text-ink-muted">This link does not match a book in the study catalog.</p><Link className="mt-4 inline-flex underline" href="/books">Browse books</Link></div></AppShell>;
@@ -238,6 +238,7 @@ export default function BookStudioPage() {
               Library
             </Link>
             <span className="text-sm font-semibold">{SUBJECT_META[book.subjectCode].shortName}</span>
+            {book.subjectCode === "physics_0625" && <a href="#physics-study-workshop" className="inline-flex rounded-full border border-physics-border bg-surface px-3 py-1.5 text-xs font-semibold text-ink underline-offset-4 hover:underline">Physics workshop</a>}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -246,7 +247,7 @@ export default function BookStudioPage() {
               onClick={() => change({ focus: !focusMode })}
               aria-pressed={focusMode}
               className={cn(
-                "hidden items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors lg:inline-flex",
+                "inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors",
                 focusMode
                   ? "border-ink bg-ink text-surface"
                   : "border-black/[0.08] bg-surface text-ink hover:bg-surface-subtle",
@@ -297,7 +298,7 @@ export default function BookStudioPage() {
           </div>
         </div>
 
-        {book.subjectCode === "physics_0625" && !focusMode && <PhysicsBookWorkbench onRead={()=>openBookSection("explanation")}/>}
+        {book.subjectCode === "physics_0625" && <PhysicsBookWorkbench onRead={()=>openBookSection("explanation")}/>}
         {book.subjectCode === "physics_0625" && activeObj && !focusMode && (
           <PhysicsBookOpening id={activeObj.id}
             onRead={() => openBookSection("explanation")}
