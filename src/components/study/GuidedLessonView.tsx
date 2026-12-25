@@ -7,6 +7,7 @@ import type { GuidedLesson } from "@/lib/data/g9-british-sem1/guided-lessons";
 import { SYLLABUS_BY_SUBJECT } from "@/lib/data/g9-british-sem1/syllabus-catalog";
 import type { StudyObjective } from "@/lib/types/cryonex";
 import { FirstLook } from "./FirstLook";
+import { PhysicsWorkedFigure } from "./PhysicsWorkedFigure";
 import LessonDiagram from "./LessonDiagram";
 
 export default function GuidedLessonView({ objective, guide, onNotes }: {
@@ -56,6 +57,7 @@ export default function GuidedLessonView({ objective, guide, onNotes }: {
             <div>
               <h4>{title}</h4>
               <p>{explanation}</p>
+              {objective.subjectCode === "physics_0625" && <PhysicsWorkedFigure id={objective.id} step={index}/>}
               <p className="guide-result">{result}</p>
             </div>
           </li>

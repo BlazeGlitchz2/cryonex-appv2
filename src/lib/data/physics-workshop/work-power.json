@@ -8,82 +8,104 @@
         "skill": "Falling ball: from mass to impact speed",
         "hint": "Sketch the ball before the drop and just after the bounce. Which quantity changes direction?",
         "steps": [
-          "Weight is the force gravity exerts. For 0.18 kg, W = mg = 0.18 × 9.8 = 1.764 N.",
-          "During the 1.4 m drop, gravity transfers mgh = 0.18 × 9.8 × 1.4 = 2.47 J, or 2.5 J to two significant figures.",
-          "Set ½mv² = 2.5 J. Multiply by two, divide by 0.18, then take the square root: v ≈ 5.27 m/s.",
-          "Speed has no direction; velocity does. A smaller speed alone does not answer (d)."
+          "Gravity pulls every kilogram down with 9.8 N of force. As the ball falls, energy stored because of its height becomes energy of movement. We measure both in joules (J).",
+          "(a) Weight W = mass × gravitational field strength. W = 0.18 × 9.8 = 1.764 N. Round to 1.8 N.",
+          "(b) Multiply the unrounded weight by the height lost. 1.764 × 1.4 = 2.4696 J, which rounds to 2.5 J.",
+          "(c) The sheet tells us to use 2.5 J for motion. Kinetic energy = ½ × mass × speed². Double 2.5 and divide by 0.18 to get speed² ≈ 27.78.",
+          "Take the square root to undo squaring. √27.78 ≈ 5.27 m/s. Round to 5.3 m/s.",
+          "(d) Velocity includes direction. Draw the arrow before impact pointing down and the one after the bounce pointing up."
         ],
         "answer": "(a) 1.8 N; (b) 2.5 J; (c) 5.3 m/s down; (d) after bouncing it moves up, not down.",
-        "prompt": "A 0.18 kg ball falls 1.4 m. Find its weight, energy release and impact speed; then compare its direction after it rebounds."
+        "prompt": "A 0.18 kg ball falls 1.4 m. Find its weight and show it loses about 2.5 J of height energy. Use 2.5 J to find the impact speed. How does its velocity change after the bounce, besides getting smaller in size?",
+        "page": 1,
+        "check": "Check the speed by working backwards. ½ × 0.18 × 5.27² gives about 2.5 J. A rebound also reverses the direction."
       },
       {
         "label": "Q2(a–c)",
         "skill": "Read the drop from a speed–time graph",
         "hint": "Shade the space between the plotted line and the time axis. Is it a triangle or rectangle?",
         "steps": [
-          "The triangle lasts 0.60 s and reaches about 5.9–6.0 m/s. Its area is ½ × 0.60 × 5.9 ≈ 1.8 m. The slope would give acceleration, not distance.",
-          "Relative to the ground, the 0.54 kg ball starts with 0.54 × 9.8 × 1.8 ≈ 9.5 J gravitational energy.",
-          "At half the distance it has lost half that energy. With no air resistance the lost energy becomes kinetic; it is not moving at half its final speed."
+          "Read time along the bottom and speed up the side. Speed tells you metres covered each second. Multiplying speed by time gives distance, so the area under the graph counts metres.",
+          "(a) The triangle lasts 0.60 s and reaches about 5.9–6.0 m/s. Its area is ½ × 0.60 × 5.9 ≈ 1.8 m. The slope would give acceleration, not distance.",
+          "(b) Relative to the ground, the 0.54 kg ball starts with 0.54 × 9.8 × 1.8 ≈ 9.5 J gravitational energy.",
+          "(c) At half the distance the ball has lost half its height energy. With no air resistance all of that becomes motion energy. 9.5 ÷ 2 = 4.75 J, about 4.8 J."
         ],
         "answer": "(a) 1.8 m; (b) about 9.5 J; (c) about 4.8 J.",
-        "prompt": "A 0.54 kg ball’s speed rises from zero to about 5.9 m/s in 0.60 s. Use its graph to find the drop, starting gravitational energy and kinetic energy halfway down."
+        "prompt": "A 0.54 kg ball’s speed rises from zero to about 5.9 m/s in 0.60 s. Use its graph to find the drop, starting gravitational energy and kinetic energy halfway down.",
+        "page": 2,
+        "check": "Going halfway down releases half the energy. 4.8 J is about half of 9.5 J after rounding. Halfway in time would give a different answer."
       },
       {
         "label": "Q3(a–b)",
         "skill": "Which block loses which store?",
         "hint": "Circle the mass of the hanging block for the height change; look at the rough surface for the second part.",
         "steps": [
-          "B, not A, moves vertically: the loss is 0.50 × 9.8 × 0.45 = 2.205 J. If using final minus initial, the change is negative.",
-          "When the thread is slack, friction still opposes A. It does work as the block slides, transferring its kinetic energy into the internal energy of the block and surface until A stops."
+          "Label the block on the bench A and the hanging block B. Height affects gravitational energy. Speed affects kinetic energy. Track the two changes separately.",
+          "(a) B, not A, moves vertically: the loss is 0.50 × 9.8 × 0.45 = 2.205 J. If using final minus initial, the change is negative.",
+          "(b) When the thread is slack, friction still opposes A. It does work as the block slides, transferring its kinetic energy into the internal energy of the block and surface until A stops."
         ],
         "answer": "(a) B loses 2.2 J (change −2.2 J); (b) A’s kinetic store decreases; the block and surface warm.",
-        "prompt": "A 0.50 kg hanging block drops 0.45 m while connected to a 2.0 kg block on a rough bench. Find the hanging block’s change in energy and explain why the other one stops after the string goes slack."
+        "prompt": "A 0.50 kg hanging block drops 0.45 m while connected to a 2.0 kg block on a rough bench. Find the hanging block’s change in energy and explain why the other one stops after the string goes slack.",
+        "page": 3,
+        "check": "If you claim A loses height, look again at the bench. A slides horizontally while friction slows it down."
       },
       {
         "label": "Q4",
         "skill": "Energy lost per second in flowing water",
         "hint": "The question asks about one second, not one minute. Find the mass in that second first.",
         "steps": [
+          "Each kilogram that drops gives up energy equal to its weight times the height lost. First find how many kilograms drop in one second.",
           "800 kg per minute means 800 ÷ 60 = 13.33 kg each second.",
           "Each kilogram loses 9.8 × 0.420 J. Multiply by the mass flowing per second: 13.33 × 9.8 × 0.420 ≈ 54.9 J/s."
         ],
         "answer": "About 55 J each second (55 W).",
-        "prompt": "Water loses 0.420 m of height at a flow rate of 800 kg/min. How much energy leaves its gravitational store in one second?"
+        "prompt": "Water loses 0.420 m of height at a flow rate of 800 kg/min. How much energy leaves its gravitational store in one second?",
+        "page": 4,
+        "check": "Multiply 54.9 J by 60. That is about 3294 J per minute, close to 800 × 9.8 × 0.420."
       },
       {
         "label": "Q5(a–b)",
         "skill": "Pendulum: height to speed, then damping",
         "hint": "At the bottom the bob is fastest. Write what it has lost and gained.",
         "steps": [
-          "Start from rest. Neglecting resistance, mgh = ½mv², so mass cancels and v = √(2gh).",
-          "With a 0.32 m vertical rise, √(2 × 9.8 × 0.32) ≈ 2.50 m/s.",
-          "In real air, drag and pivot friction transfer energy to thermal stores. Less remains to lift the bob on each swing; energy has not vanished."
+          "The bob is the mass at the end of the string. It pauses at the top. At the bottom it has traded height for speed.",
+          "(a) Start from rest. Neglecting resistance, mgh = ½mv², so mass cancels and v = √(2gh).",
+          "(a) With a 0.32 m vertical drop, √(2 × 9.8 × 0.32) ≈ 2.50 m/s.",
+          "(b) In real air, drag and pivot friction transfer energy to thermal stores. Less remains to lift the bob on each swing; energy has not vanished."
         ],
         "answer": "(a) 2.5 m/s; (b) resistance dissipates mechanical energy, so the next peak is lower.",
-        "prompt": "A pendulum drops 0.32 m in height. Find the speed at the bottom (g = 9.8 N/kg) and explain why the next swing in air is lower."
+        "prompt": "A pendulum drops 0.32 m in height. Find the speed at the bottom (g = 9.8 N/kg) and explain why the next swing in air is lower.",
+        "page": 4,
+        "check": "A second peak at the original height would require every joule of motion to turn back into height energy. Air resistance prevents that."
       },
       {
         "label": "Q6(a–b)",
         "skill": "Skier: account for the missing kinetic energy",
         "hint": "Make two columns: gravitational energy lost and kinetic energy gained. The difference must go somewhere.",
         "steps": [
-          "The loss of height releases 65 × 9.8 × 40 = 25,480 J.",
-          "Starting from rest, the kinetic gain is ½ × 65 × 22² = 15,730 J. Square the speed, not the mass.",
-          "Subtract those unrounded values; friction and air drag transfer the difference to thermal stores."
+          "Keep two totals in joules. Gravity makes energy available as the skier drops. Only some of it appears as movement because snow and air resist the skier.",
+          "(a) Each kilogram weighs 9.8 N. Weight times vertical drop gives 65 × 9.8 × 40 = 25,480 J released.",
+          "(a) Starting from rest means zero initial motion energy. The gain is half the mass times speed squared. ½ × 65 × 22 × 22 = 15,730 J.",
+          "(b) Subtract the motion gain from the height loss. 25,480 − 15,730 = 9,750 J. Snow friction and air resistance transfer this energy into heating."
         ],
         "answer": "(a) 25,480 J lost; 15,730 J gained. (b) 9,750 J transferred to thermal stores.",
-        "prompt": "A 65 kg skier descends 40 m from rest, finishing at 22 m/s. Compare the height energy lost with motion energy gained. Use g = 9.8 N/kg."
+        "prompt": "A 65 kg skier descends 40 m from rest, finishing at 22 m/s. Compare the height energy lost with motion energy gained. Use g = 9.8 N/kg.",
+        "page": 5,
+        "check": "Add the motion gain and the heating together. 15,730 + 9,750 = 25,480 J accounts for the whole drop."
       },
       {
         "label": "Q7(a–b)",
         "skill": "Hammer: just before and just after impact",
         "hint": "Separate the fall from the collision. A store is not the same as a transfer pathway.",
         "steps": [
-          "Ignoring drag during the fall, 150 × 9.8 × 3.6 = 5,292 J transfers from gravitational to kinetic energy.",
-          "On contact the post can start moving, so its kinetic store increases. Deformation and friction also increase the internal energy of the hammer/post. Sound carries energy away; it is not a store."
+          "Split the story at the instant of contact. Before it, gravity speeds up the hammer. After it, the hammer can move, deform and warm the post.",
+          "(a) Ignoring drag during the fall, 150 × 9.8 × 3.6 = 5,292 J transfers from gravitational to kinetic energy.",
+          "(b) On contact the post can start moving, so its kinetic store increases. Deformation and friction also increase the internal energy of the hammer/post. Sound carries energy away; it is not a store."
         ],
         "answer": "(a) About 5.3 kJ. (b) Post’s kinetic store and internal energy of the hammer/post.",
-        "prompt": "A 150 kg hammer falls 3.6 m from rest. Estimate its energy before striking a post and identify two stores that increase on impact. Use g = 9.8 N/kg."
+        "prompt": "A 150 kg hammer falls 3.6 m from rest. Estimate its energy before striking a post and identify two stores that increase on impact. Use g = 9.8 N/kg.",
+        "page": 5,
+        "check": "One kilojoule (kJ) is 1000 J. Dividing 5292 by 1000 gives 5.292 kJ. Each store you name must belong to an object."
       }
     ]
   },
@@ -96,220 +118,311 @@
         "skill": "Recognise mechanical work",
         "hint": "What two ingredients make a force transfer energy?",
         "steps": [
-          "A force must act through a distance along its direction. Multiply newtons by metres, rather than dividing them."
+          "In physics, work means energy transferred by a force as something moves. Displacement means the change in position. Here the push and movement point the same way.",
+          "A force must act through a distance along its direction.",
+          "Multiply newtons by metres, rather than dividing them."
         ],
         "answer": "C · F × d.",
-        "prompt": "A constant force acts along a displacement. Which operation on force and distance gives work?"
+        "prompt": "A constant force acts along a displacement. Which operation on force and distance gives work?",
+        "page": 1,
+        "check": "A 3 N push for 2 m transfers 6 J. Twice the distance gives twice the work."
       },
       {
         "label": "Q2",
         "skill": "Distinguish moment from work",
         "hint": "Imagine pushing a door at its handle.",
         "steps": [
-          "A moment describes the turning effect about a pivot. Work describes energy transferred through a displacement. Both involve force and distance, but answer different questions."
+          "Imagine pushing a gate. You can describe how strongly the push tries to turn the gate, even while the gate is locked.",
+          "A moment describes the turning effect about a pivot.",
+          "Work describes energy transferred through a displacement. Both involve force and distance, but answer different questions."
         ],
         "answer": "D · Turning effect about a pivot.",
-        "prompt": "What physical effect does a moment describe?"
+        "prompt": "What physical effect does a moment describe?",
+        "page": 1,
+        "check": "The moment can exist before the gate starts to move. Look for wording about turning around a fixed point."
       },
       {
         "label": "Q3",
         "skill": "Rearrange the work equation",
         "hint": "Start with W = Fd. How would you isolate F?",
         "steps": [
-          "Divide both sides by d. F = W/d. The result has units J/m, equivalent to N."
+          "Let W mean work in joules, F mean force in newtons and d mean distance in metres. You know the total work and want the push on each metre.",
+          "Start with W = F × d. To leave F by itself, undo multiplying by d.",
+          "Divide both sides by d. This gives W ÷ d = F. Each joule per metre is one newton."
         ],
         "answer": "D · F = W/d.",
-        "prompt": "Given the work done and distance moved along a force, how do you find the force?"
+        "prompt": "Given the work done and distance moved along a force, how do you find the force?",
+        "page": 1,
+        "check": "If 20 J is transferred over 4 m, the force is 5 N. Multiplying 5 by 4 restores 20."
       },
       {
         "label": "Q4",
         "skill": "Know when more work is guaranteed",
         "hint": "Check the product, not one factor alone.",
         "steps": [
-          "If distance stays the same and force grows, their product must grow. If one rises and the other falls, you cannot know without numbers."
+          "A bigger force transfers more energy per metre. Going a shorter distance means there are fewer metres. Watch for changes that work against each other.",
+          "If distance stays the same and force grows, their product must grow.",
+          "If one rises and the other falls, you cannot know without numbers."
         ],
         "answer": "A · Greater force over the same distance.",
-        "prompt": "Which change guarantees more work: a greater force over the same distance, or a greater force over a shorter distance?"
+        "prompt": "Which change guarantees more work: a greater force over the same distance, or a greater force over a shorter distance?",
+        "page": 1,
+        "check": "Doubling a push and halving its distance gives exactly the old work. That change cannot guarantee more."
       },
       {
         "label": "Q5",
         "skill": "Stopping work: magnitude versus sign",
         "hint": "Multiply the braking force by the distance. Then ask which way it acts.",
         "steps": [
-          "50 × 5.0 = 250 J of energy removed. Signed work on the object is negative because resistance acts opposite motion. The choices give magnitudes."
+          "Resistance pushes against motion. Its work reduces the object’s motion energy. Magnitude means the size of that change without a plus or minus sign.",
+          "50 × 5.0 = 250 J of energy removed.",
+          "Signed work on the object is negative because resistance acts opposite motion. The choices give magnitudes."
         ],
         "answer": "D · 250 J in magnitude (−250 J on the object).",
-        "prompt": "A 50 N resistance stops an object over 5.0 m. What is the magnitude of the energy removed?"
+        "prompt": "A 50 N resistance stops an object over 5.0 m. What is the magnitude of the energy removed?",
+        "page": 2,
+        "check": "Each metre takes away 50 J. Five metres remove 250 J. Use the minus sign only for signed work by resistance."
       },
       {
         "label": "Q6",
         "skill": "Carrying a box upstairs",
         "hint": "Look for vertical displacement, not the horizontal span.",
         "steps": [
-          "Gravity acts vertically, so use the 1.2 m rise and 20 N weight. The 1.8 m horizontal distance and 2.0 kg mass are distractors here."
+          "Draw one arrow down for gravity. Only the movement directly against that arrow raises the box. Its weight is already given as a force in newtons.",
+          "Mark the 1.2 m vertical rise. The 1.8 m sideways movement contributes no work against the downward pull.",
+          "Multiply the weight by the rise. 20 N × 1.2 m = 24 J. You already have the weight so there is no need to use mass."
         ],
         "answer": "B · 20 × 1.2 = 24 J.",
-        "prompt": "A 20 N box goes upstairs, rising 1.2 m while moving 1.8 m horizontally. How much work is done against gravity?"
+        "prompt": "A 20 N box goes upstairs, rising 1.2 m while moving 1.8 m horizontally. How much work is done against gravity?",
+        "page": 2,
+        "check": "The same flight of stairs would still cost 24 J against gravity if each tread were wider."
       },
       {
         "label": "Q7",
         "skill": "Select the work equation by its units",
         "hint": "Which operation gives newton metres?",
         "steps": [
-          "Each metre travelled along a force transfers F joules. Over d metres, that is F × d joules."
+          "W stands for work, measured in joules. F stands for force, measured in newtons. The distance d counts metres moved along the push.",
+          "Each metre travelled along a force transfers F joules.",
+          "Over d metres, that is F × d joules."
         ],
         "answer": "D · W = F × d.",
-        "prompt": "Write W in terms of a parallel force F and displacement d."
+        "prompt": "Write W in terms of a parallel force F and displacement d.",
+        "page": 2,
+        "check": "Use 1 N through 1 m as a test. That transfers 1 J. Double only the distance and it becomes 2 J."
       },
       {
         "label": "Q8",
         "skill": "Lifting an object that finishes moving",
         "hint": "Does the object finish with only height, or speed as well?",
         "steps": [
-          "It started at rest. The lifting force supplies both the rise in gravitational energy P and the final kinetic energy Q. With no drag these add."
+          "The object ends higher and moving. Those are two different ways to store the energy supplied by the lift. Here P and Q stand for quantities of energy.",
+          "It started at rest.",
+          "The lifting force supplies both the rise in gravitational energy P and the final kinetic energy Q. With no drag these add."
         ],
         "answer": "A · P + Q.",
-        "prompt": "An object is raised from rest and ends in motion. Its gravitational gain is P and its final kinetic energy is Q. With no losses, what work is supplied?"
+        "prompt": "An object is raised from rest and ends in motion. Its gravitational gain is P and its final kinetic energy is Q. With no losses, what work is supplied?",
+        "page": 2,
+        "check": "Imagine it ended at rest. Then Q would be zero and the work would just equal P. Moving at the end requires extra energy."
       },
       {
         "label": "Q9",
         "skill": "Builder’s platform: choose the right length",
         "hint": "Trace a vertical line from the ground to the platform.",
         "steps": [
-          "Weight is 170 N; the vertical rise is 2.1 m. The 2.6 m sloping dimension is not the height. 170 × 2.1 = 357 J; round to the offered choice."
+          "Trace a vertical line from the platform to the ground. The weight pulls along that line even when the builder takes the longer sloping route.",
+          "Weight is 170 N.",
+          "The vertical rise is 2.1 m. The 2.6 m sloping dimension is not the height. 170 × 2.1 = 357 J; round to the offered choice."
         ],
         "answer": "A · About 360 J.",
-        "prompt": "A 170 N block reaches a 2.1 m high platform by a 2.6 m sloping route. Find the work against gravity."
+        "prompt": "A 170 N block reaches a 2.1 m high platform by a 2.6 m sloping route. Find the work against gravity.",
+        "page": 3,
+        "check": "A direct lift to the same platform would give the same 357 J. Using the slope length would overestimate the height."
       },
       {
         "label": "Q10",
         "skill": "Stirring warms an insulated tub",
         "hint": "If heating from the outside is negligible, how does energy enter?",
         "steps": [
-          "Turning the stirrer does mechanical work on the water. Its internal energy rises, seen as an increase in temperature. Temperature is a measurement, not an energy store."
+          "Insulation limits energy entering by heating. A moving stirrer can still push the water and transfer energy. Think about what makes the handle turn.",
+          "Turning the stirrer does mechanical work on the water.",
+          "Its internal energy rises, seen as an increase in temperature. Temperature is a measurement, not an energy store."
         ],
         "answer": "C · Mechanical work increases internal energy.",
-        "prompt": "Water in an insulated container gets warmer when stirred. How did its energy increase?"
+        "prompt": "Water in an insulated container gets warmer when stirred. How did its energy increase?",
+        "page": 3,
+        "check": "Temperature is the clue that the internal store increased. The moving stirrer explains how the energy got there."
       },
       {
         "label": "Q11",
         "skill": "Compare two work products",
         "hint": "Track what happens to both F and d.",
         "steps": [
-          "When both the force and the distance along it increase, work must increase. The other rows reduce at least one factor without increasing the other."
+          "Imagine pushing more strongly for every metre and also pushing over more metres. Both changes affect the energy transferred.",
+          "When both the force and the distance along it increase, work must increase.",
+          "The other rows reduce at least one factor without increasing the other."
         ],
         "answer": "C · Increase both.",
-        "prompt": "If the force and travel in its direction both increase, what happens to the work?"
+        "prompt": "If the force and travel in its direction both increase, what happens to the work?",
+        "page": 3,
+        "check": "Try doubling each value. Twice the force over twice the distance gives four times the work."
       },
       {
         "label": "Q12",
         "skill": "A rough slope: which distance goes where?",
         "hint": "Draw one arrow vertically down and another along the surface.",
         "steps": [
-          "Gravity depends on vertical drop d: loss = mgd. Friction acts along the ramp, so resisting work uses the full path length l: Fl."
+          "Sketch a right triangle. Label the vertical side d and the long sloping side l. The weight mg points down. Friction F acts along the surface.",
+          "The weight is mass m times gravitational field strength g. Multiply by the vertical drop d to get the gravitational energy released, m × g × d.",
+          "The surfaces rub for the full ramp length l. Work against friction equals the friction force F times l."
         ],
         "answer": "A · Gravitational loss mgd; work against friction Fl.",
-        "prompt": "A body descends vertical height d along a slope of length l against friction F. Express its gravitational loss and the work against friction."
+        "prompt": "A body descends vertical height d along a slope of length l against friction F. Express its gravitational loss and the work against friction.",
+        "page": 4,
+        "check": "A gentler ramp can reach the same height over a longer path. That leaves the gravity term unchanged but increases work against the same friction."
       },
       {
         "label": "Q13",
         "skill": "Lift a batch of bricks",
         "hint": "Account for all 30 bricks and convert mass to weight.",
         "steps": [
-          "Total mass is 30 × 4.0 = 120 kg. Using g ≈ 10 N/kg, raise 1,200 N through 2.0 m. With g = 9.8 the result rounds to the same option."
+          "A kilogram measures mass. To find the force needed to hold a brick, multiply its mass by the pull of gravity per kilogram. Use about 10 N/kg for an estimate.",
+          "There are 30 bricks of 4.0 kg each. The mass is 30 × 4.0 = 120 kg.",
+          "At 10 N per kilogram the weight is 120 × 10 = 1200 N.",
+          "Multiply weight by vertical rise. 1200 × 2.0 = 2400 J. Using 9.8 N/kg gives the same nearest option."
         ],
         "answer": "D · About 2,400 J.",
-        "prompt": "Thirty 4.0 kg bricks each rise 2.0 m. Estimate the total work done against gravity."
+        "prompt": "Thirty 4.0 kg bricks each rise 2.0 m. Estimate the total work done against gravity.",
+        "page": 4,
+        "check": "One brick weighs about 40 N and needs 80 J to rise 2 m. Thirty lots of 80 J give 2400 J."
       },
       {
         "label": "Q14",
         "skill": "Horizontal push along the motion",
         "hint": "Start with force × parallel distance.",
         "steps": [
-          "45 N through 6.0 m gives 45 × 6.0 = 270 N m. Work is an energy transfer, so report it in joules."
+          "One newton pushing along one metre transfers one joule. A 45 N force therefore transfers 45 J for every metre it pushes the box.",
+          "45 N through 6.0 m gives 45 × 6.0 = 270 N m.",
+          "Work is an energy transfer, so report it in joules."
         ],
         "answer": "C · 270 J.",
-        "prompt": "A 45 N push and a box’s 6.0 m motion point the same way. How much energy does that force transfer?"
+        "prompt": "A 45 N push and a box’s 6.0 m motion point the same way. How much energy does that force transfer?",
+        "page": 4,
+        "check": "270 J divided by 6 m gives the original 45 N. This is work, so use the energy unit J."
       },
       {
         "label": "Q15",
         "skill": "Force at right angles to motion",
         "hint": "Which way does the supporting force point? Which way is the backpack moving?",
         "steps": [
-          "Its support force points up but its displacement is horizontal. There is no displacement along that force. Feeling tired does not mean this force does mechanical work on the bag."
+          "Draw the support force pointing straight up. Now draw the path of the bag. Only the part of the path along the support force counts.",
+          "Its support force points up but its displacement is horizontal.",
+          "There is no displacement along that force. Feeling tired does not mean this force does mechanical work on the bag."
         ],
         "answer": "A · 0 J.",
-        "prompt": "A 50 N backpack travels 20 m horizontally at a fixed height. What work does the upward support force do?"
+        "prompt": "A 50 N backpack travels 20 m horizontally at a fixed height. What work does the upward support force do?",
+        "page": 5,
+        "check": "The height stays fixed. The upward distance is zero, so the upward force transfers zero joules to the bag."
       },
       {
         "label": "Q16",
         "skill": "Work changes the kinetic store",
         "hint": "Use the net force, then apply the work–energy relationship.",
         "steps": [
-          "The net force does 12 × 4.0 = 48 J. Initial kinetic energy is zero, so the final store equals that gain; the given mass is unnecessary."
+          "Net force means the push left after opposing forces are accounted for. The work of that remaining force changes the energy of motion.",
+          "The net force does 12 × 4.0 = 48 J.",
+          "Initial kinetic energy is zero, so the final store equals that gain; the given mass is unnecessary."
         ],
         "answer": "C · 48 J.",
-        "prompt": "A net force of 12 N acts for 4.0 m on a block starting from rest. What is its final kinetic energy?"
+        "prompt": "A net force of 12 N acts for 4.0 m on a block starting from rest. What is its final kinetic energy?",
+        "page": 5,
+        "check": "Starting from rest means starting with zero kinetic energy. There is nothing to add to the 48 J gained."
       },
       {
         "label": "Q17",
         "skill": "Braking force from a stopping distance",
         "hint": "Find the energy lost before dividing by distance.",
         "steps": [
-          "½ × 1,200 × 20² = 240,000 J must leave the kinetic store. Across 40 m, the average retarding force magnitude is 240,000 ÷ 40 = 6,000 N."
+          "To stop the car, the brakes must remove all its energy of motion. Find that energy in joules, then share the loss across the stopping distance.",
+          "Kinetic energy is half the mass times speed squared. Square 20 first. 20 × 20 = 400.",
+          "Half the mass is 600 kg. Multiply 600 by 400 to find the 240,000 J removed in stopping.",
+          "Work equals force times distance. Divide 240,000 J by 40 m to find the average force in newtons."
         ],
         "answer": "C · 6,000 N opposing motion.",
-        "prompt": "A 1,200 kg car stops from 20 m/s in 40 m. Estimate the average braking force magnitude."
+        "prompt": "A 1,200 kg car stops from 20 m/s in 40 m. Estimate the average braking force magnitude.",
+        "page": 5,
+        "check": "6000 N over 40 m removes 240,000 J. The force acts backwards even though its magnitude is positive."
       },
       {
         "label": "Q18",
         "skill": "Why double speed is not double braking distance",
         "hint": "Track speed through ½mv² before comparing distances.",
         "steps": [
-          "Doubling v multiplies kinetic energy by four. At the same braking force, each metre removes the same energy, so it takes four times the distance."
+          "Brakes remove a fixed amount of energy per metre if the force stays the same. Compare the energy at the two starting speeds before comparing distances.",
+          "Doubling v multiplies kinetic energy by four.",
+          "At the same braking force, each metre removes the same energy, so it takes four times the distance."
         ],
         "answer": "D · Four times farther.",
-        "prompt": "If speed doubles but braking force stays fixed, what happens to the braking distance?"
+        "prompt": "If speed doubles but braking force stays fixed, what happens to the braking distance?",
+        "page": 5,
+        "check": "If the first stop takes 5 m, four times the energy takes 20 m at the same force."
       },
       {
         "label": "Q19",
         "skill": "Smooth ramp: gravity only",
         "hint": "The longer ramp reduces force but does not change the vertical height.",
         "steps": [
-          "The 400 N weight rises by 2.0 m. Working against gravity therefore transfers 400 × 2.0 = 800 J. Do not use the 5.0 m slope length with the weight."
+          "The load’s weight points down. The ramp moves it both sideways and up. Mark the part of the journey directly opposite the weight.",
+          "The 400 N weight rises by 2.0 m.",
+          "Working against gravity therefore transfers 400 × 2.0 = 800 J. Do not use the 5.0 m slope length with the weight."
         ],
         "answer": "B · 800 J.",
-        "prompt": "A 400 N load travels 5.0 m along a ramp and rises 2.0 m vertically. What is the work against gravity?"
+        "prompt": "A 400 N load travels 5.0 m along a ramp and rises 2.0 m vertically. What is the work against gravity?",
+        "page": 6,
+        "check": "A straight 2 m lift would also cost 800 J. A longer ramp changes the pull needed along it."
       },
       {
         "label": "Q20",
         "skill": "Friction from two speeds",
         "hint": "Find the kinetic energy at each end, then subtract.",
         "steps": [
-          "Initially ½ × 2.0 × 6² = 36 J. Finally ½ × 2.0 × 2² = 4 J. The work against friction equals the 32 J lost, not the energy calculated from the change in speed squared."
+          "Friction removes energy from the moving block. Calculate the energy at the start and end separately. There is still some left because the block keeps moving.",
+          "Kinetic energy equals half the mass times speed squared. Half of 2.0 kg is 1.0 kg.",
+          "Before the patch the energy is 1 × 6 × 6 = 36 J. Afterwards it is 1 × 2 × 2 = 4 J.",
+          "Subtract the energy still there from the starting energy. Friction accounts for 36 − 4 = 32 J."
         ],
         "answer": "C · 32 J.",
-        "prompt": "A 2.0 kg block slows from 6.0 to 2.0 m/s on a rough patch. How much work is done against friction?"
+        "prompt": "A 2.0 kg block slows from 6.0 to 2.0 m/s on a rough patch. How much work is done against friction?",
+        "page": 6,
+        "check": "Add the remaining 4 J to the 32 J removed. You recover all 36 J the block started with."
       },
       {
         "label": "Q21",
         "skill": "Build a joule from force and length",
         "hint": "Start with W = Fd.",
         "steps": [
-          "A newton acting through one metre along its direction transfers one joule. Dividing distance into force would give different units."
+          "A joule measures work or energy. Work combines the force doing the pushing and the distance moved in its direction.",
+          "A newton acting through one metre along its direction transfers one joule.",
+          "Dividing distance into force would give different units."
         ],
         "answer": "B · 1 N m = 1 J.",
-        "prompt": "Write one joule as a product of a force unit and a distance unit."
+        "prompt": "Write one joule as a product of a force unit and a distance unit.",
+        "page": 6,
+        "check": "Write the units under the equation. The force gives N, the distance gives m and the product gives N·m."
       },
       {
         "label": "Q22",
         "skill": "Net work with an opposing force",
         "hint": "First decide whether the pulling and friction forces add or oppose.",
         "steps": [
-          "30 N forward and 12 N backward leave 18 N forward. Across 10 m the net work is 18 × 10 = 180 J, which goes into kinetic energy."
+          "Sketch a forward arrow and a shorter backward arrow. The pull adds energy while the snow takes some away through friction.",
+          "30 N forward and 12 N backward leave 18 N forward.",
+          "Across 10 m the net work is 18 × 10 = 180 J, which goes into kinetic energy."
         ],
         "answer": "B · Gain of 180 J.",
-        "prompt": "A sled travels 10 m with a 30 N forward pull and 12 N friction. Find the gain in kinetic energy."
+        "prompt": "A sled travels 10 m with a 30 N forward pull and 12 N friction. Find the gain in kinetic energy.",
+        "page": 6,
+        "check": "The pull supplies 300 J. Friction removes 120 J. The remaining 180 J agrees with using the net force."
       }
     ]
   },
@@ -322,80 +435,102 @@
         "skill": "Train: link braking work to the drop in kinetic energy",
         "hint": "Read the speed on the flat section; only then look at the stopping distance.",
         "steps": [
+          "Kinetic energy means energy of motion. Brakes remove it by exerting a force over a distance. That transfer of energy is called work, measured in joules (J).",
           "(a) ½ × 180,000 × 20² = 36,000,000 J. The train’s kinetic energy stays constant while its speed is constant.",
           "(b)(i) Work is energy transferred when a force acts through a distance in its direction; W = Fd for a constant parallel force.",
           "(b)(ii) The train loses that whole kinetic store over 240 m, so the average resultant resistive force magnitude is 36,000,000 ÷ 240 = 150,000 N."
         ],
         "answer": "(a) 3.6 × 10⁷ J; (b)(i) force × displacement along the force; (ii) 1.5 × 10⁵ N against motion.",
-        "prompt": "A 180,000 kg train coasts at 20 m/s, then stops over 240 m. Find its kinetic energy, define work and estimate the braking force."
+        "prompt": "A 180,000 kg train coasts at 20 m/s, then stops over 240 m. Find its kinetic energy, define work and estimate the braking force.",
+        "page": 1,
+        "check": "150,000 N over 240 m accounts for 36 million J. The force must point backwards to slow the train."
       },
       {
         "label": "Q2(a–b)",
         "skill": "Why the same car might stop farther on another day",
         "hint": "Compare kinetic energy before and after. For the second part, explain a change in force.",
         "steps": [
-          "Initially ½ × 1,350 × 13.0² = 114,075 J. At rest the kinetic store is zero, so the brakes remove approximately 1.1 × 10⁵ J.",
-          "For example, a wet road can reduce tyre grip and the achievable braking force. At the same initial speed, the same energy must be removed; less force means more distance."
+          "A moving car has kinetic energy. When it stops, that energy has gone into the brakes, tyres and surroundings. The question asks how much energy moved and how far braking took.",
+          "(a) Initially ½ × 1,350 × 13.0² = 114,075 J. At rest the kinetic store is zero, so the brakes remove approximately 1.1 × 10⁵ J.",
+          "(b) For example, a wet road can reduce tyre grip and the achievable braking force. At the same initial speed, the same energy must be removed; less force means more distance."
         ],
         "answer": "(a) Magnitude ≈ 1.1 × 10⁵ J; (b) less grip can reduce braking force and increase braking distance.",
-        "prompt": "A 1,350 kg car stops from 13.0 m/s. Show that roughly 110 kJ is transferred and explain why the same initial speed might give a longer braking distance."
+        "prompt": "A 1,350 kg car stops from 13.0 m/s. Show that roughly 110 kJ is transferred and explain why the same initial speed might give a longer braking distance.",
+        "page": 2,
+        "check": "114,075 J is 114.075 kJ. Rounding to two significant figures gives 110 kJ. Halving the average braking force would double the distance."
       },
       {
         "label": "Q3(a–b)",
         "skill": "Books: mass, weight, work and gain in height",
         "hint": "If you already have the weight, you do not multiply by g again.",
         "steps": [
+          "Kilograms measure the mass you carry. Gravity pulls each kilogram down with 9.8 N. Work against gravity depends on how high you raise that weight.",
           "(a) W = mg = 3.2 × 9.8 ≈ 31.4 N.",
           "(b)(i) Work against gravity = weight × vertical rise = 31.36 × 4.5 = 141.12 J.",
           "(b)(ii) That work is transferred to the gravitational store. Choosing the base of the stairs as the reference, the gain is the same 141 J."
         ],
         "answer": "(a) About 31 N; (b)(i) about 140 J; (ii) about 140 J gained in gravitational energy.",
-        "prompt": "For 3.2 kg of books lifted 4.5 m, find their weight, work done against gravity and increase in gravitational energy."
+        "prompt": "For 3.2 kg of books lifted 4.5 m, find their weight, work done against gravity and increase in gravitational energy.",
+        "page": 2,
+        "check": "A 31 N pull over about 4.5 m costs about 140 J. Taking a longer path to the same floor leaves the height gain unchanged."
       },
       {
         "label": "Q4",
         "skill": "Machine pushing a box",
         "hint": "Does the given force act in the direction of the 15 m displacement?",
         "steps": [
-          "The 860 N force is parallel to the motion, so W = Fd. Write the unrounded product, 860 × 15 = 12,900 J. Round only at the end for a “show that” question."
+          "Work measures how much energy the push transfers. Each newton (N) acting along one metre of movement transfers one joule (J).",
+          "The force is parallel to the motion, so work equals force times distance. Multiply 860 × 15 = 12,900 J.",
+          "Divide by 1000 to convert joules into kilojoules. 12.9 kJ rounds to the requested 13 kJ."
         ],
         "answer": "12,900 J, about 13,000 J.",
-        "prompt": "A force of 860 N pushes a box in its direction for 15 m. Show that the transfer is close to 13 kJ."
+        "prompt": "A force of 860 N pushes a box in its direction for 15 m. Show that the transfer is close to 13 kJ.",
+        "page": 3,
+        "check": "13 kJ means 13,000 J. The exact product is only 100 J away, so the estimate fits."
       },
       {
         "label": "Q5(a–b)",
         "skill": "Crate on a ramp: separate input and useful work",
         "hint": "Use the length of the ramp with the pull, but vertical height with gravity.",
         "steps": [
+          "Mark the slope and the vertical rise separately. The rope pulls along the slope. Gravity pulls down, so only the change in height counts for energy stored by lifting.",
           "(a) The worker pulls along the entire ramp: 190 × 8.0 = 1,520 J.",
           "(b) The gravitational gain uses the 3.0 m rise: 30 × 9.8 × 3.0 = 882 J.",
           "If the speed is unchanged and friction is the only other transfer, friction accounts for 1,520 − 882 = 638 J. The sheet does not specify speed; generally the remainder also includes any change in kinetic energy."
         ],
         "answer": "(a) 1,520 J. (b) GPE gain 882 J; friction 638 J only for unchanged speed, otherwise 638 J − ΔKE.",
-        "prompt": "A 30 kg crate travels 8.0 m along a ramp, rising 3.0 m under a 190 N pull. Separate input work, gravitational gain and possible work against friction (g = 9.8 N/kg)."
+        "prompt": "A 30 kg crate travels 8.0 m along a ramp, rising 3.0 m under a 190 N pull. Separate input work, gravitational gain and possible work against friction (g = 9.8 N/kg).",
+        "page": 4,
+        "check": "882 + 638 = 1520 J. If the crate speeds up, some of that 638 J must go into motion and less is left for friction."
       },
       {
         "label": "Q6(a–b)",
         "skill": "Trolley: estimate friction and a new stopping distance",
         "hint": "Use energy lost = resisting force × stopping distance.",
         "steps": [
-          "Initial kinetic energy is ½ × 2.5 × 4² = 20 J. As it stops in 5.0 m, friction has magnitude 20 ÷ 5.0 = 4.0 N.",
-          "Doubling the initial speed to 8.0 m/s quadruples the energy. With the same friction, distance quadruples: 4 × 5.0 m."
+          "Friction acts against the rolling trolley. Each metre it travels removes some motion energy. How many joules must disappear from that store per metre to stop it?",
+          "(a) Initial kinetic energy is ½ × 2.5 × 4² = 20 J. As it stops in 5.0 m, friction has magnitude 20 ÷ 5.0 = 4.0 N.",
+          "(b) Doubling the initial speed to 8.0 m/s quadruples the energy. With the same friction, distance quadruples: 4 × 5.0 m."
         ],
         "answer": "(a) 4.0 N; (b) 20 m.",
-        "prompt": "A 2.5 kg trolley stops from 4.0 m/s in 5.0 m. Find friction and predict the stopping distance from 8.0 m/s at the same friction."
+        "prompt": "A 2.5 kg trolley stops from 4.0 m/s in 5.0 m. Find friction and predict the stopping distance from 8.0 m/s at the same friction.",
+        "page": 4,
+        "check": "At 8 m/s the trolley starts with 80 J. A 4 N force removes 4 J per metre, so 20 m uses it all."
       },
       {
         "label": "Q7(a–b)",
         "skill": "Winch: tension is not the net force",
         "hint": "Draw tension up and weight down before doing any work calculation.",
         "steps": [
-          "Weight = 55 × 9.8 = 539 N. The resultant is 650 − 539 = 111 N up.",
-          "Net work over 6.0 m is 111 × 6.0 = 666 J. Since the load starts at rest, its final kinetic energy is 666 J.",
-          "Solve ½ × 55 × v² = 666: v = √(2 × 666 ÷ 55)."
+          "Tension is the upward pull of the cable. Gravity pulls down at the same time. The net force is what remains after accounting for both.",
+          "(a) Weight = 55 × 9.8 = 539 N. The resultant is 650 − 539 = 111 N up.",
+          "(a) Net work over 6.0 m is 111 × 6.0 = 666 J. Since the load starts at rest, its final kinetic energy is 666 J.",
+          "(b) Solve ½ × 55 × v² = 666: v = √(2 × 666 ÷ 55)."
         ],
         "answer": "(a) 666 J; (b) about 4.9 m/s upward.",
-        "prompt": "A 55 kg load rises 6.0 m from rest under 650 N of tension. With g = 9.8 N/kg, find net work and final speed."
+        "prompt": "A 55 kg load rises 6.0 m from rest under 650 N of tension. With g = 9.8 N/kg, find net work and final speed.",
+        "page": 5,
+        "check": "The cable supplies 650 × 6 = 3900 J. Lifting uses 539 × 6 = 3234 J. Only the remaining 666 J speeds up the load."
       }
     ]
   },
@@ -408,270 +543,381 @@
         "skill": "Same lift, higher power",
         "hint": "What changes when the same load reaches the same shelf faster?",
         "steps": [
-          "With the same mass and height, the useful work mgh is fixed. With unchanged efficiency, greater input power gives greater output power, so t = W/P decreases."
+          "Work measures the energy needed for the lift. Power measures how quickly it happens. Unchanged efficiency means the same fraction of incoming power still reaches the load.",
+          "With the same mass and height, the useful work mgh is fixed.",
+          "With unchanged efficiency, greater input power gives greater output power, so t = W/P decreases."
         ],
         "answer": "B · Same work, shorter time.",
-        "prompt": "A motor lifts the same weight the same height with greater input power and unchanged efficiency. Compare work and time."
+        "prompt": "A motor lifts the same weight the same height with greater input power and unchanged efficiency. Compare work and time.",
+        "page": 1,
+        "check": "A motor giving twice the useful power lifts the same load the same height in half the time."
       },
       {
         "label": "Q2",
         "skill": "Pump: joules and minutes to kilowatts",
         "hint": "Turn 7 minutes into seconds before dividing.",
         "steps": [
-          "7 × 60 = 420 s. Divide 460,000 J by 420 s to get about 1,095 W. Divide by 1,000 for kilowatts."
+          "One watt (W) is one joule every second. Change minutes into seconds first. One kilowatt (kW) is a thousand watts.",
+          "7 × 60 = 420 s.",
+          "Divide 460,000 J by 420 s to get about 1,095 W. Divide by 1,000 for kilowatts."
         ],
         "answer": "A · About 1.1 kW.",
-        "prompt": "A pump transfers 460,000 J in seven minutes. Estimate its power in kilowatts."
+        "prompt": "A pump transfers 460,000 J in seven minutes. Estimate its power in kilowatts.",
+        "page": 1,
+        "check": "A 1 kW pump would transfer 420,000 J in 420 seconds. You need slightly more than 1 kW."
       },
       {
         "label": "Q3",
         "skill": "Motor: energy per second",
         "hint": "How much of the 24 J is transferred in one second?",
         "steps": [
-          "Power = energy ÷ time. 24 ÷ 60 = 0.40 J each second; the watt is the name for J/s."
+          "Imagine sharing 24 joules equally over the 60 seconds the motor runs. Each second’s share tells you its average power.",
+          "Power = energy ÷ time.",
+          "24 ÷ 60 = 0.40 J each second; the watt is the name for J/s."
         ],
         "answer": "A · 0.40 W.",
-        "prompt": "A motor transfers 24 J in 60 s. What is its output power?"
+        "prompt": "A motor transfers 24 J in 60 s. What is its output power?",
+        "page": 1,
+        "check": "0.40 joules each second for 60 seconds gives back the original 24 J."
       },
       {
         "label": "Q4",
         "skill": "Choose the power unit",
         "hint": "Distinguish a quantity of energy from a rate.",
         "steps": [
-          "Energy is measured in joules; its transfer rate is measured in joules per second, also called watts."
+          "A rate means how much of something happens in a given time. Here we count the joules transferred every second. SI means the standard international system of units.",
+          "Energy is measured in joules.",
+          "Its transfer rate is measured in joules per second, also called watts."
         ],
         "answer": "D · Watt (W).",
-        "prompt": "Which SI unit measures the rate of energy transfer?"
+        "prompt": "Which SI unit measures the rate of energy transfer?",
+        "page": 2,
+        "check": "J on its own measures an amount of energy. The unit you want must include time as well."
       },
       {
         "label": "Q5",
         "skill": "Energy from average cycling power",
         "hint": "A watt tells you the number of joules each second.",
         "steps": [
-          "2.0 minutes = 120 s. Multiply 60 J/s by 120 s to get 7,200 J of useful energy."
+          "60 W means the cyclist delivers 60 useful joules each second on average. Count the seconds of cycling to find how many lots of 60 J arrive.",
+          "2.0 minutes = 120 s.",
+          "Multiply 60 J/s by 120 s to get 7,200 J of useful energy."
         ],
         "answer": "D · 7,200 J.",
-        "prompt": "A cyclist delivers an average useful 60 W for two minutes. How much energy reaches the useful output?"
+        "prompt": "A cyclist delivers an average useful 60 W for two minutes. How much energy reaches the useful output?",
+        "page": 2,
+        "check": "One minute gives 3600 J. Two minutes should give twice as much."
       },
       {
         "label": "Q6",
         "skill": "Identify force times distance",
         "hint": "Look for distance along the force, not time.",
         "steps": [
-          "Force × distance in its direction measures work done. Power requires one more step: divide that work by time."
+          "A force is a push or pull measured in newtons. As something moves along the force, energy is transferred. That transfer has a specific name.",
+          "Force × distance in its direction measures work done.",
+          "Power requires one more step: divide that work by time."
         ],
         "answer": "D · Work done.",
-        "prompt": "What do you calculate by multiplying a force by travel in its direction?"
+        "prompt": "What do you calculate by multiplying a force by travel in its direction?",
+        "page": 2,
+        "check": "The product has units N·m, equivalent to joules here. No time measurement appears in the question."
       },
       {
         "label": "Q7",
         "skill": "What to measure for staircase power",
         "hint": "Power means the rate at which a given amount of work is done.",
         "steps": [
-          "For work already known, divide it by the elapsed time. Weight and height let you find the work, but neither tells you how quickly it was done."
+          "Imagine walking upstairs and then running up the same stairs. Both trips raise you through the same height. What would a stopwatch tell you about the difference?",
+          "For work already known, divide it by the elapsed time.",
+          "Weight and height let you find the work, but neither tells you how quickly it was done."
         ],
         "answer": "D · Work done and time taken.",
-        "prompt": "If you know the work of climbing a staircase, what other measurement lets you determine power?"
+        "prompt": "If you know the work of climbing a staircase, what other measurement lets you determine power?",
+        "page": 2,
+        "check": "If a climb requires 600 J, doing it in 3 s gives 200 W while 6 s gives 100 W. Timing distinguishes them."
       },
       {
         "label": "Q8",
         "skill": "Define power precisely",
         "hint": "Say the units aloud: joules per second.",
         "steps": [
-          "Energy transferred divided by elapsed time gives power. Reversing the fraction calculates time needed per joule instead."
+          "Read power as “joules per second”. The word per tells you to share the energy equally among the seconds.",
+          "Energy transferred divided by elapsed time gives power.",
+          "Reversing the fraction calculates time needed per joule instead."
         ],
         "answer": "C · Energy transferred per unit time.",
-        "prompt": "Express power as a relationship between the energy transferred and time taken."
+        "prompt": "Express power as a relationship between the energy transferred and time taken.",
+        "page": 2,
+        "check": "100 J over 5 s gives 20 W. Multiplying the power by the time must recover the original energy."
       },
       {
         "label": "Q9",
         "skill": "Charging a car: convert both prefixes and time",
         "hint": "Keep all units consistent: convert to joules and seconds, or to kWh and hours.",
         "steps": [
-          "180 MJ = 180,000,000 J. 8.0 h = 28,800 s. Divide: 6,250 W, which is 6.25 kW before rounding."
+          "Mega means one million, kilo means one thousand and an hour contains 60 × 60 seconds. Put the energy into joules and the duration into seconds.",
+          "Multiply 180 by one million. The charger transfers 180,000,000 J.",
+          "Convert hours to seconds. 8 × 60 × 60 = 28,800 s.",
+          "Divide energy by time. 180,000,000 ÷ 28,800 = 6250 W. Divide by 1000 to get 6.25 kW, then round to two significant figures."
         ],
         "answer": "A · About 6.3 kW.",
-        "prompt": "A charger supplies 180 MJ over 8.0 hours. Find its average power in kW."
+        "prompt": "A charger supplies 180 MJ over 8.0 hours. Find its average power in kW.",
+        "page": 3,
+        "check": "6250 joules every second for 28,800 seconds restores 180 million joules. Round to match the choices at the end."
       },
       {
         "label": "Q10",
         "skill": "Power is not efficiency",
         "hint": "Ask what the rate measures, not what fraction is useful.",
         "steps": [
-          "Power measures how quickly energy moves between stores. Efficiency is useful energy out divided by total energy in; high power does not guarantee high efficiency."
+          "One question asks how fast energy moves. The other asks how much of the supply does the intended job. Think about a powerful engine that wastes fuel.",
+          "Power measures how quickly energy moves between stores.",
+          "Efficiency is useful energy out divided by total energy in; high power does not guarantee high efficiency."
         ],
         "answer": "C · Rate of energy transfer.",
-        "prompt": "Explain the difference between power and efficiency."
+        "prompt": "Explain the difference between power and efficiency.",
+        "page": 3,
+        "check": "Watts tell you a rate. A percentage tells you a share. Only the second comparison needs both input and useful output."
       },
       {
         "label": "Q11",
         "skill": "Explain engine power",
         "hint": "Imagine measuring what the engine transfers over exactly one second.",
         "steps": [
-          "A more powerful engine transfers more energy each second. Maximum force alone or total energy without a duration cannot give its power."
+          "Imagine two engines transferring the same amount of energy. One takes five seconds and the other takes ten. Which does more each second?",
+          "A more powerful engine transfers more energy each second.",
+          "Maximum force alone or total energy without a duration cannot give its power."
         ],
         "answer": "A · Energy transferred per unit time.",
-        "prompt": "Describe an engine’s power in terms of energy."
+        "prompt": "Describe an engine’s power in terms of energy.",
+        "page": 3,
+        "check": "A total in joules alone cannot distinguish the engines. Your definition should include time."
       },
       {
         "label": "Q12",
         "skill": "What high power actually guarantees",
         "hint": "Which statement is true without knowing force, speed or engine size?",
         "steps": [
-          "High power means a high rate of energy transfer. A motor need not be especially large, fast, or strong on its own to satisfy that definition."
+          "Look at the word “power” as a measurement. It compares amounts of energy delivered during equal lengths of time.",
+          "High power means a high rate of energy transfer.",
+          "A motor need not be especially large, fast, or strong on its own to satisfy that definition."
         ],
         "answer": "C · A large amount of energy is transferred per second.",
-        "prompt": "What energy statement is necessarily true about a high-power engine?"
+        "prompt": "What energy statement is necessarily true about a high-power engine?",
+        "page": 3,
+        "check": "A small motor can transfer energy quickly for a short burst. Size and total running time do not define its power."
       },
       {
         "label": "Q13",
         "skill": "Compare four stone lifts",
         "hint": "The time is fixed. Compare the stone’s weight and the vertical rise together.",
         "steps": [
-          "Useful power = weight × vertical lift ÷ time. From the four sketches, D combines the larger stone (treated as heavier) with the higher shelf. It maximises the work in the same time."
+          "Compare how much lifting happens in the same time. A heavier ball needs more force. A higher shelf means lifting that force through more metres.",
+          "Useful power = weight × vertical lift ÷ time.",
+          "From the four sketches, D combines the larger stone (treated as heavier) with the higher shelf. It maximises the work in the same time."
         ],
         "answer": "D · Heavier stone onto the higher shelf.",
-        "prompt": "Four equal-time lifts compare heavier and lighter stone balls and higher and lower shelves. Which arrangement needs the greatest power?"
+        "prompt": "Four equal-time lifts compare heavier and lighter stone balls and higher and lower shelves. Which arrangement needs the greatest power?",
+        "page": 4,
+        "check": "With time fixed, the largest weight times height gives the greatest power."
       },
       {
         "label": "Q14",
         "skill": "Same book, same shelf, different lifters",
         "hint": "Separate what must be equal from what could differ.",
         "steps": [
-          "Mass and height gain are unchanged, so both people do the same work against gravity. No times are given; their powers can differ."
+          "The book starts and ends at the same levels on both occasions. The same book also weighs the same. Ask what changes if one person takes longer.",
+          "Mass and height gain are unchanged, so both people do the same work against gravity.",
+          "No times are given; their powers can differ."
         ],
         "answer": "A · Same work.",
-        "prompt": "Two people lift the same book onto the same shelf on separate occasions. Which quantity must be the same?"
+        "prompt": "Two people lift the same book onto the same shelf on separate occasions. Which quantity must be the same?",
+        "page": 4,
+        "check": "A faster lift needs greater power. The energy added to the book’s gravitational store stays the same."
       },
       {
         "label": "Q15",
         "skill": "Count renewable resources",
         "hint": "A renewable resource is replenished on a human timescale under appropriate use.",
         "steps": [
-          "Biofuels, tides, geothermal, hydroelectric and sunlight are the five renewable sources listed. Fossil fuels and nuclear fuels are not replenished on this timescale."
+          "Renewable resources are naturally replenished on human timescales. Cross out the fuels drawn from limited underground stocks. Count what remains.",
+          "Biofuels, tides, geothermal, hydroelectric and sunlight are the five renewable sources listed.",
+          "Fossil fuels and nuclear fuels are not replenished on this timescale."
         ],
         "answer": "C · Five.",
-        "prompt": "Count the renewables: biofuel, fossil fuel, tides, geothermal, hydropower, sunlight and nuclear fuel."
+        "prompt": "Count the renewables: biofuel, fossil fuel, tides, geothermal, hydropower, sunlight and nuclear fuel.",
+        "page": 5,
+        "check": "There are seven entries and two finite fuels. Count biofuel as renewable when the plants used for it are regrown."
       },
       {
         "label": "Q16",
         "skill": "Build power from force, distance and time",
         "hint": "Replace work in P = W/t with its mechanical formula.",
         "steps": [
-          "For a parallel force, W = Fd. Divide the product by the elapsed time: Fd/t. Multiplying by time instead would not give watts."
+          "A force F acting along a distance d transfers energy. Power P measures how much is transferred per second. Let t be the time in seconds.",
+          "For a parallel force, W = Fd.",
+          "Divide the product by the elapsed time: Fd/t. Multiplying by time instead would not give watts."
         ],
         "answer": "D · P = Fd/t.",
-        "prompt": "Combine force, displacement along the force, and time into one equation for average power."
+        "prompt": "Combine force, displacement along the force, and time into one equation for average power.",
+        "page": 5,
+        "check": "F × d gives N·m, or J. Divide by s to get J/s, the same as watts."
       },
       {
         "label": "Q17",
         "skill": "Pressure versus thermal expansion",
         "hint": "Look for an object expanding without being heated.",
         "steps": [
-          "A bubble rising in a drink encounters less external pressure, so it grows even without warming. The other examples involve expansion on heating or a density change caused by heating."
+          "Thermal expansion means something grows as it warms. Look for something that can grow at constant temperature because its surroundings squeeze it less.",
+          "A bubble rising in a drink encounters less external pressure, so it grows even without warming.",
+          "The other examples involve expansion on heating or a density change caused by heating."
         ],
         "answer": "B · Rising bubble.",
-        "prompt": "Which is unlike the other thermal effects: a rising fizzy-drink bubble, warm-air convection, a thermometer rising, or a wire lengthening in summer?"
+        "prompt": "Which is unlike the other thermal effects: a rising fizzy-drink bubble, warm-air convection, a thermometer rising, or a wire lengthening in summer?",
+        "page": 5,
+        "check": "A rising bubble has less liquid above it. The drop in outside pressure allows the gas to expand."
       },
       {
         "label": "Q18",
         "skill": "Engine: kJ per minute to kW",
         "hint": "Kilowatts are kilojoules per second.",
         "steps": [
-          "2.0 min = 120 s. Divide 240 kJ by 120 s; keeping kilojoules gives 2.0 kJ/s directly."
+          "A kilojoule (kJ) is 1000 joules. A kilowatt (kW) is 1000 joules each second. Keep the kilo in both units and change minutes to seconds.",
+          "2.0 min = 120 s.",
+          "Divide 240 kJ by 120 s; keeping kilojoules gives 2.0 kJ/s directly."
         ],
         "answer": "A · 2.0 kW.",
-        "prompt": "An engine delivers 240 kJ in 2.0 minutes. Find the output power in kW."
+        "prompt": "An engine delivers 240 kJ in 2.0 minutes. Find the output power in kW.",
+        "page": 5,
+        "check": "2 kW means 2 kJ every second. Over 120 seconds that supplies exactly 240 kJ."
       },
       {
         "label": "Q19",
         "skill": "Crane’s useful output",
         "hint": "You can keep kJ when you want the answer in kW.",
         "steps": [
-          "36 kJ ÷ 12 s = 3.0 kJ/s. Notice there is no extra factor of 1,000 when both the energy and power use kilo."
+          "Useful power counts only the energy going into the intended job each second. The 36 kJ given already measures that useful energy.",
+          "36 kJ ÷ 12 s = 3.0 kJ/s.",
+          "Notice there is no extra factor of 1,000 when both the energy and power use kilo."
         ],
         "answer": "C · 3.0 kW.",
-        "prompt": "A crane transfers 36 kJ of useful energy in 12 s. What is its useful power?"
+        "prompt": "A crane transfers 36 kJ of useful energy in 12 s. What is its useful power?",
+        "page": 6,
+        "check": "3 kJ each second for 12 seconds gives 36 kJ. That is 3000 W, or 3 kW."
       },
       {
         "label": "Q20",
         "skill": "Steady car: use P = Fv",
         "hint": "Which forward force balances 640 N of resistance?",
         "steps": [
-          "Steady speed implies zero resultant, so the driving force is 640 N. In one second it acts over 25 m; 640 × 25 = 16,000 J per second."
+          "At steady speed the engine has to overcome the resisting force. A speed of 25 m/s tells you how far it does that work in a single second.",
+          "Steady speed implies zero resultant, so the driving force is 640 N.",
+          "In one second it acts over 25 m; 640 × 25 = 16,000 J per second."
         ],
         "answer": "C · 16 kW.",
-        "prompt": "A car drives at 25 m/s against 640 N of resistance on level ground. What useful mechanical power is needed?"
+        "prompt": "A car drives at a steady 25 m/s against 640 N of resistance on level ground. What useful mechanical power is needed?",
+        "page": 6,
+        "check": "16 kW means 16,000 J every second. Dividing by 25 m in that second restores the 640 N force."
       },
       {
         "label": "Q21",
         "skill": "Equal weight, unequal times",
         "hint": "First compare work; then divide by time.",
         "steps": [
-          "The weight and vertical rise are identical, so work is equal. X does that work in 8 s rather than 12 s, making X’s power 12/8 = 1.5 times Y’s."
+          "Call the student taking 8 s X and the one taking 12 s Y. Each raises the same weight through the same vertical distance. Compare the job first, then the time.",
+          "The weight and vertical rise are identical, so work is equal.",
+          "X does that work in 8 s rather than 12 s, making X’s power 12/8 = 1.5 times Y’s."
         ],
         "answer": "B · Same work; X develops greater power.",
-        "prompt": "Two equally heavy students climb the same stairs in 8 and 12 s. Compare their work and useful power."
+        "prompt": "Two equally heavy students climb the same stairs. X takes 8 s and Y takes 12 s. Compare their work and useful power.",
+        "page": 6,
+        "check": "Try 120 J for each climb. X supplies 15 W and Y supplies 10 W. The quicker student has the higher power."
       },
       {
         "label": "Q22",
         "skill": "Heater energy: kilowatts times seconds",
         "hint": "Convert 4 minutes to seconds before multiplying.",
         "steps": [
-          "4.0 min = 240 s. The heater transfers 1.5 kJ each second, giving 1.5 × 240 = 360 kJ."
+          "1.5 kW means 1.5 kilojoules each second. You want a total, so count how many seconds the heater runs.",
+          "4.0 min = 240 s.",
+          "The heater transfers 1.5 kJ each second, giving 1.5 × 240 = 360 kJ."
         ],
         "answer": "C · 360 kJ.",
-        "prompt": "A 1.5 kW heater runs for 4 minutes. How much energy is transferred, in kJ?"
+        "prompt": "A 1.5 kW heater runs for 4 minutes. How much energy is transferred, in kJ?",
+        "page": 6,
+        "check": "In one minute the heater supplies 90 kJ. Four minutes should give four lots of 90 kJ."
       },
       {
         "label": "Q23",
         "skill": "Useful lifting power of a pump",
         "hint": "Find the gravitational gain for the 200 kg first.",
         "steps": [
-          "Work = 200 × 9.8 × 6.0 = 11,760 J. Divide by 10 s to obtain 1,176 W. Match the rounded result to a choice."
+          "The pump lifts water against gravity. Find the weight in newtons, then multiply it by the height to find the energy in joules. Finally use the time.",
+          "Weight = mass × gravity per kilogram = 200 × 9.8 = 1960 N.",
+          "Lifting work = weight × height = 1960 × 6 = 11,760 J.",
+          "Share that work over 10 s. 11,760 ÷ 10 = 1176 W. Round to the closest choice."
         ],
         "answer": "B · About 1,180 W.",
-        "prompt": "A pump raises 200 kg of water by 6.0 m in 10 s. What is the useful power (g = 9.8 N/kg)?"
+        "prompt": "A pump raises 200 kg of water by 6.0 m in 10 s. What is the useful power (g = 9.8 N/kg)?",
+        "page": 7,
+        "check": "200 kg weighs nearly 2000 N. Lifting 6 m costs nearly 12,000 J. Over 10 s expect just under 1200 W."
       },
       {
         "label": "Q24",
         "skill": "Find winch speed",
         "hint": "At constant speed the lifting force balances the weight.",
         "steps": [
-          "Useful P = Fv. Divide the 500 W output by the load’s 250 N weight to get 2.0 m each second."
+          "A winch uses a cable to lift a load. Each metre costs 250 J against gravity. How many such metres can the 500 J available each second pay for?",
+          "Useful P = Fv.",
+          "Divide the 500 W output by the load’s 250 N weight to get 2.0 m each second."
         ],
         "answer": "B · 2.0 m/s.",
-        "prompt": "A winch supplies 500 W useful output while raising a 250 N load at a steady speed. How fast does the load rise?"
+        "prompt": "A winch supplies 500 W useful output while raising a 250 N load at a steady speed. How fast does the load rise?",
+        "page": 7,
+        "check": "At 2 m/s the cable lifts 250 N through two metres each second. That requires 500 J per second."
       },
       {
         "label": "Q25",
         "skill": "Output from input and efficiency",
         "hint": "Turn a percentage into a fraction before multiplying.",
         "steps": [
-          "65% means 0.65 of input is useful. 0.65 × 400 W = 260 W; 140 W is the wasted power, not the useful output."
+          "Percent means out of a hundred. For every 100 W supplied, 65 W reaches the useful output. Count the groups of 100 W in 400 W.",
+          "65% means 0.65 of input is useful.",
+          "0.65 × 400 W = 260 W; 140 W is the wasted power, not the useful output."
         ],
         "answer": "B · 260 W.",
-        "prompt": "A 400 W motor is 65% efficient. What is its useful output power?"
+        "prompt": "A 400 W motor is 65% efficient. What is its useful output power?",
+        "page": 7,
+        "check": "Four groups of 65 W make 260 W. The other 140 W accounts for the remaining 35%."
       },
       {
         "label": "Q26",
         "skill": "Express watts in base units",
         "hint": "Replace W by J/s, then J by N m.",
         "steps": [
-          "A newton is kg m/s². A joule adds a metre, giving kg m²/s²; a watt divides again by a second. The time exponent is −3, not −2."
+          "Start with a watt as a joule per second. Replace the joule with force times distance. Force equals mass times acceleration, and acceleration is measured in m/s².",
+          "Force is mass times acceleration, so 1 N = 1 kg·m/s².",
+          "A joule is a newton times a metre. The extra metre gives 1 J = 1 kg·m²/s².",
+          "A watt is a joule divided by a second. The extra second underneath gives 1 W = 1 kg·m²/s³."
         ],
         "answer": "C · kg m² s⁻³.",
-        "prompt": "Express one watt using kg, m and s."
+        "prompt": "Express one watt using kg, m and s.",
+        "page": 7,
+        "check": "Count the metres and seconds separately. Two metres multiply on top. Three seconds multiply underneath, written s⁻³."
       },
       {
         "label": "Q27",
         "skill": "Average power from kinetic gain",
         "hint": "No force or speed is needed when energy change is already given.",
         "steps": [
-          "Divide the useful kinetic energy gained by the time interval: 1,800 ÷ 1.5 = 1,200 joules per second."
+          "Kinetic energy is energy of motion. The athlete adds 1800 J to that store. Average power tells you how much is added per second over the interval.",
+          "Use average power = energy gained ÷ time. The gain is already in joules and the time is already in seconds.",
+          "Calculate 1800 ÷ 1.5 = 1200 joules per second. Replace joules per second with watts."
         ],
         "answer": "B · 1,200 W.",
-        "prompt": "An athlete gains 1,800 J of kinetic energy in 1.5 s. Find useful average power."
+        "prompt": "An athlete gains 1,800 J of kinetic energy in 1.5 s. Find useful average power.",
+        "page": 7,
+        "check": "At 1200 W the first second supplies 1200 J and another half second supplies 600 J at that average rate."
       }
     ]
   },
@@ -684,67 +930,85 @@
         "skill": "Step-up: what increases when a student climbs?",
         "hint": "A weight in newtons is already a force. Find the work for one step.",
         "steps": [
+          "Work tells you how much energy moves. Power tells you how fast. One watt (W) means one joule (J) every second. The two students have separate sets of numbers.",
           "(a)(i) The 600 N weight rises 0.40 m, so work = 600 × 0.40 = 240 J.",
           "(a)(ii) The gravitational store increases because the student is higher; muscles and surroundings also warm, increasing internal energy. Kinetic energy increases during the acceleration part but need not be greater at the end.",
           "(b) For the second student, divide 3,600 J by 30 s."
         ],
         "answer": "(a)(i) 240 J; (ii) gravitational potential and internal/thermal stores. (b) 120 W.",
-        "prompt": "A 600 N student rises 0.40 m onto a step. Find the useful work and identify stores that increase. A second student transfers 3,600 J in 30 s: find their power."
+        "prompt": "A 600 N student rises 0.40 m onto a step. Find the useful work and identify stores that increase. A second student transfers 3,600 J in 30 s: find their power.",
+        "page": 1,
+        "check": "120 J each second for 30 seconds gives 3600 J. The first student’s 240 J belongs to a different climb."
       },
       {
         "label": "Q2",
         "skill": "Machine power from a push",
         "hint": "Do not divide force by time. Find the work first.",
         "steps": [
+          "The push transfers some energy on each metre of the trip. Find the total energy first. Then share it equally over the 18 seconds to find the average power.",
           "Force and displacement are parallel, so 860 N × 15 m transfers 12,900 J.",
           "Now divide by 18 s: 12,900 ÷ 18 = 716.7 J/s. Include the unit."
         ],
         "answer": "About 720 W (0.72 kW).",
-        "prompt": "A box travels 15 m in 18 s while pushed by 860 N along its motion. Calculate power, with its unit."
+        "prompt": "A box travels 15 m in 18 s while pushed by 860 N along its motion. Calculate power, with its unit.",
+        "page": 2,
+        "check": "720 W for 18 seconds gives 12,960 J, near 12,900 J. The small difference comes from rounding."
       },
       {
         "label": "Q3",
         "skill": "Design a motor-lifting measurement",
         "hint": "Think of the quantities in P = weight × vertical rise ÷ time.",
         "steps": [
+          "Imagine timing a bucket as a motor lifts it. The useful job is raising the bucket against gravity. Find what you need to measure both that job and how fast it happens.",
           "Measure the load’s weight using a force meter, the vertical height gained with a ruler, and lift duration using a timer.",
           "You can measure mass instead of weight and multiply by the known g. Do not report both mass and weight instead of timing the lift."
         ],
         "answer": "Load weight (or mass with known g), vertical height gained, and time taken.",
-        "prompt": "Which three measurements would let you work out the useful power of a motor lifting a load?"
+        "prompt": "Which three measurements would let you work out the useful power of a motor lifting a load?",
+        "page": 2,
+        "check": "Put the units into the formula. Newton × metre gives a joule. Dividing by seconds gives watts. Those three measurements are enough."
       },
       {
         "label": "Q4(a–b)",
         "skill": "Car at steady speed on a level road",
         "hint": "Steady speed means zero resultant, not zero driving force.",
         "steps": [
+          "If the push ahead were bigger than the opposing force, the car would speed up. Steady speed means those forces cancel. The engine still has to provide energy every metre.",
           "(a) The road pushes the tyres forward; 720 N forward balances the 720 N resisting force.",
           "(b) Each second the car travels 30 m: useful power P = Fv = 720 × 30 = 21,600 W."
         ],
         "answer": "(a) 720 N forward; (b) 21.6 kW.",
-        "prompt": "A car maintains 30 m/s on level ground against 720 N of resistance. What are its driving force and useful power?"
+        "prompt": "A car maintains 30 m/s on level ground against 720 N of resistance. What are its driving force and useful power?",
+        "page": 2,
+        "check": "At 30 m/s the car covers 30 m each second. It uses 720 J per metre. That makes 21,600 J every second."
       },
       {
         "label": "Q5(a–b)",
         "skill": "Lift: output power and efficiency",
         "hint": "Always put useful output over input, in matching units.",
         "steps": [
+          "Useful means the part of the electrical supply that raises the load. Calculate that part in joules per second first. Compare it to the whole supply in matching units.",
           "(a) Useful gravitational gain = 640 × 9.8 × 18 = 112,896 J. Divide by 15 s: 7,526.4 W.",
           "(b) Use 7.5264 kW ÷ 12 kW × 100 = 62.72%. If the answer is over 100%, check which value was on top."
         ],
         "answer": "(a) About 7.5 kW; (b) about 63%.",
-        "prompt": "A 640 kg load rises 18 m in 15 s. The lift draws 12 kW. Find useful power and efficiency (g = 9.8 N/kg)."
+        "prompt": "A 640 kg load rises 18 m in 15 s. The lift draws 12 kW. Find useful power and efficiency (g = 9.8 N/kg).",
+        "page": 3,
+        "check": "12 kW means 12,000 W. Around 7500 W lifts the load. About 4500 W goes elsewhere, so 63% useful is plausible."
       },
       {
         "label": "Q6(a–b)",
         "skill": "Climbing stairs: useful versus metabolic power",
         "hint": "What is counted as useful in mgh/t? Where else does the body transfer energy?",
         "steps": [
-          "The student’s weight is 540 N. Climbing 6.0 m does 3,240 J against gravity in 5.4 s, so useful power is 600 W.",
-          "Not all chemical energy raises the body. Muscles transfer energy to internal stores and surroundings, so the total chemical energy used each second is greater."
+          "The student’s weight is already a force in newtons. Each vertical metre costs 540 J of work against gravity. Power measures how many joules that takes per second.",
+          "(a) The student’s weight is 540 N. Climbing 6.0 m does 3,240 J against gravity in 5.4 s, so useful power is 600 W.",
+          "(b) Not all chemical energy raises the body. Muscles transfer energy to internal stores and surroundings, so the total chemical energy used each second is greater."
         ],
         "answer": "(a) 600 W; (b) transfers such as heating make the chemical input rate greater than the useful lifting power.",
-        "prompt": "A 540 N student climbs 6.0 m in 5.4 s. Find useful lifting power and explain why the body’s chemical input power is larger."
+        "prompt": "A 540 N student climbs 6.0 m in 5.4 s. Find useful lifting power and explain why the body’s chemical input power is larger.",
+        "page": 3,
+        "check": "600 W × 5.4 s gives 3240 J, exactly 540 N × 6 m. The body must also supply energy for heating."
       }
     ]
   }

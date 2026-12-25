@@ -8,7 +8,7 @@ function Plate({ chapter: c }: { chapter: ChapterOpening }) {
   const label = { fontFamily: "system-ui, sans-serif", fontSize: 13 };
   return (
     <figure className={styles.figure}>
-      <div className={styles.plateMeta}><span>FIG. {c.number}.1</span><span>FIELD NOTES</span></div>
+      <div className={styles.plateMeta}><span>Figure {c.number}</span><span>{c.title}</span></div>
       <svg viewBox="0 0 302 124" role="img" aria-label={c.figure} className={styles.drawing}>
         <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           {c.number === 4 && <>
@@ -53,8 +53,9 @@ export function PhysicsBookOpening({ id, onRead, onPractice }: { id: string; onR
   const c = chapterOpenings[id];
   if (!c) return null;
   return <section className={styles.spread} aria-labelledby="chapter-frontispiece">
+    <h1 className={styles.band}><span>Chapter {c.number}</span>{c.title}</h1>
     <div className={styles.copy}>
-      <p className={styles.kicker}>PHYSICS NOTEBOOK <span>/</span> CHAPTER {c.number}</p>
+      <p className={styles.kicker}>Getting started</p>
       <h2 id="chapter-frontispiece" tabIndex={-1}>{c.question}</h2>
       <p className={styles.lede}>{c.note}</p>
       <div className={styles.actions}>
@@ -71,7 +72,7 @@ type Outline = { id: string; read: boolean };
 export function PhysicsBookContents({ lessons, active, go }: { lessons: Outline[]; active?: string; go: (id: string) => void }) {
   return <nav aria-label="Physics book chapters" className={styles.contents}>
     <p className={styles.kicker}>CAMBRIDGE IGCSE · 0625</p>
-    <h2>In this notebook</h2>
+    <h2>Chapters</h2>
     <p className={styles.scope}>Semester 1 · Chapters 4–8</p>
     <ol>{lessons.map(l => {
       const c = chapterOpenings[l.id]; if (!c) return null;
@@ -79,6 +80,6 @@ export function PhysicsBookContents({ lessons, active, go }: { lessons: Outline[
         <span>{String(c.number).padStart(2,"0")}</span><strong>{c.title}</strong>{l.read && <Check size={15} aria-label="Read"/>}
       </button></li>;
     })}</ol>
-    <Link href="/physics/worksheets">Physics exam worksheets 4–13 <ArrowRight size={15} aria-hidden/></Link>
+    <Link href="/physics/worksheets#s4-q1">Physics exam worksheets 4–13 <ArrowRight size={15} aria-hidden/></Link>
   </nav>;
 }

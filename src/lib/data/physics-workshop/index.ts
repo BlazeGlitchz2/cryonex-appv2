@@ -1,7 +1,7 @@
 import moments from "./moments-energy.json";
 import work from "./work-power.json";
 
-export type PracticeQuestion = { label: string; skill: string; hint: string; steps: string[]; answer: string; prompt?: string };
+export type PracticeQuestion = { label: string; skill: string; hint: string; steps: string[]; answer: string; prompt: string; page: number; check: string };
 export type PhysicsSheet = { number: number; title: string; questions: PracticeQuestion[] };
 export const physicsSheets: PhysicsSheet[] = [...moments, ...work].sort((a,b)=>a.number-b.number);
 export const worksheetId = (sheet: number, index: number) => `worksheet-${sheet}-q${index+1}`;
@@ -11,9 +11,10 @@ export function worksheetPassage(id: string, stage: number) {
   if (!match) return "";
   const q = physicsSheets.find(s=>s.number===Number(match[1]))?.questions[Number(match[2])-1];
   if (!q) return "";
-  if (stage === 0) return q.prompt || q.skill;
+  if (stage === 0) return q.prompt;
   if (stage === 1) return q.hint;
   if (stage === q.steps.length + 2) return q.answer;
+  if (stage === q.steps.length + 3) return q.check;
   return q.steps[stage-2] || "";
 }
 

@@ -2,8 +2,8 @@
 .heading,.liveHead {display:flex;justify-content:space-between;gap:.85rem;align-items:flex-end;margin-bottom:1rem}
 .heading>div,.liveHead>div {min-width:0}
 .kicker {font-size:.72rem;color:var(--color-ink-muted);font-weight:650;font-family:var(--font-mono,ui-monospace,monospace);letter-spacing:.055em;text-transform:uppercase;margin:0 0 .3rem}
-.heading h1,.liveHead h3 {font-family:Georgia,'Iowan Old Style','Times New Roman',serif;letter-spacing:-.04em;font-weight:500;line-height:1.12;margin:0}
-.heading h1 {font-size:clamp(1.6rem,3vw,2.45rem)}
+.heading h2,.liveHead h3 {font-family:Georgia,'Iowan Old Style','Times New Roman',serif;letter-spacing:-.04em;font-weight:500;line-height:1.12;margin:0}
+.heading h2 {font-size:clamp(1.6rem,3vw,2.45rem)}
 .liveHead h3 {font-size:clamp(1.55rem,2.7vw,2.05rem)}
 .heading p:last-child {color:var(--color-ink-muted);font-size:.9rem;line-height:1.5;margin:.45rem 0 0;max-width:64ch}
 .heading a,.liveHead a {display:inline-flex;gap:.35rem;align-items:center;white-space:nowrap;font-size:.8rem;font-weight:600;color:var(--color-ink-muted);min-height:36px}

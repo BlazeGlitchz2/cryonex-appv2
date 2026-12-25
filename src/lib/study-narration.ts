@@ -6,6 +6,7 @@ import { FIRST_STEPS } from "@/lib/data/g9-british-sem1/first-steps";
 import { FOCUS_LESSONS } from "@/lib/data/g9-british-sem1/focus-lessons";
 import { GUIDED_LESSONS } from "@/lib/data/g9-british-sem1/guided-lessons";
 import { getLessonEnhancement } from "@/lib/data/g9-british-sem1/lesson-enhancements";
+import { chapterTopics } from "./data/g9-british-sem1/physics-chapter-topics";
 import { PHYSICS_PATHS } from "@/lib/data/g9-british-sem1/physics-path";
 import { VOICE_SAMPLE, type NarrationSection } from "./study-audio";
 export type { NarrationSection } from "./study-audio";
@@ -29,6 +30,15 @@ export function getNarrationText(lessonId: string, section: NarrationSection, st
   const exercise = obj.explanation?.workedExample;
   let text = "";
   switch (section) {
+    case "chapter": {
+      const topics = chapterTopics[lessonId];
+      if (topics && step === 0) {
+        text = lines(...topics.flatMap(topic => [
+          topic.title, topic.text, topic.equation, ...topic.figures.map(([, , caption]) => caption),
+        ]));
+      }
+      break;
+    }
     case "preview": return lessonId === "phys-ch4-moments" ? VOICE_SAMPLE : "";
     case "idea": if (first) text = lines(first.title, first.idea, first.example); break;
     case "prompt": text = first?.prompt ?? ""; break;

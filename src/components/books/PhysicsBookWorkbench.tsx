@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowUp, ArrowRight } from "lucide-react";
 import { InlinePhysicsBench } from "@/app/physics/lab/physics-bench";
 import { RevisionDeck, SpringVideo } from "@/app/physics/resources/physics-media";
 import s from "./PhysicsBookWorkbench.module.css";
@@ -10,8 +10,8 @@ import s from "./PhysicsBookWorkbench.module.css";
 export function PhysicsBookWorkbench({onRead}:{onRead?:()=>void}){
   return <section className={s.workbench} aria-labelledby="physics-study-workshop">
     <header className={s.heading}>
-      <div><p className={s.kicker}>Paper 6 &amp; core concepts</p><h1 id="physics-study-workshop">Physics study workshop</h1><p>Watch the practical, turn through the revision slides, then change a variable in the live diagram.</p></div>
-      <div className={s.headingActions}>{onRead&&<button type="button" onClick={onRead}>Read current chapter <ArrowDown size={15} aria-hidden/></button>}<Link href="/physics/worksheets">Worksheet notebook <ArrowRight size={15} aria-hidden/></Link></div>
+      <div><p className={s.kicker}>Paper 6 &amp; core concepts</p><h2 id="physics-study-workshop">Physics study workshop</h2><p>Watch the practical, turn through the revision slides, then change a variable in the live diagram.</p></div>
+      <div className={s.headingActions}>{onRead&&<button type="button" onClick={onRead}>Read current chapter <ArrowUp size={15} aria-hidden/></button>}<Link href="/physics/worksheets#s4-q1">Guided worksheets 4–13 <ArrowRight size={15} aria-hidden/></Link></div>
     </header>
     <div className={s.media}>
       <SpringVideo compact/>

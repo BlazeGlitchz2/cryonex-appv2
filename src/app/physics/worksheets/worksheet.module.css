@@ -92,6 +92,16 @@
 .lab > figure { margin:0; border:0; border-radius:0; background:transparent; color:inherit; }
 .bookContents{padding:.68rem 0}.bookContents label{display:grid;gap:.36rem;font-size:.85rem;font-weight:640;max-width:46rem}.bookContents select{width:100%;min-height:44px;border:1px solid color-mix(in srgb,var(--nb-ink) 38%,transparent);border-radius:5px;font:inherit;font-weight:470;background:var(--nb-paper);color:var(--nb-ink);padding:.55rem .6rem;}.bookContents p{font-size:.8rem;color:var(--nb-muted);margin-top:.45rem}
 @media(max-width:640px){.bookContents select{font-size:1rem}}
+.start,.basics{font-size:1rem;line-height:1.6}
+.start{background:var(--nb-tint);margin:1rem 0;padding:.85rem 1rem;border-inline-start:3px solid var(--nb-blue)}
+.start strong,.basics strong{color:var(--nb-blue)}
+.start p{margin:.2rem 0 0}
+.basics{display:grid;gap:.65rem;padding:.35rem 0 1rem}
+.basics h3{font:500 1.42rem/1.2 var(--nb-font)}
+.answer strong{display:block;margin-bottom:.25rem}
+.answer p+strong{margin-top:.75rem}
+.view[data-mode=practice] .pickers{border-bottom:1px solid var(--nb-line);padding:1rem 0;margin:0}
+.view[data-mode=practice] .steps:empty{margin:0}
 .studyAidCopy{font-family:var(--nb-font);font-size:1.15rem;line-height:1.45;max-width:35ch;margin:.35rem 0;}
 @media(max-width:640px){.masthead p{display:none}.masthead{padding:.9rem 0 .45rem}.labCaption{padding:.44rem .7rem}}
 /* A demonstrated action lives beside its own sentence rather than in a second lab. */
@@ -117,3 +127,7 @@
 
 .companions {display:flex;align-items:center;flex-wrap:wrap;column-gap:clamp(1rem,3vw,2.5rem);row-gap:.15rem}
 @media(max-width:480px){.companions{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}.companions .visualBenchLink>svg:last-child{display:none}}
+.questionFigure {margin:.9rem auto}
+.questionFigure svg {display:block;max-width:26rem;width:100%;margin:auto}
+.questionFigure figcaption {font-size:.89rem;line-height:1.45;border-bottom:1px solid var(--nb-line);padding:.4rem 0}
+.questionFigure small {color:var(--nb-muted)}

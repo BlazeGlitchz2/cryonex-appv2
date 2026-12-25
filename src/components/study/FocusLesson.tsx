@@ -4,6 +4,8 @@ import { useId, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
 import { FIRST_STEPS } from "@/lib/data/g9-british-sem1/first-steps";
 import { FOCUS_LESSONS } from "@/lib/data/g9-british-sem1/focus-lessons";
+import { chapterVisuals } from "@/lib/data/g9-british-sem1/physics-scenes";
+import { VisualStill } from "./PhysicsMotion";
 import LessonDiagram, { hasLessonDiagram } from "./LessonDiagram";
 
 const PANELS = ["See it", "Try it", "Recall it"] as const;
@@ -41,6 +43,7 @@ export default function FocusLesson({ id, fullGuide, openGuide, openCheck, part,
       <h3 id={label} ref={heading} tabIndex={-1}>{part === 0 ? item.title : part === 1 ? "Try it without the example" : "Can you explain it from memory?"}</h3>
       {part === 0 && <>
         <p>{item.idea}</p>
+        {chapterVisuals[id] && <VisualStill scene={id==="phys-ch8-workpower" ? "stairs" : chapterVisuals[id].ideas[0]}/>}
         <div className="lesson-focus-example"><h4>Worked example</h4><p>{item.example}</p></div>
         <button type="button" data-focus-primary onClick={() => go(1)}>Try a new question<ArrowRight size={17} aria-hidden="true" /></button>
         {hasLessonDiagram(id) && <details onToggle={(e) => setDiagram(e.currentTarget.open)}>

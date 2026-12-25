@@ -224,7 +224,7 @@ export default function BookStudioPage() {
   const bookReadPct =
     lessonList.length === 0 ? 0 : Math.round((bookReadCount / lessonList.length) * 100);
 
-  const ReadingTitle = book.subjectCode === "physics_0625" ? "h2" : "h1";
+  const ReadingTitle = physics && !focusMode ? "h2" : "h1";
 
   if (!bookExists) {
     return <AppShell><div role="alert" className="mx-auto max-w-[900px] rounded-3xl border border-black/[0.08] bg-surface p-8"><h1 className="text-xl font-semibold">Book not found.</h1><p className="mt-2 text-sm text-ink-muted">This link does not match a book in the study catalog.</p><Link className="mt-4 inline-flex underline" href="/books">Browse books</Link></div></AppShell>;
@@ -245,6 +245,7 @@ export default function BookStudioPage() {
             </Link>
             <span className="text-sm font-semibold">{SUBJECT_META[book.subjectCode].shortName}</span>
             {book.subjectCode === "physics_0625" && <a href="#physics-study-workshop" className="inline-flex rounded-full border border-physics-border bg-surface px-3 py-1.5 text-xs font-semibold text-ink underline-offset-4 hover:underline">Physics workshop</a>}
+            {physics && <Link href="/physics/worksheets#s4-q1" className="text-sm font-semibold underline underline-offset-4">Worksheets 4–13</Link>}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -304,7 +305,6 @@ export default function BookStudioPage() {
           </div>
         </div>
 
-        {book.subjectCode === "physics_0625" && <PhysicsBookWorkbench onRead={()=>openBookSection("explanation")}/>}
         {book.subjectCode === "physics_0625" && activeObj && !focusMode && (
           <PhysicsBookOpening id={activeObj.id}
             onRead={() => openBookSection("explanation")}
@@ -313,7 +313,7 @@ export default function BookStudioPage() {
         <details className="book-resources">
           <summary>{book.subjectCode === "physics_0625" ? "Formula sheet, textbook & syllabus" : "Textbook, PDF & syllabus"}</summary>
           {book.subjectCode === "physics_0625" ? <>
-            <Link href="/physics/worksheets" className="inline-flex items-center gap-2 py-2 text-sm font-semibold underline underline-offset-4">Physics exam worksheets 4–13 <ArrowRight size={14} aria-hidden/></Link>
+            <Link href="/physics/worksheets#s4-q1" className="inline-flex items-center gap-2 py-2 text-sm font-semibold underline underline-offset-4">Physics exam worksheets 4–13 <ArrowRight size={14} aria-hidden/></Link>
             <PhysicsCramSheet />
           </> : null}
           <div className="flex flex-col gap-4 pl-2 lg:flex-row lg:items-center lg:justify-between">
@@ -450,7 +450,7 @@ export default function BookStudioPage() {
           ) : null}
 
           {/* Main Interactive Lesson & Practice Stage */}
-          <article className={cn("min-w-0", focusMode && !splitPdf && "mx-auto w-full max-w-4xl")}>
+          <article className={cn("min-w-0", physics && "physics-course", focusMode && !splitPdf && "mx-auto w-full max-w-4xl")}>
             {activeObj ? (
               <div className="studio-sheet rounded-2xl border border-ink/10 bg-surface p-4 sm:p-6 xl:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -537,6 +537,10 @@ export default function BookStudioPage() {
                     {/* Tab 2: Practice questions */}
                     {physics ? (
                       <div hidden={activeTab !== "practice"}>
+                        <Link className="mb-4 inline-flex min-h-11 items-center font-semibold text-physics-accent underline underline-offset-4"
+                          href={`/physics/worksheets#s${chapterOpenings[activeObj.id]?.sheet ?? 8}-q${chapterOpenings[activeObj.id]?.card ?? 1}`}>
+                          Open the matching worksheet guide
+                        </Link>
                         <PhysicsWorksheet key={activeObj.id} variants={activeObj.variants} extra={relatedPredictions} />
                       </div>
                     ) : activeTab === "practice" ? (
@@ -734,6 +738,7 @@ export default function BookStudioPage() {
             ) : null}
           </article>
         </div>
+        {book.subjectCode === "physics_0625" && <PhysicsBookWorkbench onRead={()=>openBookSection("explanation")}/>}
       </div>
     </AppShell>
   );

@@ -12,12 +12,18 @@ describe("Physics 9 workshop",()=>{
       expect(new Set(sh.questions.map(q=>q.label)).size).toBe(sh.questions.length);
       for(const [idx,q] of sh.questions.entries()){
         const id=worksheetId(sh.number,idx);
-        expect(worksheetPassage(id,0)).toBe(q.prompt || q.skill);expect(q.steps.length).toBeGreaterThan(0);
+        expect(q.page).toBeGreaterThanOrEqual(sh.questions[idx-1]?.page ?? 1);
+        expect(q.prompt.length).toBeGreaterThan(25);
+        expect(q.steps.length).toBeGreaterThanOrEqual(3);
+        expect(q.steps[0].length).toBeGreaterThan(45);
+        expect(q.check.length).toBeGreaterThan(35);
+        expect(worksheetPassage(id,0)).toBe(q.prompt);
         expect(worksheetPassage(id,1)).toBe(q.hint);
         expect(worksheetPassage(id,2)).toBe(q.steps[0]);
         expect(worksheetPassage(id,q.steps.length+2)).toBe(q.answer);
-        expect(worksheetPassage(id,q.steps.length+3)).toBe("");
-        for(let stage=0;stage<=q.steps.length+2;stage++){
+        expect(worksheetPassage(id,q.steps.length+3)).toBe(q.check);
+        expect(worksheetPassage(id,q.steps.length+4)).toBe("");
+        for(let stage=0;stage<=q.steps.length+3;stage++){
           const t=getNarrationText(id,"worksheet",stage);expect(t).toBeTruthy();
           for(const c of narrationChunks(t))expect(Buffer.byteLength(c)).toBeLessThanOrEqual(200);
         }

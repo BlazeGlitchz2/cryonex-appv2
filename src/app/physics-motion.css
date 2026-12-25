@@ -156,3 +156,75 @@
   .sheet-controls { gap:7px; }
   .physics-sheet .sheet-controls button { padding-inline:10px; }
 }
+
+/* Coursebook figures share the same geometry as the interactive scenes. */
+.physics-course {
+  --course-teal:#006d76; --course-red:#bc2332; --course-blue:#134376;
+  --course-rule:#8ca9ad; --course-wash:#fff0df;
+  --viz-blue:#176f97; --viz-green:#308031; --viz-rule:#97afb7;
+  --viz-gold:#ac4b14; --viz-bg:var(--color-surface);
+}
+[data-theme=dark] .physics-course {
+  --course-teal:#83dbde; --course-red:#ff9e97; --course-blue:#a0d0ff;
+  --course-rule:#58787d; --course-wash:#402f28;
+  --viz-blue:#91bbff; --viz-gold:#ffbf65; --viz-green:#81e2bc; --viz-rule:#526985;
+}
+.physics-course .studio-sheet,.physics-course .step-choices button { border-radius:3px; }
+.physics-course .step-choices button[aria-pressed=true] { background:#006f7b;color:white }
+.physics-course #book-reading-title { color:var(--course-teal);line-height:1.18 }
+.course-walk {scroll-margin-top:145px}
+.course-topic { margin:1.5rem 0 2.2rem; }
+.physics-reader .course-topic h3,.physics-reader .first-look h3 {
+  color:var(--course-teal);font-weight:600;font-size:clamp(1.24rem,4cqi,1.6rem);line-height:1.24;letter-spacing:-.02em;margin:.55rem 0;
+}
+.course-topic > p {font-size:1.03rem;line-height:1.6}
+.course-figures {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:.85rem}
+.course-figures > figure {display:flex;flex-direction:column;min-width:0}
+.course-figures > figure:only-child {grid-column:1/-1;max-width:32rem;margin:auto}
+.course-figures svg,.course-still svg,.course-worked svg {display:block;width:100%;max-width:26rem;margin:auto}
+.course-figures figcaption,.course-still figcaption,.course-worked figcaption {
+  line-height:1.45;font-size:.9rem;padding:.55rem 0;border-bottom:1px solid var(--course-rule);
+}
+.course-figures b,.course-still b,.course-worked b {color:var(--course-teal)}
+.course-links button {
+  display:inline-flex;align-items:center;gap:.4rem;font-size:.88rem;font-weight:650;
+  min-height:44px;color:var(--course-blue);align-self:flex-start;
+}
+.course-links button:hover {text-decoration:underline;text-underline-offset:.18em}
+.course-equation,.course-activity {margin:1rem 0;border:1px solid #df722f;background:var(--course-wash)}
+.course-activity {border-color:#0476a2;background:var(--color-surface)}
+.course-activity .physics-lab {padding:1rem}
+.course-equation strong,.course-activity > h3,.physics-reader .example-strip > strong:first-child {
+  display:block;background:#b9480a;color:white;padding:.35rem .75rem;text-transform:uppercase;
+  font-size:.82rem;line-height:1.4;font-weight:650;letter-spacing:.035em;
+}
+.course-activity > h3 {background:#0474a0}
+.course-equation p {padding:.6rem .75rem;line-height:1.45;font-weight:550}
+.physics-reader .physics-motion {background:var(--color-surface);border:none;border-bottom:1px solid var(--course-rule);border-radius:0;padding-inline:0}
+.physics-reader .motion-art {background:none}
+.physics-reader .example-strip {background:none;border:solid var(--course-red);border-width:0 0 1px 1px;border-radius:0;padding-top:0}
+.physics-reader .example-strip > strong:first-child {
+  margin:0 auto .85rem -19px;width:85%;border-radius:0 18px 0 0;background:#c92132;
+}
+.physics-reader .first-look .example-strip strong:not(:first-child) {color:var(--course-red);font-size:1.1rem}
+.physics-reader .guide-problem {border:1px solid var(--course-red);background:none;border-radius:0}
+.physics-reader .guide-problem h3 {color:var(--course-red)}
+.physics-reader .guide-steps > li > div {min-width:0}
+.course-still,.course-worked {margin:1rem auto;max-width:30rem}
+@container (max-width:570px) {
+  .course-figures {grid-template-columns:minmax(0,1fr);gap:.75rem}
+  .physics-reader .example-strip > strong:first-child {margin-left:-15px}
+  .course-activity .physics-lab {padding:.65rem}
+}
+.physics-reader .course-links button {width:fit-content;white-space:nowrap;flex:none}
+.course-figures > figure > svg {margin:0 auto}
+.course-figures figcaption {flex-grow:1}
+.course-links {display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.course-links button:first-child {color:var(--course-teal)}
+.course-extra {margin-bottom:1.25rem}
+.course-extra summary {cursor:pointer;color:var(--course-teal);padding:.85rem 0;border-block:1px solid var(--course-rule);font-weight:650}
+.course-extra label {display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;font-weight:600}
+.course-extra input {accent-color:var(--course-teal);min-height:40px}
+.course-figures .physics-motion {margin:0}
+.course-figures .motion-controls {gap:.25rem;flex-wrap:wrap}
+.course-figures .motion-controls button {padding:.35rem .5rem;min-width:40px}

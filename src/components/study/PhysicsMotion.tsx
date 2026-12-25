@@ -93,14 +93,28 @@ export function PhysicsMotion({scene, step = 1, total = 4}: MotionProps) {
   );
 }
 
+// Keep a meaningful frame on the page even before the reader starts playback.
+const stillFrames: Partial<Record<SceneId, number>> = {
+  stores:2, stretch:2, stiffness:2, school:2, work:1, steam:1, wind:1, drop:1, transfers:0,
+};
+export function VisualStill({scene}: {scene:SceneId}) {
+  const frame = stillFrames[scene] ?? 3;
+  const caption = scenes[scene][frame+1];
+  return <figure className="course-still">
+    <svg viewBox="0 0 340 176" role="img" aria-label={caption}><PhysicsArt scene={scene} s={frame}/></svg>
+    <figcaption><b>{scenes[scene][0]}.</b> {caption}</figcaption>
+  </figure>;
+}
+
 export function VisualNote({scene}: {scene?:SceneId}) {
   const [open, show] = useState(false);
   const id = useId();
   if (!scene) return null;
   return (
     <div className="visual-note">
+      {!open && <VisualStill scene={scene}/>}
       <button type="button" aria-expanded={open} aria-controls={id} onClick={()=>show(!open)}>
-        <Play size={15} aria-hidden/>{open ? "Hide visual" : "See it: " + scenes[scene][0]}
+        <Play size={15} aria-hidden/>{open ? "Back to still picture" : "Show the steps"}
       </button>
       <div id={id}>{open && <PhysicsMotion scene={scene} />}</div>
     </div>

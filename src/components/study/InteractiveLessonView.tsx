@@ -20,6 +20,7 @@ import { MathText } from "@/components/math/MathText";
 import { chapterVisuals, type SceneId } from "@/lib/data/g9-british-sem1/physics-scenes";
 import { PhysicsMotion, VisualNote } from "./PhysicsMotion";
 import { PHYSICS_PATHS } from "@/lib/data/g9-british-sem1/physics-path";
+import { PhysicsChapter } from "./PhysicsChapter";
 import { PhysicsWalk, PhysicsReference } from "./PhysicsWalk";
 import GuidedLessonView from "./GuidedLessonView";
 import { CHALLENGE_CHECKS } from "@/lib/data/g9-british-sem1/challenge-checks";
@@ -43,7 +44,7 @@ import { useStudyPreferences } from "@/components/ui/AppearanceSettings";
 
 type LessonStage = "learn" | "notes" | "example" | "traps" | "check";
 
-const PHYSICS_STAGES = { learn: "Lab", notes: "Ideas", example: "Example", traps: "Pitfalls", check: "Check" };
+const PHYSICS_STAGES = { learn: "Chapter", notes: "Ideas", example: "Example", traps: "Pitfalls", check: "Check" };
 
 const STAGES: Array<{ id: LessonStage; label: string }> = [
   { id: "learn", label: "Guide" },
@@ -210,6 +211,7 @@ export default function InteractiveLessonView({
   const [revealedSteps, setRevealedSteps] = useState<number>(1);
   const [flippedTerms, setFlippedTerms] = useState<Record<number, boolean>>({});
   const [openSections, setOpenSections] = useState<Record<number, boolean>>(guide ? { 0: true } : {});
+  const physicsWalk = useRef<HTMLDivElement>(null);
   const stageBar = useRef<HTMLDivElement>(null);
   const example = useRef<HTMLElement>(null);
   const [showBeginnerGuide, setShowBeginnerGuide] = useState(true);
@@ -252,13 +254,15 @@ export default function InteractiveLessonView({
   // solution is part of the narration contract.
   const introduction: NarrationSection = guide ? "guide" : physics ? "notes" : "idea";
   const available: { id: NarrationSection; title: string }[] = [
+    ...(physics ? [{ id: "chapter" as const, title: "Illustrated chapter" }] : []),
     { id: introduction, title: guide ? "Guide" : physics ? "Notes" : "Idea" },
     ...(guide ? [{ id: "notes" as const, title: "Notes" }] : []),
     ...(exp ? [{ id: "example" as const, title: "Example" }] : []),
     { id: "traps", title: "Pitfalls" },
     ...(enhancement ? [{ id: "check" as const, title: "First question" }] : []),
   ];
-  const section: NarrationSection = !guidedMode ? readFrom ?? introduction
+  const section: NarrationSection = !guidedMode ? readFrom ?? (physics ? "chapter" : introduction)
+    : physics && showLearn && starterPart === 0 && !skipStarter ? "chapter"
     : showStarter ? (["idea", "prompt", "recall"] as const)[starterPart]
     : stage === "learn" ? introduction : stage;
   const narrationStep = section === "notes" ? part : section === "example" ? revealedSteps : 0;
@@ -324,7 +328,18 @@ export default function InteractiveLessonView({
       <LessonAudio lessonId={objective.id} section={section} text={passage} step={narrationStep} lang={language} />
       {physics && showLearn && (
         <div className="mb-6">
-          <LessonDiagram key={objective.id} objectiveId={objective.id} />
+          <PhysicsChapter id={objective.id} onExplore={index => {
+            setPart(index);
+            if (guidedMode) goToStage("notes");
+            requestAnimationFrame(() => {
+              physicsWalk.current?.focus({ preventScroll: true });
+              physicsWalk.current?.scrollIntoView({ block: "start" });
+            });
+          }}/>
+          <div className="course-activity">
+            <h3>Activity · Change one thing</h3>
+            <LessonDiagram key={objective.id} objectiveId={objective.id} />
+          </div>
           {guidedMode && <div className="walk-footer">
             {onWorksheet && <button type="button" onClick={onWorksheet}>Chapter practice</button>}
             <button type="button" className="cx-action" onClick={() => goToStage("notes")}>
@@ -336,7 +351,7 @@ export default function InteractiveLessonView({
       {hasStarter && (
         <div hidden={!showStarter}>
           <FocusLesson key={objective.id} id={objective.id} part={starterPart} setPart={setStarterPart}
-            fullGuide={guide ? "Open full guide" : "Open chapter notes"}
+            fullGuide={physics ? "See the worked example" : guide ? "Open full guide" : "Open chapter notes"}
             openGuide={() => { setSkipStarter(true); requestAnimationFrame(() => starterJump.current?.focus()); }}
             openCheck={() => goToStage("check")} />
         </div>
@@ -362,8 +377,10 @@ export default function InteractiveLessonView({
           {showNotes ? (
             <div className="space-y-6">
               {physics ? (
-                <PhysicsWalk key={objective.id} path={physics} visuals={visuals} index={part} onMove={setPart}
-                  onComplete={() => goToStage("example")} />
+                <div ref={physicsWalk} tabIndex={-1} className="course-walk">
+                  <PhysicsWalk key={objective.id + part} path={physics} visuals={visuals} index={part} onMove={setPart}
+                    onComplete={() => goToStage("example")} />
+                </div>
               ) : guide ? null : <FirstLook key={objective.id} id={objective.id} rtl={Boolean(objective.rtl)} />}
 
               <div className="lesson-extras">
@@ -451,7 +468,7 @@ export default function InteractiveLessonView({
                                     className="mt-2 border-l-2 border-physics-accent/60 pl-3 text-xs leading-relaxed text-ink-muted"
                                   >
                                     <strong className="font-medium text-ink">
-                                      Pause and picture:{" "}
+                                      Quick check{" "}
                                     </strong>
                                     <MathText text={item.checkYourself} />
                                   </div>
