@@ -263,6 +263,7 @@ export function PhysicsChapter({ id, onExplore }: { id: string; onExplore: (part
   const bookVisuals = PHYSICS_BOOK_VISUALS[id];
   const [playing, setPlaying] = useState<string | null>(null);
   const [checkedSummary, setCheckedSummary] = useState<Record<number, boolean>>({});
+  const [checkedPrep, setCheckedPrep] = useState<Record<number, boolean>>({});
   const [openAnswers, setOpenAnswers] = useState<Record<string, boolean>>({});
   const [zoomed, setZoomed] = useState<ZoomTarget | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -285,6 +286,12 @@ export function PhysicsChapter({ id, onExplore }: { id: string; onExplore: (part
     } catch {
       setCheckedSummary({});
     }
+    try {
+      const savedPrep = localStorage.getItem(`cryonex:cb-prep:${id}`);
+      setCheckedPrep(savedPrep ? JSON.parse(savedPrep) : {});
+    } catch {
+      setCheckedPrep({});
+    }
   }, [id]);
 
   function toggleSummary(idx: number) {
@@ -299,10 +306,25 @@ export function PhysicsChapter({ id, onExplore }: { id: string; onExplore: (part
     });
   }
 
+  function togglePrep(idx: number) {
+    setCheckedPrep((prev) => {
+      const next = { ...prev, [idx]: !prev[idx] };
+      try {
+        localStorage.setItem(`cryonex:cb-prep:${id}`, JSON.stringify(next));
+      } catch {
+        // Ignore storage errors in private browsing.
+      }
+      return next;
+    });
+  }
+
   if (!topics) return null;
 
   const summaryDone = guide
     ? guide.summaryRows.filter((_, i) => checkedSummary[i]).length
+    : 0;
+  const prepDone = guide
+    ? guide.worksheetPrep.filter((_, i) => checkedPrep[i]).length
     : 0;
 
   return (
@@ -456,6 +478,33 @@ export function PhysicsChapter({ id, onExplore }: { id: string; onExplore: (part
                     {unpinned.map((fig, fi) => (
                       <BookFigurePlate key={`${section}-u-${fi}`} fig={fig} onZoom={setZoomed} />
                     ))}
+                  </div>
+                )}
+
+                {/* Scannable Coursebook Master Comparison Table (e.g. Ch. 7.1 Energy Resources) */}
+                {sec?.comparisonTable && (
+                  <div className="cb-table-card" role="region" aria-label={sec.comparisonTable.title}>
+                    <div className="cb-table-bar">{sec.comparisonTable.title}</div>
+                    <div className="cb-table-scroll">
+                      <table className="cb-table">
+                        <thead>
+                          <tr>
+                            {sec.comparisonTable.headers.map((h) => (
+                              <th key={h} scope="col">{h}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {sec.comparisonTable.rows.map((row, ri) => (
+                            <tr key={ri}>
+                              {row.map((cell, ci) => (
+                                <td key={ci}>{ci === 0 ? <strong>{cell}</strong> : cell}</td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                 )}
 
@@ -731,24 +780,100 @@ export function PhysicsChapter({ id, onExplore }: { id: string; onExplore: (part
                 <span className="cb-prep-title">
                   <ClipboardCheck size={16} aria-hidden="true" />
                   <h3 id={`prep-head-${id}`}>
-                    Worksheet Readiness · Every Chapter {guide.chapterNumber} Question Pattern
+                    Worksheet Readiness · Master Every Chapter {guide.chapterNumber} Pattern
                   </h3>
                 </span>
-                <span className="cb-pill">Read before opening sheet</span>
+                <div className="cb-prep-meta">
+                  <span className="cb-pill">
+                    {prepDone} / {guide.worksheetPrep.length} ready
+                  </span>
+                  <Link href={`/physics/worksheets#chapter-${guide.chapterNumber}`} className="cb-prep-jump">
+                    Open Ch. {guide.chapterNumber} Sheet <ArrowRight size={13} aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+              <div className="cb-prep-progress" aria-hidden="true">
+                <div
+                  className="cb-prep-progress-fill"
+                  style={{
+                    width: `${Math.round((prepDone / Math.max(1, guide.worksheetPrep.length)) * 100)}%`,
+                  }}
+                />
               </div>
               <p className="cb-prep-intro">
-                Master these {guide.worksheetPrep.length} exact patterns and you can answer every MCQ and Structured question on the Chapter {guide.chapterNumber} Past-Paper Worksheet with full marks:
+                Each card below maps directly to real MCQs and Structured questions on your Chapter {guide.chapterNumber} Past-Paper Worksheet. Walk through the steps, test yourself on the warm-up, and tick <strong>Got it</strong> when confident.
               </p>
-              <div className="cb-prep-grid">
-                {guide.worksheetPrep.map((item, idx) => (
-                  <article key={item.pattern} className="cb-prep-card">
-                    <span className="cb-prep-num">{String(idx + 1).padStart(2, "0")}</span>
-                    <div>
-                      <h4>{item.pattern}</h4>
-                      <p>{item.recipe}</p>
-                    </div>
-                  </article>
-                ))}
+              <div className="cb-prep-list">
+                {guide.worksheetPrep.map((item, idx) => {
+                  const done = Boolean(checkedPrep[idx]);
+                  const warmKey = `prep-warm-${id}-${idx}`;
+                  const warmOpen = Boolean(openAnswers[warmKey]);
+                  return (
+                    <article
+                      key={item.pattern}
+                      className="cb-prep-card"
+                      data-done={done || undefined}
+                    >
+                      <div className="cb-prep-card-head">
+                        <div className="cb-prep-card-tags">
+                          <span className="cb-prep-num">{String(idx + 1).padStart(2, "0")}</span>
+                          <span className="cb-prep-tag">{item.tag}</span>
+                        </div>
+                        <button
+                          type="button"
+                          className="cb-prep-done-btn"
+                          aria-pressed={done}
+                          onClick={() => togglePrep(idx)}
+                        >
+                          <Check size={13} strokeWidth={2.8} aria-hidden="true" />
+                          <span>{done ? "Ready!" : "Got it"}</span>
+                        </button>
+                      </div>
+
+                      <h4 className="cb-prep-pattern">{item.pattern}</h4>
+
+                      <ol className="cb-prep-steps">
+                        {item.steps.map((st, si) => (
+                          <li key={si}>{st}</li>
+                        ))}
+                      </ol>
+
+                      <div className="cb-prep-worked">
+                        <strong>Worked numbers:</strong> <span>{item.miniWorked}</span>
+                      </div>
+
+                      <div className="cb-prep-trap">
+                        <AlertTriangle size={14} aria-hidden="true" />
+                        <span>
+                          <strong>Watch out:</strong> {item.watchOut}
+                        </span>
+                      </div>
+
+                      <div className="cb-prep-warmup">
+                        <div className="cb-prep-warmup-top">
+                          <span className="cb-prep-warmup-kicker">Warm-up check (just like the sheet)</span>
+                          <button
+                            type="button"
+                            className="cb-q-toggle"
+                            aria-expanded={warmOpen}
+                            onClick={() =>
+                              setOpenAnswers((prev) => ({ ...prev, [warmKey]: !prev[warmKey] }))
+                            }
+                          >
+                            {warmOpen ? "Hide answer" : "Check answer"}
+                            <ChevronDown
+                              size={14}
+                              aria-hidden="true"
+                              className={warmOpen ? "cb-rot" : undefined}
+                            />
+                          </button>
+                        </div>
+                        <p className="cb-prep-warmup-q">{item.warmUp.q}</p>
+                        {warmOpen && <p className="cb-q-answer">{item.warmUp.a}</p>}
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </section>
           )}
