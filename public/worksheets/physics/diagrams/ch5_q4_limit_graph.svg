@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 225" width="330" height="225">
+  <rect width="330" height="225" fill="#fff"/>
+  <g stroke="#111" stroke-width="1.8" fill="none">
+    <line x1="60" y1="190" x2="300" y2="190"/>
+    <polyline points="293,185 301,190 293,195"/>
+    <line x1="60" y1="190" x2="60" y2="20"/>
+    <polyline points="55,27 60,19 65,27"/>
+    <!-- Straight segment 0 -> B(180,82) then curved gently to D(280,50) -->
+    <path d="M60 190 L180 82 Q235 58 282 52" stroke-width="2.2"/>
+  </g>
+  <g fill="#111">
+    <circle cx="120" cy="136" r="4"/>
+    <circle cx="180" cy="82" r="4"/>
+    <circle cx="230" cy="62" r="4"/>
+    <circle cx="278" cy="52" r="4"/>
+  </g>
+  <g font-family="Calibri, Arial, sans-serif" font-size="14" fill="#111">
+    <text x="180" y="214" text-anchor="middle">Extension / cm</text>
+    <text x="22" y="105" text-anchor="middle" transform="rotate(-90 22 105)">Load / N</text>
+    <text x="48" y="203" font-size="12">0</text>
+    <text x="104" y="130" font-weight="bold">A</text>
+    <text x="166" y="72" font-weight="bold">B</text>
+    <text x="224" y="50" font-weight="bold">C</text>
+    <text x="275" y="40" font-weight="bold">D</text>
+  </g>
+</svg>

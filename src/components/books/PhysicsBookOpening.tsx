@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Check } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, Clock, FileText } from "lucide-react";
 import { chapterOpenings, type ChapterOpening } from "./physics-reader-data";
+import { PHYSICS_COURSEBOOK_GUIDES, CRAM_CHAPTER_ORDER } from "@/lib/data/g9-british-sem1/physics-coursebook-guide";
 import styles from "./PhysicsBookOpening.module.css";
 
 function Plate({ chapter: c }: { chapter: ChapterOpening }) {
@@ -73,13 +74,71 @@ export function PhysicsBookContents({ lessons, active, go }: { lessons: Outline[
   return <nav aria-label="Physics book chapters" className={styles.contents}>
     <p className={styles.kicker}>CAMBRIDGE IGCSE · 0625</p>
     <h2>Chapters</h2>
-    <p className={styles.scope}>Semester 1 · Chapters 4–8</p>
+    <p className={styles.scope}>Semester 1 Study List · Ch. 4–8 (~3 hrs total)</p>
     <ol>{lessons.map(l => {
       const c = chapterOpenings[l.id]; if (!c) return null;
+      const g = PHYSICS_COURSEBOOK_GUIDES[l.id];
       return <li key={l.id}><button type="button" aria-current={l.id===active?"step":undefined} onClick={()=>go(l.id)}>
-        <span>{String(c.number).padStart(2,"0")}</span><strong>{c.title}</strong>{l.read && <Check size={15} aria-label="Read"/>}
+        <span>{String(c.number).padStart(2,"0")}</span>
+        <strong>{c.title}{g ? ` (${g.cramMinutes}m)` : ""}</strong>
+        {l.read && <Check size={15} aria-label="Read"/>}
       </button></li>;
     })}</ol>
-    <Link href="/physics/worksheets#s4-q1">Physics exam worksheets 4–13 <ArrowRight size={15} aria-hidden/></Link>
+    <Link href="/physics/worksheets#chapter-4"><FileText size={15} aria-hidden/>5 Chapter Past-Paper Worksheets <ArrowRight size={15} aria-hidden/></Link>
+    <Link href="/physics/worksheets#s4-q1">All school worksheets 4–13 <ArrowRight size={15} aria-hidden/></Link>
   </nav>;
+}
+
+export function PhysicsCramRoadmap({ activeId, readLessons, onSelect }: {
+  activeId?: string;
+  readLessons: Record<string, boolean>;
+  onSelect: (id: string) => void;
+}) {
+  const totalMin = CRAM_CHAPTER_ORDER.reduce((sum, id) => sum + (PHYSICS_COURSEBOOK_GUIDES[id]?.cramMinutes ?? 0), 0);
+  const doneCount = CRAM_CHAPTER_ORDER.filter((id) => Boolean(readLessons[id])).length;
+  return (
+    <details className="cram-roadmap">
+      <summary>
+        <span className="inline-flex items-center gap-2">
+          <Clock size={15} aria-hidden="true" />
+          3-Hour Exam Cram Plan · Grade 9 British Study List (Ch. 4–8 · excl. pressure)
+        </span>
+        <span className="font-mono text-xs text-ink-muted">
+          {doneCount}/5 chapters done · {totalMin} min total
+        </span>
+      </summary>
+      <div className="cram-roadmap-body">
+        <div className="cram-grid">
+          {CRAM_CHAPTER_ORDER.map((id) => {
+            const g = PHYSICS_COURSEBOOK_GUIDES[id];
+            if (!g) return null;
+            const done = Boolean(readLessons[id]);
+            return (
+              <div key={id} className="flex flex-col gap-1">
+                <button
+                  type="button"
+                  className="cram-card"
+                  aria-current={activeId === id ? "step" : undefined}
+                  onClick={() => onSelect(id)}
+                >
+                  <small>
+                    Ch. {g.chapterNumber} · {g.pages} · {g.cramMinutes} min {done ? "· ✓" : ""}
+                  </small>
+                  <strong>{g.title}</strong>
+                </button>
+                <div className="flex items-center gap-3 px-1 text-xs">
+                  <Link href={`/physics/worksheets#chapter-${g.chapterNumber}`} className="font-semibold text-[#006d76] hover:underline">
+                    Ch. {g.chapterNumber} Sheet
+                  </Link>
+                  <a href={g.worksheetPdf} target="_blank" rel="noreferrer" className="text-ink-muted hover:text-ink hover:underline">
+                    PDF
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </details>
+  );
 }

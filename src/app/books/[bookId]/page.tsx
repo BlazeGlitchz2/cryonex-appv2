@@ -23,7 +23,7 @@ import { AppShell } from "@/components/shell/AppShell";
 import { useStudyPreferences } from "@/components/ui/AppearanceSettings";
 import { MathText } from "@/components/math/MathText";
 import InteractiveLessonView from "@/components/study/InteractiveLessonView";
-import { PhysicsBookOpening, PhysicsBookContents } from "@/components/books/PhysicsBookOpening";
+import { PhysicsBookOpening, PhysicsBookContents, PhysicsCramRoadmap } from "@/components/books/PhysicsBookOpening";
 import { PhysicsBookWorkbench } from "@/components/books/PhysicsBookWorkbench";
 import { chapterOpenings } from "@/components/books/physics-reader-data";
 import { PhysicsWorksheet } from "@/components/study/PhysicsWorksheet";
@@ -245,7 +245,7 @@ export default function BookStudioPage() {
             </Link>
             <span className="text-sm font-semibold">{SUBJECT_META[book.subjectCode].shortName}</span>
             {book.subjectCode === "physics_0625" && <a href="#physics-study-workshop" className="inline-flex rounded-full border border-physics-border bg-surface px-3 py-1.5 text-xs font-semibold text-ink underline-offset-4 hover:underline">Physics workshop</a>}
-            {physics && <Link href="/physics/worksheets#s4-q1" className="text-sm font-semibold underline underline-offset-4">Worksheets 4–13</Link>}
+            {physics && <Link href="/physics/worksheets#chapter-4" className="text-sm font-semibold underline underline-offset-4">Chapter Worksheets (Ch 4–8)</Link>}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -305,6 +305,13 @@ export default function BookStudioPage() {
           </div>
         </div>
 
+        {book.subjectCode === "physics_0625" && !focusMode && (
+          <PhysicsCramRoadmap
+            activeId={activeObj?.id}
+            readLessons={readLessons}
+            onSelect={goToLesson}
+          />
+        )}
         {book.subjectCode === "physics_0625" && activeObj && !focusMode && (
           <PhysicsBookOpening id={activeObj.id}
             onRead={() => openBookSection("explanation")}
@@ -537,10 +544,16 @@ export default function BookStudioPage() {
                     {/* Tab 2: Practice questions */}
                     {physics ? (
                       <div hidden={activeTab !== "practice"}>
-                        <Link className="mb-4 inline-flex min-h-11 items-center font-semibold text-physics-accent underline underline-offset-4"
-                          href={`/physics/worksheets#s${chapterOpenings[activeObj.id]?.sheet ?? 8}-q${chapterOpenings[activeObj.id]?.card ?? 1}`}>
-                          Open the matching worksheet guide
-                        </Link>
+                        <div className="mb-4 flex flex-wrap items-center gap-4">
+                          <Link className="inline-flex min-h-11 items-center font-semibold text-physics-accent underline underline-offset-4"
+                            href={`/physics/worksheets#chapter-${chapterOpenings[activeObj.id]?.number ?? 4}`}>
+                            Open dedicated Chapter {chapterOpenings[activeObj.id]?.number ?? 4} Past-Paper Worksheet
+                          </Link>
+                          <Link className="inline-flex min-h-11 items-center text-sm text-ink-muted underline underline-offset-4 hover:text-ink"
+                            href={`/physics/worksheets#s${chapterOpenings[activeObj.id]?.sheet ?? 8}-q${chapterOpenings[activeObj.id]?.card ?? 1}`}>
+                            School worksheets 4–13 archive
+                          </Link>
+                        </div>
                         <PhysicsWorksheet key={activeObj.id} variants={activeObj.variants} extra={relatedPredictions} />
                       </div>
                     ) : activeTab === "practice" ? (

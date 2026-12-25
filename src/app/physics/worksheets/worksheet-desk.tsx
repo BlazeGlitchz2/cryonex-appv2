@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BookOpen, ChevronLeft, ChevronRight, Headphones, List, PencilLine, ScanLine, Bookmark, FlaskConical, ClipboardCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, ChevronLeft, ChevronRight, FileText, Headphones, List, PencilLine, ScanLine, Bookmark, FlaskConical, ClipboardCheck } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { LessonAudio } from "@/components/study/StudyAudio";
 import { physicsSheets, worksheetId, worksheetPassage, lensFor, type PracticeQuestion, type PhysicsSheet } from "@/lib/data/physics-workshop";
@@ -12,17 +12,23 @@ import { MethodDiagram } from "./method-diagram";
 import { GuidedFlow, hasInlineWalkthrough } from "./guided-flow";
 import { studyNotes, studyConceptFor, type StudyConcept } from "@/lib/data/physics-workshop/guided-notes";
 import { ExamCheckpoint } from "./exam-checkpoint";
+import { ChapterWorksheetView } from "./chapter-worksheet-view";
 import s from "./worksheet.module.css";
 
-type Mode = "notes" | "practice" | "exam";
-type Place = { sheet: number; index: number; mode: Mode };
-const first: Place = {sheet:4,index:0,mode:"notes"};
+type Mode = "chapters" | "notes" | "practice" | "exam";
+type Place = { sheet: number; index: number; mode: Mode; chapter?: number };
+const first: Place = {sheet:4,index:0,mode:"chapters",chapter:4};
 const bookmarkKey = "cryonex:physics-notebook:page:v1";
 const sheetByNumber = (n:number) => physicsSheets.find(sh=>sh.number===n);
 const questionCount = physicsSheets.reduce((sum,sh)=>sum+sh.questions.length,0);
 const label = (n:number)=>String(n).padStart(2,"0");
-const pageHash = ({sheet,index,mode}:Place)=>mode==="practice" ? `#s${sheet}-q${index+1}` : `#${mode}-s${sheet}-q${index+1}`;
+const pageHash = ({sheet,index,mode,chapter}:Place)=>
+  mode==="chapters" ? `#chapter-${chapter ?? 4}`
+  : mode==="practice" ? `#s${sheet}-q${index+1}`
+  : `#${mode}-s${sheet}-q${index+1}`;
 function parsePage(hash:string): Place | null {
+  const chMatch = /^#chapter-([4-8])$/.exec(hash);
+  if(chMatch) return {sheet:4,index:0,mode:"chapters",chapter:Number(chMatch[1])};
   if(hash==="#exam")return {...first,mode:"exam"};
   const m = /^#(?:(notes|exam)-)?s(\d+)(?:-q(\d+))?$/.exec(hash);
   if(!m || (!m[1]&&!m[3]))return null;
@@ -53,7 +59,7 @@ function buildBook(){
   return [...found.values()].sort((a,b)=>(keys.includes(a.key)?keys.indexOf(a.key):1000)-(keys.includes(b.key)?keys.indexOf(b.key):1000));
 }
 const bookPages=buildBook();
-const modes = [{id:"notes",name:"Read notes",Icon:BookOpen},{id:"practice",name:"Worksheet",Icon:PencilLine},{id:"exam",name:"Exam check",Icon:ClipboardCheck}] as const;
+const modes = [{id:"chapters",name:"Chapter sheets (Ch 4–8)",Icon:FileText},{id:"notes",name:"Read notes",Icon:BookOpen},{id:"practice",name:"All WS 4–13",Icon:PencilLine},{id:"exam",name:"Exam check",Icon:ClipboardCheck}] as const;
 
 export function WorksheetDesk(){
   const [place,setPlace]=useState<Place>(first);
@@ -97,14 +103,15 @@ export function WorksheetDesk(){
   const model=<Lab sheet={sheet.number} card={card}/>;
   return <AppShell compact><div className={s.notebook} data-inline-lesson={stagedWalkthrough||undefined}>
     <nav className={s.crumb} aria-label="Breadcrumb"><Link href="/books/physics-david-sang-3e"><ArrowLeft size={15} aria-hidden="true"/> Physics book</Link><span aria-hidden="true">/</span><span>Study notebook</span></nav>
-    <header className={s.masthead}><div><h1>Physics notebook<span aria-hidden="true">.</span></h1><p>Learn the idea, move the model, then try it on your worksheet.</p></div>
-      <div className={s.edition}><BookOpen size={22} strokeWidth={1.6} aria-hidden="true"/><div><strong>Physics 0625</strong><span>Worksheets 04–13</span></div></div>
+    <header className={s.masthead}><div><h1>Physics worksheets &amp; notebook<span aria-hidden="true">.</span></h1><p>1 dedicated past-paper worksheet per chapter (Ch. 4–8), interactive notes, and printable Jubail International School PDFs.</p></div>
+      <div className={s.edition}><BookOpen size={22} strokeWidth={1.6} aria-hidden="true"/><div><strong>Physics 0625</strong><span>Ch. 4–8 · WS 04–13</span></div></div>
     </header>
     <nav className={s.companions} aria-label="Physics study companions"><Link className={s.visualBenchLink} href="/physics/lab"><FlaskConical size={18} aria-hidden="true"/><span><strong>Open the visual lab</strong> <small>Forces · Springs · Motion graphs</small></span><ArrowRight size={16} aria-hidden="true"/></Link>
     <Link className={s.visualBenchLink} href="/physics/resources"><BookOpen size={18} aria-hidden="true"/><span><strong>Practical resources</strong> <small>Video · Presentation</small></span><ArrowRight size={16} aria-hidden="true"/></Link></nav>
     <nav className={s.modes} aria-label="Study mode">{modes.map(({id:mid,name,Icon})=><button type="button" key={mid} aria-current={mode===mid?"page":undefined} onClick={()=>go({mode:mid})}><Icon size={17} strokeWidth={1.75} aria-hidden="true"/>{name}</button>)}</nav>
-    <div className={s.view} tabIndex={-1} ref={viewStart} data-mode={mode} aria-label={mode==="notes"?"Study notes":mode==="practice"?"Worksheet practice":"Exam check"}>
-    {mode==="exam" ? <ExamCheckpoint onOpenWorksheet={n=>go({mode:"practice",sheet:n,index:0},true)}/> : <>
+    <div className={s.view} tabIndex={-1} ref={viewStart} data-mode={mode} aria-label={mode==="chapters"?"Dedicated chapter worksheets":mode==="notes"?"Study notes":mode==="practice"?"Worksheet practice":"Exam check"}>
+    {mode==="chapters" ? <ChapterWorksheetView chapterNumber={place.chapter ?? 4} onSelectChapter={ch=>go({mode:"chapters",chapter:ch},true)}/>
+    : mode==="exam" ? <ExamCheckpoint onOpenWorksheet={n=>go({mode:"practice",sheet:n,index:0},true)}/> : <>
       {mode==="practice" ? <div className={s.pickers}>
         <label>Worksheet<select aria-label="Worksheet" value={sheet.number} onChange={e=>{go({sheet:Number(e.target.value),index:0});}}>{physicsSheets.map(sh=><option key={sh.number} value={sh.number}>{sh.number} · {sh.title}</option>)}</select></label>
         <label>Question or subpart<select aria-label="Question" value={index} onChange={e=>go({index:Number(e.target.value)})}>{sheet.questions.map((v,i)=><option key={i} value={i}>{v.label} · {v.skill}</option>)}</select></label>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 230" width="380" height="230">
+  <rect width="380" height="230" fill="#fff"/>
+  <g stroke="#111" stroke-width="1.8" fill="none">
+    <!-- Retort stand base & rod -->
+    <rect x="35" y="202" width="140" height="12" fill="#d9d9d9"/>
+    <rect x="52" y="22" width="10" height="180" fill="#e5e5e5"/>
+    <!-- Clamp arm -->
+    <rect x="48" y="34" width="115" height="9" fill="#cfcfcf"/>
+    <!-- Spring -->
+    <line x1="145" y1="43" x2="145" y2="54"/>
+    <path d="M145 54 c14 0 14 14 0 14 c-14 0 -14 14 0 14 c14 0 14 14 0 14 c-14 0 -14 14 0 14 c14 0 14 14 0 14"/>
+    <line x1="145" y1="124" x2="145" y2="140"/>
+    <!-- Horizontal pointer pin -->
+    <line x1="145" y1="135" x2="210" y2="135" stroke-width="2.2"/>
+    <polyline points="203,131 211,135 203,139" stroke-width="1.6"/>
+    <!-- Slotted masses -->
+    <rect x="128" y="140" width="34" height="11" fill="#c8c8c8"/>
+    <rect x="128" y="151" width="34" height="11" fill="#dcdcdc"/>
+    <rect x="128" y="162" width="34" height="11" fill="#c8c8c8"/>
+    <!-- Metre ruler -->
+    <rect x="215" y="26" width="22" height="176" fill="#fafafa"/>
+    <!-- Tick marks -->
+    <g stroke-width="1">
+      <line x1="215" y1="45" x2="225" y2="45"/><line x1="215" y1="65" x2="222" y2="65"/>
+      <line x1="215" y1="85" x2="225" y2="85"/><line x1="215" y1="105" x2="222" y2="105"/>
+      <line x1="215" y1="125" x2="225" y2="125"/><line x1="215" y1="145" x2="222" y2="145"/>
+      <line x1="215" y1="165" x2="225" y2="165"/><line x1="215" y1="185" x2="222" y2="185"/>
+    </g>
+    <!-- Eye icon at level -->
+    <path d="M276 135 Q292 124 308 135 Q292 146 276 135 Z" stroke-width="1.5"/>
+    <circle cx="292" cy="135" r="4" fill="#111"/>
+    <line x1="272" y1="135" x2="241" y2="135" stroke-dasharray="4,3" stroke-width="1.2"/>
+  </g>
+  <g font-family="Calibri, Arial, sans-serif" font-size="13" fill="#111">
+    <text x="72" y="27">clamp &amp; stand</text>
+    <text x="82" y="96">spring</text>
+    <text x="166" y="128">pointer pin</text>
+    <text x="84" y="162">slotted</text>
+    <text x="84" y="176">masses</text>
+    <text x="246" y="64">metre</text>
+    <text x="246" y="79">ruler</text>
+    <text x="274" y="159">eye level</text>
+  </g>
+</svg>

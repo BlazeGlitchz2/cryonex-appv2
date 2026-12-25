@@ -1,0 +1,2904 @@
+[
+  {
+    "chapterNumber": 4,
+    "objectiveId": "phys-ch4-moments",
+    "slug": "chapter-4-turning-effects",
+    "pdfFilename": "Chapter_4_Turning_Effects_Worksheet_0625.pdf",
+    "title": "Chapter 4: Turning Effects (Moments, Equilibrium & Stability)",
+    "studyListPages": "p. 68–85",
+    "syllabusCodes": "0625 · 1.5.2 – 1.5.3",
+    "cramMinutes": 40,
+    "sourceSummary": "Curated from your school Worksheets 4 & 5 (Cambridge 0625 past papers 2022–2026).",
+    "formulaStrip": [
+      "Moment = F × d (unit: N m or N cm; d is perpendicular distance from pivot)",
+      "Principle of Moments: Total CW moment = Total ACW moment",
+      "Equilibrium: (1) Zero resultant force AND (2) Zero resultant moment",
+      "Weight = m × g (g = 9.8 N/kg near Earth)"
+    ],
+    "mcqs": [
+      {
+        "number": 1,
+        "paperCode": "[0625/12/M/J/26]",
+        "sourceLabel": "From Worksheet 4 · Q1",
+        "prompt": "What is the name of the point through which the weight of an object appears to act?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "the centre of gravity"
+          },
+          {
+            "letter": "B",
+            "text": "the moment"
+          },
+          {
+            "letter": "C",
+            "text": "the pivot"
+          },
+          {
+            "letter": "D",
+            "text": "the turning point"
+          }
+        ],
+        "correct": "A",
+        "explanation": "The centre of gravity (G) is the single point through which the whole weight of an object may be considered to act."
+      },
+      {
+        "number": 2,
+        "paperCode": "[0625/11/M/J/26]",
+        "sourceLabel": "From Worksheet 4 · Q2",
+        "prompt": "Four blocks are made of the same metal. They have the same volume and weight. They are placed as shown in the diagrams. The centre of gravity of each block is labelled G. Which block is the most stable?",
+        "image": "/worksheets/physics/diagrams/ws04_p01_img3.png",
+        "imageAlt": "Four identical-volume metal blocks A (4 cm tall, 3x3 cm base), B (3 cm tall, 4x3 cm base), C (2 cm tall, 6x3 cm base), and D (6 cm tall, 2x3 cm base) with centres of gravity marked G.",
+        "options": [
+          {
+            "letter": "A",
+            "text": "Block A (4 cm tall, 3 cm × 3 cm base)"
+          },
+          {
+            "letter": "B",
+            "text": "Block B (3 cm tall, 4 cm × 3 cm base)"
+          },
+          {
+            "letter": "C",
+            "text": "Block C (2 cm tall, 6 cm × 3 cm base)"
+          },
+          {
+            "letter": "D",
+            "text": "Block D (6 cm tall, 2 cm × 3 cm base)"
+          }
+        ],
+        "correct": "C",
+        "explanation": "Block C has the widest base (6 cm × 3 cm) and the lowest centre of gravity (1 cm above the table), so it can be tilted farthest before the vertical line through G falls outside its base."
+      },
+      {
+        "number": 3,
+        "paperCode": "[0625/22/M/J/26]",
+        "sourceLabel": "From Worksheet 4 · Q3",
+        "prompt": "Which statement gives a complete description of any object that is in equilibrium?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "There are no forces acting."
+          },
+          {
+            "letter": "B",
+            "text": "There is no resultant force."
+          },
+          {
+            "letter": "C",
+            "text": "There is no resultant force and no resultant turning effect."
+          },
+          {
+            "letter": "D",
+            "text": "There is no resultant turning effect."
+          }
+        ],
+        "correct": "C",
+        "explanation": "Equilibrium requires BOTH conditions: zero resultant force (no linear acceleration) AND zero resultant moment / turning effect (no rotational acceleration)."
+      },
+      {
+        "number": 4,
+        "paperCode": "[0625/21/M/J/26]",
+        "sourceLabel": "From Worksheet 4 · Q4",
+        "prompt": "The diagram shows a uniform metre ruler of weight Q. Two additional weights, P and R, act on the metre ruler. The ruler is balanced horizontally. Which equation is correct?",
+        "image": "/worksheets/physics/diagrams/ws04_p02_img1.png",
+        "imageAlt": "Balanced uniform ruler with weight P distance x left of pivot, weight Q distance y right of pivot, and weight R distance z beyond Q.",
+        "options": [
+          {
+            "letter": "A",
+            "text": "Px = Qy + R(z + y)"
+          },
+          {
+            "letter": "B",
+            "text": "Px = Qy + Rz"
+          },
+          {
+            "letter": "C",
+            "text": "Px + Qy + Rz = 0"
+          },
+          {
+            "letter": "D",
+            "text": "P = Q + R"
+          }
+        ],
+        "correct": "A",
+        "explanation": "Always measure every distance from the pivot! P is x left of the pivot (ACW = Px). Q is y right of the pivot (CW = Qy). R is (y + z) right of the pivot (CW = R(y + z)). Balancing moments gives Px = Qy + R(z + y)."
+      },
+      {
+        "number": 5,
+        "paperCode": "[0625/23/M/J/26]",
+        "sourceLabel": "From Worksheet 4 · Q5",
+        "prompt": "Four forces, P, Q, R and S, act on a wooden ruler as shown. The ruler is pivoted so that it is in equilibrium. Ignore the weight of the ruler. Which row is correct?",
+        "image": "/worksheets/physics/diagrams/ws04_p02_img2.png",
+        "imageAlt": "Wooden ruler with upward force P at pivot, downward force Q at distance a left, downward R at distance a right, and downward S at distance 2a right.",
+        "tableHeaders": [
+          "Option",
+          "Forces",
+          "Turning effects"
+        ],
+        "options": [
+          {
+            "letter": "A",
+            "text": "P = Q + R + S  |  (Q × a) = (R × a) + (S × a)",
+            "cols": [
+              "P = Q + R + S",
+              "(Q × a) = (R × a) + (S × a)"
+            ]
+          },
+          {
+            "letter": "B",
+            "text": "P = Q + R + S  |  (Q × a) = (R × a) + (S × 2a)",
+            "cols": [
+              "P = Q + R + S",
+              "(Q × a) = (R × a) + (S × 2a)"
+            ]
+          },
+          {
+            "letter": "C",
+            "text": "Q = R + S  |  (Q × a) = (R × a) + (S × a)",
+            "cols": [
+              "Q = R + S",
+              "(Q × a) = (R × a) + (S × a)"
+            ]
+          },
+          {
+            "letter": "D",
+            "text": "Q = R + S  |  (Q × a) = (R × a) + (S × 2a)",
+            "cols": [
+              "Q = R + S",
+              "(Q × a) = (R × a) + (S × 2a)"
+            ]
+          }
+        ],
+        "correct": "B",
+        "explanation": "Vertical equilibrium: upward support force P = Q + R + S. Taking moments about the pivot (where P has distance 0): ACW = Q × a, CW = (R × a) + (S × 2a)."
+      },
+      {
+        "number": 6,
+        "paperCode": "[0625/12/F/M/26]",
+        "sourceLabel": "From Worksheet 4 · Q6",
+        "prompt": "A wooden bar is pivoted at its centre so that it can rotate freely. Two equal forces F are applied to the bar. In which diagram is the turning effect greatest?",
+        "image": "/worksheets/physics/diagrams/ws04_p03_img1.png",
+        "imageAlt": "Four bars pivoted at the centre with two forces F: A has opposite forces at both ends; B has same-side opposite forces; C has same-direction forces near centre; D has opposite forces acting in opposing turns.",
+        "options": [
+          {
+            "letter": "A",
+            "text": "Diagram A (opposite forces at both far ends turning the same way)"
+          },
+          {
+            "letter": "B",
+            "text": "Diagram B"
+          },
+          {
+            "letter": "C",
+            "text": "Diagram C"
+          },
+          {
+            "letter": "D",
+            "text": "Diagram D"
+          }
+        ],
+        "correct": "A",
+        "explanation": "In A, both forces act at maximum distance from the pivot AND both turn the bar in the same direction (both anticlockwise), so their moments add together."
+      },
+      {
+        "number": 7,
+        "paperCode": "[0625/22/O/N/25]",
+        "sourceLabel": "From Worksheet 4 · Q8",
+        "prompt": "A force F is applied to a spanner, as shown. Which action increases the moment of F about the centre of the nut?",
+        "image": "/worksheets/physics/diagrams/ws04_p03_img3.png",
+        "imageAlt": "Spanner fitted onto a nut with downward force F applied midway along the handle.",
+        "options": [
+          {
+            "letter": "A",
+            "text": "applying the force F to the right-hand end of the spanner handle"
+          },
+          {
+            "letter": "B",
+            "text": "applying the force F parallel to the spanner handle"
+          },
+          {
+            "letter": "C",
+            "text": "spraying oil on the nut"
+          },
+          {
+            "letter": "D",
+            "text": "using a shorter spanner"
+          }
+        ],
+        "correct": "A",
+        "explanation": "Moment = F × d. Moving F to the right-hand end increases the perpendicular distance d from the nut, giving a larger moment. Pushing parallel to the handle passes through the pivot (d = 0, moment = 0)."
+      },
+      {
+        "number": 8,
+        "paperCode": "[0625/12/M/J/25]",
+        "sourceLabel": "From Worksheet 4 · Q9",
+        "prompt": "A torque wrench is set to produce a moment of 50 N m. The wrench has a length from the centre of the bolt to the handle of 600 mm. What is the smallest force the mechanic needs to apply to tighten the bolt correctly?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "0.080 N"
+          },
+          {
+            "letter": "B",
+            "text": "30 N"
+          },
+          {
+            "letter": "C",
+            "text": "83 N"
+          },
+          {
+            "letter": "D",
+            "text": "30 kN"
+          }
+        ],
+        "correct": "C",
+        "explanation": "Convert 600 mm to metres: d = 600 ÷ 1000 = 0.600 m. For the smallest force, push at 90° so d is maximum: F = M ÷ d = 50 ÷ 0.600 = 83.3 N ≈ 83 N."
+      },
+      {
+        "number": 9,
+        "paperCode": "[0625/22/O/N/24]",
+        "sourceLabel": "From Worksheet 4 · Q14",
+        "prompt": "The diagram shows a uniform beam pivoted at its centre. A student applies two forces, F₁ and F₂, as shown. Which row correctly gives the clockwise and anticlockwise moments about the pivot?",
+        "image": "/worksheets/physics/diagrams/ws04_p05_img3.png",
+        "imageAlt": "Uniform beam pivoted at centre with downward F1 at distance d3 left of pivot (d1 from left end) and downward F2 at distance d4 right of pivot; total length d2.",
+        "tableHeaders": [
+          "Option",
+          "Clockwise moment about the pivot",
+          "Anticlockwise moment about the pivot"
+        ],
+        "options": [
+          {
+            "letter": "A",
+            "text": "F₂ d₂  |  F₁ d₁",
+            "cols": [
+              "F₂ d₂",
+              "F₁ d₁"
+            ]
+          },
+          {
+            "letter": "B",
+            "text": "F₂ d₂  |  F₁ d₃",
+            "cols": [
+              "F₂ d₂",
+              "F₁ d₃"
+            ]
+          },
+          {
+            "letter": "C",
+            "text": "F₂ d₄  |  F₁ d₁",
+            "cols": [
+              "F₂ d₄",
+              "F₁ d₁"
+            ]
+          },
+          {
+            "letter": "D",
+            "text": "F₂ d₄  |  F₁ d₃",
+            "cols": [
+              "F₂ d₄",
+              "F₁ d₃"
+            ]
+          }
+        ],
+        "correct": "D",
+        "explanation": "Measure from the pivot, NOT from the ends! F₂ is d₄ to the right of the pivot (clockwise = F₂ d₄). F₁ is d₃ to the left of the pivot (anticlockwise = F₁ d₃)."
+      },
+      {
+        "number": 10,
+        "paperCode": "[0625/11/M/J/24]",
+        "sourceLabel": "From Worksheet 4 · Q15",
+        "prompt": "A student determines the position of the centre of gravity of a piece of card using the plumb-line method. The diagram shows the equipment available. Which piece of equipment is not needed?",
+        "image": "/worksheets/physics/diagrams/ws04_p06_img1.png",
+        "imageAlt": "Apparatus: clamp and stand, pin, weight on a thin string (plumb line), pencil, stop-watch, and irregular triangular card.",
+        "options": [
+          {
+            "letter": "A",
+            "text": "pencil"
+          },
+          {
+            "letter": "B",
+            "text": "pin"
+          },
+          {
+            "letter": "C",
+            "text": "weight on a thin string"
+          },
+          {
+            "letter": "D",
+            "text": "stop-watch"
+          }
+        ],
+        "correct": "D",
+        "explanation": "To find centre of gravity of a plane lamina you hang the card on a pin in a clamp, hang a weighted string (plumb line) from the pin, and mark the vertical lines with a pencil. No timing is needed, so the stop-watch is unnecessary."
+      },
+      {
+        "number": 11,
+        "paperCode": "[0625/11/O/N/23]",
+        "sourceLabel": "From Worksheet 4 · Q19",
+        "prompt": "The diagram shows a wooden beam PQ attached to a wall by a pivot at P and kept horizontal by a vertical rope attached at Q. A box has been placed on the beam. Which changes must reduce the tension in the rope at Q?",
+        "image": "/worksheets/physics/diagrams/ws04_p07_img2.png",
+        "imageAlt": "Horizontal beam PQ hinged at pivot P on the left, supported by a vertical rope at Q on the right, with a box resting on the beam.",
+        "options": [
+          {
+            "letter": "A",
+            "text": "Decrease the mass of the box and move it towards P."
+          },
+          {
+            "letter": "B",
+            "text": "Decrease the mass of the box and move it towards Q."
+          },
+          {
+            "letter": "C",
+            "text": "Increase the mass of the box and move it towards P."
+          },
+          {
+            "letter": "D",
+            "text": "Increase the mass of the box and move it towards Q."
+          }
+        ],
+        "correct": "A",
+        "explanation": "Taking moments about pivot P: rope tension × PQ = box weight × distance from P. Both decreasing the box's mass (less weight) AND moving it closer to P (smaller distance) reduce the clockwise moment, so tension at Q definitely decreases."
+      },
+      {
+        "number": 12,
+        "paperCode": "[0625/22/M/J/26]",
+        "sourceLabel": "From Worksheet 4 · Q27",
+        "prompt": "A student attaches a model plane of weight 3.5 N to one end of a uniform metal rod of weight 0.50 N. She uses a counterbalance to keep the system in equilibrium as shown. What is the weight of the counterbalance?",
+        "image": "/worksheets/physics/diagrams/ws04_p10_img2.png",
+        "imageAlt": "Uniform metal rod on a pivot: counterbalance hangs 15 cm left of the 0.50 N centre weight, which is 5.0 cm left of the pivot (total 20 cm left); model plane of 3.5 N hangs 15 cm right of the pivot.",
+        "options": [
+          {
+            "letter": "A",
+            "text": "2.5 N"
+          },
+          {
+            "letter": "B",
+            "text": "2.8 N"
+          },
+          {
+            "letter": "C",
+            "text": "3.5 N"
+          },
+          {
+            "letter": "D",
+            "text": "4.7 N"
+          }
+        ],
+        "correct": "A",
+        "explanation": "Anticlockwise moments (left of pivot): counterbalance W × (15 + 5.0) + rod weight 0.50 × 5.0 = 20W + 2.5. Clockwise moment (right): 3.5 × 15 = 52.5 N cm. So 20W = 52.5 − 2.5 = 50.0 → W = 50.0 ÷ 20 = 2.5 N."
+      }
+    ],
+    "structured": [
+      {
+        "number": 1,
+        "paperCode": "[0625/43/M/J/26]",
+        "sourceLabel": "From Worksheet 5 · Question 1",
+        "stem": "Figure 2.1 shows a diagram of a car brake pedal. The driver applies a force of 14 N to the end of the brake pedal. The piston applies a force of 72 N to the brake pedal.",
+        "image": "/worksheets/physics/diagrams/ws05_p01_img3.png",
+        "imageAlt": "Car brake pedal pivoted at top: 14 N foot push at perpendicular distance 19.6 cm from pivot; 72 N piston force at perpendicular distance d from pivot.",
+        "parts": [
+          {
+            "label": "(a)",
+            "prompt": "Show that the moment of the 14 N force about the pivot is approximately 270 N cm.",
+            "marks": 1,
+            "extraLines": 2,
+            "hint": "Keep distance in cm because the question asks for N cm! Multiply 14 N by 19.6 cm.",
+            "markScheme": [
+              "M = F × d = 14 N × 19.6 cm = 274.4 N cm (≈ 270 N cm to 2 s.f.) [1]"
+            ],
+            "finalAnswer": "14 × 19.6 = 274.4 N cm ≈ 270 N cm"
+          },
+          {
+            "label": "(b)",
+            "prompt": "The brake pedal is stationary. The piston exerts a force of 72 N on the brake pedal. Calculate the distance d.",
+            "marks": 2,
+            "answerLinePrefix": "d =",
+            "answerLineUnit": "cm",
+            "extraLines": 2,
+            "hint": "Stationary = in equilibrium, so clockwise moment = anticlockwise moment: 72 × d = 274.4 (or 270).",
+            "markScheme": [
+              "Principle of moments: 72 × d = 274.4 (or 270) [M1]",
+              "d = 274.4 ÷ 72 = 3.81 cm → 3.8 cm (using 270 gives 3.75 ≈ 3.8 cm) [A1]"
+            ],
+            "finalAnswer": "d = 3.8 cm"
+          }
+        ],
+        "totalMarks": 3
+      },
+      {
+        "number": 2,
+        "paperCode": "[0625/41/O/N/24]",
+        "sourceLabel": "From Worksheet 5 · Question 2",
+        "stem": "A large rectangular block of stone has a square base of side 3.4 m. Fig. 3.1 shows the block at rest on a horizontal surface. The block is of uniform density and the centre of gravity G is at its centre.",
+        "image": "/worksheets/physics/diagrams/ws05_p02_img1.png",
+        "imageAlt": "Tall rectangular stone block of width 3.4 m standing on a horizontal surface with centre of gravity G at its middle and bottom-right corner labelled X.",
+        "parts": [
+          {
+            "label": "(a)",
+            "prompt": "Define the moment of a force and describe the effect that it measures.",
+            "marks": 3,
+            "extraLines": 3,
+            "hint": "Give BOTH the exact formula in words (force × perpendicular distance from pivot) AND what physical effect it measures (turning effect).",
+            "markScheme": [
+              "Force × perpendicular distance [1]",
+              "...from the pivot (to the line of action of the force) [1]",
+              "It measures the turning effect of a force [1]"
+            ],
+            "finalAnswer": "Moment = force × perpendicular distance from the pivot; it measures the turning effect of a force."
+          },
+          {
+            "label": "(b) (i)",
+            "prompt": "Explain what is meant by centre of gravity.",
+            "marks": 1,
+            "extraLines": 2,
+            "hint": "State that it is a single point where all the weight appears to act.",
+            "markScheme": [
+              "The point through which the whole weight of an object may be considered to act [1]"
+            ],
+            "finalAnswer": "The point through which all the weight of an object appears to act."
+          },
+          {
+            "label": "(b) (ii)",
+            "prompt": "The weight of the block is 1.3 × 10⁷ N. Calculate the moment of the weight of the block about corner X.",
+            "marks": 2,
+            "answerLinePrefix": "moment of weight =",
+            "answerLineUnit": "N m",
+            "extraLines": 2,
+            "hint": "Weight acts straight down through G (the middle of the 3.4 m base). How far is the middle from edge X?",
+            "markScheme": [
+              "Perpendicular distance from G to corner X = 3.4 ÷ 2 = 1.7 m [M1]",
+              "M = 1.3 × 10⁷ × 1.7 = 2.21 × 10⁷ N m ≈ 2.2 × 10⁷ N m [A1]"
+            ],
+            "finalAnswer": "2.2 × 10⁷ N m"
+          },
+          {
+            "label": "(c)",
+            "prompt": "The block shown in Fig. 3.1 is in equilibrium. State the two different conditions that apply when an object is in equilibrium.",
+            "marks": 2,
+            "extraLines": 2,
+            "hint": "One condition is about forces; the second is about moments.",
+            "markScheme": [
+              "1. There is no resultant force (total upward force = total downward force / forces are balanced) [1]",
+              "2. There is no resultant moment (sum of clockwise moments = sum of anticlockwise moments) [1]"
+            ],
+            "finalAnswer": "1. Zero resultant force. 2. Zero resultant moment (CW moments = ACW moments)."
+          }
+        ],
+        "totalMarks": 8
+      },
+      {
+        "number": 3,
+        "paperCode": "[0625/43/O/N/24]",
+        "sourceLabel": "From Worksheet 5 · Question 3",
+        "stem": "Fig. 7.1 shows a barrier at the entrance to a car park. The wooden barrier arm has a weight of 60 N which acts through its centre of gravity 1.7 m to the right of the pivot.",
+        "image": "/worksheets/physics/diagrams/ws05_p04_img1.png",
+        "imageAlt": "Horizontal car park barrier pivoted on a post: soft iron bar A hangs at distance d to the left of the pivot; wooden arm weight 60 N acts 1.7 m to the right of the pivot.",
+        "parts": [
+          {
+            "label": "(a) (i)",
+            "prompt": "Using Fig. 7.1, calculate the clockwise moment of the weight of the wooden arm about the pivot.",
+            "marks": 1,
+            "answerLinePrefix": "clockwise moment =",
+            "answerLineUnit": "N m",
+            "extraLines": 1,
+            "hint": "Multiply the weight of the arm (60 N) by its perpendicular distance from the pivot (1.7 m).",
+            "markScheme": [
+              "M = F × d = 60 × 1.7 = 102 N m (accept 100 N m to 2 s.f.) [1]"
+            ],
+            "finalAnswer": "102 N m"
+          },
+          {
+            "label": "(a) (ii)",
+            "prompt": "The wooden barrier arm is in equilibrium. The mass of the soft iron bar A is 23 kg. Calculate the distance d between the pivot and the joint holding the soft iron bar A. (Take g = 9.8 N/kg.)",
+            "marks": 3,
+            "answerLinePrefix": "distance d =",
+            "answerLineUnit": "m",
+            "extraLines": 3,
+            "hint": "First convert 23 kg mass to weight using W = mg! Then equate ACW moment (W × d) to CW moment (102 N m).",
+            "markScheme": [
+              "Weight of iron bar A: W = m × g = 23 × 9.8 = 225.4 N [B1]",
+              "Principle of moments: 225.4 × d = 102 [M1]",
+              "d = 102 ÷ 225.4 = 0.453 m → 0.45 m [A1]"
+            ],
+            "finalAnswer": "d = 0.45 m"
+          }
+        ],
+        "totalMarks": 4
+      },
+      {
+        "number": 4,
+        "paperCode": "[0625/32/O/N/23]",
+        "sourceLabel": "From Worksheet 5 · Question 5",
+        "stem": "A diving platform rests on a pivot as shown in Fig. 3.1. A diver of weight 1100 N sits at a distance of 1.8 m from the pivot.",
+        "image": "/worksheets/physics/diagrams/ws05_p06_img1.png",
+        "imageAlt": "Diving platform pivoted above water with a diver of weight 1100 N sitting 1.8 m to the right of the pivot.",
+        "parts": [
+          {
+            "label": "(a)",
+            "prompt": "Using the information in Fig. 3.1, calculate the moment of the diver about the pivot.",
+            "marks": 3,
+            "answerLinePrefix": "moment of diver =",
+            "answerLineUnit": "N m",
+            "extraLines": 2,
+            "hint": "State the formula M = F × d, substitute 1100 N and 1.8 m, and compute.",
+            "markScheme": [
+              "State M = F × d [B1]",
+              "Substitute 1100 × 1.8 [M1]",
+              "1980 N m (accept 2000 N m to 2 s.f.) [A1]"
+            ],
+            "finalAnswer": "1980 N m (≈ 2000 N m)"
+          },
+          {
+            "label": "(b)",
+            "prompt": "Fig. 3.2 represents the platform without the diver. The moment of the weight W of the platform (0.40 m right of the pivot) is balanced by the moment of the spring (1.2 m left of the pivot). The spring exerts a downward force of 62 N. Calculate the weight W of the platform.",
+            "marks": 3,
+            "image": "/worksheets/physics/diagrams/ws05_p07_img1.png",
+            "imageAlt": "Diving platform without diver: downward spring force 62 N acts 1.2 m left of pivot; platform weight W acts 0.40 m right of pivot.",
+            "answerLinePrefix": "W =",
+            "answerLineUnit": "N",
+            "extraLines": 2,
+            "hint": "ACW moment of spring = 62 × 1.2. Set equal to CW moment W × 0.40 and divide.",
+            "markScheme": [
+              "ACW moment = 62 × 1.2 = 74.4 N m [M1]",
+              "Balance moments: W × 0.40 = 74.4 [M1]",
+              "W = 74.4 ÷ 0.40 = 186 N (accept 190 N to 2 s.f.) [A1]"
+            ],
+            "finalAnswer": "W = 186 N (≈ 190 N)"
+          }
+        ],
+        "totalMarks": 6
+      },
+      {
+        "number": 5,
+        "paperCode": "[0625/41/O/N/22]",
+        "sourceLabel": "From Worksheet 5 · Question 4 (Extended Challenge)",
+        "stem": "A rock climber, of total mass 62 kg, holds herself in horizontal equilibrium against a vertical cliff. She pulls on a rope fixed at the top of the cliff and presses her feet against the cliff (pivot). Fig. 3.1 shows her position. (Take g = 9.8 N/kg.)",
+        "image": "/worksheets/physics/diagrams/ws05_p05_img1.png",
+        "imageAlt": "Rock climber held horizontally against a cliff: centre of mass 0.90 m from cliff, rope meets horizontal body line 1.2 m from cliff at 60 degrees above horizontal.",
+        "parts": [
+          {
+            "label": "(a)",
+            "prompt": "Calculate the total weight of the climber.",
+            "marks": 1,
+            "answerLinePrefix": "weight =",
+            "answerLineUnit": "N",
+            "extraLines": 1,
+            "hint": "W = m × g = 62 × 9.8.",
+            "markScheme": [
+              "W = m × g = 62 × 9.8 = 607.6 N ≈ 610 N (if g = 10 N/kg used: 620 N) [1]"
+            ],
+            "finalAnswer": "610 N (608 N)"
+          },
+          {
+            "label": "(b)",
+            "prompt": "The climber's centre of mass is 0.90 m from the cliff. Calculate the moment about her feet due to her weight.",
+            "marks": 2,
+            "answerLinePrefix": "moment =",
+            "answerLineUnit": "N m",
+            "extraLines": 2,
+            "hint": "Her weight pulls straight down at 90° to the 0.90 m horizontal distance from her feet.",
+            "markScheme": [
+              "M = W × d = 607.6 × 0.90 [M1]",
+              "M = 546.8 N m ≈ 550 N m (with g = 10: 558 ≈ 560 N m) [A1]"
+            ],
+            "finalAnswer": "550 N m"
+          },
+          {
+            "label": "(c)",
+            "prompt": "The line of the rope meets the horizontal line through her centre of mass at a distance of 1.2 m from the cliff, at an angle of 60° to the horizontal. Determine the tension in the rope.",
+            "marks": 3,
+            "answerLinePrefix": "tension =",
+            "answerLineUnit": "N",
+            "extraLines": 3,
+            "hint": "Because the rope is at 60°, the perpendicular distance from her feet to the rope line is 1.2 × sin 60° (equivalently, the vertical upward component is T sin 60° at 1.2 m).",
+            "markScheme": [
+              "Perpendicular distance d⊥ = 1.2 × sin 60° = 1.039 m (or vertical force component T sin 60°) [B1]",
+              "Equate moments: T × 1.2 × sin 60° = 546.8 [M1]",
+              "T = 546.8 ÷ 1.039 = 526 N ≈ 530 N (with g = 10: 540 N) [A1]"
+            ],
+            "finalAnswer": "530 N"
+          }
+        ],
+        "totalMarks": 6
+      }
+    ]
+  },
+  {
+    "chapterNumber": 5,
+    "objectiveId": "phys-ch5-matter",
+    "slug": "chapter-5-forces-and-matter",
+    "pdfFilename": "Chapter_5_Forces_and_Matter_Worksheet_0625.pdf",
+    "title": "Chapter 5: Forces and Matter (Hooke's Law & Springs — Excluding Pressure)",
+    "studyListPages": "p. 86–92",
+    "syllabusCodes": "0625 · 1.5.1 (Pressure 5.4–5.5 excluded)",
+    "exclusionNote": "Per Study List Form AH-AC-FM-081, Pressure (sections 5.4–5.5) is excluded from this exam. Every question below focuses strictly on deformation, extension, Hooke's Law, spring constant k, graphs, and Paper 6 spring practicals.",
+    "cramMinutes": 30,
+    "sourceSummary": "Built directly from Cambridge IGCSE Physics 3rd Edition Coursebook Ch. 5 Exam-Style Questions & 0625 Paper 1/2/4/6 spring problems (since Downloads WS 4–13 did not include a Chapter 5 sheet).",
+    "formulaStrip": [
+      "Extension x = L − L₀ (loaded length minus original unstretched length!)",
+      "Hooke's Law: F = k × x   →   k = F ÷ x   |   x = F ÷ k",
+      "Units: k in N/m (convert cm ÷ 100) or N/cm (keep cm)",
+      "Limit of proportionality = point where the straight F–x line from (0, 0) starts to curve"
+    ],
+    "mcqs": [
+      {
+        "number": 1,
+        "paperCode": "[Coursebook Ch.5 / 0625 Style]",
+        "sourceLabel": "3rd Ed. Coursebook Ch. 5 Exam Q1",
+        "prompt": "Look at the load–extension graph for four different materials A, B, C and D. Which material is the stiffest (has the largest spring constant k)?",
+        "image": "/worksheets/physics/diagrams/ch5_q1_stiffness.svg",
+        "imageAlt": "Load versus Extension graph with four straight lines through the origin: A steepest, B second steepest, C gentler, D flattest.",
+        "options": [
+          {
+            "letter": "A",
+            "text": "Material A"
+          },
+          {
+            "letter": "B",
+            "text": "Material B"
+          },
+          {
+            "letter": "C",
+            "text": "Material C"
+          },
+          {
+            "letter": "D",
+            "text": "Material D"
+          }
+        ],
+        "correct": "A",
+        "explanation": "On a Load (y-axis) vs Extension (x-axis) graph, gradient = Load ÷ Extension = k. Material A has the steepest gradient, so it needs the largest force per centimetre of stretch and is the stiffest."
+      },
+      {
+        "number": 2,
+        "paperCode": "[Coursebook Ch.5 / 0625 Style]",
+        "sourceLabel": "3rd Ed. Coursebook Ch. 5 Exam Q2",
+        "prompt": "This spring obeys Hooke's law and stretches from 8 cm to 18 cm when a force of 20 N is applied. What is its total length, in cm, when a force of 30 N is applied?",
+        "image": "/worksheets/physics/diagrams/ch5_q2_spring_stretch.svg",
+        "imageAlt": "Unloaded spring measuring 8 cm beside the same spring carrying a 20 N weight measuring 18 cm.",
+        "options": [
+          {
+            "letter": "A",
+            "text": "23"
+          },
+          {
+            "letter": "B",
+            "text": "26"
+          },
+          {
+            "letter": "C",
+            "text": "27"
+          },
+          {
+            "letter": "D",
+            "text": "28"
+          }
+        ],
+        "correct": "A",
+        "explanation": "Step 1: Extension at 20 N is x = 18 − 8 = 10 cm. Step 2: k = 20 ÷ 10 = 2.0 N/cm. Step 3: At 30 N, new extension = 30 ÷ 2.0 = 15 cm. Step 4: Add original length back: L = 8 + 15 = 23 cm!"
+      },
+      {
+        "number": 3,
+        "paperCode": "[0625/12 Style]",
+        "sourceLabel": "Ch. 5 · Section 5.2 Core",
+        "prompt": "A student measures the length of a spring before and after hanging a weight from it. How is the extension of the spring calculated?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "loaded length + original length"
+          },
+          {
+            "letter": "B",
+            "text": "loaded length − original length"
+          },
+          {
+            "letter": "C",
+            "text": "original length − loaded length"
+          },
+          {
+            "letter": "D",
+            "text": "loaded length ÷ original length"
+          }
+        ],
+        "correct": "B",
+        "explanation": "Extension x is strictly the EXTRA length produced by the load: x = L − L₀ (loaded length minus original unstretched length)."
+      },
+      {
+        "number": 4,
+        "paperCode": "[0625/21 Style]",
+        "sourceLabel": "Ch. 5 · Section 5.3 Extended",
+        "prompt": "The graph shows how the load on a spring varies with its extension. At which labelled point does the limit of proportionality occur?",
+        "image": "/worksheets/physics/diagrams/ch5_q4_limit_graph.svg",
+        "imageAlt": "Load-extension graph rising linearly from 0 through A to B, then curving right through C to D.",
+        "options": [
+          {
+            "letter": "A",
+            "text": "Point A"
+          },
+          {
+            "letter": "B",
+            "text": "Point B"
+          },
+          {
+            "letter": "C",
+            "text": "Point C"
+          },
+          {
+            "letter": "D",
+            "text": "Point D"
+          }
+        ],
+        "correct": "B",
+        "explanation": "The limit of proportionality is the exact point (B) where the straight-line section through the origin ends and the graph begins to curve."
+      },
+      {
+        "number": 5,
+        "paperCode": "[0625/22 Style]",
+        "sourceLabel": "Ch. 5 · Section 5.3 Calculation",
+        "prompt": "An unstretched spring has a length of 12.0 cm. When an 8.0 N load hangs from it (within its proportional range), its length becomes 16.0 cm. What is its spring constant k in N/m?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "2.0 N/m"
+          },
+          {
+            "letter": "B",
+            "text": "50 N/m"
+          },
+          {
+            "letter": "C",
+            "text": "200 N/m"
+          },
+          {
+            "letter": "D",
+            "text": "67 N/m"
+          }
+        ],
+        "correct": "C",
+        "explanation": "Extension x = 16.0 − 12.0 = 4.0 cm = 0.040 m. Spring constant k = F ÷ x = 8.0 ÷ 0.040 = 200 N/m. (2.0 is in N/cm, NOT N/m; 50 divides by total length 0.16 m by mistake.)"
+      },
+      {
+        "number": 6,
+        "paperCode": "[0625/23 Style]",
+        "sourceLabel": "Ch. 5 · Mass-to-Weight Trap",
+        "prompt": "A 500 g mass is suspended from a spring of spring constant 49 N/m. Taking g = 9.8 N/kg, what is the extension of the spring?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "1.0 cm"
+          },
+          {
+            "letter": "B",
+            "text": "10 cm"
+          },
+          {
+            "letter": "C",
+            "text": "100 cm"
+          },
+          {
+            "letter": "D",
+            "text": "24 cm"
+          }
+        ],
+        "correct": "B",
+        "explanation": "Convert mass to kg: m = 500 g = 0.50 kg. Weight F = m × g = 0.50 × 9.8 = 4.9 N. Extension x = F ÷ k = 4.9 ÷ 49 = 0.10 m = 10 cm."
+      },
+      {
+        "number": 7,
+        "paperCode": "[0625/11 Style]",
+        "sourceLabel": "Ch. 5 · Section 5.1 Core",
+        "prompt": "A copper wire is stretched by a heavy load. When the load is completely removed, the wire remains 2.0 cm longer than its original length. Which statement correctly describes what happened?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "The wire underwent purely elastic deformation."
+          },
+          {
+            "letter": "B",
+            "text": "The spring constant of the wire became infinite."
+          },
+          {
+            "letter": "C",
+            "text": "The wire obeyed Hooke's law throughout the whole stretch."
+          },
+          {
+            "letter": "D",
+            "text": "The wire underwent permanent (plastic) deformation."
+          }
+        ],
+        "correct": "D",
+        "explanation": "An elastic object returns to its original length once the force is removed. Because the wire stayed permanently longer, it was stretched beyond its elastic limit (plastic deformation)."
+      },
+      {
+        "number": 8,
+        "paperCode": "[0625/22 Style]",
+        "sourceLabel": "Ch. 5 · Graph Axis-Reversal Trap",
+        "prompt": "A student plots EXTENSION on the vertical y-axis and LOAD on the horizontal x-axis for two springs P and Q. Both lines are straight through the origin, and line P is steeper than line Q. Which conclusion is correct?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "Spring P is stiffer than spring Q (larger k)."
+          },
+          {
+            "letter": "B",
+            "text": "Spring P is less stiff than spring Q (smaller k)."
+          },
+          {
+            "letter": "C",
+            "text": "Spring P has a greater original length than spring Q."
+          },
+          {
+            "letter": "D",
+            "text": "Both springs have the same spring constant."
+          }
+        ],
+        "correct": "B",
+        "explanation": "Watch the axes! When Extension is on the y-axis and Load is on the x-axis, gradient = x ÷ F = 1 ÷ k. A steeper line means MORE extension for the same load, so Spring P is easier to stretch (smaller k)."
+      },
+      {
+        "number": 9,
+        "paperCode": "[0625/62 Style]",
+        "sourceLabel": "Ch. 5 · Paper 6 Practical Skills",
+        "prompt": "In a Hooke's law experiment, a student hangs masses on a spring beside a vertical metre ruler. Which procedure best reduces parallax error when taking length readings?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "Read the scale while standing above the pointer looking downwards."
+          },
+          {
+            "letter": "B",
+            "text": "Use a shorter spring so the numbers are smaller."
+          },
+          {
+            "letter": "C",
+            "text": "Attach a horizontal pointer pin and view the ruler perpendicularly at eye level."
+          },
+          {
+            "letter": "D",
+            "text": "Measure the length while the spring is still bouncing up and down."
+          }
+        ],
+        "correct": "C",
+        "explanation": "Parallax error happens when your eye is not level with the pointer. Viewing perpendicularly at eye level with a pointer pin close to the scale gives an accurate reading."
+      },
+      {
+        "number": 10,
+        "paperCode": "[0625/13 Style]",
+        "sourceLabel": "Ch. 5 · Direct Proportionality",
+        "prompt": "A helical spring is loaded within its limit of proportionality. If the hanging load is tripled (multiplied by 3), what happens to the extension and the spring constant k?",
+        "tableHeaders": [
+          "Option",
+          "Extension",
+          "Spring constant k"
+        ],
+        "options": [
+          {
+            "letter": "A",
+            "text": "triples  |  triples",
+            "cols": [
+              "triples",
+              "triples"
+            ]
+          },
+          {
+            "letter": "B",
+            "text": "triples  |  stays the same",
+            "cols": [
+              "triples",
+              "stays the same"
+            ]
+          },
+          {
+            "letter": "C",
+            "text": "stays the same  |  triples",
+            "cols": [
+              "stays the same",
+              "triples"
+            ]
+          },
+          {
+            "letter": "D",
+            "text": "increases by 9×  |  stays the same",
+            "cols": [
+              "increases by 9×",
+              "stays the same"
+            ]
+          }
+        ],
+        "correct": "B",
+        "explanation": "Within the limit of proportionality, F = kx: extension is directly proportional to load (3× load → 3× extension), while spring constant k is a fixed property of that spring and stays constant."
+      }
+    ],
+    "structured": [
+      {
+        "number": 1,
+        "paperCode": "[0625/42 Style]",
+        "sourceLabel": "Ch. 5 · Hooke's Law Data Table",
+        "stem": "A student investigates how a steel spring stretches when slotted weights are added. The table below shows the total length of the spring for loads from 0.0 N to 12.0 N.",
+        "dataTable": {
+          "headers": [
+            "Load F / N",
+            "0.0",
+            "2.0",
+            "4.0",
+            "6.0",
+            "8.0",
+            "10.0",
+            "12.0"
+          ],
+          "rows": [
+            [
+              "Total length L / cm",
+              "10.0",
+              "12.5",
+              "15.0",
+              "17.5",
+              "20.0",
+              "23.2",
+              "27.5"
+            ],
+            [
+              "Extension x / cm",
+              "0.0",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......",
+              "......"
+            ]
+          ]
+        },
+        "parts": [
+          {
+            "label": "(a)",
+            "prompt": "Calculate the missing extension values to complete the bottom row of the table.",
+            "marks": 2,
+            "extraLines": 2,
+            "hint": "Subtract the unstretched length L₀ = 10.0 cm from every total length reading.",
+            "markScheme": [
+              "Subtract 10.0 cm from each value [M1]",
+              "Extensions: 0.0, 2.5, 5.0, 7.5, 10.0, 13.2, 17.5 cm (all 6 correct) [A1]"
+            ],
+            "finalAnswer": "2.5, 5.0, 7.5, 10.0, 13.2, 17.5 cm"
+          },
+          {
+            "label": "(b)",
+            "prompt": "State the range of loads in which the limit of proportionality is exceeded, and explain how the table shows this.",
+            "marks": 1,
+            "extraLines": 2,
+            "hint": "Check how much the extension grows for each 2.0 N step!",
+            "markScheme": [
+              "Between 8.0 N and 10.0 N (above 8.0 N); up to 8.0 N each +2.0 N adds exactly +2.5 cm, whereas from 8.0 N to 10.0 N it jumps by +3.2 cm [1]"
+            ],
+            "finalAnswer": "Between 8.0 N and 10.0 N (extension stops rising by 2.5 cm per 2.0 N)."
+          },
+          {
+            "label": "(c)",
+            "prompt": "Calculate the spring constant k of the spring in N/cm and in N/m.",
+            "marks": 3,
+            "answerLinePrefix": "k = ............... N/cm    |",
+            "answerLineUnit": "N/m",
+            "extraLines": 2,
+            "hint": "Use a point inside the straight proportional range (e.g. F = 8.0 N, x = 10.0 cm = 0.10 m). Remember: 1 N/cm = 100 N/m.",
+            "markScheme": [
+              "Formula k = F ÷ x [B1]",
+              "k = 8.0 ÷ 10.0 = 0.80 N/cm [A1]",
+              "Convert x = 0.100 m → k = 8.0 ÷ 0.100 = 80 N/m [A1]"
+            ],
+            "finalAnswer": "0.80 N/cm and 80 N/m"
+          },
+          {
+            "label": "(d)",
+            "prompt": "Calculate the expected total length of the spring when a load of 7.0 N is hung from it.",
+            "marks": 2,
+            "answerLinePrefix": "total length =",
+            "answerLineUnit": "cm",
+            "extraLines": 2,
+            "hint": "Find extension x = F ÷ k = 7.0 ÷ 0.80, then DON'T FORGET to add original length L₀ = 10.0 cm!",
+            "markScheme": [
+              "x = F ÷ k = 7.0 ÷ 0.80 = 8.75 cm [M1]",
+              "Total length L = L₀ + x = 10.0 + 8.75 = 18.75 cm ≈ 18.8 cm [A1]"
+            ],
+            "finalAnswer": "18.8 cm (18.75 cm)"
+          }
+        ],
+        "totalMarks": 8
+      },
+      {
+        "number": 2,
+        "paperCode": "[0625/41 Style]",
+        "sourceLabel": "Ch. 5 · Load–Extension Graph Analysis",
+        "stem": "Fig. 2.1 shows the load–extension graph obtained for Spring A.",
+        "image": "/worksheets/physics/diagrams/ch5_s2_graph.svg",
+        "imageAlt": "Load versus extension graph for Spring A: straight line from (0, 0) to (4.0 cm, 12.0 N), then curving rightward to (7.5 cm, 16.0 N).",
+        "imageCaption": "Fig. 2.1",
+        "parts": [
+          {
+            "label": "(a)",
+            "prompt": "Describe how the graph up to a load of 12.0 N shows that Spring A obeys Hooke's law.",
+            "marks": 2,
+            "extraLines": 2,
+            "hint": "Two features are ALWAYS required for direct proportionality on a graph!",
+            "markScheme": [
+              "It is a straight line [1]",
+              "It passes through the origin (0, 0) [1]"
+            ],
+            "finalAnswer": "It is a straight line passing through the origin (0, 0)."
+          },
+          {
+            "label": "(b)",
+            "prompt": "State the load at the limit of proportionality of Spring A.",
+            "marks": 1,
+            "answerLinePrefix": "load =",
+            "answerLineUnit": "N",
+            "extraLines": 1,
+            "hint": "Read the y-value where the straight line ends.",
+            "markScheme": [
+              "12.0 N (at extension 4.0 cm) [1]"
+            ],
+            "finalAnswer": "12.0 N"
+          },
+          {
+            "label": "(c)",
+            "prompt": "Calculate the spring constant k of Spring A in N/m.",
+            "marks": 2,
+            "answerLinePrefix": "k =",
+            "answerLineUnit": "N/m",
+            "extraLines": 2,
+            "hint": "Convert 4.0 cm to 0.040 m before dividing 12.0 N by x.",
+            "markScheme": [
+              "x = 4.0 cm = 0.040 m and k = F ÷ x = 12.0 ÷ 0.040 [M1]",
+              "k = 300 N/m [A1]"
+            ],
+            "finalAnswer": "300 N/m"
+          },
+          {
+            "label": "(d)",
+            "prompt": "A second spring, Spring B, has a spring constant of 600 N/m and obeys Hooke's law up to 12.0 N. Calculate the extension of Spring B at 12.0 N and describe how its graph compares to Spring A.",
+            "marks": 2,
+            "extraLines": 2,
+            "hint": "Double the stiffness k means half the extension for the same load.",
+            "markScheme": [
+              "x = 12.0 ÷ 600 = 0.020 m = 2.0 cm [1]",
+              "Its graph is a steeper straight line passing through the origin (0, 0) [1]"
+            ],
+            "finalAnswer": "Extension = 2.0 cm; steeper straight line through the origin."
+          }
+        ],
+        "totalMarks": 7
+      },
+      {
+        "number": 3,
+        "paperCode": "[0625/43 Style]",
+        "sourceLabel": "Ch. 5 · Mass, Weight & Permanent Stretch",
+        "stem": "An unloaded helical spring has a length of 15.0 cm. A student hangs a 400 g mass from the spring and measures its new length as 19.0 cm. (Take g = 9.8 N/kg.)",
+        "parts": [
+          {
+            "label": "(a)",
+            "prompt": "Calculate the weight of the 400 g mass.",
+            "marks": 2,
+            "answerLinePrefix": "weight =",
+            "answerLineUnit": "N",
+            "extraLines": 2,
+            "hint": "Convert 400 g to kg (÷ 1000), then multiply by g = 9.8 N/kg.",
+            "markScheme": [
+              "m = 400 g = 0.400 kg; W = m × g = 0.400 × 9.8 [M1]",
+              "W = 3.92 N ≈ 3.9 N [A1]"
+            ],
+            "finalAnswer": "3.9 N (3.92 N)"
+          },
+          {
+            "label": "(b)",
+            "prompt": "Calculate the extension of the spring in metres, and hence find its spring constant k in N/m.",
+            "marks": 3,
+            "answerLinePrefix": "k =",
+            "answerLineUnit": "N/m",
+            "extraLines": 3,
+            "hint": "x = 19.0 − 15.0 = 4.0 cm = 0.040 m. Then k = W ÷ x.",
+            "markScheme": [
+              "x = 19.0 − 15.0 = 4.0 cm = 0.040 m [B1]",
+              "k = F ÷ x = 3.92 ÷ 0.040 [M1]",
+              "k = 98 N/m [A1]"
+            ],
+            "finalAnswer": "x = 0.040 m; k = 98 N/m"
+          },
+          {
+            "label": "(c)",
+            "prompt": "The student adds further weights until the load reaches 15 N and suspects the spring has been permanently stretched. Describe a simple test the student should perform to check this.",
+            "marks": 2,
+            "extraLines": 2,
+            "hint": "You CANNOT tell from the loaded graph alone — what must you do to the weights?",
+            "markScheme": [
+              "Remove all the loads / weights from the spring and re-measure its unloaded length [1]",
+              "If the new unloaded length is greater than 15.0 cm, the spring has undergone permanent (plastic) deformation [1]"
+            ],
+            "finalAnswer": "Remove all weights and re-measure the length; if it is greater than 15.0 cm, it is permanently stretched."
+          }
+        ],
+        "totalMarks": 7
+      },
+      {
+        "number": 4,
+        "paperCode": "[0625/62 Style]",
+        "sourceLabel": "Ch. 5 · Paper 6 Practical Skills",
+        "stem": "Fig. 4.1 shows the apparatus used by a student to investigate the extension of a spring.",
+        "image": "/worksheets/physics/diagrams/ch5_s4_apparatus.svg",
+        "imageAlt": "Retort stand and clamp holding a vertical helical spring with slotted masses and a horizontal pointer pin beside a vertical metre ruler viewed at eye level.",
+        "imageCaption": "Fig. 4.1",
+        "parts": [
+          {
+            "label": "(a)",
+            "prompt": "Explain why the student attaches a horizontal pointer pin to the bottom of the spring and views the ruler at eye level.",
+            "marks": 2,
+            "extraLines": 2,
+            "hint": "Think about parallax error and keeping the reading aligned cleanly with the millimetre scale.",
+            "markScheme": [
+              "The pointer pin brings the mark close to the ruler scale for a sharp reading [1]",
+              "Viewing perpendicularly at eye level avoids parallax error [1]"
+            ],
+            "finalAnswer": "Pointer pin aligns cleanly with the scale; eye-level reading prevents parallax error."
+          },
+          {
+            "label": "(b)",
+            "prompt": "State two additional steps the student should take to make the length measurements as accurate and reliable as possible.",
+            "marks": 2,
+            "extraLines": 2,
+            "hint": "Think about ruler verticality, waiting for stillness, and repeating readings.",
+            "markScheme": [
+              "Any two of: clamp the ruler strictly vertical (check with a set square) / wait until the spring stops oscillating before reading / repeat readings when unloading and calculate the mean [2]"
+            ],
+            "finalAnswer": "Ensure ruler is vertical (set square); wait for spring to stop moving; repeat while unloading and average."
+          },
+          {
+            "label": "(c)",
+            "prompt": "State one safety precaution required during this experiment.",
+            "marks": 1,
+            "extraLines": 1,
+            "hint": "What could happen if the spring snaps or the stand tips?",
+            "markScheme": [
+              "Wear safety goggles (in case the spring snaps) OR place a soft mat / keep feet clear underneath hanging masses / add a counterweight to the stand base [1]"
+            ],
+            "finalAnswer": "Wear safety goggles in case the spring snaps (or keep feet clear of falling masses)."
+          }
+        ],
+        "totalMarks": 5
+      }
+    ]
+  },
+  {
+    "chapterNumber": 6,
+    "objectiveId": "phys-ch6-energy",
+    "slug": "chapter-6-energy-stores-and-transfers",
+    "pdfFilename": "Chapter_6_Energy_Stores_and_Transfers_Worksheet_0625.pdf",
+    "title": "Chapter 6: Energy Stores, Transfers, Conservation & Efficiency",
+    "studyListPages": "p. 104–124",
+    "syllabusCodes": "0625 · 1.7.1, 1.7.3",
+    "cramMinutes": 45,
+    "sourceSummary": "Curated & cleaned from your school Worksheets 6, 7, 8 & 9 (Ch. 6 questions only — Ch. 7 resources & out-of-scope Ch. 1/9 questions separated out).",
+    "formulaStrip": [
+      "7 Energy Stores: Kinetic, Gravitational Potential, Chemical, Elastic (strain), Nuclear, Electrostatic, Internal (thermal)",
+      "Kinetic Energy: Eₖ = ½mv² (square v ONLY!)   →   v = √(2Eₖ ÷ m)",
+      "Gravitational Potential Energy: ΔEₚ = mgΔh (g = 9.8 N/kg; vertical height Δh in m)",
+      "Efficiency = (useful energy or power output ÷ total input) × 100%"
+    ],
+    "mcqs": [
+      {
+        "number": 1,
+        "paperCode": "[0625/11/M/J/26]",
+        "sourceLabel": "From Worksheet 6 · Q2",
+        "prompt": "A bicycle tyre contains air. The temperature of the air in the tyre increases. In which store does the energy stored increase?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "chemical store"
+          },
+          {
+            "letter": "B",
+            "text": "electrostatic store"
+          },
+          {
+            "letter": "C",
+            "text": "internal store"
+          },
+          {
+            "letter": "D",
+            "text": "nuclear store"
+          }
+        ],
+        "correct": "C",
+        "explanation": "A rise in temperature means the particles move faster on average, increasing the internal (thermal) energy store."
+      },
+      {
+        "number": 2,
+        "paperCode": "[0625/11/O/N/25]",
+        "sourceLabel": "From Worksheet 8 · Q8",
+        "prompt": "Which list contains only energy stores?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "electrostatic, kinetic, light"
+          },
+          {
+            "letter": "B",
+            "text": "electrostatic, kinetic, nuclear"
+          },
+          {
+            "letter": "C",
+            "text": "electrostatic, light, nuclear"
+          },
+          {
+            "letter": "D",
+            "text": "kinetic, light, nuclear"
+          }
+        ],
+        "correct": "B",
+        "explanation": "Light is a transfer pathway (electromagnetic radiation), NOT an energy store! Electrostatic, kinetic, and nuclear are all genuine 0625 energy stores."
+      },
+      {
+        "number": 3,
+        "paperCode": "[0625/11/M/J/25]",
+        "sourceLabel": "From Worksheet 8 · Q2",
+        "prompt": "A mattress placed on a bed contains many compression springs. Which energy store of the mattress increases when a person lies on the bed?",
+        "image": "/worksheets/physics/diagrams/ws08_p01_img3.png",
+        "imageAlt": "Cross-section diagram of a bed mattress containing vertical compression springs.",
+        "options": [
+          {
+            "letter": "A",
+            "text": "gravitational potential"
+          },
+          {
+            "letter": "B",
+            "text": "chemical"
+          },
+          {
+            "letter": "C",
+            "text": "elastic"
+          },
+          {
+            "letter": "D",
+            "text": "kinetic"
+          }
+        ],
+        "correct": "C",
+        "explanation": "Compressing or stretching springs reversibly stores energy in their elastic (strain) potential energy store."
+      },
+      {
+        "number": 4,
+        "paperCode": "[0625/12/M/J/22]",
+        "sourceLabel": "From Worksheet 8 · Q10",
+        "prompt": "A tennis ball is dropped from position 1. It falls vertically onto a hard surface and squashes momentarily at position 2. Which energy changes have taken place between position 1 and position 2?",
+        "image": "/worksheets/physics/diagrams/ws08_p04_img1.png",
+        "imageAlt": "Tennis ball falling from position 1 above ground to position 2 compressed against a hard surface.",
+        "options": [
+          {
+            "letter": "A",
+            "text": "gravitational potential → kinetic → chemical"
+          },
+          {
+            "letter": "B",
+            "text": "gravitational potential → kinetic → elastic (strain)"
+          },
+          {
+            "letter": "C",
+            "text": "kinetic → gravitational potential → chemical"
+          },
+          {
+            "letter": "D",
+            "text": "kinetic → gravitational potential → elastic (strain)"
+          }
+        ],
+        "correct": "B",
+        "explanation": "At position 1 the ball has gravitational potential energy; as it falls it gains kinetic energy; as it squashes against the floor that kinetic energy transfers into elastic (strain) energy."
+      },
+      {
+        "number": 5,
+        "paperCode": "[0625/12/O/N/25]",
+        "sourceLabel": "From Worksheet 8 · Q17",
+        "prompt": "A stone has a gravitational energy store equal to 46 J. When the stone falls in air, it does 21 J of work against air resistance. What is the gain in kinetic energy stored in the stone during this fall?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "21 J"
+          },
+          {
+            "letter": "B",
+            "text": "25 J"
+          },
+          {
+            "letter": "C",
+            "text": "46 J"
+          },
+          {
+            "letter": "D",
+            "text": "67 J"
+          }
+        ],
+        "correct": "B",
+        "explanation": "By conservation of energy: GPE lost = KE gained + work against air resistance. So KE gained = 46 − 21 = 25 J."
+      },
+      {
+        "number": 6,
+        "paperCode": "[0625/13/M/J/21]",
+        "sourceLabel": "From Worksheet 8 · Q18",
+        "prompt": "A stream flows out of a lake and down the side of a hill. What best describes the change in energy stores?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "kinetic energy → chemical energy + internal energy"
+          },
+          {
+            "letter": "B",
+            "text": "gravitational potential energy → kinetic energy + internal energy"
+          },
+          {
+            "letter": "C",
+            "text": "gravitational potential energy + kinetic energy → internal energy"
+          },
+          {
+            "letter": "D",
+            "text": "kinetic energy → internal energy + gravitational potential energy"
+          }
+        ],
+        "correct": "B",
+        "explanation": "Moving downhill decreases the water's gravitational potential energy; it turns into kinetic energy of flowing water plus internal (thermal) energy from friction with the rocks."
+      },
+      {
+        "number": 7,
+        "paperCode": "[0625 / Classic Practice]",
+        "sourceLabel": "From Worksheet 6 · Q19",
+        "prompt": "The Sankey diagram represents the energy flow in a filament lamp. What is the percentage efficiency of the lamp?",
+        "image": "/worksheets/physics/diagrams/ws06_p05_img1.png",
+        "imageAlt": "Sankey diagram for a filament lamp: 100 J electrical input splits into 20 J light useful output and 80 J thermal wasted output.",
+        "options": [
+          {
+            "letter": "A",
+            "text": "10%"
+          },
+          {
+            "letter": "B",
+            "text": "20%"
+          },
+          {
+            "letter": "C",
+            "text": "80%"
+          },
+          {
+            "letter": "D",
+            "text": "90%"
+          }
+        ],
+        "correct": "B",
+        "explanation": "A lamp's useful output is light (20 J). Efficiency = (20 ÷ 100) × 100% = 20%."
+      },
+      {
+        "number": 8,
+        "paperCode": "[0625 / Classic Practice]",
+        "sourceLabel": "From Worksheet 6 · Q23",
+        "prompt": "An electric motor has an efficiency of 75%. If 1200 J of energy is supplied to the motor, how much energy is wasted?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "300 J"
+          },
+          {
+            "letter": "B",
+            "text": "450 J"
+          },
+          {
+            "letter": "C",
+            "text": "900 J"
+          },
+          {
+            "letter": "D",
+            "text": "1600 J"
+          }
+        ],
+        "correct": "A",
+        "explanation": "Useful output = 75% of 1200 J = 900 J. Wasted energy = 1200 − 900 = 300 J (which is the remaining 25%)."
+      },
+      {
+        "number": 9,
+        "paperCode": "[0625 / Classic Practice]",
+        "sourceLabel": "From Worksheet 8 · Q19",
+        "prompt": "A 4.0 kg trolley moves at 5.0 m/s. What is its kinetic energy?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "10 J"
+          },
+          {
+            "letter": "B",
+            "text": "20 J"
+          },
+          {
+            "letter": "C",
+            "text": "50 J"
+          },
+          {
+            "letter": "D",
+            "text": "100 J"
+          }
+        ],
+        "correct": "C",
+        "explanation": "Eₖ = ½mv² = 0.5 × 4.0 × 5.0² = 2.0 × 25 = 50 J. (Always square speed first!)"
+      },
+      {
+        "number": 10,
+        "paperCode": "[0625 / Classic Practice]",
+        "sourceLabel": "From Worksheet 8 · Q20",
+        "prompt": "If the speed of a moving car doubles while its mass stays constant, how does its kinetic energy change?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "halves"
+          },
+          {
+            "letter": "B",
+            "text": "doubles"
+          },
+          {
+            "letter": "C",
+            "text": "triples"
+          },
+          {
+            "letter": "D",
+            "text": "increases by a factor of 4"
+          }
+        ],
+        "correct": "D",
+        "explanation": "Because Eₖ = ½mv² depends on v squared, replacing v by 2v gives (2v)² = 4v² — four times the kinetic energy!"
+      },
+      {
+        "number": 11,
+        "paperCode": "[0625 / Classic Practice]",
+        "sourceLabel": "From Worksheet 8 · Q26",
+        "prompt": "A 60 kg diver steps off a 10 m board (g = 9.8 N/kg). When she is 4.0 m above the water, how much kinetic energy has she gained (ignoring air resistance)?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "2350 J"
+          },
+          {
+            "letter": "B",
+            "text": "3530 J"
+          },
+          {
+            "letter": "C",
+            "text": "5880 J"
+          },
+          {
+            "letter": "D",
+            "text": "8230 J"
+          }
+        ],
+        "correct": "B",
+        "explanation": "Watch the height DROP! She fell from 10 m down to 4.0 m, so Δh = 10 − 4.0 = 6.0 m. KE gained = GPE lost = 60 × 9.8 × 6.0 = 3528 J ≈ 3530 J."
+      },
+      {
+        "number": 12,
+        "paperCode": "[0625 / Classic Practice]",
+        "sourceLabel": "From Worksheet 8 · Q27",
+        "prompt": "Two balls, X (mass m) and Y (mass 2m), fall from rest from the same height with no air resistance. Just before impact, how do their speeds and kinetic energies compare?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "same speed; Y has twice the kinetic energy"
+          },
+          {
+            "letter": "B",
+            "text": "Y is twice as fast; same kinetic energy"
+          },
+          {
+            "letter": "C",
+            "text": "same speed; same kinetic energy"
+          },
+          {
+            "letter": "D",
+            "text": "Y is twice as fast; Y has four times the kinetic energy"
+          }
+        ],
+        "correct": "A",
+        "explanation": "From mgh = ½mv², mass m cancels out so v = √(2gh) is the SAME for both balls! Because Y has twice the mass at the same speed, Y has twice the kinetic energy."
+      }
+    ],
+    "structured": [
+      {
+        "number": 1,
+        "paperCode": "[0625/43/O/N/25]",
+        "sourceLabel": "From Worksheet 7 · Question 1(a)",
+        "stem": "Fig. 3.1 shows a Sankey diagram for the power transfer in a coal-fired power station.",
+        "image": "/worksheets/physics/diagrams/ws07_p01_img3.png",
+        "imageAlt": "Sankey diagram: 3400 MW fuel input splits into useful power output plus three downward wasted arrows: 2200 MW thermal, 40 MW power station use, and 25 MW transmission.",
+        "imageCaption": "Fig. 3.1",
+        "parts": [
+          {
+            "label": "(a) (i)",
+            "prompt": "Show that the useful power output from the power station is approximately 1100 MW.",
+            "marks": 2,
+            "extraLines": 2,
+            "hint": "Total output must equal total input (3400 MW). Subtract ALL three wasted branches!",
+            "markScheme": [
+              "Total wasted = 2200 + 40 + 25 = 2265 MW [M1]",
+              "Useful power output = 3400 − 2265 = 1135 MW ≈ 1100 MW [A1]"
+            ],
+            "finalAnswer": "3400 − (2200 + 40 + 25) = 1135 MW ≈ 1100 MW"
+          },
+          {
+            "label": "(a) (ii)",
+            "prompt": "Calculate the efficiency of the power station.",
+            "marks": 2,
+            "answerLinePrefix": "efficiency =",
+            "answerLineUnit": "%",
+            "extraLines": 2,
+            "hint": "Efficiency = (useful power output ÷ total power input) × 100%. Both are in MW so units cancel directly.",
+            "markScheme": [
+              "Efficiency = (1135 ÷ 3400) × 100% (or 1100 ÷ 3400 × 100%) [M1]",
+              "Efficiency = 33.4% → 33% (or 32% using 1100 MW; accept 0.33) [A1]"
+            ],
+            "finalAnswer": "33% (33.4%)"
+          }
+        ],
+        "totalMarks": 4
+      },
+      {
+        "number": 2,
+        "paperCode": "[0625/32/O/N/23]",
+        "sourceLabel": "From Worksheet 7 · Question 2",
+        "stem": "Energy conservation and energy flow diagrams for a petrol car (Fig. 2.1) and an electric car (Fig. 2.2).",
+        "image": "/worksheets/physics/diagrams/ws07_p03_fig21.png",
+        "imageAlt": "Fig. 2.1 petrol car energy flow: 100% chemical energy store splits into kinetic energy store (blank %) and internal (thermal) energy store and sound (70%).",
+        "imageCaption": "Fig. 2.1 (Petrol car)",
+        "parts": [
+          {
+            "label": "(a)",
+            "prompt": "State the principle of conservation of energy.",
+            "marks": 1,
+            "extraLines": 2,
+            "hint": "Memorise the exact Cambridge phrase: energy cannot be created or destroyed...",
+            "markScheme": [
+              "Energy cannot be created or destroyed; it can only be transferred from one store to another (total energy in a closed system stays constant) [1]"
+            ],
+            "finalAnswer": "Energy cannot be created or destroyed, only transferred between stores."
+          },
+          {
+            "label": "(b) (i)",
+            "prompt": "Using Fig. 2.1, calculate the percentage transferred from the chemical store to the kinetic store in the petrol car.",
+            "marks": 2,
+            "answerLinePrefix": "percentage =",
+            "answerLineUnit": "%",
+            "extraLines": 2,
+            "hint": "Outputs must add to 100%.",
+            "markScheme": [
+              "100% − 70% [M1]",
+              "30% [A1]"
+            ],
+            "finalAnswer": "30%"
+          },
+          {
+            "label": "(b) (ii)",
+            "prompt": "Fig. 2.2 shows the energy flow diagram for an electric car. State which car is more efficient and give a reason.",
+            "marks": 1,
+            "image": "/worksheets/physics/diagrams/ws07_p04_img1.png",
+            "imageAlt": "Fig. 2.2 electric car energy flow: 100% chemical energy store splits into 70% kinetic energy store and 30% internal (thermal) energy store.",
+            "extraLines": 2,
+            "hint": "Compare the useful kinetic percentage (70% vs 30%).",
+            "markScheme": [
+              "The electric car is more efficient because a greater percentage (70% vs 30%) of input energy is transferred usefully to the kinetic store (less wasted as thermal energy) [1]"
+            ],
+            "finalAnswer": "Electric car — transfers a higher percentage (70% vs 30%) usefully into kinetic energy."
+          }
+        ],
+        "totalMarks": 4
+      },
+      {
+        "number": 3,
+        "paperCode": "[0625/41/M/J/26]",
+        "sourceLabel": "From Worksheet 9 · Question 1",
+        "stem": "Figure 1.1 shows a student holding a rubber ball of mass 0.18 kg at 1.4 m above a hard floor. (Take g = 9.8 N/kg.)",
+        "image": "/worksheets/physics/diagrams/ws09_p01_img5.png",
+        "imageAlt": "Student holding a rubber ball 1.4 m above a hard floor.",
+        "imageCaption": "Figure 1.1",
+        "parts": [
+          {
+            "label": "(a)",
+            "prompt": "Calculate the weight W of the ball. State the equation you use.",
+            "marks": 2,
+            "answerLinePrefix": "W =",
+            "answerLineUnit": "N",
+            "extraLines": 2,
+            "hint": "Write W = m × g first, then substitute 0.18 × 9.8.",
+            "markScheme": [
+              "W = m × g [B1]",
+              "W = 0.18 × 9.8 = 1.764 N ≈ 1.8 N [A1]"
+            ],
+            "finalAnswer": "W = mg = 1.8 N (1.764 N)"
+          },
+          {
+            "label": "(b)",
+            "prompt": "The ball falls 1.4 m. Show that the energy transferred from its gravitational potential energy store is 2.5 J.",
+            "marks": 2,
+            "extraLines": 2,
+            "hint": "Use ΔEₚ = mgΔh (using unrounded 1.764 × 1.4) so you don't introduce rounding error.",
+            "markScheme": [
+              "ΔEₚ = m × g × Δh = 0.18 × 9.8 × 1.4 [M1]",
+              "ΔEₚ = 2.4696 J ≈ 2.5 J [A1]"
+            ],
+            "finalAnswer": "0.18 × 9.8 × 1.4 = 2.47 J ≈ 2.5 J"
+          },
+          {
+            "label": "(c)",
+            "prompt": "Assuming all 2.5 J transfers to the kinetic energy store, calculate the speed of the ball just before impact.",
+            "marks": 3,
+            "answerLinePrefix": "speed =",
+            "answerLineUnit": "m/s",
+            "extraLines": 3,
+            "hint": "Rearrange Eₖ = ½mv² to v = √(2Eₖ ÷ m). Don't forget the square root!",
+            "markScheme": [
+              "Eₖ = ½mv² → 2.5 = 0.5 × 0.18 × v² [M1]",
+              "v² = (2 × 2.5) ÷ 0.18 = 27.78 [M1]",
+              "v = √27.78 = 5.27 m/s ≈ 5.3 m/s [A1]"
+            ],
+            "finalAnswer": "5.3 m/s"
+          },
+          {
+            "label": "(d)",
+            "prompt": "After bouncing, the ball rises with smaller speed. State one other way its velocity differs from (c).",
+            "marks": 1,
+            "extraLines": 1,
+            "hint": "Velocity is a vector — it has magnitude AND...",
+            "markScheme": [
+              "Its direction is reversed / opposite (it moves upwards instead of downwards) [1]"
+            ],
+            "finalAnswer": "It moves in the opposite direction (upwards instead of downwards)."
+          }
+        ],
+        "totalMarks": 8
+      },
+      {
+        "number": 4,
+        "paperCode": "[0625/43/O/N/25]",
+        "sourceLabel": "From Worksheet 9 · Question 2",
+        "stem": "A hard ball of mass 0.54 kg is dropped vertically from rest. Air resistance is ignored. Fig. 1.1 shows its speed–time graph until impact. (Take g = 9.8 N/kg.)",
+        "image": "/worksheets/physics/diagrams/ws09_p02_img1.png",
+        "imageAlt": "Speed-time graph: straight line from (0 s, 0 m/s) rising uniformly to (0.60 s, 5.9 m/s).",
+        "parts": [
+          {
+            "label": "(a)",
+            "prompt": "Show that the distance travelled by the ball in Fig. 1.1 is 1.8 m.",
+            "marks": 2,
+            "extraLines": 2,
+            "hint": "Distance = AREA under a speed–time graph (area of triangle = ½ × base × height).",
+            "markScheme": [
+              "Distance = area under speed–time graph = ½ × base × height [M1]",
+              "Distance = ½ × 0.60 × 5.9 = 1.77 m ≈ 1.8 m (or ½ × 0.60 × 6.0 = 1.8 m) [A1]"
+            ],
+            "finalAnswer": "½ × 0.60 × 5.9 = 1.77 m ≈ 1.8 m"
+          },
+          {
+            "label": "(b)",
+            "prompt": "Calculate the gravitational potential energy stored in the ball immediately before it is dropped.",
+            "marks": 2,
+            "answerLinePrefix": "gravitational potential energy =",
+            "answerLineUnit": "J",
+            "extraLines": 2,
+            "hint": "Eₚ = m × g × h = 0.54 × 9.8 × 1.8.",
+            "markScheme": [
+              "Eₚ = mgh = 0.54 × 9.8 × 1.8 [M1]",
+              "Eₚ = 9.53 J ≈ 9.5 J [A1]"
+            ],
+            "finalAnswer": "9.5 J"
+          },
+          {
+            "label": "(c)",
+            "prompt": "Determine the kinetic energy of the ball when it has fallen halfway to the ground.",
+            "marks": 1,
+            "answerLinePrefix": "kinetic energy =",
+            "answerLineUnit": "J",
+            "extraLines": 1,
+            "hint": "Halfway down in height = half of the initial GPE has converted to KE!",
+            "markScheme": [
+              "½ × 9.53 = 4.76 J ≈ 4.8 J [1]"
+            ],
+            "finalAnswer": "4.8 J"
+          }
+        ],
+        "totalMarks": 5
+      },
+      {
+        "number": 5,
+        "paperCode": "[0625 / Classic Practice]",
+        "sourceLabel": "From Worksheet 9 · Question 6",
+        "stem": "A 65 kg skier starts from rest and descends 40 m vertically, reaching 22 m/s at the bottom (g = 9.8 N/kg).",
+        "parts": [
+          {
+            "label": "(a)",
+            "prompt": "Calculate the loss in gravitational potential energy and the gain in kinetic energy.",
+            "marks": 3,
+            "answerLinePrefix": "ΔEₚ = ................. J     Eₖ =",
+            "answerLineUnit": "J",
+            "extraLines": 3,
+            "hint": "Compute ΔEₚ = mgh and Eₖ = ½mv² separately.",
+            "markScheme": [
+              "ΔEₚ = 65 × 9.8 × 40 = 25 480 J (≈ 25 500 J) [1]",
+              "Eₖ = ½ × 65 × 22² = 0.5 × 65 × 484 [M1]",
+              "Eₖ = 15 730 J [A1]"
+            ],
+            "finalAnswer": "ΔEₚ = 25 480 J; Eₖ = 15 730 J"
+          },
+          {
+            "label": "(b)",
+            "prompt": "Determine the energy transferred to thermal stores by friction and air drag.",
+            "marks": 1,
+            "answerLinePrefix": "energy transferred =",
+            "answerLineUnit": "J",
+            "extraLines": 1,
+            "hint": "Subtract the kinetic energy gained from the gravitational energy lost.",
+            "markScheme": [
+              "25 480 − 15 730 = 9750 J [1]"
+            ],
+            "finalAnswer": "9750 J"
+          }
+        ],
+        "totalMarks": 4
+      }
+    ]
+  },
+  {
+    "chapterNumber": 7,
+    "objectiveId": "phys-ch7-resources",
+    "slug": "chapter-7-energy-resources",
+    "pdfFilename": "Chapter_7_Energy_Resources_Worksheet_0625.pdf",
+    "title": "Chapter 7: Energy Resources (Renewability, Power Stations & The Sun)",
+    "studyListPages": "p. 125–140",
+    "syllabusCodes": "0625 · 1.7.3",
+    "cramMinutes": 30,
+    "sourceSummary": "Untangled & curated from your school Worksheets 6, 7 & 12 (all Chapter 7 past-paper questions dedicated to one clean worksheet).",
+    "formulaStrip": [
+      "3 Non-Solar Resources (GeT Nuclear): Geothermal, Tidal, Nuclear — all others trace back to the Sun!",
+      "Non-renewable (finite): Coal, Oil, Natural Gas (fossil fuels), Nuclear fuel (uranium)",
+      "Renewable: Solar, Wind, Waves, Hydroelectric, Tidal, Geothermal, Biofuels (if replanted)",
+      "Sun's energy source: Nuclear FUSION (joining light H nuclei). Nuclear power stations: Nuclear FISSION (splitting heavy U nuclei)."
+    ],
+    "mcqs": [
+      {
+        "number": 1,
+        "paperCode": "[0625/11/M/J/25]",
+        "sourceLabel": "From Worksheet 6 · Q1",
+        "prompt": "Which energy resource does not contain a store of chemical energy?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "biofuel"
+          },
+          {
+            "letter": "B",
+            "text": "coal"
+          },
+          {
+            "letter": "C",
+            "text": "nuclear fuel"
+          },
+          {
+            "letter": "D",
+            "text": "oil"
+          }
+        ],
+        "correct": "C",
+        "explanation": "Biofuel, coal, and oil are chemical stores burned in oxygen. Nuclear fuel (uranium) holds energy in its NUCLEAR store (atomic nuclei)."
+      },
+      {
+        "number": 2,
+        "paperCode": "[0625/11/O/N/21]",
+        "sourceLabel": "From Worksheet 6 · Q3",
+        "prompt": "Electrical energy may be obtained from nuclear fission. In which order is the energy transferred in this process?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "nuclear fuel → generator → reactor and boiler → turbines"
+          },
+          {
+            "letter": "B",
+            "text": "nuclear fuel → generator → turbines → reactor and boiler"
+          },
+          {
+            "letter": "C",
+            "text": "nuclear fuel → reactor and boiler → generator → turbines"
+          },
+          {
+            "letter": "D",
+            "text": "nuclear fuel → reactor and boiler → turbines → generator"
+          }
+        ],
+        "correct": "D",
+        "explanation": "In every thermal power station: fuel heats water in the reactor/boiler to make steam → steam spins the turbines → turbines spin the generator to produce electricity."
+      },
+      {
+        "number": 3,
+        "paperCode": "[0625/11/O/N/23]",
+        "sourceLabel": "From Worksheet 6 · Q4",
+        "prompt": "Which energy resource is non-renewable?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "geothermal"
+          },
+          {
+            "letter": "B",
+            "text": "natural gas"
+          },
+          {
+            "letter": "C",
+            "text": "solar"
+          },
+          {
+            "letter": "D",
+            "text": "wind"
+          }
+        ],
+        "correct": "B",
+        "explanation": "Natural gas is a fossil fuel formed over millions of years — it is finite and cannot be replenished on a human timescale."
+      },
+      {
+        "number": 4,
+        "paperCode": "[0625/12/F/M/23]",
+        "sourceLabel": "From Worksheet 6 · Q8",
+        "prompt": "Which power station produces the greatest atmospheric pollution for each unit of energy generated?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "a gas fired power station"
+          },
+          {
+            "letter": "B",
+            "text": "a hydroelectric power station"
+          },
+          {
+            "letter": "C",
+            "text": "a nuclear power station"
+          },
+          {
+            "letter": "D",
+            "text": "a wind farm"
+          }
+        ],
+        "correct": "A",
+        "explanation": "Burning natural gas emits carbon dioxide (a greenhouse gas) into the atmosphere. Hydro, nuclear, and wind do not burn fuel during operation."
+      },
+      {
+        "number": 5,
+        "paperCode": "[0625/12/F/M/24]",
+        "sourceLabel": "From Worksheet 6 · Q9",
+        "prompt": "Which row describes an advantage and a disadvantage of wind turbines?",
+        "tableHeaders": [
+          "Option",
+          "Advantage",
+          "Disadvantage"
+        ],
+        "options": [
+          {
+            "letter": "A",
+            "text": "no fuel needed  |  harmful gases released",
+            "cols": [
+              "no fuel needed",
+              "harmful gases released"
+            ]
+          },
+          {
+            "letter": "B",
+            "text": "variable supply  |  fuel needed",
+            "cols": [
+              "variable supply",
+              "fuel needed"
+            ]
+          },
+          {
+            "letter": "C",
+            "text": "no harmful gases released  |  variable supply",
+            "cols": [
+              "no harmful gases released",
+              "variable supply"
+            ]
+          },
+          {
+            "letter": "D",
+            "text": "constant supply  |  noisy",
+            "cols": [
+              "constant supply",
+              "noisy"
+            ]
+          }
+        ],
+        "correct": "C",
+        "explanation": "Wind turbines release no harmful gases during operation (advantage), but wind speed fluctuates so supply is intermittent/variable (disadvantage)."
+      },
+      {
+        "number": 6,
+        "paperCode": "[0625/12/M/J/21]",
+        "sourceLabel": "From Worksheet 6 · Q10",
+        "prompt": "This question is about four methods used to produce electrical energy. Which method has a correct description?",
+        "tableHeaders": [
+          "Option",
+          "Method",
+          "Renewable?",
+          "Emits CO₂?"
+        ],
+        "options": [
+          {
+            "letter": "A",
+            "text": "hydroelectric power station  |  yes  |  no",
+            "cols": [
+              "hydroelectric power station",
+              "yes",
+              "no"
+            ]
+          },
+          {
+            "letter": "B",
+            "text": "coal-fired power station  |  no  |  no",
+            "cols": [
+              "coal-fired power station",
+              "no",
+              "no"
+            ]
+          },
+          {
+            "letter": "C",
+            "text": "wind turbine  |  no  |  yes",
+            "cols": [
+              "wind turbine",
+              "no",
+              "yes"
+            ]
+          },
+          {
+            "letter": "D",
+            "text": "nuclear power station  |  yes  |  yes",
+            "cols": [
+              "nuclear power station",
+              "yes",
+              "yes"
+            ]
+          }
+        ],
+        "correct": "A",
+        "explanation": "Hydroelectric power is replenished by the water cycle (renewable = yes) and burns no fuel (emits CO₂ = no)."
+      },
+      {
+        "number": 7,
+        "paperCode": "[0625/12/M/J/25]",
+        "sourceLabel": "From Worksheet 6 · Q11",
+        "prompt": "Which energy resource requires a power station with a boiler to produce steam when generating electricity?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "coal"
+          },
+          {
+            "letter": "B",
+            "text": "tides"
+          },
+          {
+            "letter": "C",
+            "text": "water behind a dam"
+          },
+          {
+            "letter": "D",
+            "text": "wind"
+          }
+        ],
+        "correct": "A",
+        "explanation": "Tides, dam water, and wind turn turbine blades directly using moving water or air. Coal must be burned in a boiler to heat water into steam first."
+      },
+      {
+        "number": 8,
+        "paperCode": "[0625/12/O/N/22]",
+        "sourceLabel": "From Worksheet 6 · Q12",
+        "prompt": "Which source of energy is not currently used commercially to generate electrical energy?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "nuclear fusion"
+          },
+          {
+            "letter": "B",
+            "text": "solar"
+          },
+          {
+            "letter": "C",
+            "text": "tidal"
+          },
+          {
+            "letter": "D",
+            "text": "waves"
+          }
+        ],
+        "correct": "A",
+        "explanation": "Nuclear fusion powers the Sun, but controlled commercial fusion power stations on Earth are still under research (current nuclear stations use FISSION)."
+      },
+      {
+        "number": 9,
+        "paperCode": "[0625/13/M/J/21]",
+        "sourceLabel": "From Worksheet 6 · Q13",
+        "prompt": "Energy resources are often used to turn a generator to produce electrical energy. From which resource can electrical energy be produced without turning a generator?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "radiation from the Sun"
+          },
+          {
+            "letter": "B",
+            "text": "uranium by nuclear fission"
+          },
+          {
+            "letter": "C",
+            "text": "water behind a dam"
+          },
+          {
+            "letter": "D",
+            "text": "wind"
+          }
+        ],
+        "correct": "A",
+        "explanation": "Solar cells (photovoltaic cells) convert light radiation from the Sun DIRECTLY into electricity with no moving turbines or generator."
+      },
+      {
+        "number": 10,
+        "paperCode": "[0625/21/M/J/26]",
+        "sourceLabel": "From Worksheet 6 · Q17",
+        "prompt": "Which pair of energy resources is derived from the process of nuclear fusion in the Sun?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "fossil fuels and tidal"
+          },
+          {
+            "letter": "B",
+            "text": "geothermal and nuclear fuel"
+          },
+          {
+            "letter": "C",
+            "text": "nuclear fuel and tidal"
+          },
+          {
+            "letter": "D",
+            "text": "fossil fuels and waves"
+          }
+        ],
+        "correct": "D",
+        "explanation": "Remember GeT Nuclear (Geothermal, Tidal, Nuclear do NOT come from the Sun). Fossil fuels (ancient plants using sunlight) and waves (driven by wind from uneven solar heating) BOTH trace back to solar fusion."
+      },
+      {
+        "number": 11,
+        "paperCode": "[0625/21/O/N/24]",
+        "sourceLabel": "From Worksheet 6 · Q18",
+        "prompt": "Which statement about the use of nuclear fuel as an energy resource is correct?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "It obtains its energy from the Sun."
+          },
+          {
+            "letter": "B",
+            "text": "It has no environmental impact."
+          },
+          {
+            "letter": "C",
+            "text": "Nuclear power stations do not need turbines."
+          },
+          {
+            "letter": "D",
+            "text": "The energy is released by nuclear fission."
+          }
+        ],
+        "correct": "D",
+        "explanation": "Nuclear power stations release thermal energy by nuclear fission (splitting heavy uranium nuclei). They do use steam turbines, produce radioactive waste, and do not depend on the Sun."
+      },
+      {
+        "number": 12,
+        "paperCode": "[0625/13/O/N/23]",
+        "sourceLabel": "From Worksheet 12 · Q15",
+        "prompt": "Seven energy resources are listed: (1) chemical energy stored in biofuels, (2) chemical energy stored in fossil fuels, (3) energy stored in tides, (4) geothermal resources, (5) hydroelectric resources, (6) light from the Sun, (7) nuclear fuel. How many of the resources listed are classified as renewable?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "3"
+          },
+          {
+            "letter": "B",
+            "text": "4"
+          },
+          {
+            "letter": "C",
+            "text": "5"
+          },
+          {
+            "letter": "D",
+            "text": "6"
+          }
+        ],
+        "correct": "C",
+        "explanation": "The 5 renewable resources are: biofuels, tides, geothermal, hydroelectric, and light from the Sun. Only fossil fuels and nuclear fuel are non-renewable."
+      }
+    ],
+    "structured": [
+      {
+        "number": 1,
+        "paperCode": "[0625/32/O/N/23]",
+        "sourceLabel": "From Worksheet 7 · Question 3",
+        "stem": "Fig. 5.1 shows a tidal turbine that generates electricity from the energy stored in tides.",
+        "image": "/worksheets/physics/diagrams/ws07_p05_img1.png",
+        "imageAlt": "Underwater tidal turbine mounted on the seabed with arrows showing direction of water flow and a cable carrying electricity to shore.",
+        "imageCaption": "Fig. 5.1",
+        "parts": [
+          {
+            "label": "(a)",
+            "prompt": "State two advantages of using tides compared with a coal-fired power station (ignore building and other costs).",
+            "marks": 2,
+            "extraLines": 2,
+            "hint": "Think about renewability, greenhouse gases/CO₂, fuel supply, and predictability.",
+            "markScheme": [
+              "Any two of: renewable / will not run out; produces no CO₂ or greenhouse gases (no air pollution); no fuel needed; tides are highly predictable [2]"
+            ],
+            "finalAnswer": "Renewable; emits no CO₂ / greenhouse gases during operation (and tides are predictable)."
+          },
+          {
+            "label": "(b)",
+            "prompt": "State two disadvantages of using tides compared with a coal-fired power station (ignore building and other costs).",
+            "marks": 2,
+            "extraLines": 2,
+            "hint": "Think about continuous power on demand, location limits, and marine wildlife.",
+            "markScheme": [
+              "Any two of: intermittent / output drops at slack tide (not always available on demand); restricted to specific coastal/estuary locations; can harm marine habitats or obstruct shipping; lower power output per site [2]"
+            ],
+            "finalAnswer": "Intermittent output (varies with tidal cycle); limited to coastal sites; may disrupt marine habitats or shipping."
+          }
+        ],
+        "totalMarks": 4
+      },
+      {
+        "number": 2,
+        "paperCode": "[0625/42/O/N/21]",
+        "sourceLabel": "From Worksheet 7 · Question 4",
+        "stem": "This question is about energy resources and energy stores.",
+        "parts": [
+          {
+            "label": "(a)",
+            "prompt": "A power station uses wind energy to generate electricity. State and explain whether this method is renewable.",
+            "marks": 2,
+            "extraLines": 2,
+            "hint": "Say 'Renewable' (1 mark) AND define what renewable means in context (1 mark).",
+            "markScheme": [
+              "It is renewable [1]",
+              "Because wind is naturally replenished (by uneven solar heating) at least as fast as it is used / will not run out [1]"
+            ],
+            "finalAnswer": "Renewable — wind is naturally replenished and will not run out."
+          },
+          {
+            "label": "(b)",
+            "prompt": "State two energy resources that do not have the Sun as their source.",
+            "marks": 2,
+            "extraLines": 2,
+            "hint": "Use the mnemonic GeT Nuclear!",
+            "markScheme": [
+              "Any two of: geothermal, nuclear, tidal [2]"
+            ],
+            "finalAnswer": "Geothermal and nuclear (or tidal)."
+          },
+          {
+            "label": "(c)",
+            "prompt": "State the energy store in: (1) fossil fuels; (2) water behind hydroelectric dams.",
+            "marks": 2,
+            "extraLines": 2,
+            "hint": "Use exact 0625 energy store names!",
+            "markScheme": [
+              "(1) chemical (energy store) [1]",
+              "(2) gravitational potential (energy store) [1]"
+            ],
+            "finalAnswer": "(1) chemical store; (2) gravitational potential store."
+          }
+        ],
+        "totalMarks": 6
+      },
+      {
+        "number": 3,
+        "paperCode": "[0625/43/O/N/25 & Classic]",
+        "sourceLabel": "From Worksheet 7 · Questions 1(b) & 6",
+        "stem": "Geothermal and pumped-storage hydroelectric stations both generate large-scale renewable electricity.",
+        "parts": [
+          {
+            "label": "(a)",
+            "prompt": "Describe how useful electrical energy may be obtained from geothermal resources.",
+            "marks": 2,
+            "extraLines": 2,
+            "hint": "Follow the path: cold water pumped down → hot underground rocks → steam → turbine → generator.",
+            "markScheme": [
+              "Cold water is pumped down into hot underground rocks where it is heated into steam [1]",
+              "The steam rises to turn a turbine connected to an electrical generator [1]"
+            ],
+            "finalAnswer": "Water pumped down to hot rocks turns to steam, which spins a turbine driving a generator."
+          },
+          {
+            "label": "(b) (i)",
+            "prompt": "A pumped-storage hydroelectric station pumps 4.0 × 10⁵ kg of water up 180 m during off-peak hours (g = 9.8 N/kg). Calculate the gravitational potential energy stored in the raised water.",
+            "marks": 2,
+            "answerLinePrefix": "energy =",
+            "answerLineUnit": "J",
+            "extraLines": 2,
+            "hint": "ΔEₚ = m × g × Δh = (4.0 × 10⁵) × 9.8 × 180.",
+            "markScheme": [
+              "ΔEₚ = mgh = 4.0 × 10⁵ × 9.8 × 180 [M1]",
+              "ΔEₚ = 7.056 × 10⁸ J ≈ 7.1 × 10⁸ J [A1]"
+            ],
+            "finalAnswer": "7.1 × 10⁸ J (7.06 × 10⁸ J)"
+          },
+          {
+            "label": "(b) (ii)",
+            "prompt": "When this water is released through the turbines, 5.3 × 10⁸ J of electrical energy is generated. Calculate the overall efficiency of the station.",
+            "marks": 2,
+            "answerLinePrefix": "efficiency =",
+            "answerLineUnit": "%",
+            "extraLines": 2,
+            "hint": "Efficiency = (useful electrical output ÷ stored GPE input) × 100%.",
+            "markScheme": [
+              "Efficiency = (5.3 × 10⁸ ÷ 7.056 × 10⁸) × 100% [M1]",
+              "Efficiency = 75.1% ≈ 75% [A1]"
+            ],
+            "finalAnswer": "75%"
+          }
+        ],
+        "totalMarks": 6
+      },
+      {
+        "number": 4,
+        "paperCode": "[0625 / Classic Practice]",
+        "sourceLabel": "From Worksheet 7 · Question 7",
+        "stem": "A school compares installing rooftop solar photovoltaic panels with using electricity from a natural-gas power station.",
+        "parts": [
+          {
+            "label": "(a)",
+            "prompt": "State the main energy transfer that occurs inside a solar photovoltaic cell.",
+            "marks": 1,
+            "extraLines": 1,
+            "hint": "Solar cells skip the boiler and turbine completely!",
+            "markScheme": [
+              "Light / solar radiation transferred directly into electrical energy (electrical work) [1]"
+            ],
+            "finalAnswer": "Light (radiation) from the Sun transferred directly into electrical energy."
+          },
+          {
+            "label": "(b)",
+            "prompt": "Explain why backup generation or battery storage is needed when solar panels supply a large fraction of grid electricity.",
+            "marks": 2,
+            "extraLines": 2,
+            "hint": "Connect sunlight availability (night/clouds) to continuous customer electricity demand.",
+            "markScheme": [
+              "Solar output is intermittent — it falls on cloudy days and drops to zero at night [1]",
+              "Backup stations or batteries are required to supply electricity continuously whenever demand exceeds solar output [1]"
+            ],
+            "finalAnswer": "Solar output is intermittent (zero at night, low on cloudy days), so backup or batteries are needed to meet continuous demand."
+          }
+        ],
+        "totalMarks": 3
+      }
+    ]
+  },
+  {
+    "chapterNumber": 8,
+    "objectiveId": "phys-ch8-workpower",
+    "slug": "chapter-8-work-and-power",
+    "pdfFilename": "Chapter_8_Work_and_Power_Worksheet_0625.pdf",
+    "title": "Chapter 8: Work Done and Power",
+    "studyListPages": "p. 141–154",
+    "syllabusCodes": "0625 · 1.7.2, 1.7.4",
+    "cramMinutes": 35,
+    "sourceSummary": "Combined & cleaned from your school Worksheets 10, 11, 12 & 13 (all Work & Power past-paper questions united into one focused chapter sheet).",
+    "formulaStrip": [
+      "Work done = F × d = ΔE (unit: joule, J; d is distance moved IN THE DIRECTION of force F!)",
+      "Lifting vertically: W = Weight × height = mgh (NOT slant ramp length for GPE!)",
+      "Power = Work done ÷ time = ΔE ÷ t (unit: watt, W = 1 J/s; ALWAYS convert minutes/hours to seconds!)",
+      "Steady motion power: P = F × v   |   1 kW = 1000 W   |   1 MJ = 10⁶ J"
+    ],
+    "mcqs": [
+      {
+        "number": 1,
+        "paperCode": "[0625/12/M/J/23]",
+        "sourceLabel": "From Worksheet 10 · Q5",
+        "prompt": "A moving object is brought to rest by a resistive force of 50 N over a distance of 5.0 m. What is the work done by the force?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "0.10 J"
+          },
+          {
+            "letter": "B",
+            "text": "10 J"
+          },
+          {
+            "letter": "C",
+            "text": "55 J"
+          },
+          {
+            "letter": "D",
+            "text": "250 J"
+          }
+        ],
+        "correct": "D",
+        "explanation": "W = F × d = 50 N × 5.0 m = 250 J."
+      },
+      {
+        "number": 2,
+        "paperCode": "[0625/12/M/J/24]",
+        "sourceLabel": "From Worksheet 10 · Q6",
+        "prompt": "A box of mass 2.0 kg and weight 20 N is carried to the top of some stairs as shown. How is the work done against gravity on the box calculated?",
+        "image": "/worksheets/physics/diagrams/ws10_p02_img1.png",
+        "imageAlt": "Staircase of vertical height 1.2 m and horizontal width 1.8 m with a box at the bottom.",
+        "options": [
+          {
+            "letter": "A",
+            "text": "2.0 × 1.8"
+          },
+          {
+            "letter": "B",
+            "text": "20 × 1.2"
+          },
+          {
+            "letter": "C",
+            "text": "2.0 × 1.2"
+          },
+          {
+            "letter": "D",
+            "text": "20 × 1.2 × 1.8"
+          }
+        ],
+        "correct": "B",
+        "explanation": "Work against gravity = weight (20 N, NOT mass 2.0 kg!) × vertical height (1.2 m, NOT horizontal length 1.8 m!) = 20 × 1.2."
+      },
+      {
+        "number": 3,
+        "paperCode": "[0625/12/O/N/22]",
+        "sourceLabel": "From Worksheet 10 · Q8",
+        "prompt": "A mass is lifted from rest on the ground to position Y. There is no air resistance. P is the increase in gravitational energy of the mass. Q is the kinetic energy of the mass at Y. Which expression is equal to the mechanical work done on the mass?",
+        "image": "/worksheets/physics/diagrams/ws10_p02_img2.png",
+        "imageAlt": "Block lifted vertically from the ground to height Y.",
+        "options": [
+          {
+            "letter": "A",
+            "text": "P + Q"
+          },
+          {
+            "letter": "B",
+            "text": "P − Q"
+          },
+          {
+            "letter": "C",
+            "text": "Q − P"
+          },
+          {
+            "letter": "D",
+            "text": "P × Q"
+          }
+        ],
+        "correct": "A",
+        "explanation": "Work done equals total energy transferred to the mass: it gained BOTH gravitational potential energy (P) AND kinetic energy (Q), so W = P + Q."
+      },
+      {
+        "number": 4,
+        "paperCode": "[0625/12/O/N/24]",
+        "sourceLabel": "From Worksheet 10 · Q9",
+        "prompt": "A builder lifts one concrete block of weight 170 N from the ground onto a platform using a ladder as shown. What is the useful work done against gravity on one block?",
+        "image": "/worksheets/physics/diagrams/ws10_p03_img1.png",
+        "imageAlt": "Builder climbing a 2.6 m slanted ladder to place blocks onto a platform 2.1 m above the ground.",
+        "options": [
+          {
+            "letter": "A",
+            "text": "360 J"
+          },
+          {
+            "letter": "B",
+            "text": "440 J"
+          },
+          {
+            "letter": "C",
+            "text": "360 W"
+          },
+          {
+            "letter": "D",
+            "text": "440 W"
+          }
+        ],
+        "correct": "A",
+        "explanation": "Use VERTICAL height (2.1 m), not ladder length (2.6 m), and unit J (not W!). W = 170 × 2.1 = 357 J ≈ 360 J."
+      },
+      {
+        "number": 5,
+        "paperCode": "[0625/22/O/N/21]",
+        "sourceLabel": "From Worksheet 10 · Q12",
+        "prompt": "A box of mass m slides down a slope of length l against a frictional force F. It descends a vertical height d. Which row gives the loss in gravitational potential energy and the work done against friction?",
+        "image": "/worksheets/physics/diagrams/ws10_p04_img1.png",
+        "imageAlt": "Box of mass m sliding down an inclined plane of slant length l and vertical drop d against friction force F along the slope.",
+        "tableHeaders": [
+          "Option",
+          "Loss in g.p.e.",
+          "Work done against friction"
+        ],
+        "options": [
+          {
+            "letter": "A",
+            "text": "mgd  |  Fl",
+            "cols": [
+              "mgd",
+              "Fl"
+            ]
+          },
+          {
+            "letter": "B",
+            "text": "mgd  |  Fd",
+            "cols": [
+              "mgd",
+              "Fd"
+            ]
+          },
+          {
+            "letter": "C",
+            "text": "mgl  |  Fl",
+            "cols": [
+              "mgl",
+              "Fl"
+            ]
+          },
+          {
+            "letter": "D",
+            "text": "mgl  |  Fd",
+            "cols": [
+              "mgl",
+              "Fd"
+            ]
+          }
+        ],
+        "correct": "A",
+        "explanation": "GPE depends on vertical height d → mgd. Friction acts ALONG the slope of length l → work against friction = F × l."
+      },
+      {
+        "number": 6,
+        "paperCode": "[0625 / Classic Practice]",
+        "sourceLabel": "From Worksheet 10 · Q15",
+        "prompt": "A student carries a 50 N backpack horizontally at constant speed for 20 m across a level corridor. How much work does the upward supporting force do on the backpack?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "0 J"
+          },
+          {
+            "letter": "B",
+            "text": "2.5 J"
+          },
+          {
+            "letter": "C",
+            "text": "70 J"
+          },
+          {
+            "letter": "D",
+            "text": "1000 J"
+          }
+        ],
+        "correct": "A",
+        "explanation": "The upward force is at 90° (perpendicular) to the horizontal motion. Distance moved in the direction of the upward force is 0 m, so W = 50 × 0 = 0 J!"
+      },
+      {
+        "number": 7,
+        "paperCode": "[0625/11/O/N/21]",
+        "sourceLabel": "From Worksheet 12 · Q1",
+        "prompt": "A scientist uses an electric motor to lift a load through a vertical distance of 2.0 m. He then increases the input power to the motor and repeats the experiment. The efficiency of the motor does not change. Which row correctly describes the effect on the useful work done lifting the load and the time taken?",
+        "tableHeaders": [
+          "Option",
+          "Useful work done",
+          "Time taken"
+        ],
+        "options": [
+          {
+            "letter": "A",
+            "text": "decreases  |  decreases",
+            "cols": [
+              "decreases",
+              "decreases"
+            ]
+          },
+          {
+            "letter": "B",
+            "text": "stays the same  |  decreases",
+            "cols": [
+              "stays the same",
+              "decreases"
+            ]
+          },
+          {
+            "letter": "C",
+            "text": "decreases  |  stays the same",
+            "cols": [
+              "decreases",
+              "stays the same"
+            ]
+          },
+          {
+            "letter": "D",
+            "text": "stays the same  |  stays the same",
+            "cols": [
+              "stays the same",
+              "stays the same"
+            ]
+          }
+        ],
+        "correct": "B",
+        "explanation": "Same load lifted through the same 2.0 m height → useful work W = mgh STAYS THE SAME. Greater useful power does the same work in LESS time (t = W ÷ P)."
+      },
+      {
+        "number": 8,
+        "paperCode": "[0625/11/O/N/23]",
+        "sourceLabel": "From Worksheet 12 · Q2",
+        "prompt": "A pump does 460 000 J of work to raise water to fill a tank. It takes 7 minutes to fill the tank. What is the power of the pump?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "1.1 kW"
+          },
+          {
+            "letter": "B",
+            "text": "66 kW"
+          },
+          {
+            "letter": "C",
+            "text": "3200 kW"
+          },
+          {
+            "letter": "D",
+            "text": "190 000 kW"
+          }
+        ],
+        "correct": "A",
+        "explanation": "Convert minutes to seconds! t = 7 × 60 = 420 s. P = W ÷ t = 460 000 ÷ 420 = 1095 W ≈ 1.1 kW."
+      },
+      {
+        "number": 9,
+        "paperCode": "[0625/12/F/M/25]",
+        "sourceLabel": "From Worksheet 12 · Q5",
+        "prompt": "A boy produces an average useful power output of 60 W as he rides his bicycle for 2.0 minutes. How much useful energy does he transfer?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "0.50 J"
+          },
+          {
+            "letter": "B",
+            "text": "30 J"
+          },
+          {
+            "letter": "C",
+            "text": "120 J"
+          },
+          {
+            "letter": "D",
+            "text": "7200 J"
+          }
+        ],
+        "correct": "D",
+        "explanation": "Convert 2.0 minutes = 120 s. E = P × t = 60 W × 120 s = 7200 J."
+      },
+      {
+        "number": 10,
+        "paperCode": "[0625/12/O/N/23]",
+        "sourceLabel": "From Worksheet 12 · Q9",
+        "prompt": "An electric car is charged overnight. In 8.0 hours, 180 MJ of energy is transferred. What is the power of the charger?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "6.3 kW"
+          },
+          {
+            "letter": "B",
+            "text": "380 kW"
+          },
+          {
+            "letter": "C",
+            "text": "23 MW"
+          },
+          {
+            "letter": "D",
+            "text": "1400 MW"
+          }
+        ],
+        "correct": "A",
+        "explanation": "Convert BOTH units: E = 180 MJ = 180 × 10⁶ J; t = 8.0 × 3600 = 28 800 s. P = 180 000 000 ÷ 28 800 = 6250 W ≈ 6.3 kW."
+      },
+      {
+        "number": 11,
+        "paperCode": "[0625/13/O/N/21]",
+        "sourceLabel": "From Worksheet 12 · Q13",
+        "prompt": "A weightlifter picks up a stone ball and places it on a shelf. Each lift takes the same time. Which situation requires the greatest power?",
+        "image": "/worksheets/physics/diagrams/ws12_p04_img1.png",
+        "imageAlt": "Four lifts A–D comparing a small or large stone ball lifted onto a low or high shelf: A small-low, B large-low, C small-high, D large-high.",
+        "options": [
+          {
+            "letter": "A",
+            "text": "Situation A (small ball, low shelf)"
+          },
+          {
+            "letter": "B",
+            "text": "Situation B (large ball, low shelf)"
+          },
+          {
+            "letter": "C",
+            "text": "Situation C (small ball, high shelf)"
+          },
+          {
+            "letter": "D",
+            "text": "Situation D (large ball, high shelf)"
+          }
+        ],
+        "correct": "D",
+        "explanation": "Same time for all four → greatest power requires greatest work W = mgh. Situation D lifts the heaviest (largest) ball to the highest shelf."
+      },
+      {
+        "number": 12,
+        "paperCode": "[0625 / Classic Practice]",
+        "sourceLabel": "From Worksheet 12 · Q20",
+        "prompt": "A car moves at a steady speed of 25 m/s against total resistive forces of 640 N. What useful power does the engine deliver to the wheels?",
+        "options": [
+          {
+            "letter": "A",
+            "text": "25.6 W"
+          },
+          {
+            "letter": "B",
+            "text": "1.6 kW"
+          },
+          {
+            "letter": "C",
+            "text": "16 kW"
+          },
+          {
+            "letter": "D",
+            "text": "64 kW"
+          }
+        ],
+        "correct": "C",
+        "explanation": "At steady speed, driving force = resistive force = 640 N. Power P = F × v = 640 × 25 = 16 000 W = 16 kW."
+      }
+    ],
+    "structured": [
+      {
+        "number": 1,
+        "paperCode": "[0625/41/O/N/21]",
+        "sourceLabel": "From Worksheet 11 · Question 1",
+        "stem": "A train of mass 1.8 × 10⁵ kg moves at 20 m/s between t = 15 s and t = 25 s, then decelerates uniformly to rest in a further 24 s (covering a braking distance of 240 m, shown in Fig. 4.1).",
+        "image": "/worksheets/physics/diagrams/ws11_p01_img1.png",
+        "imageAlt": "Distance-time graph for the decelerating train between t = 25 s (320 m) and t = 49 s (560 m), showing 240 m braking distance.",
+        "parts": [
+          {
+            "label": "(a)",
+            "prompt": "Calculate the kinetic energy of the train between t = 15 s and t = 25 s.",
+            "marks": 3,
+            "answerLinePrefix": "kinetic energy =",
+            "answerLineUnit": "J",
+            "extraLines": 2,
+            "hint": "Eₖ = ½mv² = 0.5 × (1.8 × 10⁵) × 20².",
+            "markScheme": [
+              "State Eₖ = ½mv² [B1]",
+              "Substitute ½ × 1.8 × 10⁵ × 20² [M1]",
+              "3.6 × 10⁷ J (36 MJ) [A1]"
+            ],
+            "finalAnswer": "3.6 × 10⁷ J"
+          },
+          {
+            "label": "(b) (i)",
+            "prompt": "Define work done.",
+            "marks": 2,
+            "extraLines": 2,
+            "hint": "Give the exact Cambridge definition: force × distance moved in the direction of the force (or energy transferred mechanically).",
+            "markScheme": [
+              "Force × distance moved [1]",
+              "...in the direction of the force (equals energy transferred) [1]"
+            ],
+            "finalAnswer": "Force × distance moved in the direction of the force."
+          },
+          {
+            "label": "(b) (ii)",
+            "prompt": "Using the braking distance (240 m) and your answer to (a), calculate the resultant resistive force while decelerating.",
+            "marks": 2,
+            "answerLinePrefix": "resultant force =",
+            "answerLineUnit": "N",
+            "extraLines": 2,
+            "hint": "Work done by brakes = loss in kinetic energy → F × d = 3.6 × 10⁷ J.",
+            "markScheme": [
+              "W = F × d → F = (3.6 × 10⁷) ÷ 240 [M1]",
+              "F = 1.5 × 10⁵ N (150 kN) [A1]"
+            ],
+            "finalAnswer": "1.5 × 10⁵ N"
+          }
+        ],
+        "totalMarks": 7
+      },
+      {
+        "number": 2,
+        "paperCode": "[0625/32/O/N/23]",
+        "sourceLabel": "From Worksheet 11 · Question 3",
+        "stem": "A student carries a pile of books of mass 3.2 kg from the bottom to the top of stairs of vertical height 4.5 m. (Take g = 9.8 N/kg.)",
+        "image": "/worksheets/physics/diagrams/ws11_p02_img1.png",
+        "imageAlt": "Student holding a pile of books at the bottom of stairs of vertical height 4.5 m.",
+        "parts": [
+          {
+            "label": "(a)",
+            "prompt": "Calculate the weight of the books.",
+            "marks": 2,
+            "answerLinePrefix": "weight =",
+            "answerLineUnit": "N",
+            "extraLines": 2,
+            "hint": "W = m × g = 3.2 × 9.8.",
+            "markScheme": [
+              "W = m × g = 3.2 × 9.8 [M1]",
+              "W = 31.36 N ≈ 31 N [A1]"
+            ],
+            "finalAnswer": "31 N (31.4 N)"
+          },
+          {
+            "label": "(b) (i)",
+            "prompt": "Show that the work done on the books is approximately 140 J.",
+            "marks": 3,
+            "extraLines": 3,
+            "hint": "Work = force (weight) × vertical height = 31.36 × 4.5.",
+            "markScheme": [
+              "State W = F × d [B1]",
+              "Substitute 31.36 × 4.5 (or 31 × 4.5) [M1]",
+              "141.1 J ≈ 140 J [A1]"
+            ],
+            "finalAnswer": "31.36 × 4.5 = 141 J ≈ 140 J"
+          },
+          {
+            "label": "(b) (ii)",
+            "prompt": "Determine the gravitational potential energy gained by the books and give a reason.",
+            "marks": 2,
+            "answerLinePrefix": "g.p.e. =",
+            "answerLineUnit": "J",
+            "extraLines": 2,
+            "hint": "Remember W = ΔE! Lifting work goes directly into the GPE store.",
+            "markScheme": [
+              "140 J (or 141 J) [1]",
+              "Reason: work done lifting against gravity equals energy transferred to the gravitational potential store (W = ΔE) [1]"
+            ],
+            "finalAnswer": "140 J — work done equals energy transferred to GPE."
+          }
+        ],
+        "totalMarks": 7
+      },
+      {
+        "number": 3,
+        "paperCode": "[0625/31/O/N/25]",
+        "sourceLabel": "From Worksheet 13 · Question 1",
+        "stem": "Fig. 4.1 shows a student doing 'step-up' exercises onto a box of height 0.40 m. The weight of the student is 600 N.",
+        "image": "/worksheets/physics/diagrams/ws13_p01_img1.png",
+        "imageAlt": "Student stepping up onto a 0.40 m high exercise box on the floor.",
+        "imageCaption": "Fig. 4.1",
+        "parts": [
+          {
+            "label": "(a) (i)",
+            "prompt": "Calculate the work done by the student in rising 0.40 m.",
+            "marks": 3,
+            "answerLinePrefix": "work done =",
+            "answerLineUnit": "J",
+            "extraLines": 2,
+            "hint": "600 N is ALREADY weight (do NOT multiply by 9.8!). Just multiply 600 × 0.40.",
+            "markScheme": [
+              "State W = F × d [B1]",
+              "Substitute 600 × 0.40 [M1]",
+              "240 J [A1]"
+            ],
+            "finalAnswer": "240 J"
+          },
+          {
+            "label": "(a) (ii)",
+            "prompt": "State two energy stores that increase as the student's chemical energy store decreases.",
+            "marks": 2,
+            "extraLines": 2,
+            "hint": "She rises higher AND warms up while exercising!",
+            "markScheme": [
+              "Gravitational potential (energy store) [1]",
+              "Internal / thermal (energy store) — also accept kinetic (while stepping up) [1]"
+            ],
+            "finalAnswer": "Gravitational potential store and internal (thermal) store."
+          },
+          {
+            "label": "(b)",
+            "prompt": "Another student transfers 3600 J of energy in 30 s. Calculate the student's power.",
+            "marks": 3,
+            "answerLinePrefix": "student's power =",
+            "answerLineUnit": "W",
+            "extraLines": 2,
+            "hint": "P = ΔE ÷ t = 3600 ÷ 30.",
+            "markScheme": [
+              "State P = ΔE ÷ t (or W ÷ t) [B1]",
+              "Substitute 3600 ÷ 30 [M1]",
+              "120 W [A1]"
+            ],
+            "finalAnswer": "120 W"
+          }
+        ],
+        "totalMarks": 8
+      },
+      {
+        "number": 4,
+        "paperCode": "[0625/32/O/N/25 & Classic]",
+        "sourceLabel": "From Worksheet 13 · Questions 2 & 5",
+        "stem": "Calculations of mechanical power and efficiency in industrial machines. (Take g = 9.8 N/kg.)",
+        "parts": [
+          {
+            "label": "(a)",
+            "prompt": "A machine pushes a large box across a flat horizontal floor with a constant force of 860 N for 15 m in 18 s. Calculate the power of the machine. Include the unit.",
+            "marks": 4,
+            "answerLinePrefix": "power = .......................   unit:",
+            "answerLineUnit": "",
+            "extraLines": 3,
+            "hint": "First find work W = 860 × 15, then divide by 18 s. Don't forget to write W (watts)!",
+            "markScheme": [
+              "W = F × d = 860 × 15 = 12 900 J [M1]",
+              "P = W ÷ t = 12 900 ÷ 18 [M1]",
+              "716.7 ≈ 720 [A1]",
+              "Unit: W (or watts / J/s) [B1]"
+            ],
+            "finalAnswer": "720 W (717 W)"
+          },
+          {
+            "label": "(b) (i)",
+            "prompt": "An electric lift raises a total mass of 640 kg through 18 m in 15 s. Calculate the useful output power of the lift.",
+            "marks": 3,
+            "answerLinePrefix": "output power =",
+            "answerLineUnit": "W",
+            "extraLines": 3,
+            "hint": "Useful work = mgh = 640 × 9.8 × 18; then divide by 15 s.",
+            "markScheme": [
+              "Useful work W = mgh = 640 × 9.8 × 18 = 112 896 J [M1]",
+              "P = W ÷ t = 112 896 ÷ 15 [M1]",
+              "P = 7526.4 W ≈ 7500 W (7.5 kW) [A1]"
+            ],
+            "finalAnswer": "7530 W (7.5 kW)"
+          },
+          {
+            "label": "(b) (ii)",
+            "prompt": "The electrical input power to the lift is 12 kW. Calculate the efficiency of the lift.",
+            "marks": 2,
+            "answerLinePrefix": "efficiency =",
+            "answerLineUnit": "%",
+            "extraLines": 2,
+            "hint": "Convert 12 kW to 12 000 W so both powers have the same unit!",
+            "markScheme": [
+              "12 kW = 12 000 W; Efficiency = (7526.4 ÷ 12 000) × 100% [M1]",
+              "Efficiency = 62.7% ≈ 63% [A1]"
+            ],
+            "finalAnswer": "63% (62.7%)"
+          }
+        ],
+        "totalMarks": 9
+      }
+    ]
+  }
+]
