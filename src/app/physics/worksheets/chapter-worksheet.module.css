@@ -580,4 +580,161 @@
   margin: 0;
   padding-left: 1.15rem;
   line-height: 1.5;
+  list-style: disc;
+}
+
+/* From-scratch beginner explanation dropdown (MCQs & Structured parts) */
+.explainBox {
+  margin-top: 0.65rem;
+  border-radius: 9px;
+  border: 1.2px solid color-mix(in srgb, #2563eb 34%, var(--color-ink) 12%);
+  background: color-mix(in srgb, #2563eb 5%, var(--color-surface));
+  overflow: hidden;
+}
+
+.disclosures .explainBox {
+  margin-top: 0;
+}
+
+.explainBox summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.56rem 0.82rem;
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  user-select: none;
+}
+
+.explainBox summary::-webkit-details-marker {
+  display: none;
+}
+
+:global([data-theme="dark"]) .explainBox summary {
+  color: #93c5fd;
+}
+
+.explainBox summary:hover {
+  background: color-mix(in srgb, #2563eb 8%, transparent);
+}
+
+.explainSummaryLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.explainChevron {
+  flex: none;
+  transition: transform 0.18s ease;
+}
+
+.explainBox[open] .explainChevron {
+  transform: rotate(180deg);
+}
+
+.explainBody {
+  padding: 0.78rem 0.9rem 0.9rem;
+  border-top: 1px solid color-mix(in srgb, #2563eb 22%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  font-size: 0.89rem;
+  line-height: 1.54;
+  color: var(--color-ink);
+}
+
+.explainBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+
+.explainBlock p {
+  margin: 0;
+}
+
+.explainKicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #1d4ed8;
+}
+
+:global([data-theme="dark"]) .explainKicker {
+  color: #93c5fd;
+}
+
+.explainConcept {
+  padding: 0.55rem 0.75rem;
+  border-radius: 7px;
+  border-left: 3px solid #006d76;
+  background: color-mix(in srgb, #006d76 8%, var(--color-surface));
+}
+
+:global([data-theme="dark"]) .explainConcept {
+  border-left-color: #5eead4;
+}
+
+.explainSteps {
+  margin: 0.15rem 0 0;
+  padding-left: 1.35rem;
+  list-style: decimal;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.explainSteps li::marker {
+  color: #006d76;
+  font-weight: 750;
+}
+
+:global([data-theme="dark"]) .explainSteps li::marker {
+  color: #5eead4;
+}
+
+.explainWhy {
+  padding: 0.58rem 0.78rem;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, #15803d 38%, transparent);
+  background: color-mix(in srgb, #16a34a 9%, var(--color-surface));
+}
+
+.explainWhyHead {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.25rem;
+}
+
+.explainAnsPill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.12rem 0.48rem;
+  border-radius: 999px;
+  background: #15803d;
+  color: #fff;
+}
+
+.explainTrap {
+  padding: 0.55rem 0.75rem;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, #d97706 48%, transparent);
+  background: color-mix(in srgb, #f59e0b 10%, var(--color-surface));
+}
+
+.explainTrap .explainKicker {
+  color: #b45309;
+}
+
+:global([data-theme="dark"]) .explainTrap .explainKicker {
+  color: #fbbf24;
 }

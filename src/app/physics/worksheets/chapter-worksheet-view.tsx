@@ -2,13 +2,18 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { BookOpen, CheckCircle2, Download, Lightbulb, RotateCcw, XCircle } from "lucide-react";
+import { BookOpen, CheckCircle2, ChevronDown, Download, HelpCircle, Lightbulb, RotateCcw, XCircle } from "lucide-react";
 import {
   CHAPTER_WORKSHEETS,
   chapterWorksheetTotalMarks,
   type ChapterMcq,
   type ChapterStructuredQuestion,
 } from "@/lib/data/physics-workshop/chapter-worksheets";
+import {
+  getMcqDeepExplanation,
+  getStructuredPartDeepExplanation,
+  type McqDeepExplanation,
+} from "@/lib/data/physics-workshop/explanations";
 import s from "./chapter-worksheet.module.css";
 
 interface Props {
@@ -159,6 +164,7 @@ export function ChapterWorksheetView({ chapterNumber, onSelectChapter }: Props) 
             <McqCard
               key={`${ws.chapterNumber}-mcq-${q.number}`}
               question={q}
+              deepExplanation={getMcqDeepExplanation(ws.chapterNumber, q.number)}
               picked={picks[keyFor(q.number)] ?? null}
               forceReveal={revealAllMcq}
               onPick={(letter) =>
@@ -175,7 +181,7 @@ export function ChapterWorksheetView({ chapterNumber, onSelectChapter }: Props) 
           <div>
             <h3 id="cw-sec-b">Section B — Structured Past-Paper Questions (0625)</h3>
             <p className={s.scoreLine}>
-              {ws.structured.length} exam questions · <strong>{structMarks} marks</strong> · Attempt on paper or in the scratchpad, then open the mark scheme.
+              {ws.structured.length} exam questions · <strong>{structMarks} marks</strong> · Attempt on paper or in the scratchpad, or open the from-scratch explanation dropdown under any part.
             </p>
           </div>
         </header>
@@ -184,6 +190,7 @@ export function ChapterWorksheetView({ chapterNumber, onSelectChapter }: Props) 
           {ws.structured.map((q) => (
             <StructuredCard
               key={`${ws.chapterNumber}-struct-${q.number}`}
+              chapterNumber={ws.chapterNumber}
               question={q}
             />
           ))}
@@ -195,11 +202,13 @@ export function ChapterWorksheetView({ chapterNumber, onSelectChapter }: Props) 
 
 function McqCard({
   question: q,
+  deepExplanation,
   picked,
   forceReveal,
   onPick,
 }: {
   question: ChapterMcq;
+  deepExplanation?: McqDeepExplanation;
   picked: "A" | "B" | "C" | "D" | null;
   forceReveal: boolean;
   onPick: (letter: "A" | "B" | "C" | "D") => void;
@@ -303,11 +312,54 @@ function McqCard({
           <p>{q.explanation}</p>
         </div>
       )}
+
+      {deepExplanation && (
+        <details className={s.explainBox}>
+          <summary>
+            <span className={s.explainSummaryLeft}>
+              <HelpCircle size={15} aria-hidden="true" />
+              Explain Q{q.number} from scratch (step-by-step &amp; why)
+            </span>
+            <ChevronDown size={16} className={s.explainChevron} aria-hidden="true" />
+          </summary>
+          <div className={s.explainBody}>
+            <div className={s.explainBlock}>
+              <span className={s.explainKicker}>1. What this question is asking</span>
+              <p>{deepExplanation.inPlainEnglish}</p>
+            </div>
+            <div className={`${s.explainBlock} ${s.explainConcept}`}>
+              <span className={s.explainKicker}>2. The physics idea (from zero)</span>
+              <p>{deepExplanation.conceptFromZero}</p>
+            </div>
+            <div className={s.explainBlock}>
+              <span className={s.explainKicker}>3. Step-by-step walkthrough</span>
+              <ol className={s.explainSteps}>
+                {deepExplanation.steps.map((step, i) => (
+                  <li key={i}>{step}</li>
+                ))}
+              </ol>
+            </div>
+            <div className={`${s.explainBlock} ${s.explainWhy}`}>
+              <div className={s.explainWhyHead}>
+                <span className={s.explainAnsPill}>Answer: {q.correct}</span>
+                <span className={s.explainKicker}>4. Why {q.correct} wins &amp; why the others are wrong</span>
+              </div>
+              <p>{deepExplanation.whyRightAndWrong}</p>
+            </div>
+          </div>
+        </details>
+      )}
     </li>
   );
 }
 
-function StructuredCard({ question: q }: { question: ChapterStructuredQuestion }) {
+function StructuredCard({
+  chapterNumber,
+  question: q,
+}: {
+  chapterNumber: number;
+  question: ChapterStructuredQuestion;
+}) {
   const [drafts, setDrafts] = useState<Record<string, string>>({});
 
   return (
@@ -352,66 +404,103 @@ function StructuredCard({ question: q }: { question: ChapterStructuredQuestion }
       )}
 
       <div className={s.parts}>
-        {q.parts.map((part) => (
-          <div key={part.label} className={s.part}>
-            <div className={s.partHead}>
-              <p>
-                <strong>{part.label}</strong> {part.prompt}
-              </p>
-              <span className={s.marksTag}>[{part.marks}]</span>
+        {q.parts.map((part) => {
+          const deepPart = getStructuredPartDeepExplanation(chapterNumber, q.number, part.label);
+          return (
+            <div key={part.label} className={s.part}>
+              <div className={s.partHead}>
+                <p>
+                  <strong>{part.label}</strong> {part.prompt}
+                </p>
+                <span className={s.marksTag}>[{part.marks}]</span>
+              </div>
+
+              {part.image && (
+                <figure className={s.figure}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={part.image} alt={part.imageAlt ?? `Diagram for ${part.label}`} loading="lazy" />
+                  {part.imageCaption && <figcaption>{part.imageCaption}</figcaption>}
+                </figure>
+              )}
+
+              <label className={s.scratchLabel}>
+                <span>
+                  Your working / answer {part.answerLineUnit ? `(${part.answerLineUnit})` : ""}
+                </span>
+                <textarea
+                  rows={2}
+                  value={drafts[part.label] ?? ""}
+                  placeholder={
+                    part.answerLinePrefix
+                      ? `${part.answerLinePrefix} ... ${part.answerLineUnit ?? ""}`
+                      : "Write equation, substitution, and final answer with units..."
+                  }
+                  onChange={(e) =>
+                    setDrafts((prev) => ({ ...prev, [part.label]: e.target.value }))
+                  }
+                />
+              </label>
+
+              <div className={s.disclosures}>
+                {deepPart && (
+                  <details className={s.explainBox}>
+                    <summary>
+                      <span className={s.explainSummaryLeft}>
+                        <HelpCircle size={15} aria-hidden="true" />
+                        Explain {part.label} from scratch (step-by-step &amp; why)
+                      </span>
+                      <ChevronDown size={16} className={s.explainChevron} aria-hidden="true" />
+                    </summary>
+                    <div className={s.explainBody}>
+                      <div className={s.explainBlock}>
+                        <span className={s.explainKicker}>1. What {part.label} is asking</span>
+                        <p>{deepPart.inPlainEnglish}</p>
+                      </div>
+                      <div className={`${s.explainBlock} ${s.explainConcept}`}>
+                        <span className={s.explainKicker}>2. The physics idea &amp; why it works</span>
+                        <p>{deepPart.conceptFromZero}</p>
+                      </div>
+                      <div className={s.explainBlock}>
+                        <span className={s.explainKicker}>3. Step-by-step solution (how to earn every mark)</span>
+                        <ol className={s.explainSteps}>
+                          {deepPart.steps.map((step, i) => (
+                            <li key={i}>{step}</li>
+                          ))}
+                        </ol>
+                      </div>
+                      <div className={`${s.explainBlock} ${s.explainTrap}`}>
+                        <span className={s.explainKicker}>4. Watch out (common mistake)</span>
+                        <p>{deepPart.watchOut}</p>
+                      </div>
+                    </div>
+                  </details>
+                )}
+
+                <details className={s.hintBox}>
+                  <summary>
+                    <Lightbulb size={14} aria-hidden="true" />
+                    Quick hint for {part.label}
+                  </summary>
+                  <p>{part.hint}</p>
+                </details>
+
+                <details className={s.msBox}>
+                  <summary>Mark scheme &amp; worked solution for {part.label}</summary>
+                  <div className={s.msBody}>
+                    <p className={s.msFinal}>
+                      <strong>Final answer:</strong> {part.finalAnswer}
+                    </p>
+                    <ul>
+                      {part.markScheme.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </details>
+              </div>
             </div>
-
-            {part.image && (
-              <figure className={s.figure}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={part.image} alt={part.imageAlt ?? `Diagram for ${part.label}`} loading="lazy" />
-                {part.imageCaption && <figcaption>{part.imageCaption}</figcaption>}
-              </figure>
-            )}
-
-            <label className={s.scratchLabel}>
-              <span>
-                Your working / answer {part.answerLineUnit ? `(${part.answerLineUnit})` : ""}
-              </span>
-              <textarea
-                rows={2}
-                value={drafts[part.label] ?? ""}
-                placeholder={
-                  part.answerLinePrefix
-                    ? `${part.answerLinePrefix} ... ${part.answerLineUnit ?? ""}`
-                    : "Write equation, substitution, and final answer with units..."
-                }
-                onChange={(e) =>
-                  setDrafts((prev) => ({ ...prev, [part.label]: e.target.value }))
-                }
-              />
-            </label>
-
-            <div className={s.disclosures}>
-              <details className={s.hintBox}>
-                <summary>
-                  <Lightbulb size={14} aria-hidden="true" />
-                  Hint for {part.label}
-                </summary>
-                <p>{part.hint}</p>
-              </details>
-
-              <details className={s.msBox}>
-                <summary>Mark scheme &amp; worked solution for {part.label}</summary>
-                <div className={s.msBody}>
-                  <p className={s.msFinal}>
-                    <strong>Final answer:</strong> {part.finalAnswer}
-                  </p>
-                  <ul>
-                    {part.markScheme.map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
-                </div>
-              </details>
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </article>
   );

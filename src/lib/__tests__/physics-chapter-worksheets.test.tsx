@@ -8,6 +8,10 @@ import {
   getChapterWorksheet,
 } from "@/lib/data/physics-workshop/chapter-worksheets";
 import {
+  getMcqDeepExplanation,
+  getStructuredPartDeepExplanation,
+} from "@/lib/data/physics-workshop/explanations";
+import {
   CRAM_CHAPTER_ORDER,
   PHYSICS_COURSEBOOK_GUIDES,
 } from "@/lib/data/g9-british-sem1/physics-coursebook-guide";
@@ -90,5 +94,52 @@ describe("Dedicated 1-chapter Physics worksheets & 3rd Edition Coursebook guides
     expect(wsHtml).toContain("Section A — Multiple Choice Questions");
     expect(wsHtml).toContain("Section B — Structured Past-Paper Questions");
     expect(wsHtml).toContain("Download / Print PDF");
+    expect(wsHtml).toContain("Explain Q1 from scratch");
+    expect(wsHtml).toContain("Explain (a) from scratch");
+  });
+
+  it("provides a complete from-scratch explanation dropdown for every single MCQ and structured part across Ch. 4–8", () => {
+    let mcqCount = 0;
+    let partCount = 0;
+
+    for (const ws of CHAPTER_WORKSHEETS) {
+      for (const mcq of ws.mcqs) {
+        const deep = getMcqDeepExplanation(ws.chapterNumber, mcq.number);
+        expect(deep, `Missing MCQ explanation Ch ${ws.chapterNumber} Q${mcq.number}`).toBeDefined();
+        expect(deep!.inPlainEnglish.length).toBeGreaterThan(20);
+        expect(deep!.conceptFromZero.length).toBeGreaterThan(20);
+        expect(deep!.steps.length).toBeGreaterThanOrEqual(2);
+        expect(deep!.whyRightAndWrong.length).toBeGreaterThan(20);
+        mcqCount++;
+      }
+
+      for (const sq of ws.structured) {
+        for (const part of sq.parts) {
+          const deep = getStructuredPartDeepExplanation(ws.chapterNumber, sq.number, part.label);
+          expect(
+            deep,
+            `Missing Structured explanation Ch ${ws.chapterNumber} Q${sq.number} ${part.label}`,
+          ).toBeDefined();
+          expect(deep!.inPlainEnglish.length).toBeGreaterThan(20);
+          expect(deep!.conceptFromZero.length).toBeGreaterThan(20);
+          expect(deep!.steps.length).toBeGreaterThanOrEqual(2);
+          expect(deep!.watchOut.length).toBeGreaterThan(15);
+          partCount++;
+        }
+      }
+    }
+
+    expect(mcqCount).toBe(58);
+    expect(partCount).toBe(63);
+
+    // Ch. 5 deep explanations must also exclude pressure concepts
+    const ch5 = getChapterWorksheet(5)!;
+    const ch5DeepText = [
+      ...ch5.mcqs.map((m) => JSON.stringify(getMcqDeepExplanation(5, m.number))),
+      ...ch5.structured.flatMap((sq) =>
+        sq.parts.map((p) => JSON.stringify(getStructuredPartDeepExplanation(5, sq.number, p.label))),
+      ),
+    ].join(" ");
+    expect(ch5DeepText).not.toMatch(/\bpascal\b|\bbarometer\b|\bmanometer\b|\bhydrostatic\b/i);
   });
 });
