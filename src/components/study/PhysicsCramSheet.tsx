@@ -23,7 +23,7 @@ const FORMULA_ROWS = [
   {
     topic: "Gravitational PE · 1.7.1",
     formula: "$\\Delta E_p = mg\\Delta h$",
-    notes: "Use 2026 standard $g = 9.8\\text{ N/kg}$ ($\\Delta h$ in $\\text{m}$). Friction-free fall: $mg\\Delta h = \\frac{1}{2}mv^2$.",
+    notes: "Use the value of $g$ given in the question. Here, $g = 9.8\\text{ N/kg}$ ($\\Delta h$ in $\\text{m}$). For a fall from rest without drag, use the positive drop $h$ in $mgh = \\frac{1}{2}mv^2$.",
   },
   {
     topic: "Efficiency · 1.7.3",
@@ -81,22 +81,22 @@ export function PhysicsCramSheet() {
             {FORMULA_ROWS.map((row) => (
               <div
                 key={row.topic}
-                className="grid gap-2 px-3 py-2.5 text-xs sm:grid-cols-12 sm:items-center sm:gap-4"
+                className="grid gap-2 px-4 py-4 text-sm lg:grid-cols-12 lg:items-center lg:gap-4"
               >
-                <span className="font-mono text-[11px] font-medium text-ink-muted sm:col-span-3">
+                <span className="font-semibold text-ink lg:col-span-3">
                   {row.topic}
                 </span>
-                <span className="text-sm font-medium text-ink sm:col-span-3">
+                <span className="overflow-x-auto text-base font-medium text-ink lg:col-span-4">
                   <MathText text={row.formula} />
                 </span>
-                <span className="leading-relaxed text-ink-muted sm:col-span-6">
+                <span className="leading-relaxed text-ink-muted lg:col-span-5">
                   <MathText text={row.notes} />
                 </span>
               </div>
             ))}
           </div>
 
-          <div className="grid gap-4 border-t border-black/[0.07] pt-3 text-xs md:grid-cols-3">
+          <div className="grid gap-4 border-t border-black/[0.07] pt-3 text-sm md:grid-cols-3">
             <div>
               <p className="font-medium text-ink">7 Energy stores (2026)</p>
               <p className="mt-1 leading-relaxed text-ink-muted">
@@ -106,7 +106,7 @@ export function PhysicsCramSheet() {
             <div>
               <p className="font-medium text-ink">4 Transfer pathways</p>
               <p className="mt-1 leading-relaxed text-ink-muted">
-                Mechanical working (forces), electrical working (current), heating, radiation (light, IR, sound waves).
+                Forces do mechanical work. Currents do electrical work. Energy also travels by heating and by waves such as light and sound.
               </p>
             </div>
             <div>

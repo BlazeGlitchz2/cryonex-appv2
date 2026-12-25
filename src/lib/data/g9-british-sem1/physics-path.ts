@@ -4,6 +4,7 @@ export interface PhysicsPart {
   name: string;
   title: string;
   idea: string;
+  cue: string;
   example: string;
   lines: string[];
   ask: string;
@@ -30,6 +31,7 @@ export const PHYSICS_PATHS: Record<string, PhysicsPath> = {
         name: "Door and hinge",
         title: "Why is the handle far from the hinge?",
         idea: "A force is a push or a pull. A pivot is the point something turns around. On a door, that’s the hinge. A force’s turning effect about the pivot is its moment.",
+        cue: "When a question asks for a turning effect, circle the pivot. Mark the force in newtons and the perpendicular distance in metres. Multiply them to get N m.",
         example: "Push straight into the door with a force of 10 newtons (N). Compare two places to push.",
         lines: [
           "Measure from the hinge in metres (m). For this straight push, multiply force by distance to get the moment.",
@@ -49,6 +51,7 @@ export const PHYSICS_PATHS: Record<string, PhysicsPath> = {
         name: "Which distance?",
         title: "What if you push at an angle?",
         idea: "A force has a direction. Extend its arrow in both directions to make an imaginary straight line. This is its line of action.",
+        cue: "If an arrow slopes across a diagram, extend it with a ruler. Draw a line from the pivot that meets it at 90°. Use that length for d.",
         example: "A 30 cm handle sticks out from a bolt. You pull diagonally with 20 N. The shortest gap from the bolt to the force line is 15 cm.",
         lines: [
           "From the bolt, draw a line that meets the force line at a right angle (90°). This is the perpendicular distance.",
@@ -68,6 +71,7 @@ export const PHYSICS_PATHS: Record<string, PhysicsPath> = {
         name: "Balancing a beam",
         title: "Can a lighter weight balance a heavier one?",
         idea: "A beam is a straight bar. Think of a seesaw. Viewed from the side, a downward pull on the right turns it clockwise, the way clock hands move. A downward pull on the left turns it the other way.",
+        cue: "When a beam stays level, group the forces by which way they turn it. Write the clockwise total on one side of an equals sign and the anticlockwise total on the other.",
         example: "A 6 N weight hangs 4 m to the left of the pivot. Where should an 8 N weight hang on the right? Ignore the bar’s weight.",
         lines: [
           "Left turning effect: 6 × 4 = 24 N m anticlockwise.",
@@ -88,6 +92,7 @@ export const PHYSICS_PATHS: Record<string, PhysicsPath> = {
         name: "The ruler’s own weight",
         title: "Where does the ruler’s weight act?",
         idea: "Weight is the downward pull of gravity. A uniform ruler has the same mass in every equal length. Its own weight acts as if concentrated at the middle.",
+        cue: "Underline “uniform”. Add a downward arrow at the midpoint for the ruler’s own weight. Measure from the pivot to that arrow, even if the scale starts elsewhere.",
         example: "A uniform 100 cm ruler balances perfectly. It weighs 4 N. Its support is at 30 cm. A block hangs at 10 cm. Find the block’s weight and the upward push of the support.",
         lines: [
           "The ruler’s middle is at 50 cm. Its weight acts 50 − 30 = 20 cm right of the support.",
@@ -109,6 +114,7 @@ export const PHYSICS_PATHS: Record<string, PhysicsPath> = {
         name: "Staying upright",
         title: "Why does a tall bottle tip first?",
         idea: "The centre of gravity is the point where all the weight seems to act. Near Earth it’s also the centre of mass. Picture a vertical line down from that point.",
+        cue: "For a stability question, mark the centre of gravity and draw a vertical line down. Say where it lands relative to the base and which way the weight turns the object.",
         example: "Put a tall, narrow bottle and a low, wide bowl on a tray. Slowly tilt the tray without letting either slide.",
         lines: [
           "The base is the area supporting each object. The bottle’s centre of gravity is higher than the bowl’s.",
@@ -138,6 +144,7 @@ export const PHYSICS_PATHS: Record<string, PhysicsPath> = {
         name: "Stretch or length?",
         title: "How much did the spring stretch?",
         idea: "Hold the top of a spring and pull the bottom. The pull is a force, measured in newtons (N). The extra length you create is called extension.",
+        cue: "If you see two lengths, label them before and after. Subtract before from after to find the extension x. Convert to metres if the question asks for N/m.",
         example: "A spring is 12 cm long. A 6 N pull makes it 15 cm long.",
         lines: [
           "Write the longer length first: 15 cm.",
@@ -156,6 +163,7 @@ export const PHYSICS_PATHS: Record<string, PhysicsPath> = {
         name: "Stiffness",
         title: "Which spring is harder to stretch?",
         idea: "The spring constant tells you how much force each unit of extension takes. A higher value means a stiffer spring.",
+        cue: "Read the unit first. N/m means newtons per metre, so divide force in newtons by extension in metres. Use the straight section through the origin.",
         example: "At a 6 N pull, spring A extends 0.03 m. Spring B extends 0.06 m. Both are within their proportional range: twice the force gives twice the stretch.",
         lines: [
           "Stiffness = force ÷ extension.",
@@ -175,6 +183,7 @@ export const PHYSICS_PATHS: Record<string, PhysicsPath> = {
         name: "Read the graph",
         title: "When does doubling the pull stop doubling the stretch?",
         idea: "Hooke’s law says the extension grows in the same proportion as the pull, up to a limit. On a graph this looks like a straight line starting at zero.",
+        cue: "Check the axes. With force up the side and extension across the bottom, the straight section’s gradient gives k. Choose two well-spaced points and divide the rise by the run.",
         example: "Hang the spring beside a ruler. Record its original length. Add a load, let it settle and subtract that starting length each time.",
         lines: [
           "Plot extension across the bottom and force up the side.",
@@ -204,6 +213,7 @@ export const PHYSICS_PATHS: Record<string, PhysicsPath> = {
         name: "Stores and transfers",
         title: "Where does a falling ball’s energy go?",
         idea: "Energy is something we track when things change. We count it in joules (J). A store is where it sits. A transfer is how it moves between stores.",
+        cue: "Draw a before column and an after column. Include the surroundings. Both totals must match, so subtract the known outputs from the input to find a missing amount.",
         example: "Lift a ball, hold it still and let go.",
         lines: [
           "While you lift it, your muscles transfer energy by pushing. The ball gains gravitational potential energy because it’s higher.",
@@ -222,6 +232,7 @@ export const PHYSICS_PATHS: Record<string, PhysicsPath> = {
         name: "Speed and energy",
         title: "Why does double the speed mean four times the energy?",
         idea: "Mass tells you how much matter an object contains, measured in kilograms (kg). Speed in metres per second (m/s) tells you how far it goes each second.",
+        cue: "When you see mass and speed, write Eₖ = ½mv². Use kg and m/s, square the speed first, then multiply by half the mass.",
         example: "A cart has mass 2 kg and speed 3 m/s. Its kinetic energy is half its mass times the square of its speed.",
         lines: [
           "Square the speed. That means multiply it by itself: 3 × 3 = 9.",
@@ -241,6 +252,7 @@ export const PHYSICS_PATHS: Record<string, PhysicsPath> = {
         name: "A drop from rest",
         title: "Can height tell us the landing speed?",
         idea: "Gravity pulls each kilogram down with about 9.8 newtons near Earth. Multiply weight by the vertical distance fallen to find the energy released.",
+        cue: "“From rest” means zero initial kinetic energy. If drag is negligible, set the energy lost through the vertical drop equal to the gain in kinetic energy.",
         example: "A 2 kg ball falls 5 m from rest. Ignore air resistance. Find its speed just before landing.",
         lines: [
           "Weight = 2 × 9.8 = 19.6 N.",
@@ -261,6 +273,7 @@ export const PHYSICS_PATHS: Record<string, PhysicsPath> = {
         name: "Efficiency",
         title: "How much of the input did the job we wanted?",
         idea: "Efficiency is the share of the input that becomes useful output. A Sankey diagram draws wider arrows for larger amounts of energy.",
+        cue: "Underline the job the device is meant to do. Put the energy used for that job above the total input in the fraction. Multiply by 100 for a percentage.",
         example: "A lamp takes in 200 J. It transfers 50 J as visible light. The rest heats the room.",
         lines: [
           "Useful fraction = 50 ÷ 200 = 0.25.",
@@ -289,6 +302,7 @@ export const PHYSICS_PATHS: Record<string, PhysicsPath> = {
         name: "Where wind starts",
         title: "Why does wind energy depend on sunlight?",
         idea: "A turbine is a wheel with blades. A moving fluid, such as air or water, can turn it. A generator uses that turning motion to produce electricity.",
+        cue: "When asked for the original source of wind energy, trace the chain back past the blades. Explain how uneven heating by sunlight sets the air moving.",
         example: "Follow sunlight on two routes to a power station.",
         lines: [
           "Sunlight warms Earth unevenly. Air moves between areas of different pressure, creating wind.",
@@ -307,6 +321,7 @@ export const PHYSICS_PATHS: Record<string, PhysicsPath> = {
         name: "Water, fuel and sunlight",
         title: "Which systems need steam?",
         idea: "In many power stations, a boiler heats water into steam. The moving steam turns a turbine connected to a generator.",
+        cue: "If the question asks how electricity is generated, name what turns the turbine and how it drives the generator. For a solar cell, describe direct conversion of light instead.",
         example: "Follow what starts the turning motion in each system.",
         lines: [
           "Coal or biofuel burns to heat water. Nuclear power can also supply heat without burning fuel.",
@@ -325,6 +340,7 @@ export const PHYSICS_PATHS: Record<string, PhysicsPath> = {
         name: "Three exceptions",
         title: "Which resources don’t rely on sunlight?",
         idea: "Plants capture sunlight. Even fuels made from ancient plants trace back to the Sun. A resource is renewable if nature can replace it as fast as we use it.",
+        cue: "Read the exact wording. “Independent of sunlight” asks where the energy comes from. “Renewable” asks how quickly the resource is replaced.",
         example: "Sort them by the process that releases the energy.",
         lines: [
           "Geothermal: heat from inside Earth can warm water or drive a steam turbine.",
@@ -344,6 +360,7 @@ export const PHYSICS_PATHS: Record<string, PhysicsPath> = {
         name: "Choose a resource",
         title: "Which source would you choose for a school?",
         idea: "Renewable means the resource is replenished as we use it. Reliable means power is available when we need it. A source can be one without being the other.",
+        cue: "When asked to compare, use the same measure for both sources. For a recommendation, connect one difference to the place or time given in the question.",
         example: "A school has a sunny roof and needs electricity after dark. Compare solar cells with a fuel-powered generator.",
         lines: [
           "Solar cells can meet some daytime demand without fuel or exhaust at the school.",
@@ -373,6 +390,7 @@ export const PHYSICS_PATHS: Record<string, PhysicsPath> = {
         name: "Force and movement",
         title: "Can a huge push do zero work?",
         idea: "Work is energy transferred when a force moves something. A force is a push or pull, measured in newtons (N). Only movement along that force counts.",
+        cue: "Draw one arrow for force and one for movement. Use distance along the force. If the arrows are at right angles, that force does zero work.",
         example: "You push a crate horizontally with 80 N for 5 metres. Then you push equally hard against a wall that stays still.",
         lines: [
           "Crate: the force and the movement point the same way.",
@@ -391,6 +409,7 @@ export const PHYSICS_PATHS: Record<string, PhysicsPath> = {
         name: "Lifting a mass",
         title: "How much work does it take to lift a backpack?",
         idea: "Mass in kilograms tells you how much matter is in the bag. Weight is gravity pulling it down. Near Earth each kilogram weighs about 9.8 N.",
+        cue: "If the load is in kilograms, multiply by g to get weight. If it is already in newtons, go straight to weight × vertical height for work against gravity.",
         example: "Lift a 5 kg bag onto a shelf 2 m higher. It starts and finishes at rest.",
         lines: [
           "Weight = 5 × 9.8 = 49 N.",
@@ -409,6 +428,7 @@ export const PHYSICS_PATHS: Record<string, PhysicsPath> = {
         name: "Energy per second",
         title: "Same stairs. Why is running harder?",
         idea: "Power is how fast energy moves. One watt (W) means one joule every second. The same climb in less time requires more power.",
+        cue: "When a question asks for watts, find the energy in joules and convert time to seconds. Divide joules by seconds. If power is given, multiply by time to find energy.",
         example: "A person weighing 500 N climbs 3 m vertically in 5 seconds.",
         lines: [
           "Multiply weight by height: 500 × 3 = 1,500 J.",

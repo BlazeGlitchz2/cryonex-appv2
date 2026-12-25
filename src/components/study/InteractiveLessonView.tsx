@@ -43,6 +43,8 @@ import { useStudyPreferences } from "@/components/ui/AppearanceSettings";
 
 type LessonStage = "learn" | "notes" | "example" | "traps" | "check";
 
+const PHYSICS_STAGES = { learn: "Lab", notes: "Ideas", example: "Example", traps: "Pitfalls", check: "Check" };
+
 const STAGES: Array<{ id: LessonStage; label: string }> = [
   { id: "learn", label: "Guide" },
   { id: "notes", label: "Notes" },
@@ -58,6 +60,7 @@ export interface InteractiveLessonViewProps {
   isRead?: boolean;
   onToggleRead?: (objectiveId: string) => void;
   compact?: boolean;
+  onWorksheet?: () => void;
 }
 
 function QuickCheckCard({
@@ -185,6 +188,7 @@ export default function InteractiveLessonView({
   isRead = false,
   onToggleRead,
   compact = false,
+  onWorksheet,
 }: InteractiveLessonViewProps) {
   const guide = GUIDED_LESSONS[objective.id];
   const exp = objective.explanation;
@@ -293,14 +297,14 @@ export default function InteractiveLessonView({
   }
 
   return (
-    <div dir="ltr" className={cn("lesson-reader", guide && "guided-reader", compact && "compact-reader")}>
+    <div dir="ltr" className={cn("lesson-reader", guide && "guided-reader", physics && "physics-reader", compact && "compact-reader")}>
       <div ref={stageBar} className="step-bar">
         {guidedMode ? (
           <div role="group" aria-label="Lesson steps" className="step-choices">
             {STAGES.filter(s => guide || s.id !== "notes").map((s, index) => (
               <button key={s.id} type="button" data-step={s.id}
                 aria-pressed={stage === s.id} onClick={() => goToStage(s.id)}>
-                <span>{index + 1}</span>{hasStarter && s.id === "learn" ? "Learn" : !guide && s.id === "learn" ? "Idea" : s.label}
+                <span>{index + 1}</span>{physics ? PHYSICS_STAGES[s.id] : hasStarter && s.id === "learn" ? "Learn" : !guide && s.id === "learn" ? "Idea" : s.label}
               </button>
             ))}
           </div>
@@ -318,6 +322,17 @@ export default function InteractiveLessonView({
       </div>
 
       <LessonAudio lessonId={objective.id} section={section} text={passage} step={narrationStep} lang={language} />
+      {physics && showLearn && (
+        <div className="mb-6">
+          <LessonDiagram key={objective.id} objectiveId={objective.id} />
+          {guidedMode && <div className="walk-footer">
+            {onWorksheet && <button type="button" onClick={onWorksheet}>Chapter practice</button>}
+            <button type="button" className="cx-action" onClick={() => goToStage("notes")}>
+              Explore {physics.parts.length} ideas <ChevronRight size={17} aria-hidden />
+            </button>
+          </div>}
+        </div>
+      )}
       {hasStarter && (
         <div hidden={!showStarter}>
           <FocusLesson key={objective.id} id={objective.id} part={starterPart} setPart={setStarterPart}
@@ -366,7 +381,7 @@ export default function InteractiveLessonView({
                   <summary>Explore the diagram</summary>
                   <LessonDiagram objectiveId={objective.id} />
                 </details>}
-                <details open={Boolean(guide) || !guidedMode}>
+                <details open={Boolean(guide && !physics) || !guidedMode}>
                   <summary>Read the full explanation</summary>
                   <div className="space-y-5 py-4">
                     {enhancement && (
@@ -1063,6 +1078,8 @@ export default function InteractiveLessonView({
                   )}
                 </div>
               ) : null}
+
+              {onWorksheet && <button type="button" className="cx-action" onClick={onWorksheet}>Chapter practice</button>}
 
               {objective.exercises && objective.exercises.length > 0 ? (
                 <div className="border-t border-black/[0.07] pt-5">

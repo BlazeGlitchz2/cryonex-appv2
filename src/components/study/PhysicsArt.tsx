@@ -146,13 +146,13 @@ function Spring({s,scene}:{s:number;scene:SceneId}) {
   }
   const solved=scene==="solvedSpring", extra=(solved?[0,5,5,5]:[0,3,3,6])[s], y=88+5*extra;
   return <>
-    <Coil x={118} extra={extra}/><Guide x={61} y={88} x2={222} y2={88}/>
+    <Coil x={118} extra={5*extra}/><Guide x={61} y={88} x2={222} y2={88}/>
     <path d="M195 28V128" stroke={ink} strokeWidth={2}/>
     {Array.from({length:21},(_,i)=><path key={i} d={`M195 ${28+i*5}h${i%2?5:9}`} stroke={ink} strokeWidth="1.4"/>)}
     <Label x={227} y={32}>0 cm</Label><Label x={234} y={84}>12 cm</Label>
     <g opacity={extra?1:0}>
       <rect x={177} y={88} width={9} height={5*extra} fill={green} rx={3}/>
-      <Label x={237} y={123} color={green}>{extra+12} cm</Label>
+      <Label x={237} y={y+5} color={green}>{extra+12} cm</Label>
       <g style={shift(118,y+6)}><Arrow x={0} y={0} toX={0} toY={24} color={gold}/><Label x={-34} y={18} color={gold}>{solved?"20 N":extra===3?"6 N":"Load"}</Label></g>
     </g>
     <Label x={180} y={168} color={blue}>{solved?["Start at 12 cm","17 − 12 = 5 cm","20 N ÷ 5 cm","4 N/cm"][s]:["Original length","New length: 15 cm","Extra: 3 cm","Extra: 6 cm"][s]}</Label>

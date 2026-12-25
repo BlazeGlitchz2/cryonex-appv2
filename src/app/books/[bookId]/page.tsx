@@ -26,6 +26,7 @@ import InteractiveLessonView from "@/components/study/InteractiveLessonView";
 import { PhysicsBookOpening, PhysicsBookContents } from "@/components/books/PhysicsBookOpening";
 import { PhysicsBookWorkbench } from "@/components/books/PhysicsBookWorkbench";
 import { chapterOpenings } from "@/components/books/physics-reader-data";
+import { PhysicsWorksheet } from "@/components/study/PhysicsWorksheet";
 import { PhysicsCramSheet } from "@/components/study/PhysicsCramSheet";
 import { type StatusTone } from "@/components/ui/PillPrimitives";
 import { useToast } from "@/components/ui/ToastProvider";
@@ -203,6 +204,10 @@ export default function BookStudioPage() {
   function handlePdfUpload(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.type !== "application/pdf") {
+      toast("Choose a PDF file.", "warn");
+      return;
+    }
     if (localPdfUrl) {
       URL.revokeObjectURL(localPdfUrl);
     }
@@ -214,6 +219,7 @@ export default function BookStudioPage() {
   }
 
   const activeObj = activeLesson?.objective ?? null;
+  const physics = book.subjectCode === "physics_0625";
   const bookReadCount = lessonList.filter((l) => Boolean(readLessons[l.objective.id])).length;
   const bookReadPct =
     lessonList.length === 0 ? 0 : Math.round((bookReadCount / lessonList.length) * 100);
@@ -449,7 +455,7 @@ export default function BookStudioPage() {
               <div className="studio-sheet rounded-2xl border border-ink/10 bg-surface p-4 sm:p-6 xl:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <p className="text-sm font-medium text-ink-muted">
-                    {activeObj.syllabusCode}{activeObj.pages ? ` · ${activeObj.pages}` : ""}
+                    <span className={physics ? "max-sm:sr-only" : undefined}>{activeObj.syllabusCode}</span>{activeObj.pages && <><span className={physics ? "max-sm:hidden" : undefined}> · </span>{activeObj.pages}</>}
                   </p>
                   {/* Segmented 3-Way Studio Switcher */}
                   <div className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-black/[0.08] bg-surface-subtle p-1">
@@ -493,7 +499,7 @@ export default function BookStudioPage() {
                 {/* Split-screen wrapper on desktop when Split PDF is toggled */}
                 <div
                   className={cn(
-                    "mt-5",
+                    physics ? "mt-1 sm:mt-5" : "mt-5",
                     splitPdf && pdfUrl && activeTab !== "pdf"
                       ? "grid gap-6 lg:grid-cols-2"
                       : "",
@@ -501,36 +507,42 @@ export default function BookStudioPage() {
                 >
                   <div className="min-w-0">
                     {/* Tab 1: Guided 4-Stage Interactive Explanation */}
-                    {activeTab === "explanation" ? (
-                      <InteractiveLessonView key={activeObj.id}
-                        objective={activeObj}
-                        completedExercises={completedExercises}
-                        onToggleExercise={(key) => {
-                          const wasDone = Boolean(completedExercises[key]);
-                          toggleExercise(key);
-                          toast(
-                            wasDone ? "Exercise unchecked" : "Textbook exercise checked off",
-                            wasDone ? "default" : "pass",
-                          );
-                        }}
-                        isRead={Boolean(readLessons[activeObj.id])}
-                        onToggleRead={(id) => {
-                          const wasRead = Boolean(readLessons[id]);
-                          toggleLessonRead(id);
-                          toast(
-                            wasRead ? "Marked as unread" : "Lesson marked understood",
-                            wasRead ? "default" : "pass",
-                          );
-                        }}
-                      />
+                    {(physics || activeTab === "explanation") ? (
+                      <div hidden={activeTab !== "explanation"}>
+                        <InteractiveLessonView key={activeObj.id}
+                          objective={activeObj}
+                          completedExercises={completedExercises}
+                          onToggleExercise={(key) => {
+                            const wasDone = Boolean(completedExercises[key]);
+                            toggleExercise(key);
+                            toast(
+                              wasDone ? "Exercise unchecked" : "Textbook exercise checked off",
+                              wasDone ? "default" : "pass",
+                            );
+                          }}
+                          onWorksheet={physics ? () => openBookSection("practice") : undefined}
+                          isRead={Boolean(readLessons[activeObj.id])}
+                          onToggleRead={(id) => {
+                            const wasRead = Boolean(readLessons[id]);
+                            toggleLessonRead(id);
+                            toast(
+                              wasRead ? "Marked as unread" : "Lesson marked understood",
+                              wasRead ? "default" : "pass",
+                            );
+                          }}
+                        />
+                      </div>
                     ) : null}
 
                     {/* Tab 2: Practice questions */}
-                    {activeTab === "practice" ? (
+                    {physics ? (
+                      <div hidden={activeTab !== "practice"}>
+                        <PhysicsWorksheet key={activeObj.id} variants={activeObj.variants} extra={relatedPredictions} />
+                      </div>
+                    ) : activeTab === "practice" ? (
                       <div dir={activeObj.rtl ? "rtl" : "ltr"} className="space-y-5">
                         <p className="text-xs leading-relaxed text-ink-muted">
                           Practice marks are for self-checking, not an official mark scheme.
-                          {activeObj.subjectCode === "physics_0625" && " Extended includes Core and Supplement."}
                         </p>
 
                         <div className="divide-y divide-black/[0.07]">
@@ -541,7 +553,7 @@ export default function BookStudioPage() {
                                 <div className="flex flex-wrap items-center justify-between gap-2">
                                   <div className="flex items-center gap-2">
                                     <span className="rounded-full bg-ink px-2.5 py-0.5 font-mono text-[10px] font-semibold text-surface">
-                                      Practice Q{idx + 1}{activeObj.subjectCode === "physics_0625" && (variant.difficulty === "core" ? " · Core" : " · Supplement")}
+                                      Practice Q{idx + 1}
                                     </span>
                                     <span className="rounded-full border border-black/[0.08] bg-surface-subtle px-2.5 py-0.5 font-mono text-[11px] text-ink">
                                       [{variant.marks} Marks]

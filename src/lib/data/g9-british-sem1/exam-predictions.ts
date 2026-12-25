@@ -700,7 +700,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
     bookPages: "Ch.3 Ex 3.1 p.77–78 · Ex 3.2 p.79 · Ex 3.3 pp.82–83 · Ex 3.4 pp.84–85",
   },
   {
-    id: "pred-phys-energy-1",
+    id: "pred-phys-energy-2",
     subjectCode: "physics_0625",
     objectiveId: "phys-ch6-energy",
     title: "Calculate a motor’s efficiency and energy split",
@@ -717,7 +717,7 @@ export const G9_EXAM_PREDICTIONS: ExamPredictionItem[] = [
     bookPages: "Ch.6 Energy stores and transfers, pp.104–124",
   },
   {
-    id: "pred-phys-resources-1",
+    id: "pred-phys-resources-2",
     subjectCode: "physics_0625",
     objectiveId: "phys-ch7-resources",
     title: "Renewable versus non-renewable comparison with a judgement",

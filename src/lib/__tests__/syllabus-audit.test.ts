@@ -4,6 +4,7 @@ import { LESSON_ENHANCEMENTS } from "@/lib/data/g9-british-sem1/lesson-enhanceme
 import { G9_SYLLABUS, syllabusWeightingSummary } from "@/lib/data/g9-british-sem1/syllabus-catalog";
 import { G9_EXAM_PREDICTIONS } from "@/lib/data/g9-british-sem1/exam-predictions";
 import { PHYSICS_PATHS } from "@/lib/data/g9-british-sem1/physics-path";
+import { physicsWorksheets } from "@/lib/data/g9-british-sem1/physics-worksheets";
 import { scenes, sceneScope } from "@/lib/data/g9-british-sem1/physics-scenes";
 import { gradeAttemptLocally } from "@/lib/grader/local-autopsy";
 
@@ -57,6 +58,28 @@ describe("Cambridge reference integrity", () => {
     });
     // 300 N cm is exactly 3 N m. It cannot be a distractor.
     expect(LESSON_ENHANCEMENTS["phys-ch4-moments"].quickCheck.options.join(" ")).not.toContain("300");
+  });
+  it("covers each Physics question with solvable steps and distinct extra questions", () => {
+    const variants = physics.flatMap(o => o.variants);
+    expect(Object.keys(physicsWorksheets).sort()).toEqual(variants.map(v => v.id).sort());
+    for (const variant of variants) {
+      const { steps } = physicsWorksheets[variant.id];
+      expect(steps.length).toBeGreaterThan(1);
+      for (const step of steps) {
+        if ("options" in step) {
+          expect(step.options.filter(option => option === step.answer)).toHaveLength(1);
+        } else {
+          expect(step.unit).toBeTruthy();
+          expect(step.answer).toBeGreaterThan(0);
+        }
+      }
+      if (variant.commandWord === "CALCULATE") {
+        const target = variant.rubric.find(criterion => criterion.numericTarget !== undefined);
+        expect(steps.at(-1)?.answer, variant.id).toBe(target?.numericTarget);
+      }
+    }
+    const extra = G9_EXAM_PREDICTIONS.filter(p => p.subjectCode === "physics_0625");
+    expect(new Set(extra.map(p => p.id)).size).toBe(extra.length);
   });
   it("matches the five worked results and the sign of the change in GPE", () => {
     const results = physics.map(o => o.explanation?.workedExample?.finalAnswer);

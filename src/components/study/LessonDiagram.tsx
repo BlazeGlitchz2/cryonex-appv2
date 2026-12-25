@@ -127,6 +127,8 @@ export default function LessonDiagram({ objectiveId }: { objectiveId: string }) 
   const renderDiagram = DIAGRAM_MAP[objectiveId];
   if (!renderDiagram) return null;
 
+  if (objectiveId.startsWith("phys-")) return <figure>{renderDiagram()}</figure>;
+
   return (
     <figure className="rounded-[22px] border border-black/[0.08] bg-surface-subtle p-4 sm:p-5">
       {renderDiagram()}

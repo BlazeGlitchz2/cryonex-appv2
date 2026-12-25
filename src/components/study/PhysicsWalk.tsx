@@ -51,13 +51,11 @@ export function PhysicsWalk({ path, visuals, index, onMove, onComplete }: WalkPr
       <div className="first-look">
         <h3 aria-live="polite">{part.title}</h3>
         <p>{part.idea}</p>
-        <details className="my-2 text-xs leading-relaxed text-ink-muted">
-          <summary className="cursor-pointer py-2 font-medium">Core or Supplement?</summary>
-          Both routes study Core. Extended adds the Supplement. These five school chapters cover part of 0625, not the whole course. Use the labels below the visuals to find each idea in the 2026–28 syllabus.
-        </details>
         <PhysicsMotion key={active} scene={active} step={revealed} total={part.lines.length} />
         <div className="example-strip">
-          <strong>Follow the example</strong>
+          <strong>How to start on paper</strong>
+          <p>{part.cue}</p>
+          <strong className="mt-4">Worked example</strong>
           <p>{part.example}</p>
           <ol aria-live="polite" aria-relevant="additions">
             {part.lines.slice(0, revealed).map((line, i) => (
@@ -101,6 +99,10 @@ export function PhysicsWalk({ path, visuals, index, onMove, onComplete }: WalkPr
         <details className="walk-trap" key={part.name}>
           <summary>Common mistake</summary>
           <p>{part.trap}</p>
+        </details>
+        <details className="my-2 text-xs leading-relaxed text-ink-muted">
+          <summary className="cursor-pointer py-2 font-medium">Core or Supplement?</summary>
+          Both routes study Core. Extended adds the Supplement. These five school chapters cover part of 0625, not the whole course. Use the labels under the diagrams to find each idea in the 2026–28 syllabus.
         </details>
         <div className="walk-footer">
           {index > 0 && <button type="button" onClick={() => move(index-1)}><ArrowLeft size={16} /> Back</button>}

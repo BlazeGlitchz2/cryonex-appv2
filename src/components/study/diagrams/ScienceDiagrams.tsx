@@ -5,130 +5,84 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Play, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+const leftInk = "var(--lab-left)", rightInk = "var(--lab-right)";
+
+function Dial({ name, value, unit, min, max, step = 1, onChange }: {
+  name: string; value: number; unit: string; min: number; max: number; step?: number; onChange: (value: number) => void;
+}) {
+  return <label className="lab-dial">
+    <span>{name}</span>
+    <input type="range" min={min} max={max} step={step} value={value} aria-label={name}
+      aria-valuetext={value + " " + unit} onChange={e => onChange(e.currentTarget.valueAsNumber)} />
+    <b>{value} {unit}</b>
+  </label>;
+}
+
+function Lab({ title, intro, reset, children }: {
+  title: string; intro: string; reset: () => void; children: React.ReactNode;
+}) {
+  return <div className="physics-lab">
+    <div className="lab-heading">
+      <h3>{title}</h3>
+      <button type="button" onClick={reset}><RotateCcw size={15} aria-hidden /> Reset</button>
+    </div>
+    <p>{intro}</p>
+    <div className="lab-paper">{children}</div>
+  </div>;
+}
+
 /* 1. phys-ch4-moments: Spring-tilting Balanced Beam */
 export function MomentsInteractiveDiagram() {
   const [leftForce, setLeftForce] = useState(6);
   const [leftDist, setLeftDist] = useState(4);
   const [rightForce, setRightForce] = useState(8);
   const [rightDist, setRightDist] = useState(3);
-
   const acw = leftForce * leftDist;
   const cw = rightForce * rightDist;
   const diff = cw - acw;
-  const balanced = diff === 0;
   // Show the instant before release: vertical forces and horizontal lever arms.
   // Tilting the entire SVG would rotate gravity and change both moment arms.
-
-  const leftPx = 220 - leftDist * 30;
-  const rightPx = 220 + rightDist * 30;
-
-  return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <p className="text-sm font-semibold text-ink">
-            Balance a seesaw
-          </p>
-          <p className="text-xs text-ink-muted">
-            Move one slider. Check which side goes down, then try to balance both turns.
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <span
-            className={cn(
-              "rounded-full border px-3 py-1 font-mono text-xs font-semibold",
-              balanced
-                ? "border-status-pass/25 bg-status-pass-bg text-status-pass"
-                : "border-status-warn/25 bg-status-warn-bg text-status-warn",
-            )}
-          >
-            {balanced ? "Equilibrium (ACW = CW)" : diff > 0 ? "Tilts Clockwise" : "Tilts Anticlockwise"}
-          </span>
-          <button
-            type="button"
-            onClick={() => {
-              setLeftForce(6);
-              setLeftDist(4);
-              setRightForce(8);
-              setRightDist(3);
-            }}
-            aria-label="Reset balanced beam"
-            className="grid h-7 w-7 place-items-center rounded-full border border-black/[0.08] bg-surface text-ink-muted hover:text-ink"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-
-      <svg viewBox="0 0 440 165" className="w-full overflow-visible" role="img" aria-label="A beam on one central support with a downward pull on each side. The live readings are below.">
-        <line x1="30" y1="142" x2="410" y2="142" stroke="rgba(18,18,18,0.12)" strokeWidth="1.5" />
-        <polygon points="220,96 204,142 236,142" fill="#ECEAE4" stroke="#121212" strokeWidth="1.75" strokeLinejoin="round" />
-        <text x="220" y="157" textAnchor="middle" fontSize="11" fill="#5E5D59" fontWeight="600">Pivot</text>
-
-        <g>
-          <rect x="44" y="88" width="352" height="10" rx="5" fill="#FFFFFF" stroke="#121212" strokeWidth="1.75" />
-          <circle cx="220" cy="93" r="3.5" fill="#121212" />
-
-          <line x1={leftPx} y1="78" x2="220" y2="78" stroke="#7E84E4" strokeWidth="1.5" strokeDasharray="3 3" />
-          <text x={(leftPx + 220) / 2} y="72" textAnchor="middle" fontSize="10.5" fill="#5E5D59" fontWeight="600">
-            d₁ = {leftDist} m
-          </text>
-
-          <line x1="220" y1="78" x2={rightPx} y2="78" stroke="#DF8976" strokeWidth="1.5" strokeDasharray="3 3" />
-          <text x={(rightPx + 220) / 2} y="72" textAnchor="middle" fontSize="10.5" fill="#5E5D59" fontWeight="600">
-            d₂ = {rightDist} m
-          </text>
-
-          <line x1={leftPx} y1="24" x2={leftPx} y2="85" stroke="#7E84E4" strokeWidth="2.5" />
-          <polygon points={`${leftPx},88 ${leftPx - 5},77 ${leftPx + 5},77`} fill="#7E84E4" />
-          <rect x={leftPx - 28} y="4" width="56" height="22" rx="11" fill="#E6E8FB" stroke="#7E84E4" strokeWidth="1.2" />
-          <text x={leftPx} y="19" textAnchor="middle" fontSize="11" fill="#121212" fontWeight="700">{leftForce} N</text>
-
-          <line x1={rightPx} y1="24" x2={rightPx} y2="85" stroke="#DF8976" strokeWidth="2.5" />
-          <polygon points={`${rightPx},88 ${rightPx - 5},77 ${rightPx + 5},77`} fill="#DF8976" />
-          <rect x={rightPx - 28} y="4" width="56" height="22" rx="11" fill="#FCE6DF" stroke="#DF8976" strokeWidth="1.2" />
-          <text x={rightPx} y="19" textAnchor="middle" fontSize="11" fill="#121212" fontWeight="700">{rightForce} N</text>
-        </g>
-      </svg>
-
-      <p className="diagram-reading" role="status">
-        At release, with a level beam: left {leftForce} N × {leftDist} m = {acw} N m. Right: {rightForce} N × {rightDist} m = {cw} N m.{" "}
-        {balanced ? "Both turns are equal. The beam balances." :
-          `${diff > 0 ? 'Right' : 'Left'} side starts to drop. Its turn is stronger by ${Math.abs(diff)} N m.`}
-      </p>
-      <div className="grid gap-3 border-t border-black/[0.07] pt-3 sm:grid-cols-2">
-        <div className="space-y-2 rounded-[16px] bg-physics-bg/45 p-3">
-          <div className="flex items-center justify-between text-xs font-semibold text-ink">
-            <span>Anticlockwise Moment</span>
-            <span className="font-mono">{acw} N m</span>
-          </div>
-          <label className="flex items-center justify-between gap-3 text-[11px] text-ink-muted">
-            <span>Left Force: {leftForce} N</span>
-            <input type="range" min={2} max={12} value={leftForce} onChange={(e) => setLeftForce(Number(e.target.value))} className="w-28 accent-ink" />
-          </label>
-          <label className="flex items-center justify-between gap-3 text-[11px] text-ink-muted">
-            <span>Distance d₁: {leftDist} m</span>
-            <input type="range" min={1} max={5} value={leftDist} onChange={(e) => setLeftDist(Number(e.target.value))} className="w-28 accent-ink" />
-          </label>
-        </div>
-
-        <div className="space-y-2 rounded-[16px] bg-math-bg/45 p-3">
-          <div className="flex items-center justify-between text-xs font-semibold text-ink">
-            <span>Clockwise Moment</span>
-            <span className="font-mono">{cw} N m</span>
-          </div>
-          <label className="flex items-center justify-between gap-3 text-[11px] text-ink-muted">
-            <span>Right Force: {rightForce} N</span>
-            <input type="range" min={2} max={12} value={rightForce} onChange={(e) => setRightForce(Number(e.target.value))} className="w-28 accent-ink" />
-          </label>
-          <label className="flex items-center justify-between gap-3 text-[11px] text-ink-muted">
-            <span>Distance d₂: {rightDist} m</span>
-            <input type="range" min={1} max={5} value={rightDist} onChange={(e) => setRightDist(Number(e.target.value))} className="w-28 accent-ink" />
-          </label>
-        </div>
-      </div>
+  const arms = [
+    { side: "Left", force: leftForce, distance: leftDist, changeForce: setLeftForce, changeDistance: setLeftDist, color: leftInk, direction: -1 },
+    { side: "Right", force: rightForce, distance: rightDist, changeForce: setRightForce, changeDistance: setRightDist, color: rightInk, direction: 1 },
+  ];
+  return <Lab title="Can a lighter weight tip the beam?" reset={() => {
+    setLeftForce(6); setLeftDist(4); setRightForce(8); setRightDist(3);
+  }} intro="A moment is the turning effect of a force. Multiply the force by its perpendicular distance from the pivot. Move the right weight closer and watch which side wins.">
+    <svg viewBox="0 0 360 165" role="img" aria-label="A level seesaw just before release. The pivot is the point it turns around. Both weights pull down.">
+      <path d="M35 135H325" stroke="var(--rule)" strokeWidth="2"/>
+      <path d="M180 88L158 134H202Z" fill="var(--color-physics-border)" stroke="currentColor" strokeWidth="2"/>
+      <rect x="14" y="78" width="332" height="15" rx="5" fill="currentColor"/>
+      {Array.from({ length: 11 }, (_, i) => <path key={i} d={`M${40+i*28} 85v7`} stroke="var(--color-surface)" strokeWidth="1.5"/>)}
+      <circle cx="180" cy="85" r="6" fill="var(--color-surface)" stroke="currentColor" strokeWidth="2"/>
+      <text x="180" y="153">Pivot</text>
+      {arms.map(({ side, direction, distance, force, color }) => {
+        const x = 180 + direction * 28 * distance;
+        const y = 66 - force * 3.3;
+        return <g key={side} fill={color}>
+          <path d={`M${x} ${y}V70`} stroke={color} strokeWidth="4" strokeLinecap="round"/>
+          <path d={`M${x} 78l-7 -11h14Z`}/>
+          <text x={x} y={y-7}>{force} N</text>
+          <path d={`M${x} 101v8m0 -4H180`} stroke={color} strokeWidth="1.6"/>
+          <text x={180 + direction * Math.max(31, distance*14)} y="124">{distance} m</text>
+        </g>;
+      })}
+      <g transform={`translate(180 57) scale(${diff < 0 ? -1 : 1} 1)`} opacity={diff ? 1 : 0}>
+        <path d="M-18 0a18 18 0 0 1 36 0" stroke="currentColor" strokeWidth="2.4" fill="none"/>
+        <path d="M18 6l-5 -9h10Z" fill="currentColor"/>
+      </g>
+    </svg>
+    <div className="lab-columns">
+      {arms.map(({ side, force, distance, color, changeForce, changeDistance }) => <div key={side} style={{ color }}>
+        <strong>{side} · {force} × {distance} = {force * distance} N m</strong>
+        <Dial name={side + " force"} unit="N" min={2} max={12} onChange={changeForce} value={force}/>
+        <Dial name={side + " distance"} unit="m" min={1} max={5} onChange={changeDistance} value={distance}/>
+      </div>)}
     </div>
-  );
+    <p role="status">{diff === 0
+      ? <><b>Balanced.</b> Each side turns with a moment of {cw} N m. The pivot pushes up with {leftForce + rightForce} N to support both loads on this light beam.</>
+      : <><b>{diff > 0 ? "Right side drops clockwise." : "Left side drops anticlockwise."}</b> The difference is {Math.max(cw, acw)} − {Math.min(cw, acw)} = {Math.abs(diff)} N m. Move the stronger side closer or reduce its force.</>}</p>
+  </Lab>;
 }
 
 /* 2. phys-ch5-matter: Animated Hooke's Law Spring + Live Curve */
@@ -137,320 +91,167 @@ export function HookesLawInteractiveDiagram() {
   const pastLimit = loadN > 7;
   // 1.5 cm of extension per newton through 7 N. Above that, the extra stretch grows faster.
   const extensionAt = (load: number) => load * 1.5 + 0.35 * Math.max(load - 7, 0) ** 2;
-  const extensionCm = extensionAt(loadN);
-  const springBottomY = 46 + extensionCm * 5.2;
-
+  const extensionCm = Number(extensionAt(loadN).toFixed(2));
+  const springBottomY = 53 + extensionCm * 5;
   const coils = 7;
-  const stepY = (springBottomY - 30) / coils;
-  const pathPoints = [`M 70 20 L 70 30`];
+  const stepY = (springBottomY - 23) / coils;
+  const pathPoints = ["M 58 15 V23"];
   for (let i = 0; i < coils; i++) {
-    const y1 = 30 + (i + 0.25) * stepY;
-    const y2 = 30 + (i + 0.75) * stepY;
-    const yEnd = 30 + (i + 1) * stepY;
-    pathPoints.push(`L 86 ${y1} L 54 ${y2} L 70 ${yEnd}`);
+    const y1 = 23 + (i + 0.25) * stepY;
+    const y2 = 23 + (i + 0.75) * stepY;
+    const yEnd = 23 + (i + 1) * stepY;
+    pathPoints.push(`L 74 ${y1} L 42 ${y2} L 58 ${yEnd}`);
   }
-  const springD = pathPoints.join(" ");
-
   // Graph marker
-  const x = (force: number) => 195 + (extensionAt(force) / 18.5) * 195;
-  const y = (force: number) => 166 - (force / 10) * 124;
+  const x = (force: number) => 160 + extensionAt(force)*10;
+  const y = (force: number) => 156 - force*12;
   const points = Array.from({ length: 31 }, (_, i) => {
     const force = 7 + i / 10;
     return [x(force), y(force)].join(",");
   }).join(" ");
-
-  return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <p className="text-sm font-semibold text-ink">
-            Stretch a spring
-          </p>
-          <p className="text-xs text-ink-muted">
-            {pastLimit
-              ? "Above 7 N, each extra newton adds more stretch than before. This alone does not tell you whether the spring will return."
-              : "Up to 7 N, every extra newton adds 1.5 cm. The graph is a straight line through zero."}
-          </p>
-        </div>
-        <span
-          role="status" className={cn(
-            "rounded-full border px-3 py-1 font-mono text-xs font-semibold",
-            pastLimit
-              ? "border-status-fail/25 bg-status-fail-bg text-status-fail"
-              : "border-status-pass/25 bg-status-pass-bg text-status-pass",
-          )}
-        >
-          Pull: {loadN} N · Extra length: {Number(extensionCm.toFixed(2))} cm
-        </span>
-      </div>
-
-      <svg viewBox="0 0 440 192" className="w-full" role="img" aria-label="Extension runs across the graph. Force runs up it. The line bends after 7 newtons, where the extension is 10.5 centimetres.">
-        {/* Support bar */}
-        <line x1="36" y1="18" x2="104" y2="18" stroke="#121212" strokeWidth="3" strokeLinecap="round" />
-        {/* Helical spring */}
-        <motion.path
-          d={springD}
-          fill="none"
-          stroke={pastLimit ? "#BE123C" : "#7E84E4"}
-          strokeWidth="2.4"
-          strokeLinejoin="round"
-        />
-        {/* Mass hanger */}
-        <rect x="46" y={springBottomY} width="48" height="28" rx="8" fill={pastLimit ? "#FFE4E6" : "#E6E8FB"} stroke="#121212" strokeWidth="1.5" />
-        <text x="70" y={springBottomY + 18} textAnchor="middle" fontSize="11" fontWeight="700" fill="#121212">
-          {loadN} N
-        </text>
-        <text x="70" y="182" textAnchor="middle" fontSize="10" fill="#5E5D59">
-          x = {Number(extensionCm.toFixed(2))} cm
-        </text>
-
-        {/* Right Graph */}
-        <line x1="195" y1="166" x2="412" y2="166" stroke="#121212" strokeWidth="1.6" />
-        <line x1="195" y1="24" x2="195" y2="166" stroke="#121212" strokeWidth="1.6" />
-        <text x="304" y="185" textAnchor="middle" fontSize="10.5" fill="#121212" fontWeight="600">
-          Extension x (cm)
-        </text>
-        <text x="168" y="96" textAnchor="middle" fontSize="10.5" fill="#121212" fontWeight="600" transform="rotate(-90 168 96)">
-          Force F (N)
-        </text>
-
-        {/* Straight F=kx to (7N -> x=10.5cm) */}
-        <line x1="195" y1="166" x2={x(7)} y2={y(7)} stroke="#7E84E4" strokeWidth="3" strokeLinecap="round" />
-        {/* Nonlinear bend */}
-        <polyline points={points} fill="none" stroke="#BE123C" strokeWidth="2.8" strokeDasharray="5 3" />
-        <line x1="306" y1="79" x2="306" y2="166" stroke="rgba(190,18,60,0.25)" strokeDasharray="3 3" />
-        <text x="314" y="96" fontSize="9.5" fill="#BE123C" fontWeight="700">Limit of Proportionality</text>
-
-        {/* Animated Dot */}
-        <circle cx={x(loadN)} cy={y(loadN)} r="6.5" fill={pastLimit ? "#BE123C" : "#121212"} stroke="#FFFFFF" strokeWidth="2" />
-      </svg>
-
-      <label className="flex items-center justify-between gap-4 border-t border-black/[0.07] pt-3 text-xs font-medium text-ink">
-        <span>Pull: {loadN} N</span>
-        <input type="range" min={1} max={10} step={1} value={loadN} onChange={(e) => setLoadN(Number(e.target.value))} className="min-w-0 w-[46%] max-w-48 accent-ink" />
-      </label>
-    </div>
-  );
+  const color = pastLimit ? rightInk : leftInk;
+  return <Lab title="Does twice the pull double the stretch?" reset={() => setLoadN(4)}
+    intro="Extension is the extra length below the dashed starting line. Try 3 N and 6 N, then go past 7 N. Watch where the graph bends.">
+    <svg viewBox="0 0 360 205" role="img" aria-label="The spring stretches as the load increases. The graph shows a straight line through zero until 7 N at 10.5 cm.">
+      {/* Support bar */}
+      <path d="M21 15H95" stroke="currentColor" strokeWidth="5" strokeLinecap="round"/>
+      {/* Helical spring */}
+      <path d={pathPoints.join(" ")} fill="none" stroke={color} strokeWidth="2.4" strokeLinejoin="round"/>
+      <path d="M9 53H110" stroke="currentColor" strokeDasharray="4 4"/>
+      {loadN > 0 && <path d={`M96 53v${extensionCm*5}h-15`} stroke={color} strokeWidth="2" fill="none"/>}
+      {/* Mass hanger */}
+      <rect x="35" y={springBottomY} width="46" height="25" rx="5" fill={color}/>
+      <text x="58" y={springBottomY + 17} fill="var(--color-surface)">{loadN} N</text>
+      <text x="58" y="193" fill={color}>+{extensionCm} cm</text>
+      {/* Right Graph */}
+      <path d="M160 25V156H350" stroke="currentColor" strokeWidth="1.6" fill="none"/>
+      <text x="195" y="17">Force (N)</text>
+      <text x="255" y="193">Extension (cm)</text>
+      {[0,5,7,10].map(f => <text key={f} x="145" y={y(f)+4}>{f}</text>)}
+      {[0,5,10,15].map(d => <text key={d} x={160+d*10} y="172">{d}</text>)}
+      {/* Straight F=kx to (7N -> x=10.5cm) */}
+      <path d="M160 156L265 72" stroke={leftInk} strokeWidth="3"/>
+      {/* Nonlinear bend */}
+      <polyline points={points} fill="none" stroke={rightInk} strokeWidth="3"/>
+      <path d={`M160 ${y(loadN)}H${x(loadN)}V156`} stroke={color} strokeDasharray="4 3" fill="none"/>
+      {/* Animated Dot */}
+      <circle cx={x(loadN)} cy={y(loadN)} r="6" fill={color} stroke="var(--color-surface)" strokeWidth="2"/>
+    </svg>
+    <div className="lab-tools"><Dial name="Load" min={0} max={10} unit="N" value={loadN} onChange={setLoadN}/></div>
+    <p role="status"><b>{loadN} N gives {extensionCm} cm of extension.</b> {pastLimit
+      ? `The straight line would predict ${loadN * 1.5} cm. This spring stretches more. Remove the load in a real experiment to test for permanent stretch.`
+      : "Up to 7 N, each extra newton adds 1.5 cm. This constant ratio is Hooke’s law. The spring constant is force divided by extension."}</p>
+  </Lab>;
 }
 
 /* 3. phys-ch6-energy: Animated Sankey Flow */
 export function SankeyEnergyDiagram() {
-  const reduceMotion = useReducedMotion();
   const [eff, setEff] = useState(65);
-  const wasted = 100 - eff;
-  const usefulHeight = (eff / 100) * 72;
-  const wastedHeight = 72 - usefulHeight;
-
-  return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <p className="text-sm font-semibold text-ink">
-            Follow 100 joules
-          </p>
-          <p className="text-xs text-ink-muted">
-            A wider branch carries more energy. The two branches must always add up to the input.
-          </p>
-        </div>
-        <span role="status" className="rounded-full border border-black/[0.08] bg-surface px-3 py-1 font-mono text-xs font-semibold text-ink">
-          Useful: {eff} J · Heating: {wasted} J
-        </span>
-      </div>
-
-      <svg viewBox="0 0 440 218" className="w-full" role="img" aria-label="A 100 J input splits into useful output and heating.">
-        <rect x="20" y="40" width="122" height="72" rx="12" fill="#E6E8FB" stroke="#7E84E4" strokeWidth="1.5" />
-        <text x="81" y="72" textAnchor="middle" fontSize="12" fill="#121212" fontWeight="700">100 J Input</text>
-        <text x="81" y="90" textAnchor="middle" fontSize="10" fill="#5E5D59">Conserved Total</text>
-
-        {/* Useful arrow */}
-        <motion.path
-          d={`M 142 40 L 414 28 L 414 ${28 + usefulHeight} L 142 ${40 + usefulHeight} Z`}
-          fill="#DCFCE7"
-          stroke="#69AE8E"
-          strokeWidth="1.5"
-          transition={{ duration: 0.2 }}
-        />
-        {/* Flowing energy pulse inside useful */}
-        <motion.line
-          x1="150"
-          y1={36 + usefulHeight / 2}
-          x2="404"
-          y2={28 + usefulHeight / 2}
-          stroke="#15803D"
-          strokeWidth="2.5"
-          strokeDasharray="10 14"
-          animate={reduceMotion ? {strokeDashoffset: 0} : {strokeDashoffset: [24, 0]}}
-          transition={{ repeat: Infinity, duration: 1.1, ease: "linear" }}
-        />
-        <text x="330" y="19" textAnchor="middle" fontSize="11" fill="#15803D" fontWeight="700">
-          {eff} J Useful Output
-        </text>
-
-        {/* Wasted branch */}
-        <motion.path
-          d={`M 142 ${40 + usefulHeight} L 368 122 L 368 ${122 + wastedHeight} L 142 112 Z`}
-          fill="#FFE4E6"
-          stroke="#DF8976"
-          strokeWidth="1.5"
-          transition={{ duration: 0.2 }}
-        />
-        <text x="282" y={136 + wastedHeight} textAnchor="middle" fontSize="10.5" fill="#BE123C" fontWeight="700">
-          {wasted} J Wasted Thermal
-        </text>
-      </svg>
-
-      <label className="flex items-center justify-between gap-4 border-t border-black/[0.07] pt-2.5 text-xs font-medium text-ink">
-        <span>Machine efficiency: {eff}%</span>
-        <input type="range" min={20} max={90} step={5} value={eff} onChange={(e) => setEff(Number(e.target.value))} className="min-w-0 w-[46%] max-w-48 accent-ink" />
-      </label>
+  const [input, setInput] = useState(100);
+  const useful = eff * input / 100;
+  const wasted = input - useful;
+  const split = 42 + eff * .8;
+  return <Lab title="Where do the joules go?" intro="A lamp receives energy electrically. Some leaves as useful light and the rest heats the room. In this Sankey diagram, each arrow’s width shows its share of the input."
+    reset={() => { setEff(65); setInput(100); }}>
+    <svg viewBox="0 0 360 192" role="img" aria-label={`${input} joules split into ${useful} joules of light and ${wasted} joules heating the surroundings.`}>
+      {/* Useful arrow */}
+      <path d={`M112 42H307V34L340 ${(42+split)/2}L307 ${split+8}V${split}H112Z`} fill={leftInk}/>
+      {/* Flowing energy pulse inside useful */}
+      <path d={`M125 ${(42+split)/2}H312`} stroke="white" strokeOpacity=".65" strokeWidth="2" strokeDasharray="7 6"/>
+      <text x="266" y="22" fill={leftInk}>Light · {useful} J</text>
+      {/* Wasted branch */}
+      <path d={`M112 ${split}Q${292-split} ${split} ${292-split} 145h9L${(462-split)/2} 177L161 145h9Q170 122 112 122Z`} fill={rightInk}/>
+      <rect x="12" y="42" width="100" height="80" rx="3" fill="currentColor"/>
+      <g fill="var(--color-surface)"><text x="62" y="77">Input</text><text x="62" y="98">{input} J</text></g>
+      <text x="296" y="165" fill={rightInk}>Heat · {wasted} J</text>
+    </svg>
+    <div className="lab-tools">
+      <Dial name="Input" unit="J" min={100} max={400} step={100} value={input} onChange={setInput}/>
+      <Dial name="Efficiency" unit="%" min={10} max={90} step={5} value={eff} onChange={setEff}/>
     </div>
-  );
+    <p role="status"><b>{useful} J ÷ {input} J × 100 = {eff}% useful.</b> The remaining {wasted} J heats the surroundings. All {input} J are accounted for. Double the input and both outputs double at the same efficiency.</p>
+  </Lab>;
 }
 
 /* 4. phys-ch7-resources: Solar vs Non-Solar Origin */
 export function EnergyOriginDiagram() {
-  const [group, setGroup] = useState<"solar" | "nonsolar">("nonsolar");
-
-  return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <p className="text-sm font-semibold text-ink">
-            Where does the energy come from?
-          </p>
-          <p className="text-xs text-ink-muted">
-            Sort the resources by whether they depend on energy from sunlight.
-          </p>
-        </div>
-        <div className="inline-flex rounded-full border border-black/[0.08] bg-surface p-0.5">
-          <button
-            type="button"
-            aria-pressed={group === "nonsolar"} onClick={() => setGroup("nonsolar")}
-            className={cn(
-              "rounded-full px-2.5 py-1 text-[11px] font-medium",
-              group === "nonsolar" ? "bg-ink text-surface" : "text-ink-muted",
-            )}
-          >
-            Other sources
-          </button>
-          <button
-            type="button"
-            aria-pressed={group === "solar"} onClick={() => setGroup("solar")}
-            className={cn(
-              "rounded-full px-2.5 py-1 text-[11px] font-medium",
-              group === "solar" ? "bg-ink text-surface" : "text-ink-muted",
-            )}
-          >
-            From sunlight
-          </button>
-        </div>
-      </div>
-
-      {group === "nonsolar" ? (
-        <div className="grid gap-2 sm:grid-cols-3 text-xs">
-          {[
-            { name: "Geothermal", src: "Heat stored and released inside Earth", bg: "#FCE6DF" },
-            { name: "Nuclear Fission", src: "Splitting heavy Uranium-235 nuclei", bg: "#E6E8FB" },
-            { name: "Tidal", src: "Gravity, mainly from the Moon", bg: "#DFEEE6" },
-          ].map((item) => (
-            <motion.div
-              key={item.name}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="rounded-[14px] border border-black/[0.08] p-3"
-              style={{ backgroundColor: item.bg }}
-            >
-              <p className="font-semibold text-ink">{item.name}</p>
-              <p className="mt-1 text-[11px] text-ink-muted">{item.src}</p>
-            </motion.div>
-          ))}
-        </div>
-      ) : (
-        <div className="grid gap-2 sm:grid-cols-5 text-xs">
-          {[
-            "Solar Panels",
-            "Wind (uneven air heating)",
-            "Waves (from wind)",
-            "Hydroelectric (water cycle)",
-            "Fossil Fuels & Biofuels",
-          ].map((item) => (
-            <motion.div
-              key={item}
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="rounded-[14px] border border-black/[0.08] bg-science-bg/70 p-2.5 text-center font-medium text-ink"
-            >
-              {item}
-            </motion.div>
-          ))}
-        </div>
-      )}
+  const [tidal, setTidal] = useState(false);
+  return <Lab title="Do waves and tides have the same source?" reset={() => setTidal(false)}
+    intro="A renewable resource is replaced as we use it. Both waves and tides are renewable. Switch between them to see what sets the water moving.">
+    <svg viewBox="0 0 360 172" role="img" aria-label={tidal
+      ? "The Moon’s gravity drives tides. A tidal stream turns underwater blades."
+      : "Uneven heating by sunlight creates wind. Wind transfers energy to the waves."}>
+      {tidal ? <g fill={leftInk}>
+        <circle cx="56" cy="42" r="25" opacity=".22"/>
+        <circle cx="48" cy="37" r="6"/><circle cx="62" cy="54" r="4"/><circle cx="68" cy="32" r="3"/>
+        <text x="56" y="84">Moon</text>
+        <text x="225" y="40">Gravity drives tides</text>
+        <path d="M150 62H300" stroke={leftInk} strokeWidth="2" strokeDasharray="5 4"/>
+        <path d="M145 62l10 -5v10ZM305 62l-10 -5v10Z"/>
+      </g> : <g fill={rightInk}>
+        <circle cx="56" cy="42" r="18"/>
+        {Array.from({length: 12}, (_, i) => <path key={i} transform={`rotate(${i*30} 56 42)`} d="M56 12v6" stroke={rightInk} strokeWidth="3" strokeLinecap="round"/>)}
+        <text x="56" y="86">Sun</text>
+        <text x="221" y="30">Uneven heating</text>
+        <path d="M118 48H210q22 0 22 13t-18 6M142 58H198M180 77H275" stroke={leftInk} strokeWidth="2.4" fill="none" strokeLinecap="round"/>
+        <path d="M283 77l-10 -5v10Z" fill={leftInk}/>
+        <text x="286" y="63" fill={leftInk}>Wind</text>
+      </g>}
+      <path d={tidal ? "M0 106 Q90 82 180 106T360 106V172H0Z" : "M0 106 q15 -20 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0V172H0Z"} fill={leftInk}/>
+      <g fill="var(--color-surface)">
+        <text x="175" y="143">{tidal ? "Tidal current" : "Wind-driven waves"}</text>
+        {tidal && <g transform="translate(282 141)">
+          {[0,120,240].map(a => <path key={a} transform={`rotate(${a})`} d="M0 0Q-12 -14 0 -24L3 0Z"/>)}
+          <circle r="5"/>
+        </g>}
+      </g>
+    </svg>
+    <div className="lab-switch">
+      <button type="button" aria-pressed={!tidal} onClick={() => setTidal(false)}>Waves</button>
+      <button type="button" aria-pressed={tidal} onClick={() => setTidal(true)}>Tides</button>
     </div>
-  );
+    <p role="status">{tidal
+      ? <><b>Tidal power comes from gravity.</b> The Moon has the strongest tidal effect. The Sun’s gravity also contributes. Tidal currents turn underwater turbines even in calm weather.</>
+      : <><b>Wind-driven waves depend on sunlight.</b> The Sun heats Earth unevenly, so air moves. Wind pushes on the water, making waves. A wave generator uses this motion to produce electricity.</>}</p>
+    <details><summary>Compare other energy sources</summary>
+      <p>Solar cells use light directly. The Sun also drives the water cycle for hydroelectricity and plant growth for biofuels and fossil fuels.</p>
+      <p>Geothermal power uses heat inside Earth. Nuclear power stations split heavy nuclei. Neither needs sunlight.</p>
+    </details>
+  </Lab>;
 }
 
 /* 5. phys-ch8-workpower & comb-p2-work: Animated Crate-Push Work & Power Simulator */
 export function WorkDoneInteractiveDiagram() {
   const [force, setForce] = useState(80);
   const [timeSec, setTimeSec] = useState(4);
-  const [pushed, setPushed] = useState(true);
+  const [run, setRun] = useState(0);
+  const reduceMotion = useReducedMotion();
   const distance = 5;
   const work = force * distance;
   const power = Number((work / timeSec).toFixed(1));
 
-  return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <p className="text-sm font-semibold text-ink">
-            Move a crate 5 metres
-          </p>
-          <p role="status" className="text-xs text-ink-muted">
-            Work = {force} N × 5 m = {work} J. Average power = {work} J ÷ {timeSec} s {work % timeSec === 0 ? "=" : "≈"} {power} W.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => {
-            setPushed(false);
-            window.setTimeout(() => setPushed(true), 40);
-          }}
-          className="inline-flex items-center gap-1 rounded-full bg-ink px-3 py-1.5 text-[11px] font-medium text-surface"
-        >
-          <Play className="h-3 w-3" aria-hidden="true" />
-          Replay Push
-        </button>
-      </div>
-
-      <svg viewBox="0 0 440 120" className="w-full" role="img" aria-label="Animated crate pushed 5 metres with live force and power calculation">
-        <line x1="26" y1="88" x2="414" y2="88" stroke="#121212" strokeWidth="1.6" />
-        <motion.g
-          animate={{ x: pushed ? 236 : 0 }}
-          transition={{ duration: Math.max(0.4, Math.min(2.2, timeSec * 0.35)), ease: "easeInOut" }}
-        >
-          <rect x="60" y="42" width="58" height="46" rx="8" fill="#E6E8FB" stroke="#7E84E4" strokeWidth="1.75" />
-          <text x="89" y="69" textAnchor="middle" fontSize="11" fontWeight="700" fill="#121212">{force} N</text>
-          <line x1="120" y1="65" x2="152" y2="65" stroke="#121212" strokeWidth="2.4" />
-          <polygon points="156,65 147,60 147,70" fill="#121212" />
-        </motion.g>
-        <line x1="89" y1="102" x2="325" y2="102" stroke="#7E84E4" strokeWidth="2" />
-        <text x="207" y="116" textAnchor="middle" fontSize="10.5" fill="#121212" fontWeight="600">
-          Distance moved d = 5 m · Work = {work} J · Power {work % timeSec === 0 ? "=" : "≈"} {power} W
-        </text>
-      </svg>
-
-      <div className="grid gap-3 border-t border-black/[0.07] pt-2.5 sm:grid-cols-2">
-        <label className="flex items-center justify-between gap-2 text-xs text-ink">
-          <span>Push Force: {force} N</span>
-          <input type="range" min={20} max={200} step={20} value={force} onChange={(e) => setForce(Number(e.target.value))} className="w-32 accent-ink" />
-        </label>
-        <label className="flex items-center justify-between gap-2 text-xs text-ink">
-          <span>Time taken: {timeSec} s</span>
-          <input type="range" min={1} max={10} step={1} value={timeSec} onChange={(e) => setTimeSec(Number(e.target.value))} className="w-32 accent-ink" />
-        </label>
-      </div>
+  return <Lab title="Can you do the same work faster?" reset={() => { setForce(80); setTimeSec(4); setRun(0); }}
+    intro="A steady push moves a crate 5 m. Work is the energy transferred by that push. Power tells you how much energy it transfers each second. Try halving the time.">
+    <svg viewBox="0 0 360 152" role="img" aria-label={`A horizontal force of ${force} newtons moves a crate five metres in ${timeSec} seconds.`}>
+      <path d="M12 103H348" stroke="currentColor" strokeWidth="2"/>
+      <rect x="31" y="49" width="60" height="53" stroke="currentColor" fill="none" strokeDasharray="4 4"/>
+      <motion.g key={run + "-" + timeSec} initial={{ x: run && !reduceMotion ? 0 : 205 }} animate={{ x: 205 }}
+        transition={{ duration: reduceMotion ? 0 : timeSec, ease: "linear" }}>
+        <rect x="31" y="49" width="60" height="53" rx="4" stroke="currentColor" strokeWidth="2" fill="var(--color-physics-border)"/>
+        <path d="M38 56L84 95M38 95L84 56" stroke={leftInk} strokeWidth="5"/>
+        <path d="M91 75H131m-7 -6l8 6 -8 6" fill="none" stroke={rightInk} strokeWidth="3"/>
+        <text x="113" y="37" fill={rightInk}>{force} N</text>
+      </motion.g>
+      <path d="M61 114v12m0 -6H266m0 -6v12" stroke="currentColor" fill="none" strokeWidth="1.5"/>
+      <text x="164" y="140">5 m</text>
+    </svg>
+    <div className="lab-tools">
+      <Dial name="Push" min={20} max={200} step={20} value={force} onChange={setForce} unit="N"/>
+      <Dial name="Time" min={1} max={10} value={timeSec} onChange={value => { setRun(0); setTimeSec(value); }} unit="s"/>
+      {!reduceMotion && <button type="button" onClick={() => setRun(r => r+1)}><Play size={15} aria-hidden/> Play {timeSec} s push</button>}
     </div>
-  );
+    <p role="status"><b>Work = {force} N × 5 m = {work} J.</b> Average power = {work} J ÷ {timeSec} s {work % timeSec === 0 ? "=" : "≈"} {power} W. One watt means one joule per second.</p>
+  </Lab>;
 }
 
 /* 6. bio-ch4-molecules: Virtual Food-Test Lab */

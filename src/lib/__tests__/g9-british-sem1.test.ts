@@ -72,6 +72,7 @@ describe("Grade 9 British Semester 1 import (AH-AC-FM-081)", () => {
         expect(new Set(part.choices.map(c => c.text)).size).toBe(3);
         expect(new Set(part.choices.map(c => c.feedback)).size).toBe(3);
         for (const choice of part.choices) expect(choice.feedback.length).toBeGreaterThan(20);
+        expect(part.cue.length).toBeGreaterThan(20);
         expect(part.trap.length).toBeGreaterThan(20);
       }
     }

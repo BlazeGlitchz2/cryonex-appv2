@@ -66,6 +66,14 @@ export function PhysicsMotion({scene, step = 1, total = 4}: MotionProps) {
       <svg className="motion-art" viewBox="0 0 340 176" role="img" aria-labelledby={titleId} aria-describedby={captionId}>
         <PhysicsArt s={frame} scene={scene} />
       </svg>
+      <div className="motion-frames" role="group" aria-label="Jump to a diagram frame">
+        {captions.map((caption, i) => (
+          <button key={caption} type="button" aria-label={`Frame ${i+1} of ${captions.length}`}
+            aria-current={frame === i ? "step" : undefined} onClick={() => jump(i)}>
+            {i+1}
+          </button>
+        ))}
+      </div>
       <div className="motion-controls">
         <button type="button" onClick={toggle} disabled={reduced && frame===0}>
           <Icon size={16} aria-hidden />{action}
