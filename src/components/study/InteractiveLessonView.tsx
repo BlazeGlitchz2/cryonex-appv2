@@ -336,10 +336,13 @@ export default function InteractiveLessonView({
               physicsWalk.current?.scrollIntoView({ block: "start" });
             });
           }}/>
-          <div className="course-activity">
-            <h3>Activity · Change one thing</h3>
-            <LessonDiagram key={objective.id} objectiveId={objective.id} />
-          </div>
+          <details className="cb-interactive-drawer">
+            <summary>Interactive lab · Change one thing &amp; test values</summary>
+            <div className="course-activity">
+              <h3>Activity · Change one thing</h3>
+              <LessonDiagram key={objective.id} objectiveId={objective.id} />
+            </div>
+          </details>
           {guidedMode && <div className="walk-footer">
             {onWorksheet && <button type="button" onClick={onWorksheet}>Chapter practice</button>}
             <button type="button" className="cx-action" onClick={() => goToStage("notes")}>

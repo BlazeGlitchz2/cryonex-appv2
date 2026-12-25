@@ -1,12 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Download, FileText, FlaskConical, Lightbulb, AlertTriangle } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowRight,
+  Check,
+  ChevronDown,
+  Download,
+  FileText,
+  FlaskConical,
+  HelpCircle,
+  Lightbulb,
+  Maximize2,
+  Play,
+  X,
+} from "lucide-react";
 import { PhysicsMotion } from "./PhysicsMotion";
+import { PhysicsArt } from "./PhysicsArt";
+import { CoursebookDiagram, type CoursebookDiagramId } from "./CoursebookDiagrams";
 import { chapterTopics } from "@/lib/data/g9-british-sem1/physics-chapter-topics";
 import { PHYSICS_COURSEBOOK_GUIDES } from "@/lib/data/g9-british-sem1/physics-coursebook-guide";
-import { PhysicsArt } from "./PhysicsArt";
+import { PHYSICS_BOOK_VISUALS, type BookFigure } from "@/lib/data/g9-british-sem1/physics-book-visuals";
 
 function RichText({ text }: { text: string }) {
   const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
@@ -14,10 +29,18 @@ function RichText({ text }: { text: string }) {
     <>
       {parts.map((part, i) => {
         if (part.startsWith("**") && part.endsWith("**")) {
-          return <strong key={i} className="cb-key">{part.slice(2, -2)}</strong>;
+          return (
+            <strong key={i} className="cb-key">
+              {part.slice(2, -2)}
+            </strong>
+          );
         }
         if (part.startsWith("`") && part.endsWith("`")) {
-          return <code key={i} className="cb-code">{part.slice(1, -1)}</code>;
+          return (
+            <code key={i} className="cb-code">
+              {part.slice(1, -1)}
+            </code>
+          );
         }
         return <span key={i}>{part}</span>;
       })}
@@ -25,13 +48,235 @@ function RichText({ text }: { text: string }) {
   );
 }
 
+type ZoomTarget =
+  | { kind: "photo"; src: string; figure: string; caption: string; paperFrame?: boolean }
+  | { kind: "diagram"; diagramId: CoursebookDiagramId; figure: string; caption: string };
+
+function BookFigurePlate({
+  fig,
+  onZoom,
+}: {
+  fig: BookFigure;
+  onZoom: (target: ZoomTarget) => void;
+}) {
+  const [missing, setMissing] = useState(false);
+
+  if (fig.kind === "diagram") {
+    return (
+      <figure className={`cb-plate cb-plate-diagram${fig.wide ? " cb-plate-wide" : ""}`}>
+        <button
+          type="button"
+          className="cb-plate-stage cb-plate-stage-svg"
+          onClick={() =>
+            onZoom({
+              kind: "diagram",
+              diagramId: fig.diagramId,
+              figure: fig.figure,
+              caption: fig.caption,
+            })
+          }
+          aria-label={`Enlarge ${fig.figure}: ${fig.caption}`}
+        >
+          <CoursebookDiagram id={fig.diagramId} label={`${fig.figure} — ${fig.caption}`} />
+        </button>
+        <figcaption className="cb-plate-cap">
+          <span>
+            <b>{fig.figure}:</b> {fig.caption}
+          </span>
+          <button
+            type="button"
+            className="cb-cap-zoom"
+            onClick={() =>
+              onZoom({
+                kind: "diagram",
+                diagramId: fig.diagramId,
+                figure: fig.figure,
+                caption: fig.caption,
+              })
+            }
+            aria-label={`Zoom ${fig.figure}`}
+          >
+            <Maximize2 size={13} aria-hidden="true" />
+            <span>Zoom</span>
+          </button>
+        </figcaption>
+      </figure>
+    );
+  }
+
+  if (missing) {
+    if (fig.fallbackDiagramId) {
+      return (
+        <figure className={`cb-plate cb-plate-diagram${fig.wide ? " cb-plate-wide" : ""}`}>
+          <button
+            type="button"
+            className="cb-plate-stage cb-plate-stage-svg"
+            onClick={() =>
+              onZoom({
+                kind: "diagram",
+                diagramId: fig.fallbackDiagramId!,
+                figure: fig.figure,
+                caption: fig.caption,
+              })
+            }
+            aria-label={`Enlarge ${fig.figure}: ${fig.caption}`}
+          >
+            <CoursebookDiagram id={fig.fallbackDiagramId} label={`${fig.figure} — ${fig.caption}`} />
+          </button>
+          <figcaption className="cb-plate-cap">
+            <span>
+              <b>{fig.figure}:</b> {fig.caption}
+            </span>
+          </figcaption>
+        </figure>
+      );
+    }
+    return null;
+  }
+
+  return (
+    <figure
+      className={`cb-plate${fig.paperFrame ? " cb-plate-paper" : " cb-plate-photo"}${fig.wide ? " cb-plate-wide" : ""}`}
+    >
+      <button
+        type="button"
+        className="cb-plate-stage"
+        onClick={() =>
+          onZoom({
+            kind: "photo",
+            src: fig.src,
+            figure: fig.figure,
+            caption: fig.caption,
+            paperFrame: fig.paperFrame,
+          })
+        }
+        aria-label={`Enlarge ${fig.figure}: ${fig.caption}`}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={fig.src}
+          alt={`${fig.figure} — ${fig.caption}`}
+          loading="lazy"
+          onError={() => setMissing(true)}
+        />
+      </button>
+      <figcaption className="cb-plate-cap">
+        <span>
+          <b>{fig.figure}:</b> {fig.caption}
+        </span>
+        <button
+          type="button"
+          className="cb-cap-zoom"
+          onClick={() =>
+            onZoom({
+              kind: "photo",
+              src: fig.src,
+              figure: fig.figure,
+              caption: fig.caption,
+              paperFrame: fig.paperFrame,
+            })
+          }
+          aria-label={`Zoom ${fig.figure}`}
+        >
+          <Maximize2 size={13} aria-hidden="true" />
+          <span>Zoom</span>
+        </button>
+      </figcaption>
+    </figure>
+  );
+}
+
+function HeroChapterSpread({
+  chapterNumber,
+  title,
+  syllabusCode,
+  pages,
+  cramMinutes,
+  hero,
+  sectionNav,
+}: {
+  chapterNumber: number;
+  title: string;
+  syllabusCode: string;
+  pages: string;
+  cramMinutes: number;
+  hero?: { src: string; alt: string; caption: string; fallbackSrc?: string };
+  sectionNav: Array<{ section: string; title: string }>;
+}) {
+  const [src, setSrc] = useState(hero?.src ?? "");
+  const [hidden, setHidden] = useState(!hero);
+
+  useEffect(() => {
+    setSrc(hero?.src ?? "");
+    setHidden(!hero);
+  }, [hero]);
+
+  return (
+    <header className="cb-opener-spread">
+      {!hidden && src && (
+        <div className="cb-opener-hero">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={src}
+            alt={hero?.alt ?? title}
+            onError={() => {
+              if (hero?.fallbackSrc && src !== hero.fallbackSrc) {
+                setSrc(hero.fallbackSrc);
+              } else {
+                setHidden(true);
+              }
+            }}
+          />
+        </div>
+      )}
+      <div className="cb-opener-band">
+        <div className="cb-opener-top">
+          <span className="cb-opener-kicker">
+            <span className="cb-chevron" aria-hidden="true" />
+            Chapter {chapterNumber}
+          </span>
+          <span className="cb-opener-meta">
+            0625 · {syllabusCode} · {pages} · ~{cramMinutes} min
+          </span>
+        </div>
+        <h2 className="cb-opener-title">{title}</h2>
+        {sectionNav.length > 0 && (
+          <nav className="cb-opener-jumps" aria-label={`Sections in Chapter ${chapterNumber}`}>
+            {sectionNav.map((s) => (
+              <a key={s.section} href={`#cb-sec-${s.section.replace(".", "-")}`}>
+                <b>{s.section}</b> {s.title}
+              </a>
+            ))}
+            <a href={`#cb-summary-${chapterNumber}`}>Summary</a>
+          </nav>
+        )}
+      </div>
+    </header>
+  );
+}
+
 export function PhysicsChapter({ id, onExplore }: { id: string; onExplore: (part: number) => void }) {
   const topics = chapterTopics[id];
   const guide = PHYSICS_COURSEBOOK_GUIDES[id];
+  const bookVisuals = PHYSICS_BOOK_VISUALS[id];
   const [playing, setPlaying] = useState<string | null>(null);
   const [checkedSummary, setCheckedSummary] = useState<Record<number, boolean>>({});
+  const [openAnswers, setOpenAnswers] = useState<Record<string, boolean>>({});
+  const [zoomed, setZoomed] = useState<ZoomTarget | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
+    const dlg = dialogRef.current;
+    if (!dlg) return;
+    if (zoomed) {
+      if (!dlg.open) dlg.showModal?.();
+    } else if (dlg.open) {
+      dlg.close?.();
+    }
+  }, [zoomed]);
+
+  useEffect(() => {
+    setOpenAnswers({});
     try {
       const saved = localStorage.getItem(`cryonex:cb-summary:${id}`);
       setCheckedSummary(saved ? JSON.parse(saved) : {});
@@ -59,16 +304,25 @@ export function PhysicsChapter({ id, onExplore }: { id: string; onExplore: (part
     : 0;
 
   return (
-    <section className="course-chapter" aria-label="Illustrated chapter">
+    <section className="course-chapter cb-book-spread" aria-label="Illustrated chapter">
       {guide && (
         <>
+          {/* Cambridge 3rd Edition Opener: Full-bleed Hero + Teal Chapter Band */}
+          <HeroChapterSpread
+            chapterNumber={guide.chapterNumber}
+            title={guide.title}
+            syllabusCode={guide.syllabusCode}
+            pages={guide.pages}
+            cramMinutes={guide.cramMinutes}
+            hero={bookVisuals?.hero}
+            sectionNav={topics.map((t) => ({ section: t.section, title: t.title }))}
+          />
+
           {/* Cambridge 3rd Edition: IN THIS CHAPTER YOU WILL */}
           <section className="cb-objectives" aria-labelledby={`obj-head-${id}`}>
             <div className="cb-objectives-bar">
-              <h3 id={`obj-head-${id}`}>In this chapter you will</h3>
-              <span className="cb-pill">
-                Ch. {guide.chapterNumber} · {guide.pages} · ~{guide.cramMinutes} min
-              </span>
+              <h3 id={`obj-head-${id}`}>In this chapter you will:</h3>
+              <span className="cb-pill">Cambridge IGCSE 0625</span>
             </div>
             {guide.scopeBadge && (
               <p className="cb-scope-alert" role="note">
@@ -82,7 +336,9 @@ export function PhysicsChapter({ id, onExplore }: { id: string; onExplore: (part
             </ul>
             {guide.extendedObjectives.length > 0 && (
               <div className="cb-extended-strip">
-                <span className="cb-ext-badge" aria-label="Extended syllabus">&rsaquo; Extended</span>
+                <span className="cb-ext-badge" aria-label="Extended syllabus">
+                  &rsaquo; Extended
+                </span>
                 <ul>
                   {guide.extendedObjectives.map((item) => (
                     <li key={item}>{item}</li>
@@ -92,170 +348,362 @@ export function PhysicsChapter({ id, onExplore }: { id: string; onExplore: (part
             )}
           </section>
 
-          {/* Cambridge 3rd Edition: GETTING STARTED */}
+          {/* Cambridge 3rd Edition: GETTING STARTED (unified single box) */}
           <section className="cb-getting-started" aria-labelledby={`gs-head-${id}`}>
-            <div className="cb-gs-bar">Getting started · 1-minute intuition</div>
+            <div className="cb-gs-bar">Getting started</div>
             <div className="cb-gs-body">
               <h4 id={`gs-head-${id}`}>{guide.gettingStarted.hookTitle}</h4>
-              <p>{guide.gettingStarted.story}</p>
+              <p>
+                <RichText text={guide.gettingStarted.story} />
+              </p>
+              {bookVisuals?.gettingStarted && (
+                <div className="cb-inline-figures cb-inline-figures-single">
+                  {(Array.isArray(bookVisuals.gettingStarted)
+                    ? bookVisuals.gettingStarted
+                    : [bookVisuals.gettingStarted]
+                  ).map((gsFig, gi) => (
+                    <BookFigurePlate key={`gs-${gi}`} fig={gsFig} onZoom={setZoomed} />
+                  ))}
+                </div>
+              )}
               <p className="cb-gs-takeaway">
                 <Lightbulb size={16} aria-hidden="true" />
-                <span><RichText text={guide.gettingStarted.takeaway} /></span>
+                <span>
+                  <RichText text={guide.gettingStarted.takeaway} />
+                </span>
               </p>
             </div>
           </section>
         </>
       )}
 
-      {/* Numbered Coursebook Sections (4.1, 4.2, ...) */}
+      {/* Numbered Coursebook Sections (4.1, 4.2, ...) in genuine 2-column textbook layout */}
       {topics.map(({ section, title, text, equation, figures }) => {
         const sec = guide?.sections[section];
+        const secFigures = bookVisuals?.sections[section] ?? [];
+        const hasSideRail = Boolean(sec && (sec.keyWords.length > 0 || sec.examTip));
+
+        // Group interleaved visuals by `afterParagraph` so each diagram sits directly under the paragraph explaining it
+        const byPara = new Map<number, BookFigure[]>();
+        const unpinned: BookFigure[] = [];
+        for (const f of secFigures) {
+          if (sec && typeof f.afterParagraph === "number" && f.afterParagraph < sec.explain.length) {
+            const arr = byPara.get(f.afterParagraph) ?? [];
+            arr.push(f);
+            byPara.set(f.afterParagraph, arr);
+          } else {
+            unpinned.push(f);
+          }
+        }
+
         return (
-          <section key={section} className="course-topic">
+          <section
+            key={section}
+            id={`cb-sec-${section.replace(".", "-")}`}
+            className="course-topic cb-section-spread"
+          >
             <h3 className="cb-sec-heading">
               <span className="cb-sec-num">{section}</span> {title}
             </h3>
 
-            {sec ? (
-              <div className="cb-sec-prose">
-                <p className="cb-easy-hook">{sec.easyHook}</p>
-                {sec.explain.map((para, idx) => (
-                  <p key={idx}><RichText text={para} /></p>
-                ))}
-              </div>
-            ) : (
-              <p>{text}</p>
-            )}
+            <div className={hasSideRail ? "cb-two-col" : "cb-one-col"}>
+              {/* MAIN TEXTBOOK COLUMN */}
+              <div className="cb-main-col">
+                {sec ? (
+                  <>
+                    <p className="cb-easy-hook">{sec.easyHook}</p>
 
-            {/* Key Words callout strip */}
-            {sec && sec.keyWords.length > 0 && (
-              <aside className="cb-keywords" aria-label={`Key words for ${section}`}>
-                <div className="cb-keywords-head">Key words</div>
-                <dl>
-                  {sec.keyWords.map((kw) => (
-                    <div key={kw.term}>
-                      <dt>{kw.term}</dt>
-                      <dd>{kw.meaning}</dd>
+                    <div className="cb-beats">
+                      {sec.explain.map((para, idx) => {
+                        const sub = sec.subheadings?.[idx];
+                        const attached = byPara.get(idx) ?? [];
+                        return (
+                          <div key={idx} className="cb-beat">
+                            {sub && <h4 className="cb-subheading">{sub}</h4>}
+                            <p className="cb-para">
+                              <RichText text={para} />
+                            </p>
+                            {attached.length > 0 && (
+                              <div
+                                className={
+                                  attached.length === 1 || attached.every((a) => a.wide)
+                                    ? "cb-inline-figures cb-inline-figures-single"
+                                    : "cb-inline-figures cb-inline-figures-pair"
+                                }
+                              >
+                                {attached.map((fig, fi) => (
+                                  <BookFigurePlate
+                                    key={`${section}-p${idx}-${fi}`}
+                                    fig={fig}
+                                    onZoom={setZoomed}
+                                  />
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
-                  ))}
-                </dl>
-              </aside>
-            )}
+                  </>
+                ) : (
+                  <p>{text}</p>
+                )}
 
-            {/* Orange KEY EQUATION banner (Coursebook signature) */}
-            {sec?.equationBox ? (
-              <div className="course-equation">
-                <strong>Key equation</strong>
-                <div className="cb-eq-body">
-                  <p className="cb-eq-words">{sec.equationBox.words}</p>
-                  <p className="cb-eq-symbols">{sec.equationBox.symbols}</p>
-                  <p className="cb-eq-units">{sec.equationBox.units}</p>
-                  {sec.equationBox.rearrangements && sec.equationBox.rearrangements.length > 0 && (
-                    <div className="cb-eq-rearrange">
-                      <span>Rearrangements &amp; conversions:</span>
-                      <ul>
-                        {sec.equationBox.rearrangements.map((r) => (
-                          <li key={r}>{r}</li>
+                {unpinned.length > 0 && (
+                  <div className="cb-inline-figures cb-inline-figures-pair">
+                    {unpinned.map((fig, fi) => (
+                      <BookFigurePlate key={`${section}-u-${fi}`} fig={fig} onZoom={setZoomed} />
+                    ))}
+                  </div>
+                )}
+
+                {/* Orange KEY EQUATION bar */}
+                {sec?.equationBox ? (
+                  <div className="course-equation cb-eq-box">
+                    <strong>Key equation</strong>
+                    <div className="cb-eq-body">
+                      <p className="cb-eq-words">{sec.equationBox.words}</p>
+                      <p className="cb-eq-symbols">{sec.equationBox.symbols}</p>
+                      <p className="cb-eq-units">{sec.equationBox.units}</p>
+                      {sec.equationBox.rearrangements && sec.equationBox.rearrangements.length > 0 && (
+                        <div className="cb-eq-rearrange">
+                          <span>Rearrangements &amp; unit tips:</span>
+                          <ul>
+                            {sec.equationBox.rearrangements.map((r) => (
+                              <li key={r}>{r}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ) : equation ? (
+                  <div className="course-equation cb-eq-box">
+                    <strong>Key equation</strong>
+                    <p>{equation}</p>
+                  </div>
+                ) : null}
+
+                {/* Red-Tab WORKED EXAMPLE card with embedded vector diagram */}
+                {sec?.workedExample && (
+                  <div className="cb-worked">
+                    <div className="cb-worked-tab">
+                      Worked example {sec.workedExample.number} · {sec.workedExample.title}
+                    </div>
+                    <div className="cb-worked-body">
+                      <p className="cb-worked-problem">{sec.workedExample.problem}</p>
+                      {sec.workedExample.diagramId && (
+                        <div className="cb-worked-diagram">
+                          <button
+                            type="button"
+                            className="cb-plate-stage cb-plate-stage-svg"
+                            onClick={() =>
+                              setZoomed({
+                                kind: "diagram",
+                                diagramId: sec.workedExample!.diagramId!,
+                                figure: `Worked Example ${sec.workedExample!.number}`,
+                                caption: sec.workedExample!.diagramLabel ?? sec.workedExample!.title,
+                              })
+                            }
+                            aria-label={`Enlarge diagram for Worked Example ${sec.workedExample.number}`}
+                          >
+                            <CoursebookDiagram
+                              id={sec.workedExample.diagramId}
+                              label={sec.workedExample.diagramLabel ?? sec.workedExample.title}
+                            />
+                          </button>
+                        </div>
+                      )}
+                      <ol className="cb-worked-steps">
+                        {sec.workedExample.steps.map((st) => (
+                          <li key={st.heading}>
+                            <strong>{st.heading}</strong>
+                            <p>{st.body}</p>
+                          </li>
                         ))}
-                      </ul>
+                      </ol>
+                      <div className="cb-worked-answer">
+                        <strong>Answer</strong>
+                        <p>{sec.workedExample.answer}</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Teal EXPERIMENTAL SKILLS box with embedded apparatus diagram */}
+                {sec?.practicalBox && (
+                  <div className="cb-practical">
+                    <div className="cb-practical-bar">
+                      <FlaskConical size={15} aria-hidden="true" />
+                      <span>{sec.practicalBox.title}</span>
+                    </div>
+                    <div className="cb-practical-body">
+                      {(sec.practicalBox.imageSrc || sec.practicalBox.diagramId) && (
+                        <div className="cb-practical-diagram">
+                          {sec.practicalBox.imageSrc ? (
+                            <BookFigurePlate
+                              fig={{
+                                kind: "photo",
+                                src: sec.practicalBox.imageSrc,
+                                fallbackDiagramId: sec.practicalBox.diagramId,
+                                figure: sec.practicalBox.imageFigure ?? "Apparatus",
+                                caption: sec.practicalBox.diagramLabel ?? sec.practicalBox.title,
+                                paperFrame: true,
+                                wide: true,
+                              }}
+                              onZoom={setZoomed}
+                            />
+                          ) : sec.practicalBox.diagramId ? (
+                            <button
+                              type="button"
+                              className="cb-plate-stage cb-plate-stage-svg"
+                              onClick={() =>
+                                setZoomed({
+                                  kind: "diagram",
+                                  diagramId: sec.practicalBox!.diagramId!,
+                                  figure: sec.practicalBox!.title,
+                                  caption: sec.practicalBox!.diagramLabel ?? sec.practicalBox!.title,
+                                })
+                              }
+                              aria-label={`Enlarge apparatus diagram for ${sec.practicalBox.title}`}
+                            >
+                              <CoursebookDiagram
+                                id={sec.practicalBox.diagramId}
+                                label={sec.practicalBox.diagramLabel ?? sec.practicalBox.title}
+                              />
+                            </button>
+                          ) : null}
+                        </div>
+                      )}
+                      <ol>
+                        {sec.practicalBox.steps.map((s) => (
+                          <li key={s}>{s}</li>
+                        ))}
+                      </ol>
+                      <p className="cb-practical-tip">
+                        <strong>Paper 6 mark tip:</strong> {sec.practicalBox.accuracyTip}
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                {/* Cambridge Blue-Headed Section Questions (instant self-check!) */}
+                {sec?.quickQuestions && sec.quickQuestions.length > 0 && (
+                  <section className="cb-questions" aria-label={`Quick check questions for ${section}`}>
+                    <h4 className="cb-questions-head">
+                      <HelpCircle size={15} aria-hidden="true" />
+                      Questions · Check your understanding
+                    </h4>
+                    <ol className="cb-questions-list">
+                      {sec.quickQuestions.map((item, qi) => {
+                        const qKey = `${section}-q-${qi}`;
+                        const isOpen = Boolean(openAnswers[qKey]);
+                        return (
+                          <li key={qKey}>
+                            <p className="cb-q-prompt">{item.q}</p>
+                            <button
+                              type="button"
+                              className="cb-q-toggle"
+                              aria-expanded={isOpen}
+                              onClick={() =>
+                                setOpenAnswers((prev) => ({ ...prev, [qKey]: !prev[qKey] }))
+                              }
+                            >
+                              {isOpen ? "Hide answer" : "Show answer"}
+                              <ChevronDown
+                                size={14}
+                                aria-hidden="true"
+                                className={isOpen ? "cb-rot" : undefined}
+                              />
+                            </button>
+                            {isOpen && <p className="cb-q-answer">{item.a}</p>}
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  </section>
+                )}
+
+                {/* Collapsible Interactive Animated Model (keeps all legacy scenes 1 click away without clutter!) */}
+                {figures.length > 0 && (
+                  <details className="cb-interactive-drawer">
+                    <summary>
+                      <Play size={14} aria-hidden="true" />
+                      <span>
+                        Interactive animated model ({figures.length}{" "}
+                        {figures.length === 1 ? "scene" : "scenes"}) · Step-by-step walkthrough
+                      </span>
+                    </summary>
+                    <div className="course-figures">
+                      {figures.map(([scene, frame, caption, part], i) => (
+                        <figure key={scene + frame}>
+                          {playing === scene + frame ? (
+                            <PhysicsMotion scene={scene} />
+                          ) : (
+                            <svg viewBox="0 0 340 176" role="img" aria-label={caption}>
+                              <PhysicsArt scene={scene} s={frame} />
+                            </svg>
+                          )}
+                          <figcaption>
+                            <b>
+                              Model {section}
+                              {String.fromCharCode(97 + i)}
+                            </b>
+                            &nbsp; {caption}
+                          </figcaption>
+                          <div className="course-links">
+                            <button
+                              type="button"
+                              aria-expanded={playing === scene + frame}
+                              onClick={() =>
+                                setPlaying(playing === scene + frame ? null : scene + frame)
+                              }
+                            >
+                              {playing === scene + frame ? "Still picture" : "Show stages"}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onExplore(part)}
+                              aria-label={`Try it · Model ${section}${String.fromCharCode(97 + i)}`}
+                            >
+                              Try it <ArrowRight size={15} aria-hidden />
+                            </button>
+                          </div>
+                        </figure>
+                      ))}
+                    </div>
+                  </details>
+                )}
+              </div>
+
+              {/* CAMBRIDGE TEXTBOOK MARGIN RAIL (Key Words + Exam Tip) */}
+              {hasSideRail && sec && (
+                <aside className="cb-margin-rail" aria-label={`Margin notes for section ${section}`}>
+                  {sec.keyWords.length > 0 && (
+                    <div className="cb-keywords cb-margin-card">
+                      <div className="cb-keywords-head">Key words</div>
+                      <dl>
+                        {sec.keyWords.map((kw) => (
+                          <div key={kw.term}>
+                            <dt>{kw.term}</dt>
+                            <dd>{kw.meaning}</dd>
+                          </div>
+                        ))}
+                      </dl>
                     </div>
                   )}
-                </div>
-              </div>
-            ) : equation ? (
-              <div className="course-equation">
-                <strong>Key equation</strong>
-                <p>{equation}</p>
-              </div>
-            ) : null}
-
-            {/* Interactive & Illustrated Coursebook Figures */}
-            <div className="course-figures">
-              {figures.map(([scene, frame, caption, part], i) => (
-                <figure key={scene + frame}>
-                  {playing === scene + frame ? (
-                    <PhysicsMotion scene={scene} />
-                  ) : (
-                    <svg viewBox="0 0 340 176" role="img" aria-label={caption}>
-                      <PhysicsArt scene={scene} s={frame} />
-                    </svg>
+                  {sec.examTip && (
+                    <div className="cb-exam-tip cb-margin-tip">
+                      <div className="cb-tip-head">
+                        <AlertTriangle size={14} aria-hidden="true" />
+                        <span>Exam tip</span>
+                      </div>
+                      <p>{sec.examTip}</p>
+                    </div>
                   )}
-                  <figcaption>
-                    <b>Figure {section}{String.fromCharCode(97 + i)}</b>&nbsp; {caption}
-                  </figcaption>
-                  <div className="course-links">
-                    <button
-                      type="button"
-                      aria-expanded={playing === scene + frame}
-                      onClick={() => setPlaying(playing === scene + frame ? null : scene + frame)}
-                    >
-                      {playing === scene + frame ? "Still picture" : "Show stages"}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onExplore(part)}
-                      aria-label={`Try it · Figure ${section}${String.fromCharCode(97 + i)}`}
-                    >
-                      Try it <ArrowRight size={15} aria-hidden />
-                    </button>
-                  </div>
-                </figure>
-              ))}
+                </aside>
+              )}
             </div>
-
-            {/* Red WORKED EXAMPLE card (Coursebook signature) */}
-            {sec?.workedExample && (
-              <div className="cb-worked">
-                <div className="cb-worked-tab">
-                  Worked example {sec.workedExample.number} · {sec.workedExample.title}
-                </div>
-                <div className="cb-worked-body">
-                  <p className="cb-worked-problem">{sec.workedExample.problem}</p>
-                  <ol className="cb-worked-steps">
-                    {sec.workedExample.steps.map((st) => (
-                      <li key={st.heading}>
-                        <strong>{st.heading}</strong>
-                        <p>{st.body}</p>
-                      </li>
-                    ))}
-                  </ol>
-                  <div className="cb-worked-answer">
-                    <strong>Answer</strong>
-                    <p>{sec.workedExample.answer}</p>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Teal EXPERIMENTAL SKILLS box */}
-            {sec?.practicalBox && (
-              <div className="cb-practical">
-                <div className="cb-practical-bar">
-                  <FlaskConical size={15} aria-hidden="true" />
-                  <span>{sec.practicalBox.title}</span>
-                </div>
-                <div className="cb-practical-body">
-                  <ol>
-                    {sec.practicalBox.steps.map((s) => (
-                      <li key={s}>{s}</li>
-                    ))}
-                  </ol>
-                  <p className="cb-practical-tip">
-                    <strong>Paper 6 mark tip:</strong> {sec.practicalBox.accuracyTip}
-                  </p>
-                </div>
-              </div>
-            )}
-
-            {/* Amber EXAM TIP callout */}
-            {sec?.examTip && (
-              <aside className="cb-exam-tip">
-                <AlertTriangle size={16} aria-hidden="true" />
-                <div>
-                  <strong>Don&rsquo;t lose this mark:</strong> {sec.examTip}
-                </div>
-              </aside>
-            )}
           </section>
         );
       })}
@@ -271,10 +719,16 @@ export function PhysicsChapter({ id, onExplore }: { id: string; onExplore: (part
       {/* End-of-Chapter Coursebook SUMMARY & Self-Check + Dedicated Worksheet CTA */}
       {guide && (
         <>
-          <section className="cb-summary" aria-labelledby={`sum-head-${id}`}>
+          <section
+            id={`cb-summary-${guide.chapterNumber}`}
+            className="cb-summary"
+            aria-labelledby={`sum-head-${id}`}
+          >
             <div className="cb-summary-bar">
               <h3 id={`sum-head-${id}`}>Chapter {guide.chapterNumber} Summary</h3>
-              <span>{summaryDone} / {guide.summaryRows.length} confident</span>
+              <span>
+                {summaryDone} / {guide.summaryRows.length} confident
+              </span>
             </div>
             <p className="cb-summary-hint">
               Tick each rule once you can explain or calculate it without looking. Soft-teal rows are Extended (Supplement).
@@ -307,7 +761,7 @@ export function PhysicsChapter({ id, onExplore }: { id: string; onExplore: (part
               <span className="cb-cta-kicker">1 chapter = 1 dedicated past-paper worksheet</span>
               <h3>Chapter {guide.chapterNumber} Past-Paper Worksheet (0625)</h3>
               <p>
-                Practice authentic Cambridge IGCSE MCQs and Structured questions for Chapter {guide.chapterNumber} only — or print the Jubail International School PDF with worked mark scheme.
+                Practice authentic Cambridge IGCSE MCQs and Structured questions for Chapter {guide.chapterNumber} only — or download the printable Jubail International School PDF with worked mark scheme.
               </p>
             </div>
             <div className="cb-cta-actions">
@@ -324,6 +778,41 @@ export function PhysicsChapter({ id, onExplore }: { id: string; onExplore: (part
           </section>
         </>
       )}
+
+      {/* Native Lightbox Dialog for HD Photos & Vector Diagrams */}
+      <dialog
+        ref={dialogRef}
+        className="cb-lightbox"
+        aria-label={zoomed ? `${zoomed.figure} enlarged view` : "Enlarged illustration"}
+        onClose={() => setZoomed(null)}
+        onClick={(e) => {
+          if (e.target === dialogRef.current) setZoomed(null);
+        }}
+      >
+        {zoomed && (
+          <div className="cb-lightbox-inner">
+            <header className="cb-lightbox-head">
+              <strong>{zoomed.figure}</strong>
+              <button type="button" onClick={() => setZoomed(null)} aria-label="Close enlarged illustration">
+                <X size={18} aria-hidden="true" /> Close
+              </button>
+            </header>
+            {zoomed.kind === "diagram" ? (
+              <div className="cb-lightbox-svg">
+                <CoursebookDiagram id={zoomed.diagramId} label={`${zoomed.figure} — ${zoomed.caption}`} />
+              </div>
+            ) : (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={zoomed.src}
+                alt={`${zoomed.figure} — ${zoomed.caption}`}
+                className={zoomed.paperFrame ? "cb-lightbox-paper" : undefined}
+              />
+            )}
+            <p>{zoomed.caption}</p>
+          </div>
+        )}
+      </dialog>
     </section>
   );
 }

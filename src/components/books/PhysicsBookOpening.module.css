@@ -27,7 +27,7 @@
 .contents li { border-top:1px solid var(--hair); }
 .contents button { display:flex; align-items:baseline; width:100%; text-align:left; gap:9px; padding:13px 7px; font-size:.94rem; line-height:1.3; }
 .contents button strong { font-weight:550; }
-.contents button span { font:600 .77rem/1.4 ui-monospace,monospace; color:var(--teal); }
+.contents button span { font:600 .77rem/1.4 ui-monospace,monospace; color:var(--teal); white-space:nowrap; flex-shrink:0; }
 .contents button[aria-current] { box-shadow:inset 3px 0 var(--teal); background:var(--wash); padding-inline-start:12px; }
 .contents button:hover { background:var(--wash); }
 .contents button svg { flex-shrink:0; }

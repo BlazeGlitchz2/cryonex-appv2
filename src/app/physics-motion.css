@@ -445,3 +445,539 @@
 }
 .cram-card strong { font-size: .88rem; color: var(--ink); }
 .cram-card small { color: var(--color-ink-muted); font-family: var(--font-mono); font-size: .74rem; }
+
+
+/* Local HD Coursebook Layout, Theme-Aware Vector Diagrams, 2-Column Spread & Lightbox */
+.cb-book-spread {
+  --cb-d-bg: #ffffff;
+  --cb-d-panel: #f8fafc;
+  --cb-d-ink: #0f172a;
+  --cb-d-muted: #475569;
+  --cb-d-grid: #cbd5e1;
+  --cb-d-teal: #00747f;
+  --cb-d-teal-soft: #e6f6f7;
+  --cb-d-red: #c92132;
+  --cb-d-red-soft: #fef2f2;
+  --cb-d-green: #15803d;
+  --cb-d-green-soft: #ecfdf5;
+  --cb-d-blue: #1d4ed8;
+  --cb-d-amber: #b45309;
+  --cb-d-amber-soft: #fffbeb;
+  --cb-d-wood: #c99968;
+  --cb-d-steel: #94a3b8;
+  container-type: inline-size;
+}
+[data-theme=dark] .cb-book-spread {
+  --cb-d-bg: #111c2d;
+  --cb-d-panel: #16243a;
+  --cb-d-ink: #eef4fb;
+  --cb-d-muted: #a6bad0;
+  --cb-d-grid: #2c415e;
+  --cb-d-teal: #5eead4;
+  --cb-d-teal-soft: #113038;
+  --cb-d-red: #fb7185;
+  --cb-d-red-soft: #351923;
+  --cb-d-green: #4ade80;
+  --cb-d-green-soft: #122d22;
+  --cb-d-blue: #60a5fa;
+  --cb-d-amber: #fbbf24;
+  --cb-d-amber-soft: #332412;
+  --cb-d-wood: #b07d4f;
+  --cb-d-steel: #64748b;
+}
+
+/* Unified Cambridge 3rd Edition Opener Spread (Hero + Teal Banner) */
+.cb-opener-spread {
+  margin: 0 0 1.2rem;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, #00858e 42%, var(--course-rule));
+  background: #00858e;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .14);
+}
+.cb-opener-hero {
+  width: 100%;
+  background: #0b1623;
+  max-height: 270px;
+  overflow: hidden;
+}
+.cb-opener-hero img {
+  display: block;
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  object-position: center 35%;
+}
+.cb-opener-band {
+  padding: 1rem 1.25rem 1.05rem;
+  background: linear-gradient(135deg, #00858e 0%, #006d76 100%);
+  color: #fff;
+}
+.cb-opener-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.cb-opener-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.cb-chevron {
+  display: inline-block;
+  width: .58em;
+  height: .58em;
+  border-top: 2px solid #fff;
+  border-right: 2px solid #fff;
+  transform: rotate(45deg);
+}
+.cb-opener-meta {
+  font: 600 .76rem var(--font-mono);
+  background: rgba(255, 255, 255, .17);
+  padding: .2rem .6rem;
+  border-radius: 999px;
+}
+.cb-opener-title {
+  margin: .3rem 0 .7rem;
+  font-size: clamp(1.55rem, 3.2cqi, 2.25rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  color: #fff;
+}
+.cb-opener-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  padding-top: .65rem;
+  border-top: 1px solid rgba(255, 255, 255, .22);
+}
+.cb-opener-jumps a {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .25rem .6rem;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 550;
+  text-decoration: none;
+  transition: background .15s ease;
+}
+.cb-opener-jumps a:hover {
+  background: rgba(255, 255, 255, .28);
+}
+.cb-opener-jumps b {
+  font-family: var(--font-mono);
+}
+
+/* Genuine 2-Column Cambridge Coursebook Section Layout */
+.cb-section-spread {
+  margin: 2rem 0 2.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid color-mix(in srgb, var(--course-rule) 48%, transparent);
+  scroll-margin-top: 1.5rem;
+}
+.cb-section-spread > .cb-sec-heading {
+  margin: 0 0 1rem !important;
+  padding-bottom: .45rem;
+  border-bottom: 2px solid color-mix(in srgb, var(--course-teal) 35%, transparent);
+}
+.cb-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 232px;
+  gap: 1.45rem;
+  align-items: start;
+}
+.cb-one-col {
+  display: block;
+}
+.cb-main-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .95rem;
+}
+.cb-beats {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+.cb-beat {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+}
+.cb-subheading {
+  margin: .35rem 0 -.1rem;
+  font-size: 1.07rem;
+  font-weight: 750;
+  color: var(--course-red);
+  letter-spacing: -.01em;
+  line-height: 1.3;
+}
+.cb-para {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.66;
+}
+
+/* Textbook Right Margin Rail (Key Words + Exam Tip) */
+.cb-margin-rail {
+  position: sticky;
+  top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+  min-width: 0;
+}
+.cb-margin-card {
+  margin: 0 !important;
+}
+.cb-margin-card dl {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: .65rem !important;
+  padding: .65rem .75rem !important;
+}
+.cb-margin-card dt {
+  font-size: .86rem !important;
+}
+.cb-margin-card dd {
+  font-size: .82rem !important;
+  line-height: 1.45 !important;
+}
+.cb-margin-tip {
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: .35rem !important;
+  padding: .65rem .75rem !important;
+  font-size: .83rem !important;
+  line-height: 1.48 !important;
+}
+.cb-tip-head {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .045em;
+  color: #b45309;
+}
+[data-theme=dark] .cb-tip-head {
+  color: #fbbf24;
+}
+.cb-margin-tip p {
+  margin: 0;
+}
+
+@container (max-width: 780px) {
+  .cb-two-col {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .cb-margin-rail {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+/* Interleaved Figure Plates (Spotless Photos, Paper-Framed Drawings & Native Vector SVGs) */
+.cb-inline-figures {
+  display: grid;
+  gap: .85rem;
+  margin: .35rem 0 .25rem;
+}
+.cb-inline-figures-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cb-inline-figures-pair {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.cb-plate {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--course-teal) 28%, var(--course-rule));
+  background: var(--color-surface);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .07);
+}
+.cb-plate-wide {
+  grid-column: 1 / -1;
+}
+.cb-plate-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.cb-plate-photo .cb-plate-stage {
+  background: #0d1624;
+}
+.cb-plate-photo .cb-plate-stage img {
+  display: block;
+  width: 100%;
+  max-height: 310px;
+  object-fit: cover;
+  transition: transform .22s ease;
+}
+.cb-plate-photo.cb-plate-wide .cb-plate-stage img {
+  max-height: 375px;
+  object-fit: contain;
+  background: var(--cb-d-panel);
+}
+.cb-plate-paper .cb-plate-stage {
+  background: #fafbfc;
+  padding: .65rem .85rem;
+}
+.cb-plate-paper .cb-plate-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 265px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.cb-plate-stage-svg {
+  background: var(--cb-d-bg);
+  padding: .65rem .75rem;
+}
+.cb-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 295px;
+}
+.cb-plate-cap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .65rem;
+  padding: .55rem .8rem .62rem;
+  border-top: 1px solid color-mix(in srgb, var(--course-rule) 45%, transparent);
+  background: color-mix(in srgb, var(--course-teal) 4%, var(--color-surface));
+  color: var(--ink);
+  font-size: .86rem;
+  line-height: 1.48;
+}
+.cb-plate-cap b {
+  color: var(--course-teal);
+}
+.cb-cap-zoom {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  padding: .18rem .48rem;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--course-teal) 35%, transparent);
+  background: transparent;
+  color: var(--course-teal);
+  font-size: .74rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.cb-cap-zoom:hover {
+  background: var(--course-teal);
+  color: #fff;
+}
+
+/* Diagrams embedded inside Worked Examples & Experimental Skills */
+.cb-worked-diagram,
+.cb-practical-diagram {
+  margin: .45rem 0 .85rem;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--course-rule) 55%, transparent);
+  background: var(--cb-d-bg);
+}
+.cb-worked-diagram .cb-svg,
+.cb-practical-diagram .cb-svg {
+  max-height: 245px;
+}
+
+/* Cambridge Blue-Headed Section Questions Self-Check */
+.cb-questions {
+  margin: .35rem 0 0;
+  padding: .8rem .95rem;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--course-blue) 35%, var(--course-rule));
+  background: color-mix(in srgb, var(--course-blue) 5%, var(--color-surface));
+}
+.cb-questions-head {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin: 0 0 .55rem;
+  font-size: .92rem;
+  font-weight: 750;
+  color: var(--course-blue);
+}
+.cb-questions-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+}
+.cb-questions-list li + li {
+  padding-top: .6rem;
+  border-top: 1px solid color-mix(in srgb, var(--course-rule) 40%, transparent);
+}
+.cb-q-prompt {
+  margin: 0 0 .35rem;
+  font-size: .93rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.cb-q-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .24rem .6rem;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--course-blue) 45%, transparent);
+  background: var(--color-surface);
+  color: var(--course-blue);
+  font-size: .8rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.cb-q-toggle:hover {
+  background: color-mix(in srgb, var(--course-blue) 12%, var(--color-surface));
+}
+.cb-rot {
+  transform: rotate(180deg);
+}
+.cb-q-answer {
+  margin: .45rem 0 0;
+  padding: .48rem .7rem;
+  border-left: 3px solid var(--course-teal);
+  border-radius: 0 5px 5px 0;
+  background: color-mix(in srgb, var(--course-teal) 9%, var(--color-surface));
+  font-size: .89rem;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+/* Collapsible Interactive Animated Model / Lab Drawer */
+.cb-interactive-drawer {
+  margin: .35rem 0 0;
+  border: 1px solid color-mix(in srgb, var(--course-teal) 35%, var(--course-rule));
+  border-radius: 7px;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+.cb-interactive-drawer > summary {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .55rem .85rem;
+  cursor: pointer;
+  font-size: .85rem;
+  font-weight: 650;
+  color: var(--course-teal);
+  background: color-mix(in srgb, var(--course-teal) 7%, var(--color-surface));
+  list-style: none;
+}
+.cb-interactive-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+.cb-interactive-drawer[open] > summary {
+  border-bottom: 1px solid color-mix(in srgb, var(--course-rule) 45%, transparent);
+}
+.cb-interactive-drawer .course-figures {
+  padding: .85rem;
+  margin-top: 0;
+}
+.cb-interactive-drawer .course-activity {
+  margin: 0;
+  border: 0;
+}
+
+/* Lightbox Dialog */
+.cb-lightbox {
+  margin: auto;
+  padding: 0;
+  border: 1.5px solid var(--course-teal);
+  border-radius: 12px;
+  max-width: min(94vw, 1080px);
+  max-height: 92vh;
+  background: var(--color-surface);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .46);
+}
+.cb-lightbox::backdrop {
+  background: rgba(15, 23, 42, .76);
+  backdrop-filter: blur(3px);
+}
+.cb-lightbox-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: 92vh;
+}
+.cb-lightbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .65rem 1rem;
+  background: #006d76;
+  color: #fff;
+}
+.cb-lightbox-head button {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .3rem .65rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .18);
+  color: #fff;
+  font-size: .84rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.cb-lightbox-inner img {
+  display: block;
+  max-width: 100%;
+  max-height: 74vh;
+  object-fit: contain;
+  background: #0d1624;
+  padding: .5rem;
+}
+.cb-lightbox-inner img.cb-lightbox-paper {
+  background: #fafbfc;
+  padding: .85rem;
+}
+.cb-lightbox-svg {
+  width: min(88vw, 960px);
+  background: var(--cb-d-bg);
+  padding: 1rem 1.25rem;
+}
+.cb-lightbox-svg .cb-svg {
+  max-height: 70vh;
+}
+.cb-lightbox-inner p {
+  margin: 0;
+  padding: .75rem 1rem .9rem;
+  font-size: .94rem;
+  line-height: 1.5;
+  border-top: 1px solid var(--course-rule);
+}

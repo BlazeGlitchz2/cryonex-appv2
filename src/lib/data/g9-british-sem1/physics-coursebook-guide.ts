@@ -1,14 +1,25 @@
+import type { CoursebookDiagramId } from "@/components/study/CoursebookDiagrams";
+
 export interface CoursebookWorkedExample {
   number: string;
   title: string;
   problem: string;
+  diagramId?: CoursebookDiagramId;
+  diagramLabel?: string;
   steps: Array<{ heading: string; body: string }>;
   answer: string;
+}
+
+export interface CoursebookQuickQuestion {
+  q: string;
+  a: string;
 }
 
 export interface CoursebookSectionGuide {
   section: string;
   easyHook: string;
+  /** Optional Cambridge crimson subheadings keyed by 0-based paragraph index in `explain` */
+  subheadings?: Record<number, string>;
   explain: string[];
   keyWords: Array<{ term: string; meaning: string }>;
   equationBox?: {
@@ -20,9 +31,14 @@ export interface CoursebookSectionGuide {
   workedExample?: CoursebookWorkedExample;
   practicalBox?: {
     title: string;
+    imageSrc?: string;
+    imageFigure?: string;
+    diagramId?: CoursebookDiagramId;
+    diagramLabel?: string;
     steps: string[];
     accuracyTip: string;
   };
+  quickQuestions?: CoursebookQuickQuestion[];
   examTip: string;
 }
 
@@ -78,6 +94,10 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
         section: "4.1",
         easyHook:
           "Think of a crowbar lifting a boulder, a wheelbarrow's long handles, or a mechanic's long spanner: a longer lever multiplies the turning power of your push.",
+        subheadings: {
+          1: "Making use of turning effects",
+          2: "Why pushing straight into the hinge gives 0 N m",
+        },
         explain: [
           "Every turning motion has a **pivot** (also called a fulcrum) — the fixed point the object turns around, such as a door hinge or the centre of a bolt.",
           "The turning effect of a force about a pivot is called its **moment**. Three things make a moment bigger: **(1) a larger force**, **(2) acting further from the pivot**, and **(3) pushing at 90° (right angles)** to the bar or handle.",
@@ -93,6 +113,16 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           units: "M in N m (or N cm)  ·  F in N  ·  d in m (or cm)",
           rearrangements: ["F = M ÷ d", "d = M ÷ F", "Convert cm → m by dividing by 100 (mm → m by dividing by 1000)"],
         },
+        quickQuestions: [
+          {
+            q: "1. Why is a door handle placed as far as possible from the hinges?",
+            a: "Maximising perpendicular distance d from the pivot (hinge) means a smaller force F produces the same turning moment M = F × d.",
+          },
+          {
+            q: "2. A mechanic uses a 0.35 m spanner with a 40 N force at 90°. Calculate the moment.",
+            a: "M = F × d = 40 N × 0.35 m = 14 N m.",
+          },
+        ],
         examTip:
           "Never mix cm and m in the same question! Read the final answer line first: if it says 'N cm', keep cm; if it says 'N m', convert cm to m.",
       },
@@ -100,6 +130,11 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
         section: "4.2",
         easyHook:
           "Put your finger on the pivot dot and imagine the beam spinning around your finger. Same way as clock hands = Clockwise (CW). Opposite way = Anticlockwise (ACW).",
+        subheadings: {
+          0: "Perpendicular distance from the pivot",
+          1: "Balancing moments (Principle of moments)",
+          3: "In equilibrium",
+        },
         explain: [
           "**Perpendicular distance rule:** Extend the force arrow into a long straight line (its *line of action*). Measure the shortest 90° gap from the pivot to that line. If a handle is slanted, use the 90° distance — NOT the slanted handle length.",
           "**Principle of moments:** When a beam is balanced (in equilibrium), **total clockwise moments = total anticlockwise moments** about the pivot. If there are two weights on the right side, calculate each weight's moment from the pivot separately and ADD them together!",
@@ -116,6 +151,8 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           title: "Balancing a uniform beam with two forces on one side",
           problem:
             "A uniform 2.0 m beam weighs 20 N (acting at its midpoint, 1.0 m from each end). It is pivoted 0.50 m from the left end. A 10 N load hangs at the far right end. What downward force F at the far left end balances the beam — and what upward force does the pivot exert?",
+          diagramId: "worked-4-beam",
+          diagramLabel: "Uniform 2.0 m beam pivoted at 0.50 m with F = 50 N left, 20 N midpoint weight, 10 N right load, and 80 N upward pivot reaction",
           steps: [
             {
               heading: "Step 1 · Measure EVERY distance from the pivot",
@@ -132,6 +169,16 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           ],
           answer: "Downward force F = 50 N; upward support force at pivot R = 80 N.",
         },
+        quickQuestions: [
+          {
+            q: "3. A uniform metre rule is balanced at the 50 cm mark. A 6.0 N weight hangs at 20 cm. Where must a 9.0 N weight hang to balance it?",
+            a: "ACW = 6.0 × (50 − 20) = 180 N cm. CW distance = 180 ÷ 9.0 = 20 cm right of pivot → at the 50 + 20 = 70 cm mark.",
+          },
+          {
+            q: "4. State BOTH conditions needed for a beam to be in equilibrium.",
+            a: "(1) No resultant force (sum of upward forces = sum of downward forces), AND (2) No resultant moment (total CW moments = total ACW moments).",
+          },
+        ],
         examTip:
           "Exam trap #1: If a question asks for the 'two conditions for equilibrium', saying only 'moments are balanced' gets 1/2 marks — ALWAYS write BOTH zero resultant force AND zero resultant moment!",
       },
@@ -139,6 +186,11 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
         section: "4.3",
         easyHook:
           "Think of a Formula 1 racing car (low, wide, impossible to flip) versus a double-decker bus with passengers standing upstairs (tall, narrow, tips easily on a bend).",
+        subheadings: {
+          0: "Centre of gravity",
+          1: "Why objects topple",
+          2: "Designing for stability",
+        },
         explain: [
           "Gravity pulls on every tiny atom of an object, but we can replace all those pulls with **one single downward weight arrow** acting through a point called the **centre of gravity (G)**.",
           "**Why objects topple:** Tilt an object about one bottom edge and imagine dropping a straight vertical line down from G. While that vertical line lands **inside the base**, weight creates a turning effect that pulls it **back upright**. The instant that line falls **outside the base**, weight creates a toppling moment and it tips over!",
@@ -150,6 +202,10 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
         ],
         practicalBox: {
           title: "Experimental Skills 4.2 · Finding the Centre of Gravity of an Irregular Card (Lamina)",
+          imageSrc: "/books/physics-figures/ch4_43_plumbline.jpg",
+          imageFigure: "Figure 4.21",
+          diagramId: "plumb-line-lamina",
+          diagramLabel: "Plumb-line method: hang the irregular card from 3 holes, trace each vertical string line — G is where all lines cross!",
           steps: [
             "Make 3 small holes near the edge of the card. Hang the card freely on a pin held in a clamp stand through hole 1.",
             "Hang a plumb line (a small weight on a thin string) from the same pin in front of the card.",
@@ -158,6 +214,16 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           ],
           accuracyTip: "Make sure the card swings freely without rubbing against the clamp, and use a third hole to check that all three lines meet at the exact same point.",
         },
+        quickQuestions: [
+          {
+            q: "5. Why are passengers forbidden to stand on the upper deck of a double-decker bus?",
+            a: "Standing passengers raise the bus's centre of gravity G, so a smaller tilt causes the vertical line from G to pass outside the wheelbase and topple the bus.",
+          },
+          {
+            q: "6. Why do we use a third hole in the plumb-line lamina experiment?",
+            a: "To check accuracy — if all three vertical lines intersect at the exact same point, G has been located accurately.",
+          },
+        ],
         examTip:
           "Never say an object topples 'because it is too heavy'. Always say: 'The vertical line through the centre of gravity falls outside the base, producing a turning moment that topples it.'",
       },
@@ -205,6 +271,10 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
         section: "5.1",
         easyHook:
           "To stretch or squash an object without sending it flying across the room, you always need TWO opposite forces (like the clamp pulling up and the hanging weight pulling down).",
+        subheadings: {
+          0: "Changing size and shape",
+          1: "Elastic vs plastic deformation",
+        },
         explain: [
           "A force doesn't only change an object's motion — opposing forces can **change its size and shape**: stretching (tension), squashing (compression), bending, or twisting.",
           "**Elastic deformation:** When you remove the load, the material returns completely to its original shape and length (like a spring stretched gently).",
@@ -215,6 +285,12 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           { term: "Elastic deformation", meaning: "Temporary change of shape — the object returns to its original length when the load is removed." },
           { term: "Plastic deformation", meaning: "Permanent change of shape — the object stays stretched after the load is removed." },
         ],
+        quickQuestions: [
+          {
+            q: "1. How can you test experimentally whether a stretched wire underwent elastic or plastic deformation?",
+            a: "Remove the load completely and re-measure its length. If it returns to its original length L₀, it was elastic; if it remains longer, it deformed plastically.",
+          },
+        ],
         examTip:
           "A curve on a loading graph only proves the limit of proportionality was passed. To PROVE permanent (plastic) deformation, you must unload the spring and check if it fails to return to L₀.",
       },
@@ -222,6 +298,10 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
         section: "5.2",
         easyHook:
           "Think of measuring how much you grew this year: if you were 150 cm and now you're 156 cm, you grew 6 cm — NOT 156 cm! Spring extension works the exact same way.",
+        subheadings: {
+          0: "Extension of a spring",
+          2: "Converting mass to weight (load)",
+        },
         explain: [
           "Before hanging ANY weight, measure the spring's resting **original length (L₀)**.",
           "Each time you add a weight, read the new **loaded length (L)** and immediately subtract L₀ to find the **extension (x)**: **x = L − L₀**.",
@@ -239,6 +319,10 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
         },
         practicalBox: {
           title: "Experimental Skills 5.1 · Investigating Hooke's Law (Paper 6 Favourite!)",
+          imageSrc: "/books/physics-figures/ch5_52_apparatus.jpg",
+          imageFigure: "Figure 5.10",
+          diagramId: "hooke-apparatus",
+          diagramLabel: "Coursebook Hooke's law lab setup: clamp stand secured with G-clamp, vertical metre ruler, spring, and slotted mass hanger.",
           steps: [
             "Clamp a helical spring vertically next to a vertical metre ruler (check verticality with a set square).",
             "Attach a small horizontal pointer pin to the bottom of the spring so it nearly touches the ruler markings.",
@@ -248,6 +332,12 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           ],
           accuracyTip: "Paper 6 ALWAYS awards marks for: (1) eye-level perpendicular reading to avoid parallax, (2) pointer pin close to scale, (3) ruler vertical with set square, (4) safety goggles / mat under masses.",
         },
+        quickQuestions: [
+          {
+            q: "2. A spring is 12.0 cm long unloaded and 16.5 cm long with a 300 g mass hung on it. Find the load (g = 9.8 N/kg) and extension.",
+            a: "Load F = 0.300 kg × 9.8 = 2.94 N. Extension x = 16.5 − 12.0 = 4.5 cm (0.045 m).",
+          },
+        ],
         examTip:
           "NEVER plug the total loaded length L into F = kx. Always write 'x = L − L₀' as your very first line of working!",
       },
@@ -255,6 +345,11 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
         section: "5.3",
         easyHook:
           "A car's suspension spring needs thousands of newtons to budge 1 cm (huge k). A click-pen spring needs almost nothing (tiny k). The spring constant k is just 'how many newtons per metre of stretch'.",
+        subheadings: {
+          0: "Hooke's law & direct proportionality",
+          1: "Reading load–extension graphs",
+          2: "Spring constant k (stiffness)",
+        },
         explain: [
           "**Hooke's Law:** Up to the **limit of proportionality**, the extension of a spring is **directly proportional** to the load applied: double the load → double the extension; zero load → zero extension.",
           "**On a Load–Extension graph:** Direct proportionality appears as a **straight line passing through the origin (0, 0)**. The exact point where that straight line begins to curve is the **limit of proportionality**.",
@@ -275,6 +370,8 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           title: "Finding k and predicting a new total length (Coursebook classic!)",
           problem:
             "A spring has an unstretched length of 8.0 cm. When a 20 N weight is hung from it (within its proportional range), its length becomes 18.0 cm. (a) Calculate the spring constant k in N/cm and N/m. (b) Find its total length when a 30 N load is applied.",
+          diagramId: "worked-5-spring",
+          diagramLabel: "Spring unloaded at 8.0 cm, extended by 10 cm to 18.0 cm under 20 N, and extended by 15 cm to 23.0 cm under 30 N",
           steps: [
             {
               heading: "Step 1 · Find extension x first (subtract L₀!)",
@@ -291,6 +388,16 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           ],
           answer: "(a) k = 2.0 N/cm (200 N/m);  (b) Total length = 23 cm.",
         },
+        quickQuestions: [
+          {
+            q: "3. A spring has k = 25 N/m. What force is needed to stretch it by 4.0 cm?",
+            a: "Convert 4.0 cm = 0.040 m. F = k × x = 25 × 0.040 = 1.0 N.",
+          },
+          {
+            q: "4. How can you tell from a Load (y) vs Extension (x) graph that a spring obeys Hooke's law?",
+            a: "The graph is a straight line passing directly through the origin (0, 0).",
+          },
+        ],
         examTip:
           "Watch the graph axes! If an exam puts Extension on the y-axis and Load on the x-axis, the gradient is 1/k — so a STEEPER line means a SOFTER spring (smaller k). Always read the axes before judging stiffness!",
       },
@@ -339,6 +446,10 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
         section: "6.1",
         easyHook:
           "Memorise the EXACT 7 store names Cambridge 0625 uses in 2026: 3 movement/shape stores + 4 matter/field stores. Never call 'light' or 'sound' a store!",
+        subheadings: {
+          0: "Naming the 7 energy stores",
+          2: "Stores vs transfer pathways",
+        },
         explain: [
           "**3 Motion & Position stores:** **(1) Kinetic** (anything moving), **(2) Gravitational potential** (anything lifted higher), **(3) Elastic / strain** (anything stretched, squashed, or bent like a spring or catapult).",
           "**4 Matter & Field stores:** **(4) Chemical** (fuels, food, batteries/cells), **(5) Internal / thermal** (hot objects — total random motion of particles), **(6) Nuclear** (uranium fuel, inside the Sun), **(7) Electrostatic** (separated electric charges).",
@@ -348,6 +459,12 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           { term: "Energy store", meaning: "A way energy is held in a system (kinetic, GPE, chemical, elastic, nuclear, electrostatic, internal)." },
           { term: "Internal (thermal) store", meaning: "Energy stored in the random motion and spacing of particles inside an object (rises when temperature rises)." },
         ],
+        quickQuestions: [
+          {
+            q: "1. Which energy store increases when (a) a bow string is pulled back, and (b) a saucepan of water is heated?",
+            a: "(a) Elastic (strain) energy store.  (b) Internal (thermal) energy store.",
+          },
+        ],
         examTip:
           "If an MCQ asks 'Which list contains ONLY energy stores?', immediately cross out ANY option containing light, sound, electricity, or heating!",
       },
@@ -355,6 +472,10 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
         section: "6.2",
         easyHook:
           "Stores are the bank accounts; transfer pathways are the wires or trucks moving the energy from one account to another.",
+        subheadings: {
+          0: "The 4 energy transfer pathways",
+          2: "Tracing a real device step by step",
+        },
         explain: [
           "Energy moves between stores by **4 transfer pathways**: **(1) Mechanical work** (a force pushing or pulling through a distance), **(2) Electrical work** (an electric current flowing in a circuit), **(3) Heating** (energy flowing from hotter to cooler objects by conduction/convection/radiation), and **(4) Waves / radiation** (light waves, infrared, sound waves).",
           "To write a full-mark energy transfer sentence, always name: **Starting store (decreases) → Transfer pathway → Final store (increases)**.",
@@ -364,6 +485,12 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           { term: "Energy transfer", meaning: "The process by which energy moves from one store to another (mechanical, electrical, heating, or waves)." },
           { term: "Energy flow diagram", meaning: "Box-and-arrow diagram showing input store(s) splitting into useful and wasted output stores." },
         ],
+        quickQuestions: [
+          {
+            q: "2. Describe the store-to-store energy transfer when an electric kettle boils water.",
+            a: "Energy is transferred by electrical working into the internal (thermal) energy store of the heating element and water (with some heating dissipated to the surroundings).",
+          },
+        ],
         examTip:
           "For a bouncing tennis ball: position 1 (top) = GPE → falling = KE → squashed on hard floor = Elastic (strain) → rising back up = KE → GPE (with a little thermal dissipation on each bounce).",
       },
@@ -371,6 +498,10 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
         section: "6.3",
         easyHook:
           "In a Sankey diagram, the WIDTH (thickness) of each arrow tells you how much energy flows down that branch — and all outgoing widths MUST add up to the incoming width!",
+        subheadings: {
+          0: "Conservation & dissipation",
+          2: "Sankey diagrams & calculating efficiency",
+        },
         explain: [
           "**Principle of conservation of energy:** Energy cannot be created or destroyed; it can only be transferred from one store to another. Total energy before = total energy after (including the surroundings!).",
           "**Dissipation:** No real machine is 100% efficient. Friction and resistance spread unwanted energy out into the **internal (thermal) store of the surroundings**, where it becomes too spread out to do useful work.",
@@ -393,6 +524,8 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           title: "Coal power station Sankey diagram & efficiency",
           problem:
             "A coal-fired power station takes in 3400 MW from fuel. It loses 2200 MW thermally, uses 40 MW inside the station, and loses 25 MW in transmission. Find the useful power output and percentage efficiency.",
+          diagramId: "worked-6-powerstation",
+          diagramLabel: "Scale Sankey diagram showing 3400 MW coal input splitting into 1135 MW useful grid electricity (33%) and 2265 MW wasted losses (67%)",
           steps: [
             {
               heading: "Step 1 · Add all wasted branches & subtract from total input",
@@ -409,6 +542,12 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           ],
           answer: "Useful output = 1135 MW (≈ 1100 MW);  Efficiency = 33%.",
         },
+        quickQuestions: [
+          {
+            q: "3. An electric motor receives 400 J electrically and transfers 140 J to the surroundings by heating and sound. Calculate its efficiency.",
+            a: "Useful output = 400 − 140 = 260 J. Efficiency = (260 ÷ 400) × 100% = 65%.",
+          },
+        ],
         examTip:
           "Never say energy was 'lost' or 'destroyed' in an explanation! Write: 'Energy was transferred to the internal (thermal) store of the surroundings due to friction / air resistance.'",
       },
@@ -416,6 +555,11 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
         section: "6.4",
         easyHook:
           "Two mega-formulas power almost every Paper 4 calculation: ΔEₚ = mgΔh (height energy) and Eₖ = ½mv² (speed energy — remember ONLY speed is squared!).",
+        subheadings: {
+          0: "Gravitational potential energy (ΔEₚ)",
+          1: "Kinetic energy (Eₖ) & why speed² matters",
+          2: "Equating GPE lost to KE gained",
+        },
         explain: [
           "**Gravitational Potential Energy (ΔEₚ):** Depends on mass (`m` in kg), gravitational field strength (`g = 9.8 N/kg` on Earth), and **vertical height change** (`Δh` in m). A gentle ramp and a vertical ladder to the same height give the EXACT same ΔEₚ!",
           "**Kinetic Energy (Eₖ = ½mv²):** Doubling mass doubles KE, but **doubling speed QUADRUPLES (×4) KE** because speed `v` is squared (`2² = 4`). That's why doubling a car's speed makes its braking distance 4 times longer!",
@@ -437,6 +581,8 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           title: "Falling ball: height energy → kinetic energy → landing speed",
           problem:
             "A 0.18 kg rubber ball is dropped from rest from a height of 1.4 m (ignore air resistance, g = 9.8 N/kg). Calculate (a) its loss in GPE and (b) its speed just before hitting the floor.",
+          diagramId: "worked-6-drop",
+          diagramLabel: "0.18 kg ball dropping 1.4 m from rest converting 2.47 J of GPE into 2.47 J of KE at 5.2 m/s",
           steps: [
             {
               heading: "Step 1 · Calculate GPE lost (ΔEₚ = mgΔh)",
@@ -453,6 +599,12 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           ],
           answer: "(a) 2.5 J;  (b) 5.2–5.3 m/s downwards.",
         },
+        quickQuestions: [
+          {
+            q: "4. A 1200 kg car accelerates from 10 m/s to 20 m/s. By how much does its kinetic energy increase?",
+            a: "E₁ = 0.5 × 1200 × 10² = 60 000 J. E₂ = 0.5 × 1200 × 20² = 240 000 J. Increase = 180 000 J (180 kJ).",
+          },
+        ],
         examTip:
           "Classic trap: When calculating speed from Eₖ = ½mv², students forget TWO things — multiplying by 2 (undoing the ½) AND taking the square root √ at the end! Always plug your final v back into ½mv² to double-check.",
       },
@@ -499,6 +651,11 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
         section: "7.1",
         easyHook:
           "Almost all power stations end the exact same way — spinning a TURBINE connected to a GENERATOR. Only solar cells (photovoltaics) make electricity directly from light with ZERO moving parts!",
+        subheadings: {
+          0: "Using energy resources to generate electricity",
+          1: "Direct moving-fluid turbines (Hydro, Wind, Waves, Tidal)",
+          2: "Direct solar (Photovoltaic cells vs solar water heaters)",
+        },
         explain: [
           "**Group 1 · Steam-boiler power stations** (Fuel/Heat → Boiler makes steam → Steam spins **Turbine** → **Generator** → Electricity): **Coal, Oil, Natural Gas** (burn chemical store → emit CO₂, non-renewable, reliable on demand), **Biofuels** (burn plants/wood → renewable if replanted, carbon-neutral cycle), **Nuclear** (nuclear **fission** of uranium → non-renewable, no CO₂, reliable, radioactive waste), **Geothermal** (pump water down to hot underground rocks → renewable, reliable, limited to volcanic regions).",
           "**Group 2 · Direct moving-fluid turbines** (No boiler needed! Fluid spins **Turbine** → **Generator**): **Hydroelectric** (GPE of dammed water → KE → electrical; renewable, fast start-up on demand, floods valleys), **Wind** (moving air → renewable, no CO₂, intermittent/weather-dependent), **Waves** (ocean surface waves driven by wind → renewable, intermittent), **Tidal** (Moon's gravity moves sea water → renewable, highly predictable, limited to coastal estuaries).",
@@ -531,6 +688,16 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           ],
           answer: "Wind: renewable + zero direct CO₂, but intermittent. Coal: reliable on demand, but non-renewable + emits CO₂.",
         },
+        quickQuestions: [
+          {
+            q: "1. Which single electricity-generating method uses NO turbine and NO generator?",
+            a: "Solar cells (photovoltaic panels) — they convert sunlight directly into electricity.",
+          },
+          {
+            q: "2. Give one advantage and one disadvantage of hydroelectric power.",
+            a: "Advantage: renewable, zero direct CO₂, fast start-up on demand. Disadvantage: floods large valleys / destroys habitats / high initial dam cost.",
+          },
+        ],
         examTip:
           "NEVER write vague phrases like 'it doesn't pollute' or 'it's eco-friendly'. Examiners want exact specifics: 'emits no carbon dioxide / greenhouse gases during operation' or 'produces no radioactive waste'.",
       },
@@ -538,6 +705,10 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
         section: "7.2",
         easyHook:
           "Remember the 3-word cheat code: GeT Nuclear! Geothermal, Tidal, Nuclear do NOT come from solar radiation. Everything else traces back to nuclear fusion inside the Sun.",
+        subheadings: {
+          0: "Tracing energy back to the Sun",
+          2: "Nuclear fusion (Sun) vs Nuclear fission (Earth)",
+        },
         explain: [
           "**Resources traced back to the Sun:** **Solar cells & solar water heaters** (direct radiation), **Wind & ocean waves** (uneven solar heating creates wind, wind pushes waves), **Hydroelectric** (Sun evaporates water → rain fills high reservoirs), **Biofuels** (plants grow by photosynthesis), and **Fossil fuels — coal, oil, gas** (dead plants & animals stored ancient sunlight millions of years ago).",
           "**The 3 Non-Solar Exceptions (GeT Nuclear):** **(1) Geothermal** (radioactive decay & heat inside Earth's crust), **(2) Tidal** (gravitational pull mainly of the Moon), and **(3) Nuclear fuel** (uranium mined from Earth).",
@@ -546,6 +717,16 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
         keyWords: [
           { term: "Nuclear fusion", meaning: "Joining light atomic nuclei (e.g. hydrogen in the Sun) to form heavier nuclei, releasing huge energy." },
           { term: "Nuclear fission", meaning: "Splitting heavy atomic nuclei (e.g. uranium in nuclear power stations) to release thermal energy." },
+        ],
+        quickQuestions: [
+          {
+            q: "3. Name the three energy resources that do NOT originate from radiation from the Sun.",
+            a: "Geothermal, Tidal, and Nuclear ('GeT Nuclear').",
+          },
+          {
+            q: "4. State the difference between nuclear fusion and nuclear fission.",
+            a: "Fusion joins light nuclei (like hydrogen in the Sun) together; fission splits heavy nuclei (like uranium in power stations) apart.",
+          },
         ],
         examTip:
           "Watch out for TWO classic MCQ traps: (1) Tides are NOT driven by wind (waves are; tides are driven by the Moon's gravity). (2) Nuclear fusion powers the SUN, NOT current power stations on Earth!",
@@ -594,6 +775,10 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
         section: "8.1",
         easyHook:
           "Ask two questions to check if a force does mechanical work: (1) Did the object MOVE? (2) Did it move ALONG the direction of that force?",
+        subheadings: {
+          0: "Doing mechanical work",
+          2: "Forces doing NO work",
+        },
         explain: [
           "In physics, **work is done whenever a force moves an object through a distance in the direction of the force**.",
           "Whenever work is done mechanically, energy is transferred between stores: **Work done = Energy transferred (`W = ΔE`)**. Both are measured in **joules (J)** (`1 J = 1 N m`).",
@@ -603,6 +788,12 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           { term: "Work done (W)", meaning: "Energy transferred when a force moves an object in the direction of the force: W = F × d (unit: joule, J)." },
           { term: "1 joule (J)", meaning: "The work done when a force of 1 newton moves an object through 1 metre in the direction of the force." },
         ],
+        quickQuestions: [
+          {
+            q: "1. Explain why Earth's gravity does zero work on a satellite travelling in a circular orbit.",
+            a: "Gravity pulls towards Earth's centre at 90° (perpendicular) to the satellite's circular motion, so there is no movement in the direction of the force.",
+          },
+        ],
         examTip:
           "Compare Moment vs Work! Moment = Force × PERPENDICULAR distance from pivot (unit: N m). Work = Force × distance ALONG the force (unit: J).",
       },
@@ -610,6 +801,10 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
         section: "8.2",
         easyHook:
           "Lifting straight up? Work against gravity = Weight × vertical height (mgh). Pushing up a ramp? Your push does F × ramp length, while gravity only cares about vertical height!",
+        subheadings: {
+          0: "Horizontal pushes & lifting vertically",
+          2: "Braking work & inclined ramps",
+        },
         explain: [
           "**Horizontal push:** Multiply the pushing force (in N) by the horizontal distance moved (in m): `W = F × d`. If friction opposes the push, **net work = (pull − friction) × d = gain in kinetic energy**.",
           "**Lifting vertically:** The minimum upward force equals the object's **weight** (`mg`). So useful work against gravity = `Weight × vertical height = mgh`. (If given **weight in N**, do NOT multiply by 9.8 again!)",
@@ -630,6 +825,8 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           title: "Braking train & ramp work (Coursebook + Paper 4 classics)",
           problem:
             "A train of mass 1.8 × 10⁵ kg travels at 20 m/s and brakes uniformly to rest over 240 m. Calculate (a) the kinetic energy lost and (b) the average braking force.",
+          diagramId: "worked-8-braking",
+          diagramLabel: "1.8×10⁵ kg train moving at 20 m/s braking over 240 m to rest under a 1.5×10⁵ N braking force",
           steps: [
             {
               heading: "Step 1 · Calculate initial kinetic energy (Eₖ = ½mv²)",
@@ -646,6 +843,12 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           ],
           answer: "(a) 3.6 × 10⁷ J;  (b) 1.5 × 10⁵ N.",
         },
+        quickQuestions: [
+          {
+            q: "2. A student of weight 550 N climbs a 6.0 m slanted staircase rising 3.2 m vertically. Find the work done against gravity.",
+            a: "Use vertical height only! W = 550 N × 3.2 m = 1760 J.",
+          },
+        ],
         examTip:
           "Stairs / ladder MCQ trap: To find work done AGAINST GRAVITY, ALWAYS multiply Weight (in N) by the VERTICAL height — never by the horizontal width or slanted ladder length!",
       },
@@ -653,6 +856,9 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
         section: "8.3",
         easyHook:
           "Power is simply SPEED of transferring energy: 1 watt = 1 joule every single second. A 2000 W kettle boils water twice as fast as a 1000 W kettle because it delivers 2000 J per second instead of 1000 J per second!",
+        subheadings: {
+          0: "Fast working & the meaning of power",
+        },
         explain: [
           "**Power** is the **rate of doing work** (or **rate of transferring energy**).",
           "Two motors lifting the exact same crate to the exact same roof do the **exact same useful work**. The motor with **greater power** finishes the lift in **less time**.",
@@ -662,6 +868,12 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           { term: "Power (P)", meaning: "Work done per unit time, or energy transferred per unit time: P = W / t = ΔE / t." },
           { term: "Watt (W)", meaning: "SI unit of power: 1 watt = 1 joule of energy transferred per second (1 W = 1 J/s)." },
         ],
+        quickQuestions: [
+          {
+            q: "3. State two ways a weightlifter can increase their mechanical power when lifting weights.",
+            a: "(1) Lift a heavier weight through the same height in the same time, OR (2) lift the same weight more quickly (in less time).",
+          },
+        ],
         examTip:
           "When asked 'What is meant by power?', ALWAYS include 'per unit time' or 'rate of' — writing just 'work done' or 'energy transferred' scores 0 marks!",
       },
@@ -669,6 +881,10 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
         section: "8.4",
         easyHook:
           "90% of power mistakes come from ONE slip: forgetting to turn minutes into seconds (× 60) or hours into seconds (× 3600). Convert time to seconds FIRST every single time!",
+        subheadings: {
+          0: "Calculating power & unit prefixes",
+          2: "Steady-speed power (P = F × v)",
+        },
         explain: [
           "**Standard 2-step recipe:** Step 1: Find the useful work or energy in **joules (J)** (`W = Fd`, `mgh`, or `½mv²`). Step 2: Convert time to **seconds (s)** (`min × 60`, `hours × 3600`) and divide `P = W ÷ t`.",
           "**Prefix conversions:** `1 kJ = 1000 J`, `1 MJ = 1 000 000 J (10⁶ J)`, `1 kW = 1000 W`, `1 MW = 1 000 000 W`.",
@@ -688,6 +904,8 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           title: "Electric lift power & efficiency (Paper 4 multi-step!)",
           problem:
             "An electric lift raises 640 kg vertically through 18 m in 15 s (g = 9.8 N/kg). Its electrical input power is 12 kW. Find (a) its useful output power and (b) its efficiency.",
+          diagramId: "worked-8-lift",
+          diagramLabel: "Electric lift raising 640 kg through 18 m in 15 s with 12 kW input producing 7.5 kW useful output at 63% efficiency",
           steps: [
             {
               heading: "Step 1 · Find useful lifting work W = mgh",
@@ -704,6 +922,12 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           ],
           answer: "(a) 7530 W (7.5 kW);  (b) 63%.",
         },
+        quickQuestions: [
+          {
+            q: "4. A heater transfers 36 kJ of energy in 2.0 minutes. Calculate its power in watts.",
+            a: "Convert: 36 kJ = 36 000 J; 2.0 min = 120 s. P = 36 000 ÷ 120 = 300 W.",
+          },
+        ],
         examTip:
           "Measuring motor power experimentally (Paper 4/6): state the 3 measurements needed — (1) weight/mass of load, (2) vertical height lifted, (3) time taken!",
       },

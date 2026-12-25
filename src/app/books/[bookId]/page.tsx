@@ -23,7 +23,7 @@ import { AppShell } from "@/components/shell/AppShell";
 import { useStudyPreferences } from "@/components/ui/AppearanceSettings";
 import { MathText } from "@/components/math/MathText";
 import InteractiveLessonView from "@/components/study/InteractiveLessonView";
-import { PhysicsBookOpening, PhysicsBookContents, PhysicsCramRoadmap } from "@/components/books/PhysicsBookOpening";
+import { PhysicsBookContents, PhysicsCramRoadmap } from "@/components/books/PhysicsBookOpening";
 import { PhysicsBookWorkbench } from "@/components/books/PhysicsBookWorkbench";
 import { chapterOpenings } from "@/components/books/physics-reader-data";
 import { PhysicsWorksheet } from "@/components/study/PhysicsWorksheet";
@@ -312,11 +312,6 @@ export default function BookStudioPage() {
             onSelect={goToLesson}
           />
         )}
-        {book.subjectCode === "physics_0625" && activeObj && !focusMode && (
-          <PhysicsBookOpening id={activeObj.id}
-            onRead={() => openBookSection("explanation")}
-            onPractice={() => openBookSection("practice")}/>
-        )}
         <details className="book-resources">
           <summary>{book.subjectCode === "physics_0625" ? "Formula sheet, textbook & syllabus" : "Textbook, PDF & syllabus"}</summary>
           {book.subjectCode === "physics_0625" ? <>
@@ -408,7 +403,11 @@ export default function BookStudioPage() {
         <div
           className={cn(
             "grid grid-cols-1 gap-5",
-            focusMode || splitPdf ? "" : "lg:grid-cols-[minmax(225px,29%)_minmax(0,1fr)]",
+            focusMode || splitPdf
+              ? ""
+              : physics
+                ? "lg:grid-cols-[220px_minmax(0,1fr)]"
+                : "lg:grid-cols-[minmax(225px,29%)_minmax(0,1fr)]",
           )}
         >
           {/* Left Sticky Lesson Outline Rail (hidden in Focus Mode) */}
@@ -499,7 +498,17 @@ export default function BookStudioPage() {
                   </div>
                 </div>
 
-                <ReadingTitle id="book-reading-title" tabIndex={-1} className="mt-4 scroll-mt-20 text-2xl font-bold leading-tight tracking-tight sm:text-[29px]" dir={activeObj.rtl ? "rtl" : "ltr"}>
+                <ReadingTitle
+                  id="book-reading-title"
+                  tabIndex={-1}
+                  className={cn(
+                    "scroll-mt-20 font-bold leading-tight tracking-tight",
+                    physics && activeTab === "explanation"
+                      ? "sr-only"
+                      : "mt-4 text-2xl sm:text-[29px]",
+                  )}
+                  dir={activeObj.rtl ? "rtl" : "ltr"}
+                >
                   {activeObj.title}
                 </ReadingTitle>
 
