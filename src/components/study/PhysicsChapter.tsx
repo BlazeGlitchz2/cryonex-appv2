@@ -7,6 +7,7 @@ import {
   ArrowRight,
   Check,
   ChevronDown,
+  ClipboardCheck,
   Download,
   FileText,
   FlaskConical,
@@ -247,6 +248,7 @@ function HeroChapterSpread({
                 <b>{s.section}</b> {s.title}
               </a>
             ))}
+            <a href={`#cb-prep-${chapterNumber}`}>Worksheet Prep</a>
             <a href={`#cb-summary-${chapterNumber}`}>Summary</a>
           </nav>
         )}
@@ -716,9 +718,41 @@ export function PhysicsChapter({ id, onExplore }: { id: string; onExplore: (part
         </details>
       )}
 
-      {/* End-of-Chapter Coursebook SUMMARY & Self-Check + Dedicated Worksheet CTA */}
+      {/* End-of-Chapter Worksheet Readiness + Coursebook SUMMARY + Dedicated Worksheet CTA */}
       {guide && (
         <>
+          {guide.worksheetPrep.length > 0 && (
+            <section
+              id={`cb-prep-${guide.chapterNumber}`}
+              className="cb-prep"
+              aria-labelledby={`prep-head-${id}`}
+            >
+              <div className="cb-prep-bar">
+                <span className="cb-prep-title">
+                  <ClipboardCheck size={16} aria-hidden="true" />
+                  <h3 id={`prep-head-${id}`}>
+                    Worksheet Readiness · Every Chapter {guide.chapterNumber} Question Pattern
+                  </h3>
+                </span>
+                <span className="cb-pill">Read before opening sheet</span>
+              </div>
+              <p className="cb-prep-intro">
+                Master these {guide.worksheetPrep.length} exact patterns and you can answer every MCQ and Structured question on the Chapter {guide.chapterNumber} Past-Paper Worksheet with full marks:
+              </p>
+              <div className="cb-prep-grid">
+                {guide.worksheetPrep.map((item, idx) => (
+                  <article key={item.pattern} className="cb-prep-card">
+                    <span className="cb-prep-num">{String(idx + 1).padStart(2, "0")}</span>
+                    <div>
+                      <h4>{item.pattern}</h4>
+                      <p>{item.recipe}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
           <section
             id={`cb-summary-${guide.chapterNumber}`}
             className="cb-summary"

@@ -912,6 +912,83 @@
   border: 0;
 }
 
+/* Worksheet Readiness Exam-Pattern Card Grid */
+.cb-prep {
+  margin: 1.4rem 0 1.25rem;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid #0f766e;
+  background: var(--color-surface);
+}
+.cb-prep-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  background: linear-gradient(135deg, #0f766e 0%, #005860 100%);
+  color: #fff;
+  padding: .52rem .9rem;
+}
+.cb-prep-title {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+.cb-prep-bar h3 {
+  margin: 0;
+  font-size: .86rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: .035em;
+  color: #fff;
+}
+.cb-prep-intro {
+  margin: 0;
+  padding: .55rem .9rem;
+  font-size: .86rem;
+  color: var(--color-ink-muted);
+  border-bottom: 1px solid color-mix(in srgb, var(--course-rule) 45%, transparent);
+  background: color-mix(in srgb, var(--course-teal) 5%, var(--color-surface));
+}
+.cb-prep-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: .7rem;
+  padding: .85rem .9rem .95rem;
+}
+.cb-prep-card {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  padding: .68rem .78rem;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--course-teal) 26%, var(--course-rule));
+  background: color-mix(in srgb, var(--course-teal) 4%, var(--color-surface));
+}
+.cb-prep-num {
+  flex: none;
+  font: 800 .76rem var(--font-mono);
+  color: #fff;
+  background: #006d76;
+  padding: .16rem .42rem;
+  border-radius: 4px;
+  margin-top: 2px;
+}
+.cb-prep-card h4 {
+  margin: 0 0 .25rem;
+  font-size: .89rem;
+  font-weight: 750;
+  line-height: 1.35;
+  color: var(--course-red);
+}
+.cb-prep-card p {
+  margin: 0;
+  font-size: .85rem;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
 /* Lightbox Dialog */
 .cb-lightbox {
   margin: auto;

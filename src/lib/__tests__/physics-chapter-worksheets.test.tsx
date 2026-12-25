@@ -79,6 +79,7 @@ describe("Dedicated 1-chapter Physics worksheets & 3rd Edition Coursebook guides
       expect(html).toContain("In this chapter you will");
       expect(html).toContain("Getting started");
       expect(html).toContain("Key words");
+      expect(html).toContain("Worksheet Readiness");
       expect(html).toContain("Summary");
       expect(html).toContain("Download PDF");
     }

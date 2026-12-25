@@ -42,6 +42,11 @@ export interface CoursebookSectionGuide {
   examTip: string;
 }
 
+export interface WorksheetPrepItem {
+  pattern: string;
+  recipe: string;
+}
+
 export interface CoursebookChapterGuide {
   id: string;
   chapterNumber: number;
@@ -59,6 +64,7 @@ export interface CoursebookChapterGuide {
     takeaway: string;
   };
   sections: Record<string, CoursebookSectionGuide>;
+  worksheetPrep: WorksheetPrepItem[];
   summaryRows: Array<{ text: string; extended?: boolean }>;
 }
 
@@ -136,10 +142,10 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           3: "In equilibrium",
         },
         explain: [
-          "**Perpendicular distance rule:** Extend the force arrow into a long straight line (its *line of action*). Measure the shortest 90° gap from the pivot to that line. If a handle is slanted, use the 90° distance — NOT the slanted handle length.",
-          "**Principle of moments:** When a beam is balanced (in equilibrium), **total clockwise moments = total anticlockwise moments** about the pivot. If there are two weights on the right side, calculate each weight's moment from the pivot separately and ADD them together!",
-          "**The hidden uniform-beam weight:** Whenever a question says *'uniform metre rule'* or *'uniform beam'*, its own weight pulls straight down at its **exact midpoint** (50 cm on a 100 cm rule). Always subtract the pivot's ruler reading from each load's reading to get distance from the pivot.",
-          "**Two conditions for complete equilibrium:** (1) **No resultant force** (for a horizontal beam, upward support force = sum of all downward forces), AND (2) **No resultant turning effect / moment** (total CW moments = total ACW moments).",
+          "**Perpendicular distance rule (including angled ropes!):** Extend the force arrow into a long straight line (its *line of action*). Measure the shortest 90° gap from the pivot to that line. If a rope or cable meets a beam of length `L` at an angle `θ` (e.g. a rock climber's rope at `60°`), use **`d⊥ = L × sin θ`** (or take the perpendicular component `T × sin θ`).",
+          "**Principle of moments & additive couples:** When a beam is balanced (in equilibrium), **total clockwise moments = total anticlockwise moments** about the pivot. Always measure EVERY distance from the pivot (add adjacent segments like `y + z`, never measure from the beam's ends!). If two equal opposite forces act on opposite ends of a centre-pivoted bar (one pushing up on the right, one pushing down on the left), **both turn the bar the same way**, so their moments **ADD together**!",
+          "**The hidden uniform-beam weight & mass-to-weight:** Whenever a question says *'uniform metre rule'*, *'uniform beam'*, or *'uniform block'*, its own weight pulls straight down at its **exact midpoint** (`50 cm` on a `100 cm` rule, or **half the base width** `w ÷ 2` from a corner of a block!). Always subtract the pivot's ruler reading from each load's reading, and if given **mass in kg**, multiply by **`g = 9.8 N/kg`** first to get weight in N!",
+          "**Two conditions for complete equilibrium:** (1) **No resultant force** (for a horizontal beam, upward support force = sum of all downward forces), AND (2) **No resultant turning effect / moment** (total CW moments = total ACW moments). For a hinged beam held up by a rope at the far end, making a load lighter OR moving it closer to the wall hinge lowers its moment and **reduces the rope tension**.",
         ],
         keyWords: [
           { term: "Principle of moments", meaning: "When an object is in equilibrium, the sum of clockwise moments equals the sum of anticlockwise moments about any pivot." },
@@ -210,9 +216,9 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
             "Make 3 small holes near the edge of the card. Hang the card freely on a pin held in a clamp stand through hole 1.",
             "Hang a plumb line (a small weight on a thin string) from the same pin in front of the card.",
             "Once both stop swinging, mark the vertical line of the string on the card with a pencil and ruler.",
-            "Repeat from hole 2 (and hole 3 as a check). Where the drawn lines cross (intersect) is the centre of gravity G!",
+            "Repeat from hole 2 (and hole 3 as a check). Where the drawn lines cross (intersect) is the centre of gravity G! (No stopwatch is ever needed — nothing is timed!)",
           ],
-          accuracyTip: "Make sure the card swings freely without rubbing against the clamp, and use a third hole to check that all three lines meet at the exact same point.",
+          accuracyTip: "Make sure the card swings freely without rubbing against the clamp, use a third hole to check that all three lines meet at one point, and remember a stopwatch is NOT needed.",
         },
         quickQuestions: [
           {
@@ -228,6 +234,36 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           "Never say an object topples 'because it is too heavy'. Always say: 'The vertical line through the centre of gravity falls outside the base, producing a turning moment that topples it.'",
       },
     },
+    worksheetPrep: [
+      {
+        pattern: "Torque wrench / spanner in mm (e.g. 600 mm) asking for smallest force",
+        recipe: "Convert mm → m first (÷ 1000 → 0.600 m). Push at 90° at the far end so d is maximum: F = M ÷ d.",
+      },
+      {
+        pattern: "Multiple forces or segments (x, y, z) on a ruler / model-plane rod",
+        recipe: "Measure EVERY distance from the pivot (far weight = y + z, never from the end!). Include a uniform rod's own weight at its midpoint, and equate ΣACW = ΣCW. Upward pivot force = sum of all downward forces.",
+      },
+      {
+        pattern: "Two equal forces at opposite ends of a centre-pivoted bar",
+        recipe: "Check the spin direction of EACH force around the pivot. Opposite pushes on opposite sides turn the bar the SAME way, so their moments ADD together!",
+      },
+      {
+        pattern: "Hinged wall beam held by a rope + moving/lightening a box",
+        recipe: "Take moments about wall hinge P: Tension × PQ = Box weight × distance from P. Lighter box OR closer to wall = smaller moment = lower rope tension.",
+      },
+      {
+        pattern: "Rectangular stone block moment about corner X",
+        recipe: "Uniform block's centre of gravity G sits above the centre of its base, so perpendicular distance to corner X is HALF the base width (w ÷ 2).",
+      },
+      {
+        pattern: "Angled rope / rock climber at angle θ (e.g. 60°) + mass in kg",
+        recipe: "First convert mass to weight W = m × 9.8. Then use perpendicular distance d⊥ = L × sin θ (so T × L × sin θ = W × d_G)!",
+      },
+      {
+        pattern: "'Show that...' (brake pedal) & plumb-line equipment MCQs",
+        recipe: "For 'Show that', write the full unrounded answer first (e.g. 14 × 19.6 = 274.4 ≈ 270 N cm). For lamina centre of gravity, a stopwatch is UNNECESSARY.",
+      },
+    ],
     summaryRows: [
       { text: "The moment of a force measures its turning effect: M = F × d (units: N m or N cm)." },
       { text: "Distance d must be the perpendicular (90°) distance from the pivot to the line of action of the force." },
@@ -351,9 +387,9 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           2: "Spring constant k (stiffness)",
         },
         explain: [
-          "**Hooke's Law:** Up to the **limit of proportionality**, the extension of a spring is **directly proportional** to the load applied: double the load → double the extension; zero load → zero extension.",
-          "**On a Load–Extension graph:** Direct proportionality appears as a **straight line passing through the origin (0, 0)**. The exact point where that straight line begins to curve is the **limit of proportionality**.",
-          "**Spring constant (k):** Tells you the stiffness of the spring (`k = F ÷ x`). When **Load (F) is on the vertical y-axis** and **Extension (x) is on the horizontal x-axis**, **k = gradient of the straight line** — so a **steeper line = stiffer spring (larger k)**!",
+          "**Hooke's Law:** Up to the **limit of proportionality**, the extension of a spring is **directly proportional** to the load applied: double or triple the load → double or triple the extension (`3× load → 3× extension`), while the **spring constant `k` stays constant** (it is a fixed property of that spring!).",
+          "**Spotting Hooke's law & its limit on graphs AND tables:** On a Load–Extension graph, Hooke's law shows as **(1) a straight line** that **(2) passes through the origin `(0, 0)`** (always write BOTH points for 2 marks!). In a **data table**, check how much extension increases for each equal step of load — the exact load range where the extension jumps by MORE than previous steps is where the **limit of proportionality** was exceeded!",
+          "**Spring constant (`k = F ÷ x`) & comparing two springs:** Tells you stiffness (`N/m` or `N/cm`; `1 N/cm = 100 N/m`). On a **Load (y) vs Extension (x)** graph, `k = gradient`, so a spring with **twice the `k`** stretches **half as much** for the same load and draws a **steeper straight line through `(0, 0)`**! To test if an overloaded spring was **permanently (plastically) stretched**, **remove all weights and re-measure** — if it stays longer than `L₀`, it deformed plastically.",
         ],
         keyWords: [
           { term: "Spring constant (k)", meaning: "Force per unit extension needed to stretch a spring: k = F / x (units: N/m or N/cm). Measures stiffness." },
@@ -402,6 +438,32 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           "Watch the graph axes! If an exam puts Extension on the y-axis and Load on the x-axis, the gradient is 1/k — so a STEEPER line means a SOFTER spring (smaller k). Always read the axes before judging stiffness!",
       },
     },
+    worksheetPrep: [
+      {
+        pattern: "Spring stretches from L₀ to L under F₁ — find new TOTAL length under F₂",
+        recipe: "4-step lock-in: (1) x₁ = L − L₀, (2) k = F₁ ÷ x₁, (3) x₂ = F₂ ÷ k, (4) New TOTAL length = L₀ + x₂ (never forget to add L₀ back!).",
+      },
+      {
+        pattern: "Mass in grams (e.g. 400 g or 500 g) hung on a spring, find k in N/m or x",
+        recipe: "Convert g → kg (÷ 1000), multiply by g = 9.8 N/kg to get load F, and convert extension cm → m (÷ 100) before dividing k = F ÷ x!",
+      },
+      {
+        pattern: "'Describe how the graph shows the spring obeys Hooke's law' [2 marks]",
+        recipe: "Write BOTH phrases: (1) It is a straight line [1], AND (2) It passes through the origin (0, 0) [1].",
+      },
+      {
+        pattern: "Find limit of proportionality from a DATA TABLE of lengths",
+        recipe: "Subtract L₀ from every length to make the extension row, then check step differences: the load range where equal load steps stop giving equal extension steps is where the limit is exceeded.",
+      },
+      {
+        pattern: "Comparing stiffer vs softer springs (Watch swapped axes!)",
+        recipe: "Load on y-axis → gradient = k → STEEPER = stiffer (2× k = half extension). Extension on y-axis → gradient = 1/k → STEEPER = softer (smaller k)! Tripling load triples x but leaves k unchanged.",
+      },
+      {
+        pattern: "Simple test for permanent (plastic) deformation + Paper 6 accuracy marks",
+        recipe: "Remove all weights and re-measure: if length > L₀, it is permanently stretched. Paper 6: pointer pin close to scale + eye-level 90° reading (no parallax) + vertical ruler with set square + safety goggles.",
+      },
+    ],
     summaryRows: [
       { text: "Forces can change the size and shape of a solid (elastic = springs back; plastic = permanent change)." },
       { text: "Always calculate extension first: x = loaded length − original unstretched length (L − L₀)." },
@@ -451,8 +513,8 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           2: "Stores vs transfer pathways",
         },
         explain: [
-          "**3 Motion & Position stores:** **(1) Kinetic** (anything moving), **(2) Gravitational potential** (anything lifted higher), **(3) Elastic / strain** (anything stretched, squashed, or bent like a spring or catapult).",
-          "**4 Matter & Field stores:** **(4) Chemical** (fuels, food, batteries/cells), **(5) Internal / thermal** (hot objects — total random motion of particles), **(6) Nuclear** (uranium fuel, inside the Sun), **(7) Electrostatic** (separated electric charges).",
+          "**3 Motion & Position stores:** **(1) Kinetic** (anything moving), **(2) Gravitational potential** (anything lifted higher — or water high behind a dam / flowing downhill from a lake), **(3) Elastic / strain** (anything stretched, squashed, or bent like a catapult or **compressed mattress springs**).",
+          "**4 Matter & Field stores:** **(4) Chemical** (fuels, food, batteries/cells), **(5) Internal / thermal** (hot objects — whenever **temperature rises**, particles move faster so the internal store increases!), **(6) Nuclear** (uranium fuel, inside the Sun), **(7) Electrostatic** (separated electric charges).",
           "**Big 2026 Syllabus Rule:** Light, sound, electricity, and heating are **TRANSFER PATHWAYS** (how energy moves), NOT stores! Energy is always measured in **joules (J)** (`1 kJ = 1000 J`, `1 MJ = 1 000 000 J`).",
         ],
         keyWords: [
@@ -561,10 +623,10 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           2: "Equating GPE lost to KE gained",
         },
         explain: [
-          "**Gravitational Potential Energy (ΔEₚ):** Depends on mass (`m` in kg), gravitational field strength (`g = 9.8 N/kg` on Earth), and **vertical height change** (`Δh` in m). A gentle ramp and a vertical ladder to the same height give the EXACT same ΔEₚ!",
-          "**Kinetic Energy (Eₖ = ½mv²):** Doubling mass doubles KE, but **doubling speed QUADRUPLES (×4) KE** because speed `v` is squared (`2² = 4`). That's why doubling a car's speed makes its braking distance 4 times longer!",
-          "**Falling from rest (no air resistance):** All GPE lost becomes KE gained: `mgh = ½mv²`. Notice mass `m` cancels out on both sides (`v = √(2gh)`) — a heavy ball and a light ball dropped together hit the ground at the **same speed** (though the heavier one has more KE)!",
-          "**Falling WITH air resistance / friction:** `GPE lost = KE gained + thermal energy dissipated`. So actual final speed is ALWAYS smaller than the ideal `√(2gh)`.",
+          "**Gravitational Potential Energy (`ΔEₚ = mgΔh`) & partial drops:** Depends on mass (`m` in kg), `g = 9.8 N/kg`, and **vertical height CHANGE `Δh`** (`h_start − h_end`). Watch out: if a diver steps off a `10 m` board and is currently `4 m` above water, she fell **`Δh = 10 − 4 = 6 m`**! If a question gives a **speed–time graph** for a falling object first, find the drop distance using **Area of triangle = `½ × base × height`** before computing `Eₚ = mgh`!",
+          "**Kinetic Energy (`Eₖ = ½mv²`):** Doubling mass doubles KE, but **doubling speed QUADRUPLES (×4) KE** because ONLY speed `v` is squared (`2² = 4`).",
+          "**Falling from rest (no air resistance) & bouncing:** All GPE lost becomes KE gained: `mgh = ½mv²`. Mass `m` cancels out (`v = √(2gh)`), so a heavy ball (`2m`) and light ball (`m`) hit the ground at the **exact same speed** (while the heavier ball has `2×` the KE). **Halfway down**, exactly **half** of the initial GPE has turned into KE! And after bouncing upward, the ball's **velocity** differs in TWO ways: smaller speed AND **opposite direction (upwards instead of downwards)**!",
+          "**Falling / skiing WITH air resistance or friction:** `GPE lost = KE gained + thermal energy dissipated`. So **thermal energy lost to drag/friction = `mgh − ½mv²`**, and actual final speed is ALWAYS smaller than ideal `√(2gh)`.",
         ],
         keyWords: [
           { term: "Kinetic energy (Eₖ)", meaning: "Energy in an object's motion store: Eₖ = ½mv² (J)." },
@@ -609,6 +671,32 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           "Classic trap: When calculating speed from Eₖ = ½mv², students forget TWO things — multiplying by 2 (undoing the ½) AND taking the square root √ at the end! Always plug your final v back into ½mv² to double-check.",
       },
     },
+    worksheetPrep: [
+      {
+        pattern: "Identify the increasing store (hot tyre, bed springs, stream, bouncing ball)",
+        recipe: "Temp rise → internal (thermal). Squashed springs/ball on floor → elastic (strain). Stream downhill → GPE ↓ into KE + internal (friction). Cross out light/sound/heating from any 'stores only' MCQ!",
+      },
+      {
+        pattern: "Find WASTED energy when given efficiency % (e.g. 75% efficient, 1200 J input)",
+        recipe: "Wasted % = 100% − efficiency % (25%). Wasted energy = 0.25 × 1200 = 300 J (or compute useful 900 J and subtract 1200 − 900).",
+      },
+      {
+        pattern: "Diver / ball falling partway down (e.g. 10 m board, now 4 m above water)",
+        recipe: "Use height DROPPED Δh = 10 − 4 = 6.0 m! At halfway down with no drag, KE gained = exactly ½ of initial GPE.",
+      },
+      {
+        pattern: "Speed–time graph of a falling ball → show drop distance, then find GPE",
+        recipe: "Distance fallen = area under speed–time triangle = ½ × time × final speed! Then plug that height h straight into Eₚ = mgh.",
+      },
+      {
+        pattern: "Skier / stone falling WITH friction or air drag",
+        recipe: "Calculate ΔEₚ = mgh and Eₖ = ½mv² separately; thermal energy dissipated = ΔEₚ − Eₖ (or KE gained = GPE lost − work against drag).",
+      },
+      {
+        pattern: "Two balls (mass m and 2m) dropped from same height + velocity after bounce",
+        recipe: "With no air resistance, BOTH hit at the SAME speed v = √(2gh), while the 2m ball has 2× the KE. After bouncing, velocity changes in BOTH magnitude (slower) AND direction (now upwards!).",
+      },
+    ],
     summaryRows: [
       { text: "7 energy stores: kinetic, gravitational potential, chemical, elastic (strain), nuclear, electrostatic, internal (thermal)." },
       { text: "4 transfer pathways: mechanical work, electrical work, heating, and waves (light/sound) — waves are NOT stores!" },
@@ -657,9 +745,9 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           2: "Direct solar (Photovoltaic cells vs solar water heaters)",
         },
         explain: [
-          "**Group 1 · Steam-boiler power stations** (Fuel/Heat → Boiler makes steam → Steam spins **Turbine** → **Generator** → Electricity): **Coal, Oil, Natural Gas** (burn chemical store → emit CO₂, non-renewable, reliable on demand), **Biofuels** (burn plants/wood → renewable if replanted, carbon-neutral cycle), **Nuclear** (nuclear **fission** of uranium → non-renewable, no CO₂, reliable, radioactive waste), **Geothermal** (pump water down to hot underground rocks → renewable, reliable, limited to volcanic regions).",
-          "**Group 2 · Direct moving-fluid turbines** (No boiler needed! Fluid spins **Turbine** → **Generator**): **Hydroelectric** (GPE of dammed water → KE → electrical; renewable, fast start-up on demand, floods valleys), **Wind** (moving air → renewable, no CO₂, intermittent/weather-dependent), **Waves** (ocean surface waves driven by wind → renewable, intermittent), **Tidal** (Moon's gravity moves sea water → renewable, highly predictable, limited to coastal estuaries).",
-          "**Group 3 · Direct Solar (No turbine or generator!):** **Solar cells (photovoltaic panels)** convert sunlight directly into electricity (renewable, no CO₂, zero output at night → need batteries/backup). Don't confuse them with **solar water heaters**, which use dull black surfaces to absorb infrared radiation and warm water!",
+          "**Group 1 · Steam-boiler power stations** (Fuel/Heat → Boiler/Reactor makes steam → Steam spins **Turbine** → **Generator** → Electricity): **Coal, Oil, Natural Gas** (**chemical store**, burn → emit CO₂, non-renewable, reliable on demand), **Biofuels** (**chemical store**, renewable if replanted), **Nuclear** (**nuclear store** — NOT chemical! Splits uranium by **fission**, non-renewable, zero CO₂, reliable, radioactive waste), **Geothermal** (pump cold water down into **hot underground rocks → steam rises → spins turbine + generator**; renewable, reliable, limited to volcanic regions).",
+          "**Group 2 · Direct moving-fluid turbines** (No boiler needed! Fluid spins **Turbine** → **Generator**): **Hydroelectric** (**gravitational potential store** of dammed water → KE → electrical; renewable, zero CO₂, fast on-demand start-up; **pumped-storage hydro** pumps water up off-peak using `ΔEₚ = mgh` and releases it at peak demand!), **Wind** (renewable, zero CO₂, intermittent), **Waves** (wind-driven, renewable, intermittent), **Tidal** (Moon's gravity; **advantages:** renewable, zero CO₂, highly predictable; **disadvantages:** intermittent at slack tide, coastal estuaries only, harms marine habitats/shipping).",
+          "**Group 3 · Direct Solar (No turbine or generator!):** **Solar cells (photovoltaic panels)** convert **light radiation directly into electrical energy** (renewable, zero CO₂). Because solar output is **intermittent** (low on cloudy days, **zero at night**), **backup power stations or battery storage** are needed to meet continuous demand! Don't confuse them with **solar water heaters**, which warm water using dull black absorbers.",
         ],
         keyWords: [
           { term: "Renewable resource", meaning: "An energy resource that is replenished naturally at least as fast as it is used (will not run out)." },
@@ -732,6 +820,32 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           "Watch out for TWO classic MCQ traps: (1) Tides are NOT driven by wind (waves are; tides are driven by the Moon's gravity). (2) Nuclear fusion powers the SUN, NOT current power stations on Earth!",
       },
     },
+    worksheetPrep: [
+      {
+        pattern: "Energy store inside each resource (fossil fuels, hydro dam, uranium)",
+        recipe: "Coal / oil / gas / biofuels = CHEMICAL store. Water behind hydro dam = GRAVITATIONAL POTENTIAL store. Uranium = NUCLEAR store (NOT chemical!).",
+      },
+      {
+        pattern: "Classify all 7 resources as Renewable vs Non-renewable",
+        recipe: "ONLY 2 Non-renewable groups: Fossil fuels (coal, oil, gas) and Nuclear fuel (uranium). The other 5 are Renewable: biofuels, tides, geothermal, hydroelectric, solar/wind/waves.",
+      },
+      {
+        pattern: "Boiler vs Direct Turbine vs No Turbine at all",
+        recipe: "Needs boiler/steam: coal, oil, gas, biofuel, nuclear, geothermal. Direct turbine (no boiler): hydro, wind, waves, tides. NO turbine or generator: solar photovoltaic cells!",
+      },
+      {
+        pattern: "Describe geothermal electricity [2m] & tidal advantages/disadvantages [4m]",
+        recipe: "Geothermal: pump cold water down to hot underground rocks → turns to steam [1] → steam spins turbine driving generator [1]. Tidal: renewable + no CO₂ + predictable, BUT drops at slack tide + coastal sites only + marine habitat disruption.",
+      },
+      {
+        pattern: "Pumped-storage hydro calculation & why solar needs backup",
+        recipe: "Pumped storage: ΔEₚ = mgh (stored), then Efficiency = (electrical output ÷ ΔEₚ) × 100%. Solar backup: output falls on cloudy days and is zero at night [1], so batteries/backup stations meet continuous demand [1].",
+      },
+      {
+        pattern: "Origin in Sun vs non-solar & Fusion vs Fission",
+        recipe: "Not from Sun = GeT Nuclear (Geothermal, Tidal, Nuclear). Everything else (including fossil fuels & waves!) traces to nuclear FUSION in the Sun. Earth's stations use FISSION; commercial fusion is NOT yet used on the grid.",
+      },
+    ],
     summaryRows: [
       { text: "Non-renewable (finite): fossil fuels (coal, oil, natural gas) and nuclear fuel (uranium)." },
       { text: "Renewable: solar, wind, waves, hydroelectric, tidal, geothermal, and biofuels (when replanted)." },
@@ -807,9 +921,9 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
         },
         explain: [
           "**Horizontal push:** Multiply the pushing force (in N) by the horizontal distance moved (in m): `W = F × d`. If friction opposes the push, **net work = (pull − friction) × d = gain in kinetic energy**.",
-          "**Lifting vertically:** The minimum upward force equals the object's **weight** (`mg`). So useful work against gravity = `Weight × vertical height = mgh`. (If given **weight in N**, do NOT multiply by 9.8 again!)",
+          "**Lifting vertically (and step-ups!):** Minimum upward force = object's **weight** (`mg`). So useful work against gravity = **`Weight × vertical height = mgh`** — which equals the **gravitational potential energy gained (`W = ΔE`)**! If given **mass in kg**, find `W = m × 9.8` first; if ALREADY given **weight in N**, do **NOT** multiply by `9.8` again! If an object is lifted AND accelerates (gaining GPE `P` and KE `Q`), total work done = **`P + Q`**. When a person steps up onto a box, their **chemical store** decreases while **GPE** and **internal (thermal)** stores increase!",
           "**Braking to a stop:** Brakes do work to remove the vehicle's kinetic energy: `Braking force × braking distance = ½mv²`. Double the speed → 4× the kinetic energy → **4× the braking distance**!",
-          "**Inclined ramps:** A ramp lets you use a smaller pushing force over a longer slant distance `l`. Useful GPE gained = `mg × vertical height`. Any extra work (`F_push × l − mgh`) was work done against friction!",
+          "**Inclined ramps & sliding slopes:** A ramp lets you use a smaller pushing force over a longer slant distance `l`. Useful GPE gained (or lost sliding down) ALWAYS uses **vertical height `h` (`mgh`)**, while **work done against friction** ALWAYS acts ALONG the **slope length `l` (`F_friction × l`)**!",
         ],
         keyWords: [
           { term: "Work–energy principle", meaning: "Work done by forces equals the energy transferred (e.g. braking work F × d = ½mv²; lifting work = ΔEₚ)." },
@@ -932,6 +1046,32 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           "Measuring motor power experimentally (Paper 4/6): state the 3 measurements needed — (1) weight/mass of load, (2) vertical height lifted, (3) time taken!",
       },
     },
+    worksheetPrep: [
+      {
+        pattern: "'Define work done' [2m] & 'Why GPE gained equals work done' [2m]",
+        recipe: "Define work done: force × distance moved [1] in the direction of the force [1]. Reason: work done lifting against gravity equals energy transferred to the gravitational potential store (W = ΔE) [1].",
+      },
+      {
+        pattern: "Stairs / ladder / sliding slope trap (Weight vs Mass & Height vs Length)",
+        recipe: "If given weight in N (e.g. 20 N, 170 N, 600 N), do NOT × 9.8! Work against gravity = Weight × VERTICAL height (never ladder/horizontal length). Friction work along a slope = F × slope length l. Unit is J (not W!).",
+      },
+      {
+        pattern: "Lifted mass gains BOTH GPE (P) and KE (Q) — or carrying backpack sideways",
+        recipe: "Total work done = total energy transferred = P + Q! Carrying a 50 N bag horizontally for 20 m: upward lift is 90° to motion → W = 0 J.",
+      },
+      {
+        pattern: "Increasing motor power on the SAME vertical lift",
+        recipe: "Same load × same vertical height → useful work W = mgh STAYS THE SAME! Higher useful power finishes in LESS time (t = W ÷ P).",
+      },
+      {
+        pattern: "Power with minutes, hours, kJ, or MJ (e.g. 7 min, 2.0 min, 8.0 h & 180 MJ)",
+        recipe: "ALWAYS convert FIRST: min × 60, hours × 3600, kJ × 1000, MJ × 10⁶. Rearrange E = P × t when asked for energy transferred!",
+      },
+      {
+        pattern: "Braking train / car & steady-speed engine power",
+        recipe: "Braking: compute Eₖ = ½mv² first, then F = Eₖ ÷ braking distance d. Steady speed against drag F: driving force = drag, so P = F × v!",
+      },
+    ],
     summaryRows: [
       { text: "Work done = energy transferred mechanically: W = F × d = ΔE (measured in joules, J; 1 J = 1 N m)." },
       { text: "Distance d must be moved IN THE DIRECTION of force F; perpendicular forces or stationary pushes do 0 J of work." },
