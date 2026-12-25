@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { BookOpen, CheckCircle2, ChevronDown, Download, HelpCircle, Lightbulb, RotateCcw, XCircle } from "lucide-react";
+import { BookOpen, CheckCircle2, Download, Lightbulb, RotateCcw, XCircle } from "lucide-react";
 import {
   CHAPTER_WORKSHEETS,
   chapterWorksheetTotalMarks,
@@ -14,6 +14,10 @@ import {
   getStructuredPartDeepExplanation,
   type McqDeepExplanation,
 } from "@/lib/data/physics-workshop/explanations";
+import {
+  CambridgeMcqExplanation,
+  CambridgeStructuredExplanation,
+} from "./cambridge-explanation";
 import s from "./chapter-worksheet.module.css";
 
 interface Props {
@@ -314,40 +318,12 @@ function McqCard({
       )}
 
       {deepExplanation && (
-        <details className={s.explainBox}>
-          <summary>
-            <span className={s.explainSummaryLeft}>
-              <HelpCircle size={15} aria-hidden="true" />
-              Explain Q{q.number} from scratch (step-by-step &amp; why)
-            </span>
-            <ChevronDown size={16} className={s.explainChevron} aria-hidden="true" />
-          </summary>
-          <div className={s.explainBody}>
-            <div className={s.explainBlock}>
-              <span className={s.explainKicker}>1. What this question is asking</span>
-              <p>{deepExplanation.inPlainEnglish}</p>
-            </div>
-            <div className={`${s.explainBlock} ${s.explainConcept}`}>
-              <span className={s.explainKicker}>2. The physics idea (from zero)</span>
-              <p>{deepExplanation.conceptFromZero}</p>
-            </div>
-            <div className={s.explainBlock}>
-              <span className={s.explainKicker}>3. Step-by-step walkthrough</span>
-              <ol className={s.explainSteps}>
-                {deepExplanation.steps.map((step, i) => (
-                  <li key={i}>{step}</li>
-                ))}
-              </ol>
-            </div>
-            <div className={`${s.explainBlock} ${s.explainWhy}`}>
-              <div className={s.explainWhyHead}>
-                <span className={s.explainAnsPill}>Answer: {q.correct}</span>
-                <span className={s.explainKicker}>4. Why {q.correct} wins &amp; why the others are wrong</span>
-              </div>
-              <p>{deepExplanation.whyRightAndWrong}</p>
-            </div>
-          </div>
-        </details>
+        <CambridgeMcqExplanation
+          questionNumber={q.number}
+          correct={q.correct}
+          correctOptionText={q.options.find((o) => o.letter === q.correct)?.text}
+          deep={deepExplanation}
+        />
       )}
     </li>
   );
@@ -443,37 +419,12 @@ function StructuredCard({
 
               <div className={s.disclosures}>
                 {deepPart && (
-                  <details className={s.explainBox}>
-                    <summary>
-                      <span className={s.explainSummaryLeft}>
-                        <HelpCircle size={15} aria-hidden="true" />
-                        Explain {part.label} from scratch (step-by-step &amp; why)
-                      </span>
-                      <ChevronDown size={16} className={s.explainChevron} aria-hidden="true" />
-                    </summary>
-                    <div className={s.explainBody}>
-                      <div className={s.explainBlock}>
-                        <span className={s.explainKicker}>1. What {part.label} is asking</span>
-                        <p>{deepPart.inPlainEnglish}</p>
-                      </div>
-                      <div className={`${s.explainBlock} ${s.explainConcept}`}>
-                        <span className={s.explainKicker}>2. The physics idea &amp; why it works</span>
-                        <p>{deepPart.conceptFromZero}</p>
-                      </div>
-                      <div className={s.explainBlock}>
-                        <span className={s.explainKicker}>3. Step-by-step solution (how to earn every mark)</span>
-                        <ol className={s.explainSteps}>
-                          {deepPart.steps.map((step, i) => (
-                            <li key={i}>{step}</li>
-                          ))}
-                        </ol>
-                      </div>
-                      <div className={`${s.explainBlock} ${s.explainTrap}`}>
-                        <span className={s.explainKicker}>4. Watch out (common mistake)</span>
-                        <p>{deepPart.watchOut}</p>
-                      </div>
-                    </div>
-                  </details>
+                  <CambridgeStructuredExplanation
+                    partLabel={part.label}
+                    marks={part.marks}
+                    finalAnswer={part.finalAnswer}
+                    deep={deepPart}
+                  />
                 )}
 
                 <details className={s.hintBox}>

@@ -94,8 +94,10 @@ describe("Dedicated 1-chapter Physics worksheets & 3rd Edition Coursebook guides
     expect(wsHtml).toContain("Section A — Multiple Choice Questions");
     expect(wsHtml).toContain("Section B — Structured Past-Paper Questions");
     expect(wsHtml).toContain("Download / Print PDF");
-    expect(wsHtml).toContain("Explain Q1 from scratch");
-    expect(wsHtml).toContain("Explain (a) from scratch");
+    expect(wsHtml).toContain("Cambridge Worked Solution · Q1");
+    expect(wsHtml).toContain("Cambridge Worked Solution · (a)");
+    expect(wsHtml).toContain("Step 1");
+    expect(wsHtml).toContain("Key equation");
   });
 
   it("provides a complete from-scratch explanation dropdown for every single MCQ and structured part across Ch. 4–8", () => {

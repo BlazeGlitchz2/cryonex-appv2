@@ -583,158 +583,445 @@
   list-style: disc;
 }
 
-/* From-scratch beginner explanation dropdown (MCQs & Structured parts) */
-.explainBox {
-  margin-top: 0.65rem;
-  border-radius: 9px;
-  border: 1.2px solid color-mix(in srgb, #2563eb 34%, var(--color-ink) 12%);
-  background: color-mix(in srgb, #2563eb 5%, var(--color-surface));
+/* Cambridge IGCSE 3rd Edition Coursebook Worked Solution Dropdown */
+.cbExplainCard {
+  margin-top: 0.7rem;
+  border-radius: 10px;
+  border: 1.3px solid color-mix(in srgb, #bc2332 42%, var(--color-ink) 14%);
+  background: var(--color-surface);
   overflow: hidden;
 }
 
-.disclosures .explainBox {
+.disclosures .cbExplainCard {
   margin-top: 0;
 }
 
-.explainBox summary {
+.cbExplainSummary {
   list-style: none;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
-  padding: 0.56rem 0.82rem;
+  padding: 0.58rem 0.85rem;
   font-size: 0.87rem;
-  font-weight: 700;
-  color: #1d4ed8;
+  font-weight: 750;
+  color: #bc2332;
+  background: color-mix(in srgb, #bc2332 6%, var(--color-surface));
   user-select: none;
 }
 
-.explainBox summary::-webkit-details-marker {
+.cbExplainSummary::-webkit-details-marker {
   display: none;
 }
 
-:global([data-theme="dark"]) .explainBox summary {
-  color: #93c5fd;
+:global([data-theme="dark"]) .cbExplainSummary {
+  color: #fb7185;
+  background: color-mix(in srgb, #bc2332 12%, var(--color-surface));
 }
 
-.explainBox summary:hover {
-  background: color-mix(in srgb, #2563eb 8%, transparent);
+.cbExplainSummary:hover {
+  background: color-mix(in srgb, #bc2332 11%, var(--color-surface));
 }
 
-.explainSummaryLeft {
+.cbExplainSummaryLeft {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
 }
 
-.explainChevron {
+.cbExplainSub {
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+}
+
+.cbExplainChevron {
   flex: none;
   transition: transform 0.18s ease;
 }
 
-.explainBox[open] .explainChevron {
+.cbExplainCard[open] .cbExplainChevron {
   transform: rotate(180deg);
 }
 
-.explainBody {
-  padding: 0.78rem 0.9rem 0.9rem;
-  border-top: 1px solid color-mix(in srgb, #2563eb 22%, transparent);
+.cbWorkedShell {
+  border-top: 1.5px solid #bc2332;
+  background: var(--color-surface);
+}
+
+.cbWorkedTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #bc2332;
+  color: #fff;
+  padding: 0.3rem 0.85rem;
+  border-radius: 0 0 8px 0;
+  font-size: 0.77rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.cbWorkedBody {
+  padding: 0.85rem 0.95rem 0.95rem;
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  font-size: 0.89rem;
-  line-height: 1.54;
+  gap: 0.8rem;
+  font-size: 0.9rem;
+  line-height: 1.56;
   color: var(--color-ink);
 }
 
-.explainBlock {
+/* 1. Plain-English goal strip */
+.cbGoalStrip {
   display: flex;
-  flex-direction: column;
-  gap: 0.24rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.65rem;
+  padding: 0.55rem 0.78rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-ink) 4%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
 }
 
-.explainBlock p {
+.cbGoalStrip p {
   margin: 0;
+  flex: 1 1 260px;
 }
 
-.explainKicker {
+.cbBadgeGoal {
+  flex: none;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 750;
+  font-size: 0.7rem;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #1d4ed8;
+  padding: 0.16rem 0.5rem;
+  border-radius: 4px;
+  background: #1e3a5f;
+  color: #fff;
 }
 
-:global([data-theme="dark"]) .explainKicker {
-  color: #93c5fd;
+/* 2. Cambridge Orange KEY EQUATION bar */
+.cbKeyEqBox {
+  border-radius: 8px;
+  border: 1.4px solid #d97706;
+  border-left-width: 5px;
+  background: color-mix(in srgb, #f59e0b 9%, var(--color-surface));
+  padding: 0.6rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
 }
 
-.explainConcept {
-  padding: 0.55rem 0.75rem;
-  border-radius: 7px;
-  border-left: 3px solid #006d76;
-  background: color-mix(in srgb, #006d76 8%, var(--color-surface));
+.cbKeyEqLabel {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: #b45309;
 }
 
-:global([data-theme="dark"]) .explainConcept {
-  border-left-color: #5eead4;
+:global([data-theme="dark"]) .cbKeyEqLabel {
+  color: #fbbf24;
 }
 
-.explainSteps {
-  margin: 0.15rem 0 0;
-  padding-left: 1.35rem;
-  list-style: decimal;
+.cbKeyEqList {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
 }
 
-.explainSteps li::marker {
-  color: #006d76;
-  font-weight: 750;
+.cbKeyEqRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.8rem;
 }
 
-:global([data-theme="dark"]) .explainSteps li::marker {
+.cbKeyEqWords {
+  font-size: 0.87rem;
+  font-weight: 650;
+  color: var(--color-ink);
+}
+
+.cbKeyEqSym {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 0.2rem 0.58rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, #f59e0b 18%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, #d97706 42%, transparent);
+  color: var(--color-ink);
+}
+
+/* 3. Cambridge Teal KEY IDEA box */
+.cbKeyIdeaBox {
+  border-radius: 8px;
+  border: 1.2px solid color-mix(in srgb, #006d76 42%, transparent);
+  border-left: 4px solid #006d76;
+  background: color-mix(in srgb, #006d76 7%, var(--color-surface));
+  padding: 0.62rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.cbKeyIdeaBox p {
+  margin: 0;
+}
+
+.cbKeyIdeaLabel {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: #006d76;
+}
+
+:global([data-theme="dark"]) .cbKeyIdeaLabel {
   color: #5eead4;
 }
 
-.explainWhy {
-  padding: 0.58rem 0.78rem;
-  border-radius: 7px;
-  border: 1px solid color-mix(in srgb, #15803d 38%, transparent);
-  background: color-mix(in srgb, #16a34a 9%, var(--color-surface));
-}
-
-.explainWhyHead {
+/* 4. Cambridge STEP 1 / STEP 2 / STEP 3 grid */
+.cbStepsWrap,
+.cbVerdictWrap {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 0.45rem;
-  margin-bottom: 0.25rem;
 }
 
-.explainAnsPill {
+.cbSectionKicker {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: #006d76;
+}
+
+:global([data-theme="dark"]) .cbSectionKicker {
+  color: #5eead4;
+}
+
+.cbStepList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cbStepRow {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.7rem;
+  padding: 0.56rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+  background: color-mix(in srgb, #006d76 3%, var(--color-surface));
+}
+
+.cbStepBadge {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: #fff;
+  background: #006d76;
+  padding: 0.18rem 0.52rem;
+  border-radius: 5px;
+  white-space: nowrap;
+  margin-top: 0.1rem;
+}
+
+.cbStepContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.cbStepHeading {
+  font-size: 0.88rem;
+  font-weight: 750;
+  color: var(--color-ink);
+}
+
+.cbStepContent p {
+  margin: 0;
+}
+
+/* Inline Cambridge Rich Text tokens */
+.cbKeyTerm {
+  font-weight: 750;
+  color: #006d76;
+}
+
+:global([data-theme="dark"]) .cbKeyTerm {
+  color: #5eead4;
+}
+
+.cbFormulaChip {
+  display: inline;
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  font-weight: 700;
+  padding: 0.1rem 0.42rem;
+  border-radius: 5px;
+  background: color-mix(in srgb, #006d76 13%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, #006d76 30%, transparent);
+  color: var(--color-ink);
+  word-break: break-word;
+}
+
+.cbUnitVal {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.cbMarkPill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76em;
+  font-weight: 800;
+  padding: 0.04rem 0.36rem;
+  border-radius: 4px;
+  background: #1e3a5f;
+  color: #fff;
+  margin-inline: 0.15rem;
+}
+
+/* 5. Cambridge Option-by-Option Check Table (A / B / C / D) */
+.cbVerdictList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cbVerdictRow {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.65rem;
+  padding: 0.5rem 0.72rem;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+  background: var(--color-surface-subtle);
+  font-size: 0.86rem;
+}
+
+.cbVerdictRow[data-correct="true"] {
+  border-color: color-mix(in srgb, #15803d 48%, transparent);
+  background: color-mix(in srgb, #16a34a 10%, var(--color-surface));
+}
+
+.cbVerdictRow[data-correct="false"] {
+  border-color: color-mix(in srgb, #dc2626 24%, transparent);
+  background: color-mix(in srgb, #ef4444 5%, var(--color-surface));
+}
+
+.cbVerdictRow p {
+  margin: 0;
+}
+
+.cbVerdictPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 800;
-  padding: 0.12rem 0.48rem;
+  padding: 0.16rem 0.5rem;
   border-radius: 999px;
+  white-space: nowrap;
+  margin-top: 0.1rem;
+}
+
+.cbVerdictRow[data-correct="true"] .cbVerdictPill {
   background: #15803d;
   color: #fff;
 }
 
-.explainTrap {
-  padding: 0.55rem 0.75rem;
-  border-radius: 7px;
-  border: 1px solid color-mix(in srgb, #d97706 48%, transparent);
-  background: color-mix(in srgb, #f59e0b 10%, var(--color-surface));
+.cbVerdictRow[data-correct="false"] .cbVerdictPill {
+  background: color-mix(in srgb, #dc2626 18%, var(--color-surface));
+  color: #b91c1c;
+  border: 1px solid color-mix(in srgb, #dc2626 35%, transparent);
 }
 
-.explainTrap .explainKicker {
+:global([data-theme="dark"]) .cbVerdictRow[data-correct="false"] .cbVerdictPill {
+  color: #fca5a5;
+}
+
+/* 6. Cambridge Amber EXAM TIP box */
+.cbExamTipBox {
+  border-radius: 8px;
+  border: 1.2px solid color-mix(in srgb, #d97706 52%, transparent);
+  border-left: 4px solid #d97706;
+  background: color-mix(in srgb, #f59e0b 10%, var(--color-surface));
+  padding: 0.58rem 0.82rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.86rem;
+}
+
+.cbExamTipBox p {
+  margin: 0;
+}
+
+.cbExamTipHead {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: #b45309;
 }
 
-:global([data-theme="dark"]) .explainTrap .explainKicker {
+:global([data-theme="dark"]) .cbExamTipHead {
   color: #fbbf24;
+}
+
+/* 7. Cambridge ANSWER Footer Bar */
+.cbAnswerBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.7rem;
+  padding: 0.58rem 0.85rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, #006d76 13%, var(--color-surface));
+  border: 1.4px solid #006d76;
+}
+
+.cbAnswerBar > strong {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: #006d76;
+  padding: 0.16rem 0.55rem;
+  border-radius: 4px;
+}
+
+.cbAnswerBar p {
+  margin: 0;
+  font-weight: 650;
+  color: var(--color-ink);
 }
