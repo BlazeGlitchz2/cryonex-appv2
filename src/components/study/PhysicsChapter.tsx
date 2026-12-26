@@ -61,6 +61,14 @@ function BookFigurePlate({
   onZoom: (target: ZoomTarget) => void;
 }) {
   const [missing, setMissing] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0) {
+      setMissing(true);
+    }
+  }, [fig]);
 
   if (fig.kind === "diagram") {
     return (
@@ -155,6 +163,7 @@ function BookFigurePlate({
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
+          ref={imgRef}
           src={fig.src}
           alt={`${fig.figure} — ${fig.caption}`}
           loading="lazy"
@@ -206,11 +215,23 @@ function HeroChapterSpread({
 }) {
   const [src, setSrc] = useState(hero?.src ?? "");
   const [hidden, setHidden] = useState(!hero);
+  const heroImgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     setSrc(hero?.src ?? "");
     setHidden(!hero);
   }, [hero]);
+
+  useEffect(() => {
+    const img = heroImgRef.current;
+    if (img && img.complete && img.naturalWidth === 0) {
+      if (hero?.fallbackSrc && src !== hero.fallbackSrc) {
+        setSrc(hero.fallbackSrc);
+      } else {
+        setHidden(true);
+      }
+    }
+  }, [hero, src]);
 
   return (
     <header className="cb-opener-spread">
@@ -218,6 +239,7 @@ function HeroChapterSpread({
         <div className="cb-opener-hero">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
+            ref={heroImgRef}
             src={src}
             alt={hero?.alt ?? title}
             onError={() => {
