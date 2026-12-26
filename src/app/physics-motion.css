@@ -1274,60 +1274,107 @@
 }
 .cb-eq-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: .75rem;
-  padding: .85rem;
+  grid-template-columns: 1fr;
+  gap: .85rem;
+  padding: .9rem;
 }
 .cb-eq-card {
   display: flex;
   flex-direction: column;
-  gap: .35rem;
-  padding: .75rem .85rem;
-  border-radius: 8px;
-  border: 1.2px solid color-mix(in srgb, #d97706 38%, var(--course-rule));
+  gap: .45rem;
+  padding: .85rem .95rem;
+  border-radius: 9px;
+  border: 1.2px solid color-mix(in srgb, #d97706 40%, var(--course-rule));
   background: color-mix(in srgb, #f59e0b 6%, var(--color-surface));
 }
 .cb-eq-card-title {
   font-family: var(--font-mono);
-  font-size: .72rem;
+  font-size: .74rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: .035em;
+  letter-spacing: .04em;
   color: #b45309;
 }
 [data-theme=dark] .cb-eq-card-title {
   color: #fbbf24;
 }
 .cb-eq-card-math {
-  font-size: 1.18rem;
+  font-size: 1.22rem;
   font-weight: 700;
   color: var(--ink);
-  padding: .35rem .55rem;
+  padding: .42rem .65rem;
   border-radius: 6px;
   background: var(--color-surface);
-  border: 1px solid color-mix(in srgb, #d97706 28%, transparent);
+  border: 1px solid color-mix(in srgb, #d97706 30%, transparent);
   text-align: center;
   overflow-x: auto;
   overflow-y: hidden;
 }
 .cb-eq-card-words {
   margin: 0;
-  font-size: .84rem;
-  font-weight: 650;
-  line-height: 1.4;
+  font-size: .92rem;
+  font-weight: 750;
+  line-height: 1.42;
   color: var(--ink);
 }
 .cb-eq-card-vars {
   margin: 0;
-  font-size: .8rem;
-  line-height: 1.44;
+  font-size: .84rem;
+  line-height: 1.45;
   color: var(--color-ink-muted);
 }
+.cb-eq-card-guide {
+  padding: .5rem .72rem;
+  border-radius: 7px;
+  background: var(--color-surface);
+  border: 1px solid color-mix(in srgb, var(--course-rule) 55%, transparent);
+  font-size: .84rem;
+  line-height: 1.48;
+}
+.cb-eq-mini-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: .71rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .035em;
+  color: var(--course-teal);
+  margin-bottom: .25rem;
+}
+.cb-eq-card-guide ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: .22rem;
+  color: var(--ink);
+}
+.cb-eq-card-why {
+  margin: 0;
+  font-size: .85rem;
+  line-height: 1.48;
+  color: var(--ink);
+}
+.cb-eq-card-ex {
+  margin: 0;
+  padding: .44rem .68rem;
+  border-radius: 6px;
+  border-left: 3px solid var(--course-teal);
+  background: color-mix(in srgb, var(--course-teal) 9%, var(--color-surface));
+  font-size: .84rem;
+  line-height: 1.46;
+  color: var(--ink);
+}
+.cb-eq-card-ex strong,
+.cb-eq-card-why strong {
+  color: var(--course-teal);
+}
 .cb-eq-card-rearr {
-  margin-top: auto;
-  padding-top: .38rem;
+  margin-top: .15rem;
+  padding-top: .42rem;
   border-top: 1px dashed color-mix(in srgb, #d97706 35%, transparent);
-  font-size: .82rem;
+  font-size: .85rem;
   color: var(--ink);
 }
 .cb-eq-rearr-label {

@@ -26,6 +26,12 @@ export interface CoursebookEquationCard {
   latex: string;
   words: string;
   variables: string;
+  /** Plain-English symbol-by-symbol decoder (including Δ, ½, ², √) */
+  symbolGuide?: string[];
+  /** Everyday intuition explaining WHY the formula is built that way */
+  whyItWorks?: string;
+  /** Tiny concrete worked numbers showing exact calculator steps */
+  tinyExample?: string;
   rearranged?: string;
 }
 
@@ -773,30 +779,71 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
           {
             title: "1 · Height Energy (GPE)",
             latex: "$\\Delta E_p = m g \\Delta h$",
-            words: "Change in GPE = mass × gravity × vertical height change",
-            variables: "$m$ in $\\text{kg}$ · $g = 9.8\\text{ N/kg}$ (Earth) · $\\Delta h$ in $\\text{m}$",
-            rearranged: "$\\Delta h = \\frac{\\Delta E_p}{m g}$",
+            words: "In plain words:  Height Energy = mass × 9.8 × height changed",
+            variables: "Use this whenever something goes UP or DOWN.",
+            symbolGuide: [
+              "Δ (triangle) simply means 'change in' — how much it went UP or DOWN.",
+              "Eₚ = Gravitational Potential Energy (height energy), measured in joules (J).",
+              "m = mass of the object in kilograms (kg). If given in grams, divide by 1000.",
+              "g = gravity pull = 9.8 N/kg on Earth (always 9.8 unless the question says 10).",
+              "Δh = vertical height changed in metres (m) — how far UP it went or how far DOWN it fell.",
+            ],
+            whyItWorks:
+              "Lifting a heavier bag takes more energy (bigger m), lifting it higher takes more energy (bigger Δh), and stronger gravity pulls harder (bigger g) — so you just multiply all three!",
+            tinyExample:
+              "A 2 kg book is lifted 3 m onto a shelf:  2 × 9.8 × 3 = 58.8 J of height energy gained.",
+            rearranged: "$\\Delta h = \\frac{\\Delta E_p}{m \\times g}$  (Height = GPE ÷ (mass × 9.8))",
           },
           {
             title: "2 · Moving Energy (KE)",
             latex: "$E_k = \\frac{1}{2} m v^2$",
-            words: "Kinetic energy = 0.5 × mass × speed² (square v ONLY!)",
-            variables: "$m$ in $\\text{kg}$ · $v$ in $\\text{m/s}$ · $E_k$ in $\\text{J}$",
-            rearranged: "$v = \\sqrt{\\frac{2 E_k}{m}}$",
+            words: "In plain words:  Moving Energy = 0.5 × mass × speed × speed",
+            variables: "Use this whenever something is MOVING at a speed.",
+            symbolGuide: [
+              "Eₖ = Kinetic Energy (moving energy), measured in joules (J).",
+              "½ = 0.5 (half). Just type 0.5 on your calculator.",
+              "m = mass in kilograms (kg).",
+              "v = speed in metres per second (m/s).",
+              "v² = speed × speed (ONLY multiply speed by itself — NEVER square the mass!).",
+            ],
+            whyItWorks:
+              "A heavier truck has more moving energy (m), and going faster packs MUCH more punch — doubling speed means 2 × 2 = 4× the moving energy!",
+            tinyExample:
+              "A 4 kg trolley moves at 5 m/s:  first do 5 × 5 = 25, then 0.5 × 4 × 25 = 50 J.",
+            rearranged: "$v = \\sqrt{\\frac{2 \\times E_k}{m}}$  (Press: Eₖ × 2 → ÷ mass → √)",
           },
           {
-            title: "3 · Ideal Fall (No Air Drag)",
+            title: "3 · Dropping With NO Air Resistance",
             latex: "$m g h = \\frac{1}{2} m v^2 \\;\\Rightarrow\\; v = \\sqrt{2 g h}$",
-            words: "All GPE lost turns into KE — mass m cancels out!",
-            variables: "Heavy & light objects land at the exact same speed",
-            rearranged: "Halfway down: $E_k = \\frac{1}{2} E_{p,\\text{start}}$",
+            words: "In plain words:  Height Energy lost = Moving Energy gained",
+            variables: "Use this when something drops cleanly and the question says 'ignore air resistance'.",
+            symbolGuide: [
+              "mgh (left side) = all the height energy the object started with at the top.",
+              "½mv² (right side) = all the moving energy it has right before hitting the floor.",
+              "Because m (mass) is on BOTH sides, it cancels out! You don't even need the mass to find landing speed.",
+              "√ (square root button) undoes v² to give you plain speed v.",
+            ],
+            whyItWorks:
+              "Energy cannot disappear: if no air slows the object down, 100% of its height energy turns into moving energy — so heavy and light balls land at the exact same speed!",
+            tinyExample:
+              "Drop ANY ball from 5 m (no air drag):  2 × 9.8 × 5 = 98  →  √98 = 9.9 m/s.",
+            rearranged: "Halfway down: $E_k = \\frac{1}{2} E_{p,\\text{start}}$  (half height energy, half moving energy)",
           },
           {
-            title: "4 · Real Fall (With Friction / Drag)",
+            title: "4 · Real Drop / Skier (WITH Friction or Air Drag)",
             latex: "$E_{\\text{thermal}} = \\Delta E_p - E_k$",
-            words: "Heat wasted = GPE lost minus actual KE at the bottom",
-            variables: "Total GPE lost splits into KE + thermal energy",
-            rearranged: "$E_k = \\Delta E_p - E_{\\text{thermal}}$",
+            words: "In plain words:  Heat Wasted = Height Energy lost − Moving Energy at bottom",
+            variables: "Use this whenever friction or air resistance slows the object down.",
+            symbolGuide: [
+              "ΔEₚ = total height energy lost from top to bottom (calculate m × 9.8 × h first).",
+              "Eₖ = actual moving energy at the bottom (calculate 0.5 × m × v² second).",
+              "E_thermal = energy turned into heat by friction or air resistance (measured in J).",
+            ],
+            whyItWorks:
+              "Imagine starting with 100 J of height energy at the top of a hill, and only having 60 J of moving energy at the bottom — the missing 40 J didn't vanish, friction turned it into heat!",
+            tinyExample:
+              "Stone loses 46 J of height energy, air drag steals 21 J as heat  →  KE left = 46 − 21 = 25 J.",
+            rearranged: "$E_k = \\Delta E_p - E_{\\text{thermal}}$  (Moving energy = Height energy lost − Heat wasted)",
           },
         ],
         subheadings: {

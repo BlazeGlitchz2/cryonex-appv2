@@ -481,13 +481,33 @@ export function PhysicsChapter({ id, onExplore }: { id: string; onExplore: (part
                           {sec.equationCards.map((card) => (
                             <div key={card.title} className="cb-eq-card">
                               <span className="cb-eq-card-title">{card.title}</span>
+                              <p className="cb-eq-card-words">{card.words}</p>
                               <div className="cb-eq-card-math">
                                 <MathText text={card.latex} />
                               </div>
-                              <p className="cb-eq-card-words">{card.words}</p>
                               <p className="cb-eq-card-vars">
                                 <MathText text={card.variables} />
                               </p>
+                              {card.symbolGuide && card.symbolGuide.length > 0 && (
+                                <div className="cb-eq-card-guide">
+                                  <span className="cb-eq-mini-kicker">What every letter means:</span>
+                                  <ul>
+                                    {card.symbolGuide.map((line) => (
+                                      <li key={line}>{line}</li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
+                              {card.whyItWorks && (
+                                <p className="cb-eq-card-why">
+                                  <strong>Why it makes sense:</strong> {card.whyItWorks}
+                                </p>
+                              )}
+                              {card.tinyExample && (
+                                <p className="cb-eq-card-ex">
+                                  <strong>Tiny example:</strong> {card.tinyExample}
+                                </p>
+                              )}
                               {card.rearranged && (
                                 <div className="cb-eq-card-rearr">
                                   <span className="cb-eq-rearr-label">Rearranged:</span>{" "}
