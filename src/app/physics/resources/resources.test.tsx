@@ -25,6 +25,9 @@ describe("Physics study resources",()=>{
     expect(existsSync(join(dir,"ch6-energy-stores-and-transfers.mp4"))).toBe(true);
     expect(statSync(join(dir,"ch6-energy-stores-and-transfers.mp4")).size).toBeGreaterThan(30_000_000);
     expect(existsSync(join(dir,"ch6-energy-video-poster.jpg"))).toBe(true);
+    expect(existsSync(join(dir,"ch7-energy-resources.mp4"))).toBe(true);
+    expect(statSync(join(dir,"ch7-energy-resources.mp4")).size).toBeGreaterThan(50_000_000);
+    expect(existsSync(join(dir,"ch7-energy-resources-poster.jpg"))).toBe(true);
     const captions=readFileSync(join(dir,"hookes-law-paper-6.en.vtt"),"utf8");
     expect(captions.startsWith("WEBVTT")).toBe(true);
     expect(captions).toContain("55 millimeters");

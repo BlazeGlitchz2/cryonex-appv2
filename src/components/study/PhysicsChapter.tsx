@@ -20,7 +20,7 @@ import {
 import { PhysicsMotion } from "./PhysicsMotion";
 import { PhysicsArt } from "./PhysicsArt";
 import { CoursebookDiagram, type CoursebookDiagramId } from "./CoursebookDiagrams";
-import { EnergyVideo } from "@/app/physics/resources/physics-media";
+import { EnergyResourcesVideo, EnergyVideo } from "@/app/physics/resources/physics-media";
 import { chapterTopics } from "@/lib/data/g9-british-sem1/physics-chapter-topics";
 import { PHYSICS_COURSEBOOK_GUIDES } from "@/lib/data/g9-british-sem1/physics-coursebook-guide";
 import { PHYSICS_BOOK_VISUALS, type BookFigure } from "@/lib/data/g9-british-sem1/physics-book-visuals";
@@ -272,6 +272,7 @@ function HeroChapterSpread({
               </a>
             ))}
             {chapterNumber === 6 && <a href="#cb-video-6">Video Explanation</a>}
+            {chapterNumber === 7 && <a href="#cb-video-7">Video Explanation</a>}
             <a href={`#cb-prep-${chapterNumber}`}>Worksheet Prep</a>
             <a href={`#cb-summary-${chapterNumber}`}>Summary</a>
           </nav>
@@ -426,6 +427,11 @@ export function PhysicsChapter({ id, onExplore }: { id: string; onExplore: (part
           {id === "phys-ch6-energy" && (
             <div id="cb-video-6" style={{ marginBottom: "1.5rem", scrollMarginTop: "1.5rem" }}>
               <EnergyVideo compact />
+            </div>
+          )}
+          {id === "phys-ch7-energy-resources" && (
+            <div id="cb-video-7" style={{ marginBottom: "1.5rem", scrollMarginTop: "1.5rem" }}>
+              <EnergyResourcesVideo compact />
             </div>
           )}
         </>

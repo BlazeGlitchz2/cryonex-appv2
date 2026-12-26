@@ -69,6 +69,28 @@ export function EnergyVideo({compact=false}:{compact?:boolean}) {
   </section>;
 }
 
+export function EnergyResourcesVideo({compact=false}:{compact?:boolean}) {
+  const title=useId();
+  return <section className={styles.lesson} aria-labelledby={title}>
+    <div className={styles.label}><PlayCircle size={17} aria-hidden/><span>Chapter 7 Video Explanation · 5 min 37 sec</span></div>
+    <h3 id={title}>Chapter 7 — Energy Resources (The Energy Equation)</h3>
+    {!compact&&<p>Visual walkthrough of Chapter 7: renewable vs non-renewable resources, how power stations generate electricity, the 3 non-solar resources (GeT Nuclear), and nuclear fission vs fusion.</p>}
+    <video className={styles.video} controls playsInline preload="metadata" poster={media+"/ch7-energy-resources-poster.jpg"} aria-label="Chapter 7 Energy Resources video explanation">
+      <source src={media+"/ch7-energy-resources.mp4"} type="video/mp4"/>
+      Your browser cannot play this video. <a href={media+"/ch7-energy-resources.mp4"}>Open the MP4 file.</a>
+    </video>
+    <div className={styles.actions}>
+      <a href={media+"/ch7-energy-resources.mp4"} download="IGCSE_Physics_Chapter_7_Energy_Resources.mp4"><Download size={15} aria-hidden/> Download Video (MP4)</a>
+    </div>
+    {compact?<p>Watch this 5½-minute Chapter 7 video before answering the Energy Resources worksheet — covers renewability, solar origins, reliability, and nuclear fusion vs fission.</p>:
+      <details className={styles.note}><summary>Key Chapter 7 exam takeaways</summary><ul>
+        <li><strong>3 Non-Solar Resources (GeT Nuclear):</strong> Geothermal, Tidal, Nuclear — every other resource traces back to radiation from the Sun.</li>
+        <li><strong>Solar backup 2-mark rule:</strong> Solar output is intermittent (falls on cloudy days / zero at night), so backup power stations or battery storage are needed for continuous supply.</li>
+        <li><strong>Fission vs Fusion:</strong> Power stations split heavy uranium nuclei (fission); the Sun joins light hydrogen nuclei (fusion).</li>
+      </ul></details>}
+  </section>;
+}
+
 /** Raster pages from the supplied PDF make slide navigation portable across Safari and Chrome.
  * The exact original PDF remains available to open or download. */
 export function RevisionDeck({initialSlide=1,compact=false}:{initialSlide?:number;compact?:boolean}){
