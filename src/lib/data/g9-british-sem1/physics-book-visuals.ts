@@ -452,7 +452,7 @@ export const PHYSICS_BOOK_VISUALS: Record<string, ChapterBookVisuals> = {
           caption: "Coursebook KE vs Speed curve (2000 kg van): 10 m/s → 100 kJ; double speed to 20 m/s → 400 kJ (4× bigger!); triple speed to 30 m/s → 900 kJ (9× bigger!) because Eₖ = ½mv².",
           paperFrame: true,
           wide: true,
-          afterParagraph: 2,
+          afterParagraph: 3,
         },
         {
           kind: "diagram",
@@ -460,7 +460,7 @@ export const PHYSICS_BOOK_VISUALS: Record<string, ChapterBookVisuals> = {
           figure: "Figure 6.22",
           caption: "Left: with no air resistance, mass cancels out so a 5 kg ball and 1 kg ball land at the EXACT same speed v = √(2gh). Right: with air resistance, thermal dissipation makes actual speed lower.",
           wide: true,
-          afterParagraph: 4,
+          afterParagraph: 5,
         },
         {
           kind: "photo",
@@ -468,7 +468,7 @@ export const PHYSICS_BOOK_VISUALS: Record<string, ChapterBookVisuals> = {
           figure: "Figure 6.23",
           caption: "Olympic downhill skier tucked to cut air resistance: even with a sleek tuck, snow friction + air drag still transfer part of the lost GPE into thermal energy (Thermal = ΔEₚ − Eₖ)!",
           wide: true,
-          afterParagraph: 5,
+          afterParagraph: 6,
         },
       ],
     },

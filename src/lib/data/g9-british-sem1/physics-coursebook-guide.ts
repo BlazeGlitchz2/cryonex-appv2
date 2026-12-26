@@ -21,9 +21,19 @@ export interface CoursebookTable {
   rows: string[][];
 }
 
+export interface CoursebookEquationCard {
+  title: string;
+  latex: string;
+  words: string;
+  variables: string;
+  rearranged?: string;
+}
+
 export interface CoursebookSectionGuide {
   section: string;
   easyHook: string;
+  /** Optional separate KaTeX formula cards shown right at the top of calculation-heavy sections */
+  equationCards?: CoursebookEquationCard[];
   /** Optional Cambridge crimson subheadings keyed by 0-based paragraph index in `explain` */
   subheadings?: Record<number, string>;
   explain: string[];
@@ -758,22 +768,54 @@ export const PHYSICS_COURSEBOOK_GUIDES: Record<string, CoursebookChapterGuide> =
       "6.4": {
         section: "6.4",
         easyHook:
-          "Only TWO equations run almost every Paper 4 energy calculation: ΔEₚ = mgΔh (energy from height) and Eₖ = ½mv² (energy from speed — remember ONLY speed v is squared!).",
+          "Relax — Section 6.4 is really just TWO simple ideas: height energy (GPE) and moving energy (KE). Learn the 4 clean formula cards below, then read each short rule one at a time.",
+        equationCards: [
+          {
+            title: "1 · Height Energy (GPE)",
+            latex: "$\\Delta E_p = m g \\Delta h$",
+            words: "Change in GPE = mass × gravity × vertical height change",
+            variables: "$m$ in $\\text{kg}$ · $g = 9.8\\text{ N/kg}$ (Earth) · $\\Delta h$ in $\\text{m}$",
+            rearranged: "$\\Delta h = \\frac{\\Delta E_p}{m g}$",
+          },
+          {
+            title: "2 · Moving Energy (KE)",
+            latex: "$E_k = \\frac{1}{2} m v^2$",
+            words: "Kinetic energy = 0.5 × mass × speed² (square v ONLY!)",
+            variables: "$m$ in $\\text{kg}$ · $v$ in $\\text{m/s}$ · $E_k$ in $\\text{J}$",
+            rearranged: "$v = \\sqrt{\\frac{2 E_k}{m}}$",
+          },
+          {
+            title: "3 · Ideal Fall (No Air Drag)",
+            latex: "$m g h = \\frac{1}{2} m v^2 \\;\\Rightarrow\\; v = \\sqrt{2 g h}$",
+            words: "All GPE lost turns into KE — mass m cancels out!",
+            variables: "Heavy & light objects land at the exact same speed",
+            rearranged: "Halfway down: $E_k = \\frac{1}{2} E_{p,\\text{start}}$",
+          },
+          {
+            title: "4 · Real Fall (With Friction / Drag)",
+            latex: "$E_{\\text{thermal}} = \\Delta E_p - E_k$",
+            words: "Heat wasted = GPE lost minus actual KE at the bottom",
+            variables: "Total GPE lost splits into KE + thermal energy",
+            rearranged: "$E_k = \\Delta E_p - E_{\\text{thermal}}$",
+          },
+        ],
         subheadings: {
-          0: "Gravitational potential energy (ΔEₚ = mgΔh) — Height energy from zero",
-          1: "Partial drops (Δh = h_start − h_now) & the speed–time triangle trick",
-          2: "Kinetic energy (Eₖ = ½mv²) — Why doubling speed quadruples KE!",
-          3: "How to rearrange Eₖ = ½mv² to find speed v (3-step recipe)",
-          4: "Ideal free fall (no air resistance): mass cancels, halfway shortcut & bouncing",
-          5: "Real drops & skiing WITH friction or air resistance",
+          0: "1. What is Gravitational Potential Energy (GPE)?",
+          1: "2. The Diving Board Trap: Partial Drops (Δh = height FALLEN)",
+          2: "3. Speed–Time Graph Trick (Find height first, then GPE)",
+          3: "4. What is Kinetic Energy (KE) — and why speed² is huge!",
+          4: "5. How to find speed v from KE (3 easy calculator buttons)",
+          5: "6. Dropping with NO air resistance (why mass cancels!) & bouncing",
+          6: "7. Dropping or skiing WITH friction / air resistance",
         },
         explain: [
-          "**Gravitational Potential Energy (`ΔEₚ = mgΔh`):** Lifting anything upward against gravity loads energy into its **gravitational potential store** — the heavier it is (`m` in **kg**), the stronger gravity is (`g = 9.8 N/kg` on Earth, only `1.6 N/kg` on the Moon), and the higher you lift it (`Δh` in **m**), the more GPE it stores! Only the **vertical height** counts: lifting a `40 N` box `1 m` onto a table adds `40 × 1 = 40 J`; lifting it `2.5 m` onto a cabinet adds `40 × 2.5 = 100 J` — moving it sideways adds `0 J` of GPE.",
-          "**Watch `Δh` on partial drops & speed–time graphs!** `Δh` is ALWAYS the **vertical distance CHANGED (`h_start − h_now`)**, never the leftover height above the ground: if a `60 kg` diver steps off a `10 m` board and is currently `4.0 m` above the water, she has fallen **`Δh = 10 − 4.0 = 6.0 m`**, so KE gained = `60 × 9.8 × 6.0 = 3528 J`! And if a question gives you a **speed–time graph** of a falling ball first, find its drop height `h` from the **area of the triangle (`h = ½ × base × height`)** — e.g. `½ × 0.60 s × 5.9 m/s = 1.8 m` — then plug `1.8 m` into `mgh`!",
-          "**Kinetic Energy (`Eₖ = ½mv²`) — Why speed² is a game-changer:** Anything moving holds energy in its **kinetic store**. Doubling an object's mass doubles its KE, **but doubling its speed QUADRUPLES (×4) its KE** because ONLY speed `v` is squared (`2² = 4`)! A `2000 kg` van at `10 m/s` has `100 kJ` of KE; at `20 m/s` (2× speed) it has `400 kJ` (**4×**); at `30 m/s` (3× speed) it has `900 kJ` (**9×**) — which is why speeding cars need dramatically longer braking distances! On your calculator, ALWAYS **square `v` first**, then multiply by `0.5 × m`.",
-          "**Finding speed `v` from kinetic energy (never forget the `2` or the `√`!):** When a question gives you `Eₖ` and mass `m` and asks for speed `v`, follow three tiny steps every time: **(1)** multiply `Eₖ` by `2` to cancel the `½` (`2Eₖ = mv²`), **(2)** divide by mass `m` (`v² = 2Eₖ ÷ m`), and **(3)** **press the square-root button `√`** (`v = √(2Eₖ ÷ m)`). Quick sanity check: plug your final `v` back into `0.5 × m × v²` — if it matches `Eₖ`, your answer is 100% guaranteed right!",
-          "**Ideal free fall (no air resistance), halfway shortcut & bouncing:** When an object drops from rest with zero drag, ALL lost GPE becomes KE: `mgh = ½mv²`. Notice **`m` appears on BOTH sides and cancels out**, leaving **`v = √(2gh)`**! That means a heavy `2m` ball and a light `m` ball dropped together hit the ground at the **EXACT same speed**, while the heavier `2m` ball carries **twice the kinetic energy**! Two bonus exam shortcuts: **(a)** **halfway down**, exactly **half** of the starting GPE has turned into KE (`½ Eₚ`), and **(b)** after bouncing upward, the ball's **velocity** differs from impact in TWO ways — smaller speed **AND opposite direction (upwards instead of downwards)**!",
-          "**Real drops & skiing WITH friction or air resistance:** In the real world, air resistance and ski friction transfer some energy into the **internal (thermal) store** of the air, skis, and snow: **`GPE lost = KE gained + thermal energy dissipated`**. So if a `65 kg` skier drops `40 m` (`ΔEₚ = 65 × 9.8 × 40 = 25 480 J`) and hits `22 m/s` at the bottom (`Eₖ = ½ × 65 × 22² = 15 730 J`), the thermal energy wasted to friction and drag is simply **`25 480 − 15 730 = 9750 J`** — and real landing speed is always slower than ideal `√(2gh)`!",
+          "Whenever you lift an object higher, you store energy in its **gravitational potential store (GPE)**. It depends on three things: mass `m` (in **kg**), gravity `g` (`9.8 N/kg` on Earth, only `1.6 N/kg` on the Moon), and **vertical height change** `Δh` (in **m**). Only vertical height counts — lifting a `40 N` box `1 m` onto a table adds `40 × 1 = 40 J`; lifting it `2.5 m` onto a cabinet adds `40 × 2.5 = 100 J`; sliding it sideways adds `0 J`!",
+          "Watch out for the #1 GPE exam trap: **Δh means how far the object FELL, NOT how high it still is above the ground!** Imagine a `60 kg` diver jumping off a `10 m` board. When she is `4.0 m` above the water, how far has she dropped? **Δh = 10 − 4.0 = 6.0 m**! So her GPE lost (= KE gained) is `60 × 9.8 × 6.0 = 3528 J` (NOT `× 4.0`)!",
+          "Sometimes a question does NOT tell you the drop height — instead, it shows a **speed–time graph** (a triangle) of a falling ball. Easy fix: **the height fallen = the Area of that triangle** (`½ × base × height`)! For example, if a ball falls for `0.60 s` and reaches `5.9 m/s`, the drop height is `½ × 0.60 × 5.9 = 1.77 ≈ 1.8 m`. Now just plug `1.8 m` into `m × g × h`!",
+          "Anything moving has **Kinetic Energy** (`Eₖ = ½mv²`). Here is the golden rule: **ONLY speed v is squared — NEVER square mass m!** On your calculator, always press **v² FIRST**, then multiply by `m`, then multiply by `0.5`. Because speed is squared, **doubling speed makes KE 4× bigger** (`2² = 4`) and **tripling speed makes KE 9× bigger** (`3² = 9`) — look at the `2000 kg` van curve below: `10 m/s → 100 kJ`, `20 m/s → 400 kJ`, `30 m/s → 900 kJ`!",
+          "What if the question gives you `Eₖ` and mass `m`, and asks for **speed v**? Don't panic — just press **3 buttons in order**: **(1) Times Eₖ by 2** (this gets rid of the `½`), **(2) Divide by mass m**, **(3) Press Square Root √**! Example: a `4 kg` trolley has `50 J` of KE → `50 × 2 = 100` → `100 ÷ 4 = 25` → `√25 = 5 m/s`! Plug `0.5 × 4 × 5² = 50 J` back in to check — instant 100%!",
+          "When something drops from rest with **NO air resistance**, every joule of GPE turns into KE: `mgh = ½mv²`. Because mass `m` is on both sides, **mass cancels out**, leaving `v = √(2gh)`! That means a heavy `2m` ball and a light `m` ball dropped together hit the floor at the **EXACT SAME SPEED** — the heavy ball just has **2× the kinetic energy**. Two quick free-mark facts: **halfway down**, `KE = ½ × starting GPE`; and after a ball **bounces upward**, its **velocity** changes in TWO ways — smaller speed **AND opposite direction (upwards)**!",
+          "In real life (like a skier or a falling stone), **friction and air resistance** turn some energy into **thermal energy (heat)**. So the object ends up with LESS kinetic energy than the GPE it lost: **Heat wasted = GPE lost − KE gained**. Example: a `65 kg` skier drops `40 m` (`GPE lost = 65 × 9.8 × 40 = 25 480 J`) and reaches `22 m/s` (`KE = 0.5 × 65 × 22² = 15 730 J`) → **Heat wasted = 25 480 − 15 730 = 9750 J**!",
         ],
         comparisonTable: {
           title: "Section 6.4 Master Energy Calculations Cheat-Table",

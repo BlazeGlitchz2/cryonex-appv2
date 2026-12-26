@@ -20,6 +20,7 @@ import {
 import { PhysicsMotion } from "./PhysicsMotion";
 import { PhysicsArt } from "./PhysicsArt";
 import { CoursebookDiagram, type CoursebookDiagramId } from "./CoursebookDiagrams";
+import { MathText } from "@/components/math/MathText";
 import { EnergyResourcesVideo, EnergyVideo } from "@/app/physics/resources/physics-media";
 import { chapterTopics } from "@/lib/data/g9-british-sem1/physics-chapter-topics";
 import { PHYSICS_COURSEBOOK_GUIDES } from "@/lib/data/g9-british-sem1/physics-coursebook-guide";
@@ -473,6 +474,32 @@ export function PhysicsChapter({ id, onExplore }: { id: string; onExplore: (part
                   <>
                     <p className="cb-easy-hook">{sec.easyHook}</p>
 
+                    {sec.equationCards && sec.equationCards.length > 0 && (
+                      <div className="cb-eq-cards-wrap" role="region" aria-label={`Key equations for section ${section}`}>
+                        <div className="cb-eq-cards-bar">Key Equations · Memorise These {sec.equationCards.length}</div>
+                        <div className="cb-eq-cards-grid">
+                          {sec.equationCards.map((card) => (
+                            <div key={card.title} className="cb-eq-card">
+                              <span className="cb-eq-card-title">{card.title}</span>
+                              <div className="cb-eq-card-math">
+                                <MathText text={card.latex} />
+                              </div>
+                              <p className="cb-eq-card-words">{card.words}</p>
+                              <p className="cb-eq-card-vars">
+                                <MathText text={card.variables} />
+                              </p>
+                              {card.rearranged && (
+                                <div className="cb-eq-card-rearr">
+                                  <span className="cb-eq-rearr-label">Rearranged:</span>{" "}
+                                  <MathText text={card.rearranged} />
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
                     <div className="cb-beats">
                       {sec.explain.map((para, idx) => {
                         const sub = sec.subheadings?.[idx];
@@ -544,8 +571,8 @@ export function PhysicsChapter({ id, onExplore }: { id: string; onExplore: (part
                   </div>
                 )}
 
-                {/* Orange KEY EQUATION bar */}
-                {sec?.equationBox ? (
+                {/* Orange KEY EQUATION bar (skip duplicate bar when equationCards already rendered above) */}
+                {sec?.equationCards && sec.equationCards.length > 0 ? null : sec?.equationBox ? (
                   <div className="course-equation cb-eq-box">
                     <strong>Key equation</strong>
                     <div className="cb-eq-body">

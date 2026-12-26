@@ -1254,3 +1254,86 @@
   line-height: 1.5;
   border-top: 1px solid var(--course-rule);
 }
+
+/* Separate KaTeX Key Equation Cards Grid (e.g. Section 6.4) */
+.cb-eq-cards-wrap {
+  margin: .35rem 0 .85rem;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid #d97706;
+  background: var(--color-surface);
+}
+.cb-eq-cards-bar {
+  background: linear-gradient(135deg, #c2410c 0%, #d97706 100%);
+  color: #fff;
+  padding: .46rem .85rem;
+  font-size: .78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.cb-eq-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: .75rem;
+  padding: .85rem;
+}
+.cb-eq-card {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  padding: .75rem .85rem;
+  border-radius: 8px;
+  border: 1.2px solid color-mix(in srgb, #d97706 38%, var(--course-rule));
+  background: color-mix(in srgb, #f59e0b 6%, var(--color-surface));
+}
+.cb-eq-card-title {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .035em;
+  color: #b45309;
+}
+[data-theme=dark] .cb-eq-card-title {
+  color: #fbbf24;
+}
+.cb-eq-card-math {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--ink);
+  padding: .35rem .55rem;
+  border-radius: 6px;
+  background: var(--color-surface);
+  border: 1px solid color-mix(in srgb, #d97706 28%, transparent);
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.cb-eq-card-words {
+  margin: 0;
+  font-size: .84rem;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.cb-eq-card-vars {
+  margin: 0;
+  font-size: .8rem;
+  line-height: 1.44;
+  color: var(--color-ink-muted);
+}
+.cb-eq-card-rearr {
+  margin-top: auto;
+  padding-top: .38rem;
+  border-top: 1px dashed color-mix(in srgb, #d97706 35%, transparent);
+  font-size: .82rem;
+  color: var(--ink);
+}
+.cb-eq-rearr-label {
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  color: var(--course-teal);
+}
