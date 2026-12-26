@@ -47,6 +47,28 @@ export function SpringVideo({compact=false}:{compact?:boolean}) {
   </section>;
 }
 
+export function EnergyVideo({compact=false}:{compact?:boolean}) {
+  const title=useId();
+  return <section className={styles.lesson} aria-labelledby={title}>
+    <div className={styles.label}><PlayCircle size={17} aria-hidden/><span>Chapter 6 Video Explanation · 5 min 00 sec</span></div>
+    <h3 id={title}>Chapter 6 — Energy Stores &amp; Transfers</h3>
+    {!compact&&<p>Complete visual walkthrough of Chapter 6: the 7 energy stores, 4 transfer pathways, conservation of energy, Sankey diagrams, efficiency, and GPE/KE calculations.</p>}
+    <video className={styles.video} controls playsInline preload="metadata" poster={media+"/ch6-energy-video-poster.jpg"} aria-label="Chapter 6 Energy Stores and Transfers video explanation">
+      <source src={media+"/ch6-energy-stores-and-transfers.mp4"} type="video/mp4"/>
+      Your browser cannot play this video. <a href={media+"/ch6-energy-stores-and-transfers.mp4"}>Open the MP4 file.</a>
+    </video>
+    <div className={styles.actions}>
+      <a href={media+"/ch6-energy-stores-and-transfers.mp4"} download="IGCSE_Physics_Chapter_6_Energy_Stores_and_Transfers.mp4"><Download size={15} aria-hidden/> Download Video (MP4)</a>
+    </div>
+    {compact?<p>Watch this 5-minute overview before tackling the Chapter 6 worksheet — covers stores vs transfers, Sankey efficiency, and GPE/KE equations.</p>:
+      <details className={styles.note}><summary>Key Chapter 6 exam takeaways</summary><ul>
+        <li>Never mix up energy stores (kinetic, GPE, chemical, elastic, nuclear, electrostatic, internal/thermal) with transfer pathways (mechanical, electrical, heating, waves/radiation).</li>
+        <li>Total energy before = total energy after: E_in = E_useful + E_wasted, and Efficiency = (useful out ÷ total in) × 100%.</li>
+        <li>For calculations, square v ONLY in E_k = ½mv², and use vertical height change Δh in ΔE_p = mgΔh.</li>
+      </ul></details>}
+  </section>;
+}
+
 /** Raster pages from the supplied PDF make slide navigation portable across Safari and Chrome.
  * The exact original PDF remains available to open or download. */
 export function RevisionDeck({initialSlide=1,compact=false}:{initialSlide?:number;compact?:boolean}){

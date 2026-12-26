@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { SpringRecall } from "./spring-recall";
-import { SpringVideo, RevisionDeck } from "./physics-media";
+import { SpringVideo, EnergyVideo, RevisionDeck } from "./physics-media";
 import styles from "./resources.module.css";
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ export default function PhysicsResourcesPage() {
       <p>Use the graph walkthrough to practise Paper 6, then browse the revision presentation to check the wider physics syllabus.</p>
     </header>
     <div className={styles.columns}>
-      <div className={styles.mediaColumn}><SpringVideo/><div className={styles.recallCard}><SpringRecall/></div></div>
+      <div className={styles.mediaColumn}><EnergyVideo/><SpringVideo/><div className={styles.recallCard}><SpringRecall/></div></div>
       <RevisionDeck/>
     </div>
   </main>;
