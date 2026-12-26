@@ -86,6 +86,12 @@ describe("Dedicated 1-chapter Physics worksheets & 3rd Edition Coursebook guides
       expect(html).toContain("Worksheet Readiness");
       expect(html).toContain("Summary");
       expect(html).toContain("Download PDF");
+      if (id === "phys-ch6-energy") {
+        expect(html).toContain("ch6-energy-stores-and-transfers.mp4");
+      }
+      if (id === "phys-ch7-resources") {
+        expect(html).toContain("ch7-energy-resources.mp4");
+      }
     }
 
     const wsHtml = renderToStaticMarkup(

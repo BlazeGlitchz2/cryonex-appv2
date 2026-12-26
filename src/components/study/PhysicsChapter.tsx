@@ -429,7 +429,7 @@ export function PhysicsChapter({ id, onExplore }: { id: string; onExplore: (part
               <EnergyVideo compact />
             </div>
           )}
-          {id === "phys-ch7-energy-resources" && (
+          {id === "phys-ch7-resources" && (
             <div id="cb-video-7" style={{ marginBottom: "1.5rem", scrollMarginTop: "1.5rem" }}>
               <EnergyResourcesVideo compact />
             </div>
