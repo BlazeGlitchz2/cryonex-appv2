@@ -1,0 +1,141 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { StudyAudioProvider } from "@/components/study/StudyAudio";
+import { BiologyChapter } from "@/components/study/BiologyChapter";
+import { BiologyMasterCheatSheet } from "@/components/books/BiologyBookChrome";
+import {
+  BIOLOGY_CHAPTER_ORDER,
+  BIOLOGY_COURSEBOOK_GUIDES,
+} from "@/lib/data/g9-british-sem1/biology-coursebook-guide";
+import { BIOLOGY_BOOK_VISUALS } from "@/lib/data/g9-british-sem1/biology-book-visuals";
+import {
+  BIOLOGY_CHAPTER_WORKSHEETS,
+  biologyWorksheetTotalMarks,
+} from "@/lib/data/biology-workshop/chapter-worksheets";
+import { getNarrationText } from "@/lib/study-narration";
+import { narrationChunks } from "@/lib/study-audio";
+
+const PUBLIC_DIR = path.resolve(process.cwd(), "public");
+
+describe("Cambridge IGCSE Biology 4th Edition coursebook, visuals, worksheets & Fish Audio", () => {
+  it("verifies every referenced Biology figure exists on disk in public/books/biology-figures/", () => {
+    const referenced = new Set<string>();
+
+    for (const id of BIOLOGY_CHAPTER_ORDER) {
+      const visuals = BIOLOGY_BOOK_VISUALS[id];
+      expect(visuals, `Missing visuals for ${id}`).toBeDefined();
+      referenced.add(visuals.hero.src);
+      if (visuals.gettingStarted) {
+        const gsList = Array.isArray(visuals.gettingStarted)
+          ? visuals.gettingStarted
+          : [visuals.gettingStarted];
+        for (const f of gsList) referenced.add(f.src);
+      }
+      for (const figs of Object.values(visuals.sections)) {
+        for (const f of figs) referenced.add(f.src);
+      }
+
+      const guide = BIOLOGY_COURSEBOOK_GUIDES[id];
+      for (const sec of guide.sections) {
+        if (sec.practicalBox?.imageSrc) referenced.add(sec.practicalBox.imageSrc);
+      }
+    }
+
+    for (const ws of BIOLOGY_CHAPTER_WORKSHEETS) {
+      for (const sq of ws.structured) {
+        if (sq.image) referenced.add(sq.image);
+      }
+    }
+
+    expect(referenced.size).toBeGreaterThanOrEqual(35);
+    for (const src of referenced) {
+      const abs = path.join(PUBLIC_DIR, src.replace(/^\//, ""));
+      expect(fs.existsSync(abs), `Missing Biology image: ${src}`).toBe(true);
+      expect(fs.statSync(abs).size, `Empty Biology image: ${src}`).toBeGreaterThan(5_000);
+    }
+  });
+
+  it("wires Fish Audio cleanly across all 4 chapters, all 11 sections, and all worksheet items within 64 chunks", () => {
+    const encoder = new TextEncoder();
+
+    for (const id of BIOLOGY_CHAPTER_ORDER) {
+      const guide = BIOLOGY_COURSEBOOK_GUIDES[id];
+      // Step 0: chapter overview
+      const overview = getNarrationText(id, "chapter", 0);
+      expect(overview.length, `${id} overview`).toBeGreaterThan(200);
+      expect(overview).not.toMatch(/\*\*|\$/);
+      const ovChunks = narrationChunks(overview);
+      expect(ovChunks.length, `${id} overview chunks`).toBeLessThanOrEqual(65);
+      for (const c of ovChunks) {
+        expect(encoder.encode(c).length).toBeLessThanOrEqual(200);
+      }
+
+      // Steps 1..N: every individual numbered section (4.1..7.4)
+      guide.sections.forEach((sec, idx) => {
+        const text = getNarrationText(id, "chapter", idx + 1);
+        expect(text.length, `${id} section ${sec.section}`).toBeGreaterThan(200);
+        expect(text).not.toMatch(/\*\*|\$/);
+        const chunks = narrationChunks(text);
+        expect(chunks.length, `${id} sec ${sec.section} chunks`).toBeLessThanOrEqual(65);
+        for (const c of chunks) {
+          expect(encoder.encode(c).length).toBeLessThanOrEqual(200);
+        }
+      });
+
+      // Out-of-range step returns empty string
+      expect(getNarrationText(id, "chapter", guide.sections.length + 1)).toBe("");
+    }
+
+    // Biology worksheet Fish Audio passages
+    for (const ws of BIOLOGY_CHAPTER_WORKSHEETS) {
+      expect(ws.mcqs.length).toBe(6);
+      expect(ws.structured.length).toBe(2);
+      expect(biologyWorksheetTotalMarks(ws)).toBeGreaterThanOrEqual(18);
+
+      for (const mcq of ws.mcqs) {
+        const id = `bio-ws-${ws.chapterNumber}-mcq-${mcq.number}`;
+        const sol = getNarrationText(id, "worksheet", 1);
+        expect(sol.length, id).toBeGreaterThan(50);
+        expect(narrationChunks(sol).length, id).toBeLessThanOrEqual(65);
+      }
+
+      for (const sq of ws.structured) {
+        const sum = sq.parts.reduce((a, p) => a + p.marks, 0);
+        expect(sum).toBe(sq.totalMarks);
+        sq.parts.forEach((_, idx) => {
+          const id = `bio-ws-${ws.chapterNumber}-s-${sq.number}`;
+          const partAudio = getNarrationText(id, "worksheet", idx + 1);
+          expect(partAudio.length, `${id} part ${idx + 1}`).toBeGreaterThan(50);
+          expect(narrationChunks(partAudio).length).toBeLessThanOrEqual(65);
+        });
+      }
+    }
+  });
+
+  it("renders all 4 Cambridge Biology 4th Edition chapters and Master Cheat Sheet cleanly", () => {
+    for (const id of BIOLOGY_CHAPTER_ORDER) {
+      const guide = BIOLOGY_COURSEBOOK_GUIDES[id];
+      const html = renderToStaticMarkup(
+        <StudyAudioProvider>
+          <BiologyChapter id={id} />
+        </StudyAudioProvider>,
+      );
+      expect(html).toContain(`Chapter ${guide.chapterNumber}`);
+      expect(html).toContain("In this chapter you will:");
+      expect(html).toContain("Getting started");
+      expect(html).toContain("Key words");
+      expect(html).toContain("Examiner tip");
+      expect(html).toContain("Listen to Section");
+      expect(html).toContain(`Chapter ${guide.chapterNumber} Summary`);
+      expect(html).toContain(`/biology/worksheets#chapter-${guide.chapterNumber}`);
+      expect(html).not.toMatch(/NaN|undefined/);
+    }
+
+    const cheatHtml = renderToStaticMarkup(<BiologyMasterCheatSheet />);
+    expect(cheatHtml).toContain("5 Food Tests");
+    expect(cheatHtml).toContain("6CO₂ + 6H₂O");
+    expect(cheatHtml).toContain("Villus");
+  });
+});

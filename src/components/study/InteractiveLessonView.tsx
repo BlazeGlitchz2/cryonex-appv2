@@ -22,6 +22,8 @@ import { PhysicsMotion, VisualNote } from "./PhysicsMotion";
 import { PHYSICS_PATHS } from "@/lib/data/g9-british-sem1/physics-path";
 import { PhysicsChapter } from "./PhysicsChapter";
 import { PhysicsWalk, PhysicsReference } from "./PhysicsWalk";
+import { BiologyChapter } from "./BiologyChapter";
+import { BIOLOGY_COURSEBOOK_GUIDES } from "@/lib/data/g9-british-sem1/biology-coursebook-guide";
 import GuidedLessonView from "./GuidedLessonView";
 import { CHALLENGE_CHECKS } from "@/lib/data/g9-british-sem1/challenge-checks";
 import { GUIDED_LESSONS } from "@/lib/data/g9-british-sem1/guided-lessons";
@@ -194,6 +196,7 @@ export default function InteractiveLessonView({
   const guide = GUIDED_LESSONS[objective.id];
   const exp = objective.explanation;
   const physics = PHYSICS_PATHS[objective.id];
+  const biology = BIOLOGY_COURSEBOOK_GUIDES[objective.id];
   const visuals = chapterVisuals[objective.id];
   const [part, setPart] = useState(0);
   const enhancement = getLessonEnhancement(objective.id);
@@ -254,15 +257,15 @@ export default function InteractiveLessonView({
   // solution is part of the narration contract.
   const introduction: NarrationSection = guide ? "guide" : physics ? "notes" : "idea";
   const available: { id: NarrationSection; title: string }[] = [
-    ...(physics ? [{ id: "chapter" as const, title: "Illustrated chapter" }] : []),
+    ...(physics || biology ? [{ id: "chapter" as const, title: biology ? "Chapter overview" : "Illustrated chapter" }] : []),
     { id: introduction, title: guide ? "Guide" : physics ? "Notes" : "Idea" },
     ...(guide ? [{ id: "notes" as const, title: "Notes" }] : []),
     ...(exp ? [{ id: "example" as const, title: "Example" }] : []),
     { id: "traps", title: "Pitfalls" },
     ...(enhancement ? [{ id: "check" as const, title: "First question" }] : []),
   ];
-  const section: NarrationSection = !guidedMode ? readFrom ?? (physics ? "chapter" : introduction)
-    : physics && showLearn && starterPart === 0 && !skipStarter ? "chapter"
+  const section: NarrationSection = !guidedMode ? readFrom ?? (physics || biology ? "chapter" : introduction)
+    : (physics || biology) && showLearn && starterPart === 0 && !skipStarter ? "chapter"
     : showStarter ? (["idea", "prompt", "recall"] as const)[starterPart]
     : stage === "learn" ? introduction : stage;
   const narrationStep = section === "notes" ? part : section === "example" ? revealedSteps : 0;
@@ -326,6 +329,11 @@ export default function InteractiveLessonView({
       </div>
 
       <LessonAudio lessonId={objective.id} section={section} text={passage} step={narrationStep} lang={language} />
+      {biology && showLearn && (
+        <div className="mb-6">
+          <BiologyChapter id={objective.id} />
+        </div>
+      )}
       {physics && showLearn && (
         <div className="mb-6">
           <PhysicsChapter id={objective.id} onExplore={index => {
@@ -368,7 +376,7 @@ export default function InteractiveLessonView({
         </div>
       )}
 
-      {guide && (
+      {guide && !biology && (
         <div hidden={!showLearn || showStarter} className="mb-6">
           <GuidedLessonView key={objective.id} objective={objective} guide={guide}
             onNotes={guidedMode ? () => goToStage("notes") : undefined} />
@@ -397,11 +405,20 @@ export default function InteractiveLessonView({
                     </div>
                   </details>
                 )}
+                {biology && guide && (
+                  <details>
+                    <summary>Quick guided problem walkthrough</summary>
+                    <div className="py-4">
+                      <GuidedLessonView key={objective.id} objective={objective} guide={guide}
+                        onNotes={guidedMode ? () => goToStage("notes") : undefined} />
+                    </div>
+                  </details>
+                )}
                 {!guide && <details open={!guidedMode}>
                   <summary>Explore the diagram</summary>
                   <LessonDiagram objectiveId={objective.id} />
                 </details>}
-                <details open={Boolean(guide && !physics) || !guidedMode}>
+                <details open={Boolean(guide && !physics && !biology) || (!guidedMode && !biology)}>
                   <summary>Read the full explanation</summary>
                   <div className="space-y-5 py-4">
                     {enhancement && (

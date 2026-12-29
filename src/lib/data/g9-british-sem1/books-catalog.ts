@@ -192,7 +192,7 @@ export const G9_BOOKS_CATALOG: BookCatalogEntry[] = [
     id: "bio-david-sang-4e",
     subjectCode: "biology_0610",
     title: "Cambridge IGCSE Biology Coursebook (Fourth Edition)",
-    authorOrPublisher: "Cambridge University Press",
+    authorOrPublisher: "Mary Jones & Geoff Jones · Cambridge University Press",
     edition: "4th Edition",
     syllabusCode: "0610",
     officialSyllabusUrl: `${CAMBRIDGE}cambridge-igcse-biology-0610/`,

@@ -6,9 +6,11 @@ const units: Record<string, string> = {
   cm: "centimetres", m: "metres", mm: "millimetres", s: "seconds", g: "grams", kg: "kilograms", mol: "moles",
 };
 
-// Read common notation from the published lessons; never send raw TeX to TTS.
+// Read common notation from the published lessons; never send raw TeX or Markdown to TTS.
 export function speakNotation(text: string): string {
   return text
+    .replace(/\*\*(.*?)\*\*/g, "$1")
+    .replace(/`([^`]*)`/g, "$1")
     .replace(/\$(.*?)\$/g, "$1")
     .replace(/\\(?:text|mathrm)\{([^{}]*)\}/g, " $1")
     .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, " $1 divided by $2 ")
@@ -17,7 +19,14 @@ export function speakNotation(text: string): string {
     .replace(/\\Sigma/g, "sum of ").replace(/\\approx|≈/g, " is about ")
     .replace(/\\Delta/g, "change in ").replace(/\\pi\b|π/g, " pi ").replace(/\\theta\b/g, " theta ")
     .replace(/\\eta\b/g, " efficiency ").replace(/\\le\b/g, " less than or equal to ")
-    .replace(/\\to\b|→/g, " gives ").replace(/\^?\{?\\circ\}?|°/g, " degrees ")
+    .replace(/\\to\b|→/g, " gives ").replace(/↔/g, " pairs with ").replace(/\^?\{?\\circ\}?|°/g, " degrees ")
+    .replace(/°C|degrees\s*C\b/g, " degrees Celsius ")
+    .replace(/C₆H₁₂O₆/g, "glucose").replace(/6CO₂/g, "six carbon dioxide")
+    .replace(/CO₂/g, "carbon dioxide").replace(/6H₂O/g, "six water")
+    .replace(/H₂O₂/g, "hydrogen peroxide").replace(/H₂O/g, "water")
+    .replace(/6O₂/g, "six oxygen").replace(/\bO₂\b/g, "oxygen")
+    .replace(/NO₃⁻/g, "nitrate ions").replace(/NaHCO₃/g, "sodium hydrogencarbonate")
+    .replace(/Ca²⁺/g, "calcium ions").replace(/Fe²⁺/g, "iron ions")
     .replace(/_\{?\s*ACW\}?/g, " anticlockwise").replace(/_\{?\s*CW\}?/g, " clockwise")
     .replace(/\^\{?2\}?(?!\d)/g, "²").replace(/\^\{?3\}?(?!\d)/g, "³")
     .replace(/\\[,; ]|[{}$]/g, " ").replace(/\s+/g, " ")

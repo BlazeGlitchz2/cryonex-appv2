@@ -1,5 +1,6 @@
 import { guidePassage } from "./data/physics-workshop/guided-notes";
 import { worksheetPassage } from "./data/physics-workshop";
+import { biologyWorksheetPassage } from "./data/biology-workshop/chapter-worksheets";
 import { SEED_OBJECTIVES } from "@/lib/data/alhussan-seed";
 import { getBookWalkthrough } from "@/lib/data/g9-british-sem1/book-walkthroughs";
 import { FIRST_STEPS } from "@/lib/data/g9-british-sem1/first-steps";
@@ -7,6 +8,7 @@ import { FOCUS_LESSONS } from "@/lib/data/g9-british-sem1/focus-lessons";
 import { GUIDED_LESSONS } from "@/lib/data/g9-british-sem1/guided-lessons";
 import { getLessonEnhancement } from "@/lib/data/g9-british-sem1/lesson-enhancements";
 import { chapterTopics } from "./data/g9-british-sem1/physics-chapter-topics";
+import { BIOLOGY_COURSEBOOK_GUIDES } from "./data/g9-british-sem1/biology-coursebook-guide";
 import { PHYSICS_PATHS } from "@/lib/data/g9-british-sem1/physics-path";
 import { VOICE_SAMPLE, type NarrationSection } from "./study-audio";
 export type { NarrationSection } from "./study-audio";
@@ -22,7 +24,10 @@ function lines(...parts: (string | undefined)[]) {
  * grading data, spoilers for hidden steps, or answers to practice questions. */
 export function getNarrationText(lessonId: string, section: NarrationSection, step = 0): string {
   if (section === "notes" && lessonId.startsWith("guide-")) return speakNotation(guidePassage(lessonId, step));
-  if (section === "worksheet") return speakNotation(worksheetPassage(lessonId, step));
+  if (section === "worksheet") {
+    if (lessonId.startsWith("bio-ws-")) return speakNotation(biologyWorksheetPassage(lessonId, step));
+    return speakNotation(worksheetPassage(lessonId, step));
+  }
   const obj = SEED_OBJECTIVES.find(o => o.id === lessonId);
   if (!obj || !Number.isInteger(step) || step < 0) return "";
   const first = FIRST_STEPS[lessonId];
@@ -31,6 +36,16 @@ export function getNarrationText(lessonId: string, section: NarrationSection, st
   let text = "";
   switch (section) {
     case "chapter": {
+      const bioGuide = BIOLOGY_COURSEBOOK_GUIDES[lessonId];
+      if (bioGuide) {
+        if (step === 0) {
+          text = bioGuide.chapterAudioScript;
+        } else {
+          const sec = bioGuide.sections[step - 1];
+          text = sec ? sec.audioScript : "";
+        }
+        break;
+      }
       const topics = chapterTopics[lessonId];
       if (topics && step === 0) {
         text = lines(...topics.flatMap(topic => [
