@@ -19,6 +19,7 @@ import {
 import { MathText } from "@/components/math/MathText";
 import { LessonAudio } from "./StudyAudio";
 import { BiologyChapterLab } from "./BiologyLabs";
+import { BiologyChapterVideo } from "./BiologyVideo";
 import { getNarrationText } from "@/lib/study-narration";
 import { BIOLOGY_COURSEBOOK_GUIDES } from "@/lib/data/g9-british-sem1/biology-coursebook-guide";
 import {
@@ -233,6 +234,9 @@ export function BiologyChapter({ id }: { id: string }) {
           </div>
           <h2 className={s.openerTitle}>{guide.title}</h2>
           <nav className={s.openerJumps} aria-label={`Jump to sections in Chapter ${guide.chapterNumber}`}>
+            {(guide.chapterNumber === 4 || guide.chapterNumber === 5) && (
+              <a href={`#bio-video-${guide.chapterNumber}`}>Video Masterclass</a>
+            )}
             {guide.sections.map((sec) => (
               <a key={sec.section} href={`#bio-sec-${sec.section.replace(".", "-")}`}>
                 <b>{sec.section}</b> {sec.title}
@@ -297,6 +301,11 @@ export function BiologyChapter({ id }: { id: string }) {
         </div>
       </section>
 
+      {/* DEDICATED VIDEO EXPLANATION MASTERCLASS (Ch. 4 & Ch. 5) */}
+      {(guide.chapterNumber === 4 || guide.chapterNumber === 5) && (
+        <BiologyChapterVideo chapter={guide.chapterNumber} />
+      )}
+
       {/* NUMBERED COURSEBOOK SECTIONS WITH PER-SECTION FISH AUDIO + 2-COL SPREAD */}
       {guide.sections.map((sec, secIdx) => {
         const secFigs = visuals?.sections[sec.section] ?? [];
@@ -348,6 +357,24 @@ export function BiologyChapter({ id }: { id: string }) {
                 <p className={s.easyHook}>
                   <RichBioText text={sec.easyHook} />
                 </p>
+
+                {/* Plain-English Step-by-Step Visual Mental Model */}
+                {sec.stepChain && (
+                  <div className={s.chainCard} role="region" aria-label={sec.stepChain.title}>
+                    <div className={s.chainHead}>{sec.stepChain.title}</div>
+                    <ol className={s.chainGrid}>
+                      {sec.stepChain.steps.map((st, ci) => (
+                        <li key={st.label} className={s.chainStep}>
+                          <span className={s.chainNum}>{ci + 1}</span>
+                          <div>
+                            <strong>{st.label}</strong>
+                            <p>{st.detail}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
 
                 {/* Reagent Colour-Swatch Strip (e.g. 5 Food Tests or Hydrogencarbonate Indicator) */}
                 {sec.swatchCard && (

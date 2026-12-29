@@ -55,6 +55,18 @@ describe("Cambridge IGCSE Biology 4th Edition coursebook, visuals, worksheets & 
       expect(fs.existsSync(abs), `Missing Biology image: ${src}`).toBe(true);
       expect(fs.statSync(abs).size, `Empty Biology image: ${src}`).toBeGreaterThan(5_000);
     }
+
+    // Verify Chapter 4 & Chapter 5 video walkthroughs and posters exist on disk
+    for (const asset of [
+      "study-media/biology/ch4-biological-molecules.mp4",
+      "study-media/biology/ch4-biological-molecules-poster.jpg",
+      "study-media/biology/ch5-enzymes.mp4",
+      "study-media/biology/ch5-enzymes-poster.jpg",
+    ]) {
+      const abs = path.join(PUBLIC_DIR, asset);
+      expect(fs.existsSync(abs), `Missing Biology media: ${asset}`).toBe(true);
+      expect(fs.statSync(abs).size, `Empty Biology media: ${asset}`).toBeGreaterThan(20_000);
+    }
   });
 
   it("wires Fish Audio cleanly across all 4 chapters, all 11 sections, and all worksheet items within 64 chunks", () => {
@@ -130,6 +142,17 @@ describe("Cambridge IGCSE Biology 4th Edition coursebook, visuals, worksheets & 
       expect(html).toContain("Listen to Section");
       expect(html).toContain(`Chapter ${guide.chapterNumber} Summary`);
       expect(html).toContain(`/biology/worksheets#chapter-${guide.chapterNumber}`);
+      if (id === "bio-ch4-molecules") {
+        expect(html).toContain("ch4-biological-molecules.mp4");
+        expect(html).toContain("ch4-biological-molecules-poster.jpg");
+      }
+      if (id === "bio-ch5-enzymes") {
+        expect(html).toContain("ch5-enzymes.mp4");
+        expect(html).toContain("ch5-enzymes-poster.jpg");
+      }
+      for (const sec of guide.sections) {
+        expect(sec.stepChain?.steps.length, `${id} ${sec.section} stepChain`).toBeGreaterThanOrEqual(4);
+      }
       expect(html).not.toMatch(/NaN|undefined/);
     }
 

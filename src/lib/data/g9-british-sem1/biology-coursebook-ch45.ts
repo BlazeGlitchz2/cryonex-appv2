@@ -33,7 +33,16 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
         audioScript:
           "Section 4.1: Carbohydrates, fats, and proteins. First, carbohydrates contain carbon, hydrogen, and oxygen. Simple sugars like glucose are small hexagonal rings that dissolve in water and release energy in respiration. Plants link thousands of glucose rings into coiled chains of starch to store energy, and into straight tough chains of cellulose to build cell walls. Animals link glucose into glycogen, stored in the liver and muscles. Test for starch with orange-brown iodine solution, which turns blue-black immediately. Test for reducing sugars like glucose by adding blue Benedict's solution and heating in an 80 degrees Celsius water bath: a positive result shifts through green, yellow, and orange to a brick-red precipitate. Second, fats and oils are lipids, also made of carbon, hydrogen, and oxygen, with much less oxygen than carbohydrates. One fat molecule joins one glycerol to three fatty acids. Lipids do not dissolve in water, so for the ethanol emulsion test, shake the food with ethanol first, then pour the liquid into cold distilled water — a cloudy white emulsion shows lipid is present. Third, proteins contain carbon, hydrogen, oxygen, and nitrogen, built from long chains of twenty different amino acids folded into unique 3D shapes. Add cold blue Biuret reagent to test for protein — it turns lilac or purple. Finally, test for vitamin C using blue-purple DCPIP solution: vitamin C decolourises DCPIP until it turns completely colourless.",
         easyHook:
-          "Think of large biological molecules like LEGO models: glucose, fatty acids, glycerol, and amino acids are the tiny bricks, and cells snap them together into starch, fats, and proteins.",
+          "Think of large biological molecules like LEGO models: glucose, fatty acids, glycerol, and amino acids are the tiny bricks, and cells snap them together into starch, fats, and proteins — all floating inside water, life's universal solvent.",
+        stepChain: {
+          title: "Monomer → Polymer Map · Memorise in 10 Seconds",
+          steps: [
+            { label: "Carbohydrates (C, H, O)", detail: "Many hexagonal glucose rings → Starch (plant store), Glycogen (animal liver store), Cellulose (straight plant cell walls)." },
+            { label: "Lipids / Fats & Oils (C, H, O)", detail: "1 Glycerol + 3 Fatty acids → energy reserve, cell membranes & thermal insulation (insoluble in water, dissolves in ethanol)." },
+            { label: "Proteins (C, H, O, N)", detail: "Long folded chains of 20 different amino acids → enzymes, antibodies, haemoglobin & keratin." },
+            { label: "Water (H₂O · ~70% of cells)", detail: "Solvent so reactants dissolve and collide inside cytoplasm, blood plasma, and plant xylem." },
+          ],
+        },
         swatchCard: {
           title: "The 5 Cambridge Food Tests · Visual Colour-Change Cheat Strip",
           subtitle: "Exam rule: ALWAYS state BOTH the starting reagent colour and the positive final colour (plus heat for Benedict's!).",
@@ -95,12 +104,14 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
           1: "Testing for carbohydrates: Iodine (starch) & Benedict's (reducing sugars)",
           2: "Fats and oils (lipids): structure, insulation & the ethanol emulsion test",
           3: "Proteins (C, H, O, N): 20 amino acids, Biuret test & DCPIP for vitamin C",
+          4: "Why Water (70% of your body) is essential for every reaction",
         },
         explain: [
-          "**Carbohydrates** are built from just three chemical elements: **carbon (C), hydrogen (H), and oxygen (O)**. The simplest carbohydrates are **sugars** such as **glucose** (`C₆H₁₂O₆`), which are small hexagonal molecules that dissolve in water, taste sweet, and are used directly in **respiration** to release energy. Cells join hundreds of glucose hexagons end-to-end into three huge insoluble polysaccharides: **(1) Starch** (coiled spiral energy store inside plant cells), **(2) Glycogen** (energy store inside animal liver and muscle cells), and **(3) Cellulose** (straight tough chains forming plant cell walls). Notice why storage carbs must be **insoluble** — they don't dissolve in cell water and don't upset osmosis!",
+          "**Carbohydrates** are built from just three chemical elements: **carbon (C), hydrogen (H), and oxygen (O)**. The simplest carbohydrates are **sugars** such as **glucose** (`C₆H₁₂O₆`), which are small hexagonal molecules that dissolve in water, taste sweet, and are used directly in **respiration** to release energy. Cells join hundreds of glucose hexagons end-to-end into three huge insoluble polysaccharides: **(1) Starch** (coiled spiral energy store inside plant cells), **(2) Glycogen** (energy store inside animal liver and muscle cells), and **(3) Cellulose** (straight tough chains forming plant cell walls). Notice **WHY** storage carbs must be **insoluble**: if a potato stored soluble glucose instead of insoluble starch, water would rush in by osmosis and burst the cells — and glucose would diffuse away!",
           "Because starch and glucose look identical when dissolved or mashed in food, biologists use two separate chemical tests. For **starch**, add a few drops of **iodine solution** (cold): if starch is present, the **orange-brown** iodine turns **blue-black** immediately. For **reducing sugars** (such as glucose or maltose), add **blue Benedict's solution** and **heat in a hot water bath at about 80 °C** for 2–3 minutes. If no reducing sugar is present, it stays clear **blue**. If reducing sugar is present, an insoluble precipitate forms in a gradual colour ladder: **green** (tiny amount) → **yellow** → **orange** → **brick-red** (lots of sugar)!",
           "**Fats and oils** are grouped together as **lipids** — fats are solid at room temperature (butter, lard) and oils are liquid (olive oil). Like carbohydrates, lipids contain **C, H, and O** (with much less oxygen). Each fat molecule is built from **one glycerol molecule** attached to **three fatty acid chains**. Lipids pack more than twice as much energy per gram as carbohydrates, build **cell membranes**, and form a thick **heat-insulating** layer under the skin of cold-water mammals like Arctic bearded seals. Because lipids **do not dissolve in water** but **do dissolve in ethanol**, you test for them using the **ethanol emulsion test**: cut up the food, shake thoroughly with **ethanol**, then pour the clear ethanol extract into a clean tube of **cold distilled water** — a **cloudy, milky-white emulsion** proves fats or oils are present.",
           "**Proteins** contain four core elements: **carbon (C), hydrogen (H), oxygen (O), and nitrogen (N)** (many also contain sulfur). Every protein is a long chain assembled from **20 different kinds of amino acids**. Changing even one amino acid alters how the chain folds into its 3D shape — which is why proteins can perform so many jobs: **enzymes** (catalysts), **antibodies** (fight pathogens), **haemoglobin** (carries oxygen in red blood cells), cell membranes, and tough **keratin** in hair and nails. To test for protein, add **Biuret reagent** (no heating!): a negative test stays **blue**, while a positive test turns **lilac / purple (violet)**. Finally, test for **vitamin C** (not a carb, fat, or protein) by adding juice drop-by-drop to blue/purple **DCPIP solution** — vitamin C makes DCPIP turn **colourless**!",
+          "**Water (`H₂O`) is the quiet hero of Chapter 4:** about **70–80%** of every living cell is water. Why do examiners ask about water's role as a **solvent**? Because solid molecules locked in crystals cannot bump into each other! Water dissolves enzymes, substrates, glucose, amino acids, mineral ions, and urea so **(1) metabolic reactions** can happen in cell cytoplasm, **(2) digestion** can dissolve nutrients in the gut, **(3) blood plasma and plant xylem/phloem** can transport substances around the body, and **(4) kidneys** can flush away dissolved urea in urine!",
         ],
         comparisonTable: {
           title: "Master Summary: Elements, Building Blocks & Roles of Biological Molecules",
@@ -163,7 +174,16 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
         audioScript:
           "Section 4.2: The structure of DNA. This is an Extended syllabus topic and a guaranteed source of easy marks once you learn its rules. DNA sits inside the nucleus of almost every cell and acts as a chemical instruction code telling the cell the exact order in which to link amino acids together into proteins. A DNA molecule is made of smaller subunits called nucleotides. Each nucleotide carries one of four nitrogenous bases: A, T, C, or G — you do not need to memorise their full chemical names for IGCSE. Two long chains of nucleotides wind around each other like a twisted ladder to form a double helix. Across the middle of the ladder, chemical bonds join pairs of bases together using complementary base pairing: A always pairs with T, and C always pairs with G. Because A equals T and C equals G, if an exam tells you a DNA sample has 22 percent A, then T must also be 22 percent. Together they make 44 percent, leaving 56 percent split equally between C and G — giving 28 percent C and 28 percent G.",
         easyHook:
-          "Picture DNA as a spiral rope ladder: the two side rails are chains of nucleotides, and every rung across the middle snaps together strictly as A–T or C–G.",
+          "Picture DNA as a twisted zipper: the two fabric side rails are chains of nucleotides, and every tooth locking across the middle snaps together strictly as A–T or C–G.",
+        stepChain: {
+          title: "DNA Structure in 4 Exam-Ready Steps (Extended)",
+          steps: [
+            { label: "1. Two coiled strands", detail: "Two long chains of nucleotides twist around each other into a double helix." },
+            { label: "2. Four chemical bases", detail: "Every nucleotide carries one base letter: A, T, C, or G." },
+            { label: "3. Cross-link bonds", detail: "Chemical bonds between opposite base pairs hold the two strands tightly together." },
+            { label: "4. Strict A–T & C–G pairing", detail: "A always pairs with T; C always pairs with G — and the order of bases codes for amino acids in proteins!" },
+          ],
+        },
         reactionCards: [
           {
             title: "Complementary Base-Pairing Rule (Extended)",
@@ -328,6 +348,15 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
           "Section 5.1: Biological catalysts and specificity. A catalyst is a substance that increases the rate of a chemical reaction and is not changed by the reaction. Inside living organisms, catalysts are made of folded protein molecules called enzymes. Because cells carry out thousands of metabolic reactions at body temperature, enzymes are essential to keep reaction rates fast enough to sustain life. How does an enzyme work? Folded into its 3D surface is a special dent called the active site. A substrate molecule with a complementary shape slots perfectly into the active site like a key fitting a lock, creating a temporary enzyme-substrate complex. Inside that pocket, the enzyme converts the substrate into new product molecules. The products break away, leaving the active site completely unchanged and ready for the next substrate molecule — thousands of times every second. Because every enzyme's active site has a unique 3D shape, each enzyme acts on only one specific complementary substrate. For instance, amylase only fits starch and cannot break down proteins or fats.",
         easyHook:
           "Think of an enzyme like a precision molecular lock: only one key with the exact **complementary shape** can slot in, turn, and unlock the reaction — and the lock is never used up!",
+        stepChain: {
+          title: "How Every Enzyme Catalyses a Reaction (Break Down OR Build Up)",
+          steps: [
+            { label: "1. Random collision", detail: "Substrate molecule collides with the enzyme's uniquely shaped 3D pocket (the active site)." },
+            { label: "2. Complementary fit", detail: "Because their shapes are complementary (like puzzle pieces), they lock together into an enzyme–substrate complex." },
+            { label: "3. Chemical change", detail: "The enzyme converts the substrate into new product(s) — either splitting a big molecule apart (e.g. starch → maltose) or joining small ones together!" },
+            { label: "4. Release & reuse", detail: "Products break away; the unchanged enzyme immediately binds the next substrate thousands of times per second." },
+          ],
+        },
         reactionCards: [
           {
             title: "The Catalytic Cycle (4 Mark-Scheme Steps)",
@@ -379,6 +408,15 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
           "Section 5.2: Factors that affect enzymes — temperature and pH. Picture the temperature graph as an asymmetric hill: it rises steadily to a peak, then plunges steeply down to zero. At low temperatures near zero degrees Celsius, molecules have very little kinetic energy, so enzymes and substrates move slowly and rarely collide — the enzyme is inactive, NOT denatured, and warming it back up restores activity. As temperature increases toward the optimum, molecules gain kinetic energy, move faster, and make more frequent effective collisions, forming more enzyme-substrate complexes per second. At the optimum temperature — around 37 degrees Celsius for human enzymes, or 75 degrees Celsius for hot-spring bacteria — reaction rate hits its maximum. Above the optimum, excessive thermal vibrations snap the bonds holding the enzyme's 3D shape. The enzyme denatures: its active site permanently changes shape so the substrate no longer fits, and reaction rate crashes to zero. Now look at pH: each enzyme works best at its own optimum pH — acidic pH 2 for stomach pepsin, neutral pH 7 for salivary amylase, and alkaline pH 8 to 9 for intestinal enzymes. Moving pH too high or too low disrupts bonds in the protein, changes the shape of the active site, and denatures the enzyme. Never write that enzymes die — always write that they denature!",
         easyHook:
           "Cold slows molecules down like traffic in snow (reversible!). Too much heat or wrong pH melts the shape of the keyhole itself (**denaturation** — permanent!).",
+        stepChain: {
+          title: "The 3-Zone Temperature Story + pH Rule",
+          steps: [
+            { label: "Zone 1 · Cold (0–15 °C)", detail: "Low kinetic energy → slow movement → rare collisions. Active site is STILL INTACT (inactive, NOT denatured!)." },
+            { label: "Zone 2 · Warming to Optimum (~37 °C)", detail: "More kinetic energy → faster movement → higher frequency of effective collisions → maximum enzyme–substrate complexes/sec." },
+            { label: "Zone 3 · Too Hot (> Optimum)", detail: "Violent vibrations snap protein bonds → DENATURED: active site permanently changes shape, no longer complementary → rate crashes to 0." },
+            { label: "pH Shift (Too Acidic / Alkaline)", detail: "Moving away from optimum pH (pepsin pH 2, amylase pH 7, trypsin pH 8.5) disrupts charges → active site changes shape (denatures)." },
+          ],
+        },
         subheadings: {
           0: "Effect of temperature: kinetic energy, collisions, optimum & denaturation",
           1: "Effect of pH: why stomach pepsin loves pH 2 while amylase prefers pH 7",

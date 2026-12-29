@@ -2065,3 +2065,174 @@
 .cheatBlock li + li {
   margin-top: 0.25rem;
 }
+
+/* Chapter Video Masterclass Player (Ch. 4 & Ch. 5) */
+.videoCard {
+  margin: 1.25rem 0 1.45rem;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid color-mix(in srgb, var(--bio-teal) 48%, var(--bio-rule));
+  background: var(--bio-paper);
+  scroll-margin-top: 1.5rem;
+}
+
+.videoBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  background: linear-gradient(135deg, #00747d 0%, #00545b 100%);
+  color: #ffffff;
+}
+
+.videoBarTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+
+.videoDownload {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 0.77rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.videoDownload:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.videoBody {
+  padding: 0.95rem 1.05rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.videoHeading {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.28;
+  color: var(--ink);
+}
+
+.videoSummary {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: var(--color-ink-muted);
+  max-width: 72ch;
+}
+
+.videoPlayer {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 9px;
+  background: #0d1620;
+  display: block;
+}
+
+.videoNotes {
+  border-top: 1px solid color-mix(in srgb, var(--bio-rule) 45%, transparent);
+  padding-top: 0.65rem;
+  font-size: 0.88rem;
+  line-height: 1.52;
+}
+
+.videoNotes summary {
+  cursor: pointer;
+  font-weight: 750;
+  color: var(--bio-teal);
+}
+
+.videoNotes ul {
+  margin: 0.45rem 0 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.videoNotes li + li {
+  margin-top: 0.28rem;
+}
+
+/* Step-by-Step Plain-English Causal Chain Card */
+.chainCard {
+  margin: 0.15rem 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--bio-teal) 32%, var(--bio-rule));
+  background: color-mix(in srgb, var(--bio-teal) 4%, var(--bio-paper));
+}
+
+.chainHead {
+  padding: 0.46rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+  color: var(--bio-teal);
+  background: color-mix(in srgb, var(--bio-teal) 10%, var(--bio-paper));
+  border-bottom: 1px solid color-mix(in srgb, var(--bio-teal) 22%, var(--bio-rule));
+}
+
+.chainGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0.72rem 0.82rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.65rem;
+}
+
+.chainStep {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.58rem 0.68rem;
+  border-radius: 8px;
+  background: var(--bio-paper);
+  border: 1px solid color-mix(in srgb, var(--bio-rule) 45%, transparent);
+}
+
+.chainNum {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #00747d;
+  color: #ffffff;
+  font: 800 0.74rem var(--font-mono);
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+}
+
+.chainStep strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 750;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.chainStep p {
+  margin: 0.18rem 0 0;
+  font-size: 0.81rem;
+  line-height: 1.44;
+  color: var(--color-ink-muted);
+}
+

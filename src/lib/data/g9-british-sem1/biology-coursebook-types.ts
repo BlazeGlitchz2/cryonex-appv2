@@ -59,6 +59,11 @@ export interface BioSectionGuide {
   /** Concise natural spoken narration script for Fish Audio (Adam & Sarah), strictly <= 64 chunks */
   audioScript: string;
   easyHook: string;
+  /** Plain-English 3–4 step causal chain so a beginner sees the whole mechanism in one glance */
+  stepChain?: {
+    title: string;
+    steps: Array<{ label: string; detail: string }>;
+  };
   /** Optional colour-swatch reagent visual strip (e.g., 5 Food Tests or Hydrogencarbonate Indicator) */
   swatchCard?: BioSwatchesCard;
   /** Optional reaction/equation decoder cards (KaTeX + plain English breakdown) */
