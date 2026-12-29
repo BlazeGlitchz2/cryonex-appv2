@@ -44,6 +44,9 @@ describe("Cambridge IGCSE Biology 4th Edition coursebook, visuals, worksheets & 
     }
 
     for (const ws of BIOLOGY_CHAPTER_WORKSHEETS) {
+      for (const mcq of ws.mcqs) {
+        if (mcq.image) referenced.add(mcq.image);
+      }
       for (const sq of ws.structured) {
         if (sq.image) referenced.add(sq.image);
       }
@@ -100,27 +103,37 @@ describe("Cambridge IGCSE Biology 4th Edition coursebook, visuals, worksheets & 
       expect(getNarrationText(id, "chapter", guide.sections.length + 1)).toBe("");
     }
 
-    // Biology worksheet Fish Audio passages
+    // Biology worksheet Fish Audio passages & exam-grade depth
     for (const ws of BIOLOGY_CHAPTER_WORKSHEETS) {
-      expect(ws.mcqs.length).toBe(6);
-      expect(ws.structured.length).toBe(2);
-      expect(biologyWorksheetTotalMarks(ws)).toBeGreaterThanOrEqual(18);
+      expect(ws.mcqs.length, `Ch ${ws.chapterNumber} mcqs`).toBe(10);
+      expect(ws.structured.length, `Ch ${ws.chapterNumber} structured`).toBe(4);
+      expect(ws.examPatterns.length, `Ch ${ws.chapterNumber} examPatterns`).toBeGreaterThanOrEqual(4);
+      expect(ws.recommendedMinutes, `Ch ${ws.chapterNumber} minutes`).toBeGreaterThanOrEqual(40);
+      expect(biologyWorksheetTotalMarks(ws), `Ch ${ws.chapterNumber} marks`).toBeGreaterThanOrEqual(35);
 
       for (const mcq of ws.mcqs) {
         const id = `bio-ws-${ws.chapterNumber}-mcq-${mcq.number}`;
         const sol = getNarrationText(id, "worksheet", 1);
         expect(sol.length, id).toBeGreaterThan(50);
-        expect(narrationChunks(sol).length, id).toBeLessThanOrEqual(65);
+        const chunks = narrationChunks(sol);
+        expect(chunks.length, id).toBeLessThanOrEqual(65);
+        for (const c of chunks) {
+          expect(encoder.encode(c).length, `${id} byte limit`).toBeLessThanOrEqual(200);
+        }
       }
 
       for (const sq of ws.structured) {
         const sum = sq.parts.reduce((a, p) => a + p.marks, 0);
-        expect(sum).toBe(sq.totalMarks);
+        expect(sum, `Ch ${ws.chapterNumber} S${sq.number} marks sum`).toBe(sq.totalMarks);
         sq.parts.forEach((_, idx) => {
           const id = `bio-ws-${ws.chapterNumber}-s-${sq.number}`;
           const partAudio = getNarrationText(id, "worksheet", idx + 1);
           expect(partAudio.length, `${id} part ${idx + 1}`).toBeGreaterThan(50);
-          expect(narrationChunks(partAudio).length).toBeLessThanOrEqual(65);
+          const chunks = narrationChunks(partAudio);
+          expect(chunks.length, `${id} part ${idx + 1} chunks`).toBeLessThanOrEqual(65);
+          for (const c of chunks) {
+            expect(encoder.encode(c).length, `${id} part ${idx + 1} byte limit`).toBeLessThanOrEqual(200);
+          }
         });
       }
     }

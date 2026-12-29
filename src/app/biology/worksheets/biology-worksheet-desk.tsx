@@ -6,8 +6,13 @@ import {
   ArrowLeft,
   BookOpen,
   CheckCircle2,
+  Clock,
   Lightbulb,
+  Pause,
+  Play,
+  Printer,
   RotateCcw,
+  Target,
   XCircle,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
@@ -28,10 +33,75 @@ const TAB_LABELS: Record<number, string> = {
   7: "Human Nutrition",
 };
 
+interface ChapterProgress {
+  picks: Record<number, "A" | "B" | "C" | "D">;
+  drafts: Record<string, string>;
+  selfMarks: Record<string, boolean>;
+}
+
+const EMPTY_PROGRESS: ChapterProgress = {
+  picks: {},
+  drafts: {},
+  selfMarks: {},
+};
+
+function storageKey(chapterNumber: number) {
+  return `cryonex:bio-ws:v2:ch-${chapterNumber}`;
+}
+
+function readStoredProgress(chapterNumber: number): ChapterProgress {
+  if (typeof window === "undefined") return EMPTY_PROGRESS;
+  try {
+    const raw = window.localStorage.getItem(storageKey(chapterNumber));
+    if (!raw) return EMPTY_PROGRESS;
+    const parsed = JSON.parse(raw) as Partial<ChapterProgress>;
+    return {
+      picks: parsed.picks && typeof parsed.picks === "object" ? parsed.picks : {},
+      drafts: parsed.drafts && typeof parsed.drafts === "object" ? parsed.drafts : {},
+      selfMarks: parsed.selfMarks && typeof parsed.selfMarks === "object" ? parsed.selfMarks : {},
+    };
+  } catch {
+    return EMPTY_PROGRESS;
+  }
+}
+
+function writeStoredProgress(chapterNumber: number, data: ChapterProgress) {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(storageKey(chapterNumber), JSON.stringify(data));
+  } catch {
+    // Ignore storage quota or private-browsing errors
+  }
+}
+
+function gradeBandFor(pct: number): { grade: string; tone: "pass" | "info" | "warn" } {
+  if (pct >= 85) return { grade: "A*", tone: "pass" };
+  if (pct >= 75) return { grade: "A", tone: "pass" };
+  if (pct >= 65) return { grade: "B", tone: "info" };
+  if (pct >= 55) return { grade: "C", tone: "info" };
+  if (pct >= 45) return { grade: "D", tone: "warn" };
+  return { grade: "Keep going", tone: "warn" };
+}
+
+function formatTime(totalSeconds: number): string {
+  const clamped = Math.max(0, totalSeconds);
+  const mins = Math.floor(clamped / 60);
+  const secs = clamped % 60;
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
 export function BiologyWorksheetDesk() {
   const [chapter, setChapter] = useState<number>(4);
-  const [picks, setPicks] = useState<Record<string, "A" | "B" | "C" | "D">>({});
+  const [progress, setProgress] = useState<ChapterProgress>(EMPTY_PROGRESS);
+  const [hydrated, setHydrated] = useState(false);
   const [revealAll, setRevealAll] = useState(false);
+
+  const ws =
+    BIOLOGY_CHAPTER_WORKSHEETS.find((item) => item.chapterNumber === chapter) ??
+    BIOLOGY_CHAPTER_WORKSHEETS[0];
+
+  const [secondsLeft, setSecondsLeft] = useState<number>(ws.recommendedMinutes * 60);
+  const [timerRunning, setTimerRunning] = useState<boolean>(false);
 
   useEffect(() => {
     const syncHash = () => {
@@ -43,31 +113,97 @@ export function BiologyWorksheetDesk() {
     return () => window.removeEventListener("hashchange", syncHash);
   }, []);
 
-  const ws =
-    BIOLOGY_CHAPTER_WORKSHEETS.find((item) => item.chapterNumber === chapter) ??
-    BIOLOGY_CHAPTER_WORKSHEETS[0];
+  useEffect(() => {
+    setProgress(readStoredProgress(ws.chapterNumber));
+    setHydrated(true);
+    setRevealAll(false);
+    setTimerRunning(false);
+    setSecondsLeft(ws.recommendedMinutes * 60);
+  }, [ws.chapterNumber, ws.recommendedMinutes]);
 
-  const keyFor = (qNum: number) => `${ws.chapterNumber}-${qNum}`;
-  const answered = ws.mcqs.filter((q) => Boolean(picks[keyFor(q.number)])).length;
-  const correct = ws.mcqs.filter((q) => picks[keyFor(q.number)] === q.correct).length;
-  const totalMarks = biologyWorksheetTotalMarks(ws);
+  useEffect(() => {
+    if (!hydrated) return;
+    writeStoredProgress(ws.chapterNumber, progress);
+  }, [hydrated, ws.chapterNumber, progress]);
+
+  useEffect(() => {
+    if (!timerRunning) return;
+    const id = window.setInterval(() => {
+      setSecondsLeft((prev) => {
+        if (prev <= 1) {
+          setTimerRunning(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [timerRunning]);
+
+  const answeredMcqs = ws.mcqs.filter((q) => Boolean(progress.picks[q.number])).length;
+  const correctMcqs = ws.mcqs.filter((q) => progress.picks[q.number] === q.correct).length;
   const structMarks = ws.structured.reduce((sum, q) => sum + q.totalMarks, 0);
+
+  let structEarned = 0;
+  let structMarkedParts = 0;
+  for (const sq of ws.structured) {
+    for (const part of sq.parts) {
+      let checked = 0;
+      part.markScheme.forEach((_, idx) => {
+        if (progress.selfMarks[`${sq.number}-${part.label}-${idx}`]) checked += 1;
+      });
+      if (checked > 0) structMarkedParts += 1;
+      structEarned += Math.min(checked, part.marks);
+    }
+  }
+
+  const totalMarks = biologyWorksheetTotalMarks(ws);
+  const totalEarned = correctMcqs + structEarned;
+  const totalPct = totalMarks > 0 ? Math.round((totalEarned / totalMarks) * 100) : 0;
+  const hasActivity =
+    answeredMcqs > 0 ||
+    structMarkedParts > 0 ||
+    Object.values(progress.drafts).some((v) => v.trim().length > 0);
+  const band = gradeBandFor(totalPct);
 
   function selectChapter(ch: number) {
     setChapter(ch);
-    setRevealAll(false);
     if (typeof window !== "undefined") {
       window.history.replaceState(null, "", `#chapter-${ch}`);
     }
   }
 
+  function setPick(qNum: number, letter: "A" | "B" | "C" | "D") {
+    setProgress((prev) => ({
+      ...prev,
+      picks: { ...prev.picks, [qNum]: letter },
+    }));
+  }
+
+  function setDraft(partKey: string, value: string) {
+    setProgress((prev) => ({
+      ...prev,
+      drafts: { ...prev.drafts, [partKey]: value },
+    }));
+  }
+
+  function toggleSelfMark(tickKey: string) {
+    setProgress((prev) => ({
+      ...prev,
+      selfMarks: { ...prev.selfMarks, [tickKey]: !prev.selfMarks[tickKey] },
+    }));
+  }
+
   function resetMcqs() {
-    setPicks((prev) => {
-      const next = { ...prev };
-      for (const q of ws.mcqs) delete next[keyFor(q.number)];
-      return next;
-    });
+    setProgress((prev) => ({ ...prev, picks: {} }));
     setRevealAll(false);
+  }
+
+  function resetChapter() {
+    setProgress(EMPTY_PROGRESS);
+    setRevealAll(false);
+    setTimerRunning(false);
+    setSecondsLeft(ws.recommendedMinutes * 60);
   }
 
   return (
@@ -78,6 +214,7 @@ export function BiologyWorksheetDesk() {
             <ArrowLeft size={15} aria-hidden="true" />
             Back to Biology Coursebook (Ch. {ws.chapterNumber})
           </Link>
+          <span className={s.localHint}>Progress saves locally in this browser</span>
         </div>
 
         {/* Single-row horizontal chapter tablist */}
@@ -125,10 +262,114 @@ export function BiologyWorksheetDesk() {
               {ws.mcqs.length} MCQs + {ws.structured.length} Extended Structured
             </span>
             <span>Total: {totalMarks} marks</span>
+            <span>Exam time: {ws.recommendedMinutes} min</span>
             <span>Fish Audio Linked</span>
           </div>
 
-          <details className={s.rulesDetails} open>
+          {/* Live Exam Scoreboard & Timer Bar */}
+          <div className={s.examBar} aria-label="Exam score and timer">
+            <div className={s.scoreStrip} aria-live="polite">
+              <div className={s.scoreCell}>
+                <span className={s.scoreLabel}>Section A (MCQ)</span>
+                <strong className={s.scoreVal}>
+                  {correctMcqs} / {ws.mcqs.length}
+                </strong>
+              </div>
+              <div className={s.scoreCell}>
+                <span className={s.scoreLabel}>Section B (Self-Marked)</span>
+                <strong className={s.scoreVal}>
+                  {structEarned} / {structMarks}
+                </strong>
+              </div>
+              <div className={s.scoreCell}>
+                <span className={s.scoreLabel}>Total Score</span>
+                <strong className={s.scoreVal}>
+                  {totalEarned} / {totalMarks} ({totalPct}%)
+                </strong>
+              </div>
+              <div className={s.scoreCell}>
+                <span className={s.scoreLabel}>IGCSE Band</span>
+                <span
+                  className={s.gradePill}
+                  data-tone={hasActivity ? band.tone : "idle"}
+                >
+                  {hasActivity ? band.grade : "Not started"}
+                </span>
+              </div>
+            </div>
+
+            <div className={s.examBarActions}>
+              <div className={s.timerBox} aria-label="Exam countdown timer">
+                <Clock size={14} aria-hidden="true" />
+                <span className={s.timerDigits} data-low={secondsLeft <= 300 && secondsLeft > 0}>
+                  {formatTime(secondsLeft)}
+                </span>
+                <button
+                  type="button"
+                  className={s.iconBtn}
+                  onClick={() => setTimerRunning((r) => !r)}
+                  aria-label={timerRunning ? "Pause exam timer" : "Start exam timer"}
+                >
+                  {timerRunning ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
+                  {timerRunning ? "Pause" : "Start"}
+                </button>
+                <button
+                  type="button"
+                  className={s.iconBtn}
+                  onClick={() => {
+                    setTimerRunning(false);
+                    setSecondsLeft(ws.recommendedMinutes * 60);
+                  }}
+                  aria-label="Reset exam timer"
+                >
+                  <RotateCcw size={13} aria-hidden="true" />
+                </button>
+              </div>
+
+              <button
+                type="button"
+                className={s.toolBtn}
+                onClick={() => window.print()}
+              >
+                <Printer size={14} aria-hidden="true" />
+                Print / Save PDF
+              </button>
+
+              {hasActivity && (
+                <button type="button" className={s.toolBtn} onClick={resetChapter}>
+                  <RotateCcw size={14} aria-hidden="true" />
+                  Reset Chapter
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* High-Yield Exam Pattern Analysis */}
+          <details className={s.patternDetails} open>
+            <summary>
+              <Target size={15} aria-hidden="true" />
+              High-Yield 0610 Exam Patterns for Chapter {ws.chapterNumber} ({ws.examPatterns.length} recurring patterns)
+            </summary>
+            <div className={s.patternGrid}>
+              {ws.examPatterns.map((pat) => (
+                <article key={pat.title} className={s.patternCard}>
+                  <div className={s.patternHead}>
+                    <h3 className={s.patternTitle}>{pat.title}</h3>
+                    <span className={s.patternFreq}>{pat.frequency}</span>
+                  </div>
+                  <p className={s.patternMarks}>Typical weight: {pat.marks}</p>
+                  <p className={s.patternBody}>
+                    <strong>How to spot it:</strong> {pat.howToSpot}
+                  </p>
+                  <p className={s.patternTrap}>
+                    <strong>Examiner trap:</strong> {pat.examinerTrap}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </details>
+
+          <details className={s.rulesDetails}>
             <summary>Quick Exam Rules for Chapter {ws.chapterNumber}</summary>
             <ul className={s.rulesList}>
               {ws.quickRules.map((line) => (
@@ -144,7 +385,7 @@ export function BiologyWorksheetDesk() {
             <div>
               <h2 id="bio-ws-sec-a">Section A — Multiple Choice Questions (Paper 2 Core &amp; Extended)</h2>
               <p className={s.scoreLine} aria-live="polite">
-                {answered} / {ws.mcqs.length} answered · <strong>{correct} correct</strong>
+                {answeredMcqs} / {ws.mcqs.length} answered · <strong>{correctMcqs} correct</strong>
               </p>
             </div>
             <div className={s.tools}>
@@ -156,10 +397,10 @@ export function BiologyWorksheetDesk() {
               >
                 {revealAll ? "Hide answer key" : "Show all answers"}
               </button>
-              {(answered > 0 || revealAll) && (
+              {(answeredMcqs > 0 || revealAll) && (
                 <button type="button" className={s.toolBtn} onClick={resetMcqs}>
                   <RotateCcw size={14} aria-hidden="true" />
-                  Reset
+                  Reset MCQs
                 </button>
               )}
             </div>
@@ -171,11 +412,9 @@ export function BiologyWorksheetDesk() {
                 key={`${ws.chapterNumber}-mcq-${q.number}`}
                 chapterNumber={ws.chapterNumber}
                 question={q}
-                picked={picks[keyFor(q.number)] ?? null}
+                picked={progress.picks[q.number] ?? null}
                 forceReveal={revealAll}
-                onPick={(letter) =>
-                  setPicks((prev) => ({ ...prev, [keyFor(q.number)]: letter }))
-                }
+                onPick={(letter) => setPick(q.number, letter)}
               />
             ))}
           </ol>
@@ -187,7 +426,7 @@ export function BiologyWorksheetDesk() {
             <div>
               <h2 id="bio-ws-sec-b">Section B — Structured Past-Paper Questions (Paper 3 &amp; 4 Extended)</h2>
               <p className={s.scoreLine}>
-                {ws.structured.length} multi-part exam questions · <strong>{structMarks} marks</strong> · Draft your answer first, then reveal the Cambridge Worked Solution or listen with Fish Audio.
+                {ws.structured.length} multi-part exam questions · <strong>{structEarned} / {structMarks} marks self-marked</strong> · Write your draft first, then open the Cambridge Worked Solution and tick every mark-scheme point you earned.
               </p>
             </div>
           </header>
@@ -198,6 +437,10 @@ export function BiologyWorksheetDesk() {
                 key={`${ws.chapterNumber}-s-${sq.number}`}
                 chapterNumber={ws.chapterNumber}
                 question={sq}
+                drafts={progress.drafts}
+                selfMarks={progress.selfMarks}
+                onDraftChange={setDraft}
+                onToggleSelfMark={toggleSelfMark}
               />
             ))}
           </div>
@@ -224,6 +467,10 @@ function BioMcqCard({
   const isRight = picked === q.correct;
   const audioId = `bio-ws-${chapterNumber}-mcq-${q.number}`;
   const workedAudio = getNarrationText(audioId, "worksheet", 1);
+  const isTableMcq =
+    Array.isArray(q.tableHeaders) &&
+    q.tableHeaders.length > 0 &&
+    q.options.every((o) => Array.isArray(o.cols) && o.cols.length === q.tableHeaders!.length);
 
   return (
     <li className={s.card}>
@@ -234,31 +481,100 @@ function BioMcqCard({
       </div>
       <p className={s.prompt}>{q.prompt}</p>
 
-      <div className={s.optGrid} role="group" aria-label={`Options for question ${q.number}`}>
-        {q.options.map((opt) => {
-          const isPicked = picked === opt.letter;
-          const isCorrect = opt.letter === q.correct;
-          const state =
-            show && isCorrect
-              ? "correct"
-              : isPicked && !isCorrect
-                ? "wrong"
-                : undefined;
-          return (
-            <button
-              key={opt.letter}
-              type="button"
-              className={s.optBtn}
-              aria-pressed={isPicked}
-              data-state={state}
-              onClick={() => onPick(opt.letter)}
-            >
-              <span className={s.optLetter}>{opt.letter}</span>
-              <span>{opt.text}</span>
-            </button>
-          );
-        })}
-      </div>
+      {q.image && (
+        <figure className={s.figure}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={q.image} alt={q.imageAlt ?? `Diagram for Question ${q.number}`} loading="lazy" />
+        </figure>
+      )}
+
+      {isTableMcq ? (
+        <div
+          className={s.tableWrap}
+          tabIndex={0}
+          role="region"
+          aria-label={`Cambridge comparison table options for question ${q.number}`}
+        >
+          <table className={s.camTable}>
+            <thead>
+              <tr>
+                <th scope="col">Option</th>
+                {q.tableHeaders!.map((h) => (
+                  <th key={h} scope="col">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {q.options.map((opt) => {
+                const isPicked = picked === opt.letter;
+                const isCorrect = opt.letter === q.correct;
+                const state =
+                  show && isCorrect
+                    ? "correct"
+                    : isPicked && !isCorrect
+                      ? "wrong"
+                      : isPicked
+                        ? "picked"
+                        : undefined;
+                return (
+                  <tr
+                    key={opt.letter}
+                    className={s.camTableRow}
+                    data-state={state}
+                    onClick={() => onPick(opt.letter)}
+                  >
+                    <td>
+                      <button
+                        type="button"
+                        className={s.tablePickBtn}
+                        aria-pressed={isPicked}
+                        data-state={state}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onPick(opt.letter);
+                        }}
+                      >
+                        <span className={s.optLetter}>{opt.letter}</span>
+                      </button>
+                    </td>
+                    {opt.cols!.map((cell, ci) => (
+                      <td key={`${opt.letter}-${ci}`}>{cell}</td>
+                    ))}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div className={s.optGrid} role="group" aria-label={`Options for question ${q.number}`}>
+          {q.options.map((opt) => {
+            const isPicked = picked === opt.letter;
+            const isCorrect = opt.letter === q.correct;
+            const state =
+              show && isCorrect
+                ? "correct"
+                : isPicked && !isCorrect
+                  ? "wrong"
+                  : undefined;
+            return (
+              <button
+                key={opt.letter}
+                type="button"
+                className={s.optBtn}
+                aria-pressed={isPicked}
+                data-state={state}
+                onClick={() => onPick(opt.letter)}
+              >
+                <span className={s.optLetter}>{opt.letter}</span>
+                <span>{opt.text}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {show && (
         <div
@@ -315,9 +631,17 @@ function BioMcqCard({
 function BioStructuredCard({
   chapterNumber,
   question: sq,
+  drafts,
+  selfMarks,
+  onDraftChange,
+  onToggleSelfMark,
 }: {
   chapterNumber: number;
   question: BioStructuredQuestion;
+  drafts: Record<string, string>;
+  selfMarks: Record<string, boolean>;
+  onDraftChange: (partKey: string, value: string) => void;
+  onToggleSelfMark: (tickKey: string) => void;
 }) {
   const audioId = `bio-ws-${chapterNumber}-s-${sq.number}`;
 
@@ -328,7 +652,7 @@ function BioStructuredCard({
         <span className={s.paperCode}>{sq.paperCode}</span>
         <span className={s.sourceTag}>[{sq.totalMarks} marks total]</span>
       </div>
-      <h3 style={{ margin: 0, fontSize: "1.06rem", fontWeight: 800 }}>{sq.title}</h3>
+      <h3 className={s.structTitle}>{sq.title}</h3>
       <p className={s.prompt}>{sq.stem}</p>
 
       {sq.image && (
@@ -338,26 +662,73 @@ function BioStructuredCard({
         </figure>
       )}
 
+      {sq.dataTable && (
+        <div
+          className={s.tableWrap}
+          tabIndex={0}
+          role="region"
+          aria-label={sq.dataTable.caption}
+        >
+          <table className={s.dataTable}>
+            <caption>{sq.dataTable.caption}</caption>
+            <thead>
+              <tr>
+                {sq.dataTable.headers.map((h) => (
+                  <th key={h} scope="col">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {sq.dataTable.rows.map((row, ri) => (
+                <tr key={ri}>
+                  {row.map((cell, ci) => (
+                    <td key={`${ri}-${ci}`}>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
       {sq.parts.map((part, idx) => {
+        const partKey = `${sq.number}-${part.label}`;
         const partAudio = getNarrationText(audioId, "worksheet", idx + 1);
+        const checkedCount = part.markScheme.reduce(
+          (sum, _, ti) => sum + (selfMarks[`${partKey}-${ti}`] ? 1 : 0),
+          0,
+        );
+        const earned = Math.min(checkedCount, part.marks);
+
         return (
           <div key={part.label} className={s.partCard}>
             <div className={s.partHead}>
               <span className={s.partLabel}>
                 Part {part.label} · {part.commandWord}
               </span>
-              <span className={s.partMarks}>[{part.marks} marks]</span>
+              <div className={s.partMarksRow}>
+                {checkedCount > 0 && (
+                  <span className={s.earnedBadge}>
+                    Self-marked: {earned}/{part.marks}
+                  </span>
+                )}
+                <span className={s.partMarks}>[{part.marks} marks]</span>
+              </div>
             </div>
             <p className={s.prompt}>{part.prompt}</p>
             <textarea
               className={s.scratch}
               aria-label={`Draft answer for Question ${sq.number} part ${part.label}`}
               placeholder="Write your attempt here before checking the Cambridge mark scheme..."
+              value={drafts[partKey] ?? ""}
+              onChange={(e) => onDraftChange(partKey, e.target.value)}
             />
             <details className={s.workedDrop}>
               <summary>
                 <Lightbulb size={15} aria-hidden="true" />
-                Cambridge Worked Solution &amp; Mark Scheme · {part.label}
+                Cambridge Worked Solution &amp; Self-Mark Checklist · {part.label}
               </summary>
               <div className={s.workedBody}>
                 <p><strong>In plain English:</strong> {part.deep.inPlainEnglish}</p>
@@ -367,13 +738,33 @@ function BioStructuredCard({
                     <li key={st}>{st}</li>
                   ))}
                 </ol>
-                <div>
-                  <strong>Mark Scheme Ticks:</strong>
-                  <ul className={s.markTicks}>
-                    {part.markScheme.map((tick) => (
-                      <li key={tick}>{tick}</li>
-                    ))}
-                  </ul>
+                <div className={s.selfMarkBox}>
+                  <div className={s.selfMarkHead}>
+                    <strong>Mark Scheme Checklist — tick each point you wrote</strong>
+                    <span className={s.selfMarkCount}>
+                      {earned} / {part.marks} marks
+                    </span>
+                  </div>
+                  <div className={s.markCheckList}>
+                    {part.markScheme.map((tick, ti) => {
+                      const tickKey = `${partKey}-${ti}`;
+                      const isChecked = Boolean(selfMarks[tickKey]);
+                      return (
+                        <label
+                          key={tick}
+                          className={s.markCheckRow}
+                          data-checked={isChecked}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={isChecked}
+                            onChange={() => onToggleSelfMark(tickKey)}
+                          />
+                          <span>{tick}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
                 </div>
                 <p><strong>Model Answer:</strong> {part.finalAnswer}</p>
                 <p><strong>Examiner trap:</strong> {part.deep.watchOut}</p>
