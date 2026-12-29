@@ -31,11 +31,11 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
         section: "4.1",
         title: "Carbohydrates, fats and proteins",
         audioScript:
-          "Section 4.1: Carbohydrates, fats, and proteins. First, carbohydrates contain carbon, hydrogen, and oxygen. Simple sugars like glucose are small hexagonal rings that dissolve in water and release energy in respiration. Plants link thousands of glucose rings into coiled chains of starch to store energy, and into straight tough chains of cellulose to build cell walls. Animals link glucose into glycogen, stored in the liver and muscles. Test for starch with orange-brown iodine solution, which turns blue-black immediately. Test for reducing sugars like glucose by adding blue Benedict's solution and heating in an 80 degrees Celsius water bath: a positive result shifts through green, yellow, and orange to a brick-red precipitate. Second, fats and oils are lipids, also made of carbon, hydrogen, and oxygen, with much less oxygen than carbohydrates. One fat molecule joins one glycerol to three fatty acids. Lipids do not dissolve in water, so for the ethanol emulsion test, shake the food with ethanol first, then pour the liquid into cold distilled water — a cloudy white emulsion shows lipid is present. Third, proteins contain carbon, hydrogen, oxygen, and nitrogen, built from long chains of twenty different amino acids folded into unique 3D shapes. Add cold blue Biuret reagent to test for protein — it turns lilac or purple. Finally, test for vitamin C using blue-purple DCPIP solution: vitamin C decolourises DCPIP until it turns completely colourless.",
+          "Section 4.1: Carbohydrates, fats, and proteins. First, carbohydrates contain carbon, hydrogen, and oxygen. Glucose is a small soluble sugar used in respiration to release energy. Many glucose molecules join together to make starch for plant energy storage, cellulose for plant cell walls, and glycogen for animal energy storage in the liver and muscles. Test for starch with orange-brown iodine solution, which turns blue-black immediately. Test for reducing sugars like glucose by adding blue Benedict's solution and heating in an 80 degrees Celsius water bath: a positive result shifts through green, yellow, and orange to a brick-red precipitate. Second, fats and oils are lipids, also made of carbon, hydrogen, and oxygen. One fat molecule joins one glycerol to three fatty acids. Lipids do not dissolve in water, so for the ethanol emulsion test, shake the food with ethanol first, then pour the liquid into cold distilled water — a cloudy white emulsion shows lipid is present. Third, proteins contain carbon, hydrogen, oxygen, and nitrogen, built from long chains of twenty different amino acids folded into specific shapes. Add cold blue Biuret reagent to test for protein — it turns lilac or purple. Finally, test for vitamin C using blue DCPIP solution: vitamin C turns DCPIP completely colourless.",
         easyHook:
-          "A potato stores starch in its cells and builds their walls from cellulose. Both start with glucose. How does the same small sugar do two different jobs?",
+          "Every biological molecule in your body is built from smaller subunits: glucose builds starch, glycogen and cellulose; 1 glycerol + 3 fatty acids build fats; and amino acids build proteins.",
         analogy:
-          "Take a length of yarn. Wind it into a compact ball to store it, or lay many lengths side by side and weave a strong fabric. Plants link glucose in different ways. Some starch chains coil, while straight cellulose chains line up to make strong fibres.",
+          "Think of glucose, glycerol, fatty acids, and amino acids as four basic building blocks — cells snap them together in different combinations to make stores, cell walls, membranes, enzymes, and antibodies.",
         markSchemeTraps: [
           {
             wrong: "Starch is made of carbon, hydrogen and oxygen atoms.",
@@ -119,29 +119,29 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
           ],
         },
         subheadings: {
-          0: "How can glucose form both a store and a wall?",
-          1: "Two carbohydrates, two tests",
-          2: "Why does fat make water look cloudy?",
-          3: "How a chain becomes a working protein",
-          4: "What does the number of drops tell you?",
-          5: "Why cells need a solvent",
+          0: "Carbohydrates: glucose, starch, glycogen and cellulose",
+          1: "Testing for starch and reducing sugars",
+          2: "Fats and oils (lipids) and the ethanol emulsion test",
+          3: "Proteins and the Biuret test",
+          4: "Testing for vitamin C with DCPIP",
+          5: "Water as a solvent",
         },
         explain: [
-          "**Glucose** is a small, soluble sugar made of carbon, hydrogen and oxygen (`C₆H₁₂O₆`). Cells use it in respiration to release energy. Many glucose molecules, or **monomers**, can join into a large **polymer**. Plants store glucose as insoluble **starch**. This keeps the concentration of dissolved particles low, so less water enters by osmosis than if the same amount of glucose were free. Animals store **glycogen** in liver and muscle cells. In plant cell walls, straight **cellulose** chains form strong fibres that resist stretching when water enters.",
-          "Test separate portions of the food. Add **iodine solution** to one. A change from orange-brown to **blue-black** shows starch is present. Add blue **Benedict’s solution** to the other and heat in a hot water bath. A **reducing sugar**, such as glucose or maltose, reacts with the reagent to form a coloured solid called a **precipitate**. With the same volumes and heating conditions, a green result indicates less reducing sugar than a brick-red result. Starch alone gives a positive iodine test and leaves Benedict’s solution blue.",
-          "**Fats and oils** contain carbon, hydrogen and oxygen. Each molecule consists of **one glycerol** joined to **three fatty acids**. Fat stores more energy per gram than carbohydrate. Under a seal’s skin, it also slows heat loss to cold water. To detect fat, shake the food with **ethanol**, which dissolves the fat. Add the clear extract to water. Fat is insoluble in water, so tiny droplets form and scatter light. This produces the **milky-white emulsion** shown below.",
-          "**Amino acids** contain nitrogen as well as carbon, hydrogen and oxygen. Cells select from 20 common types and join them into long chains. The order of the amino acids determines how a chain folds. Its shape helps a protein do a particular job, such as binding oxygen in haemoglobin or binding a substrate in an enzyme. **Biuret reagent** detects proteins: it changes from blue to lilac or purple with protein and stays blue with free amino acids.",
-          "Add fruit juice one drop at a time to **DCPIP**. Vitamin C turns the blue dye **colourless**. Use equal volumes of the same DCPIP solution and the same drop size for each juice. The same amount of vitamin C is needed to reach the end point each time. A juice that needs fewer drops supplies that amount in a smaller volume, so its vitamin C concentration is higher.",
-          "A **solvent** is a liquid in which other substances dissolve. Glucose dissolved in the water of blood plasma travels from the small intestine to cells. Inside cells, dissolved molecules can move and collide with enzymes, allowing reactions to take place. In plants, water carries dissolved mineral ions from roots to leaves in the xylem.",
+          "**Carbohydrates** contain the elements carbon, hydrogen and oxygen. **Glucose** is a small, soluble sugar (`C₆H₁₂O₆`) used by cells in respiration to release energy. Large carbohydrates are made by joining many glucose molecules together: plants store energy as insoluble **starch** and build cell walls from **cellulose**; animals store energy as **glycogen** in the liver and muscles.",
+          "To test for **starch**, add **iodine solution** at room temperature: a change from orange-brown to **blue-black** shows starch is present. To test for a **reducing sugar** (such as glucose), add blue **Benedict’s solution** and heat in a hot water bath (~80 °C): a colour change through green, yellow, or orange to a **brick-red precipitate** shows reducing sugar is present (brick-red means a higher concentration than green).",
+          "**Fats and oils** contain carbon, hydrogen and oxygen. Each molecule is made of **one glycerol** molecule joined to **three fatty acids**. Fats and oils store energy and provide insulation under the skin. To test for fats and oils, shake the sample with **ethanol** to dissolve any fat, then pour the liquid into cold water: a **cloudy milky-white emulsion** shows fat or oil is present.",
+          "**Proteins** contain carbon, hydrogen, oxygen and **nitrogen**. They are made of long chains of **amino acids** (20 different types) joined together. The sequence of amino acids determines the shape of the protein, which allows it to perform its specific function (such as an enzyme active site or an antibody). To test for protein, add **Biuret reagent** at room temperature: it changes from blue to **lilac or purple**.",
+          "To test for **vitamin C**, add the juice drop-by-drop to blue **DCPIP** solution. Vitamin C turns DCPIP **colourless**. Using the same volume of DCPIP and the same drop size, a juice that needs **fewer drops** has a **higher concentration** of vitamin C.",
+          "**Water** is an essential **solvent** in living organisms. Substances dissolve in water so they can be transported around the body (such as glucose in blood plasma and mineral ions in plant xylem) and so metabolic reactions can take place inside cells.",
         ],
         comparisonTable: {
           title: "Master Summary: Elements, Building Blocks & Roles of Biological Molecules",
           headers: ["Molecule", "Chemical Elements", "Smaller molecules", "Main Biological Functions", "Chemical Test & Positive Colour"],
           rows: [
-            ["Carbohydrates (Starch / Glycogen / Cellulose)", "C, H, O", "Many glucose molecules", "Glucose: respiration; Starch: plant store; Glycogen: animal store (liver); Cellulose: plant cell walls", "Starch: Iodine → blue-black; Reducing sugar: Benedict's + heat → brick-red"],
-            ["Fats & oils (Lipids)", "C, H, O (less O)", "1 glycerol + 3 fatty acids", "Long-term energy store and insulation under the skin", "Ethanol + shake → pour into cold water → cloudy white emulsion"],
-            ["Proteins", "C, H, O, N (+ some S)", "Amino acids joined in a chain", "Growth & repair, enzymes, antibodies, haemoglobin, cell membranes, keratin", "Biuret reagent (cold) → lilac / purple"],
-            ["Water (solvent)", "H, O (H₂O)", "Water is itself a small molecule", "Solvent for metabolic reactions, transports dissolved nutrients in blood & xylem, cools body", "Not tested via food tests (needed as solvent for all reactions)"],
+            ["Carbohydrates (Starch / Glycogen / Cellulose)", "C, H, O", "Many glucose molecules", "Glucose: respiration; Starch: plant store; Glycogen: animal store (liver/muscles); Cellulose: plant cell walls", "Starch: Iodine → blue-black; Reducing sugar: Benedict's + heat → brick-red"],
+            ["Fats & oils (Lipids)", "C, H, O", "1 glycerol + 3 fatty acids", "Energy store and insulation under the skin", "Ethanol + shake → pour into cold water → cloudy white emulsion"],
+            ["Proteins", "C, H, O, N", "Amino acids joined in a chain", "Growth & repair, enzymes, antibodies, haemoglobin, cell membranes", "Biuret reagent (cold) → lilac / purple"],
+            ["Water (solvent)", "H, O (H₂O)", "Small molecule", "Solvent for metabolic reactions and transport in blood & xylem", "Solvent for all cell reactions"],
           ],
         },
         keyWords: [
@@ -174,8 +174,8 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
         },
         quickQuestions: [
           {
-            q: "1. Give TWO similarities and ONE difference between a molecule of starch and a molecule of cellulose.",
-            a: "Similarities: both are carbohydrates made of C, H, and O, and both are long insoluble chains built from many glucose molecules. Difference: starch coils into a spiral (energy store), whereas cellulose forms straight chains (builds plant cell walls).",
+            q: "1. Give TWO similarities and ONE difference between starch and cellulose.",
+            a: "Similarities: both are carbohydrates made of C, H, and O, and both are built from many glucose molecules joined together. Difference: starch is used as an energy store in plants, whereas cellulose builds plant cell walls.",
           },
           {
             q: "2. Which chemical element is present in ALL proteins, but NOT in carbohydrates or fats?",
@@ -292,77 +292,6 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
         ],
         examTip:
           "For a sequence question, match each letter across the gap. For a percentage question, first check whether the data describe **both strands together**.",
-      },
-      {
-        section: "4.3",
-        title: "Interpreting food test results",
-        audioScript:
-          "Section 4.3. Interpreting food test results. You have a crushed biscuit and want to know what it contains. Use a fresh portion for each test. First check the method. Heat a known glucose solution with Benedict's solution in a water bath. This positive control should give a coloured precipitate. Treat distilled water in exactly the same way. This negative control should stay blue. If both controls work, look at the biscuit extract. An orange precipitate shows that a reducing sugar is present. It cannot tell you which reducing sugar. If iodine turns blue-black in a separate portion, the biscuit also contains starch. In an exam, record the colour you saw in the observations column. Put the name of the substance you detected in the conclusion column.",
-        easyHook:
-          "A biscuit extract stays blue after heating with Benedict’s solution. Does that settle whether it contains reducing sugar? Look at the other tubes first.",
-        analogy:
-          "Imagine trying a new battery tester. Check it with a fresh battery and a flat one. If both readings say flat, you would question the tester before throwing away your batteries. Known samples do the same job for a food test.",
-        markSchemeTraps: [
-          {
-            wrong: "Observation: reducing sugar present.",
-            right: "The blue solution formed an orange precipitate on heating.",
-            why: "An observation reports what you saw. The nutrient you identify from that change belongs in the conclusion.",
-          },
-          {
-            wrong: "A positive Benedict’s test proves the biscuit contains glucose.",
-            right: "The biscuit contains a reducing sugar.",
-            why: "Maltose would give a positive result too. This test cannot distinguish between the two sugars.",
-          },
-          {
-            wrong: "Distilled water proves the reagent works.",
-            right: "Heat Benedict’s solution with a known glucose solution as a positive control.",
-            why: "A failed reagent could also stay blue in water. A known reducing sugar should produce a visible change.",
-          },
-        ],
-        stepChain: {
-          title: "How to check an unknown food",
-          steps: [
-            { label: "Separate", detail: "Use a fresh portion and a clean tube for each test so reagents cannot interfere." },
-            { label: "Check", detail: "Run known positive and negative samples under the same conditions." },
-            { label: "Observe", detail: "Record the starting colour, final colour and any solid or cloudiness." },
-            { label: "Conclude", detail: "Use each result to name the substance detected. A mixed food can give several positive results." },
-          ],
-        },
-        subheadings: {
-          0: "What if all three tubes stay blue?",
-          1: "Can a biscuit contain starch and reducing sugar?",
-        },
-        explain: [
-          "Use three labelled tubes containing equal volumes of **glucose solution**, **distilled water** and **biscuit extract**. Add equal volumes of Benedict’s solution and heat together for the same time in a hot water bath. Glucose should give a coloured precipitate. If even the glucose tube stays blue, check the reagent and bath temperature, then repeat the test. You cannot yet draw a conclusion about the biscuit.",
-          "Suppose both controls give the expected results and the biscuit extract forms an orange precipitate. You have detected **reducing sugar**. Now add iodine solution to a fresh portion of crushed biscuit. A blue-black colour shows **starch** is present too. Each test detects a different substance, so both conclusions can be true.",
-        ],
-        comparisonTable: {
-          title: "A valid set of results for one biscuit",
-          headers: ["Sample", "Test", "Observation", "Conclusion"],
-          rows: [
-            ["Glucose solution", "Benedict’s and heat", "Blue to brick-red precipitate", "Positive control worked"],
-            ["Distilled water", "Benedict’s and heat", "Remained blue", "Negative control worked"],
-            ["Biscuit extract", "Benedict’s and heat", "Blue to orange precipitate", "Reducing sugar detected"],
-            ["Fresh biscuit sample", "Iodine solution", "Orange-brown to blue-black", "Starch detected"],
-          ],
-        },
-        keyWords: [
-          { term: "Positive control", meaning: "A sample known to contain the substance being tested for. It checks that the method can detect it." },
-          { term: "Negative control", meaning: "A sample known to lack the substance. An unexpected positive result can reveal contamination." },
-          { term: "Precipitate", meaning: "An insoluble solid that forms in a solution during a chemical reaction." },
-        ],
-        quickQuestions: [
-          {
-            q: "6. The water control forms a red precipitate. Can you trust a red result in the biscuit tube?",
-            a: "No. The negative control should remain blue. Contamination could explain both results. Repeat with clean apparatus and fresh solutions.",
-          },
-          {
-            q: "7. Both controls worked. Another food gave an orange-brown iodine result and a purple Biuret result. What can you conclude?",
-            a: "Protein was detected. No starch was detected. The iodine result tells you nothing about reducing sugars.",
-          },
-        ],
-        examTip:
-          "Use **no reducing sugar detected** for a valid negative result. A small amount could be below the level this test can detect.",
       },
     ],
     examPrep: [

@@ -167,7 +167,7 @@ describe("Cambridge IGCSE Biology 4th Edition coursebook, visuals, worksheets & 
     const sectionNumbers = BIOLOGY_CHAPTER_ORDER.flatMap(id =>
       BIOLOGY_COURSEBOOK_GUIDES[id].sections.map(sec => sec.section),
     );
-    expect(sectionNumbers).toEqual(["4.1", "4.2", "4.3", "5.1", "5.2", "6.1", "6.2", "6.3", "7.1", "7.2", "7.3", "7.4"]);
+    expect(sectionNumbers).toEqual(["4.1", "4.2", "5.1", "5.2", "6.1", "6.2", "6.3", "7.1", "7.2", "7.3", "7.4"]);
     for (const id of BIOLOGY_CHAPTER_ORDER) {
       const guide = BIOLOGY_COURSEBOOK_GUIDES[id];
       const html = renderToStaticMarkup(
