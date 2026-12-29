@@ -4,7 +4,7 @@ import { useId } from "react";
 import { Download, PlayCircle } from "lucide-react";
 import s from "./BiologyChapter.module.css";
 
-export type BioVideoChapter = 4 | 5 | 6;
+export type BioVideoChapter = 4 | 5 | 6 | 7;
 
 interface BioVideoMeta {
   chapter: BioVideoChapter;
@@ -70,6 +70,24 @@ const BIO_VIDEOS: Record<BioVideoChapter, BioVideoMeta> = {
       "Mineral ions: Magnesium (Mg²⁺) makes chlorophyll (lack → yellowing of leaves); Nitrate (NO₃⁻) makes amino acids & proteins (lack → stunted growth).",
       "Starch test protocol: boil leaf in water (kill & soften) → hot ethanol in a water bath with flame OFF (remove chlorophyll safely) → warm water rinse → iodine turns brown → blue-black.",
       "Limiting factor graphs: where the curve rises, the x-axis factor is limiting; where it plateaus flat, a different factor (CO₂ or temperature) is now limiting.",
+    ],
+  },
+  7: {
+    chapter: 7,
+    duration: "7 min 00 sec",
+    title: "Chapter 7 Video Masterclass — Mastering Human Nutrition & Digestion",
+    summary:
+      "Watch this 7-minute walkthrough covering all 5 stages of human nutrition (ingestion, digestion, absorption, assimilation, egestion): balanced diet & deficiency diseases, alimentary canal organs, physical vs chemical digestion, bile vs lipase, digestive enzymes, and ileum villi adaptations.",
+    src: "/study-media/biology/ch7-human-nutrition.mp4",
+    poster: "/study-media/biology/ch7-human-nutrition-poster.jpg",
+    captions: "/study-media/biology/ch7-human-nutrition.vtt",
+    downloadName: "IGCSE_Biology_Chapter_7_Mastering_Human_Nutrition.mp4",
+    ariaLabel: "Chapter 7 Mastering Human Nutrition video masterclass",
+    takeaways: [
+      "Deficiencies: Vitamin C → scurvy; Vitamin D / calcium → rickets; Iron → anaemia; Fibre → constipation (stimulates peristalsis).",
+      "Bile is made in the liver, stored in the gall bladder, contains NO enzymes, neutralises stomach acid, and emulsifies fats (physical digestion).",
+      "Chemical digestion: amylase (starch → maltose), maltase on small-intestine epithelium (maltose → glucose), pepsin (stomach, pH 2) & trypsin (duodenum, pH 8) break proteins → amino acids, lipase breaks fats → fatty acids + glycerol.",
+      "Ileum villi adaptations: microvilli (large surface area), one-cell-thick epithelium (short diffusion distance), blood capillaries (glucose & amino acids), central lacteal (fatty acids & glycerol).",
     ],
   },
 };

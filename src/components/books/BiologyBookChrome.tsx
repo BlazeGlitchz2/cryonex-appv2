@@ -99,7 +99,11 @@ export function BiologyStudyRoadmap({
             const g = BIOLOGY_COURSEBOOK_GUIDES[id];
             if (!g) return null;
             const done = Boolean(readLessons[id]);
-            const hasVideo = g.chapterNumber === 4 || g.chapterNumber === 5 || g.chapterNumber === 6;
+            const hasVideo =
+              g.chapterNumber === 4 ||
+              g.chapterNumber === 5 ||
+              g.chapterNumber === 6 ||
+              g.chapterNumber === 7;
             return (
               <div
                 key={id}

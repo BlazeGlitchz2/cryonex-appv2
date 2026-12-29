@@ -67,6 +67,8 @@ describe("Cambridge IGCSE Biology 4th Edition coursebook, visuals, worksheets & 
       "study-media/biology/ch5-enzymes-poster.jpg",
       "study-media/biology/ch6-plant-nutrition.mp4",
       "study-media/biology/ch6-plant-nutrition-poster.jpg",
+      "study-media/biology/ch7-human-nutrition.mp4",
+      "study-media/biology/ch7-human-nutrition-poster.jpg",
     ]) {
       const abs = path.join(PUBLIC_DIR, asset);
       expect(fs.existsSync(abs), `Missing Biology media: ${asset}`).toBe(true);
@@ -77,6 +79,7 @@ describe("Cambridge IGCSE Biology 4th Edition coursebook, visuals, worksheets & 
       "study-media/biology/ch4-biological-molecules.vtt",
       "study-media/biology/ch5-enzymes.vtt",
       "study-media/biology/ch6-plant-nutrition.vtt",
+      "study-media/biology/ch7-human-nutrition.vtt",
     ]) {
       const abs = path.join(PUBLIC_DIR, vtt);
       expect(fs.existsSync(abs), `Missing Biology subtitles: ${vtt}`).toBe(true);
@@ -203,6 +206,12 @@ describe("Cambridge IGCSE Biology 4th Edition coursebook, visuals, worksheets & 
         expect(video?.getAttribute("poster")).toBe("/study-media/biology/ch6-plant-nutrition-poster.jpg");
         expect(video?.querySelector("source")?.getAttribute("src")).toBe("/study-media/biology/ch6-plant-nutrition.mp4");
         expect(video?.querySelector("track")?.getAttribute("src")).toBe("/study-media/biology/ch6-plant-nutrition.vtt");
+      }
+      if (id === "bio-ch7-human") {
+        const video = doc.querySelector("video");
+        expect(video?.getAttribute("poster")).toBe("/study-media/biology/ch7-human-nutrition-poster.jpg");
+        expect(video?.querySelector("source")?.getAttribute("src")).toBe("/study-media/biology/ch7-human-nutrition.mp4");
+        expect(video?.querySelector("track")?.getAttribute("src")).toBe("/study-media/biology/ch7-human-nutrition.vtt");
       }
       expect(html).not.toMatch(/\b(peptide bonds?|chlorosis|chyme|cellulase|uracil|ATP)\b/i);
       for (const sec of guide.sections) {

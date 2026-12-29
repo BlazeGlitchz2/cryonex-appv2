@@ -252,7 +252,7 @@ export function BiologyChapter({ id }: { id: string }) {
           </div>
           <h2 className={s.openerTitle}>{guide.title}</h2>
           <nav className={s.openerJumps} aria-label={`Jump to sections in Chapter ${guide.chapterNumber}`}>
-            {(guide.chapterNumber === 4 || guide.chapterNumber === 5 || guide.chapterNumber === 6) && (
+            {(guide.chapterNumber === 4 || guide.chapterNumber === 5 || guide.chapterNumber === 6 || guide.chapterNumber === 7) && (
               <a href={`#bio-video-${guide.chapterNumber}`}>Video Masterclass</a>
             )}
             <a href={`#bio-diagram-${guide.chapterNumber}`}>Visual Diagrams</a>
@@ -320,8 +320,8 @@ export function BiologyChapter({ id }: { id: string }) {
         </div>
       </section>
 
-      {/* DEDICATED VIDEO EXPLANATION MASTERCLASS (Ch. 4, Ch. 5 & Ch. 6) */}
-      {(guide.chapterNumber === 4 || guide.chapterNumber === 5 || guide.chapterNumber === 6) && (
+      {/* DEDICATED VIDEO EXPLANATION MASTERCLASS (Ch. 4, 5, 6 & 7) */}
+      {(guide.chapterNumber === 4 || guide.chapterNumber === 5 || guide.chapterNumber === 6 || guide.chapterNumber === 7) && (
         <BiologyChapterVideo chapter={guide.chapterNumber as BioVideoChapter} />
       )}
 
