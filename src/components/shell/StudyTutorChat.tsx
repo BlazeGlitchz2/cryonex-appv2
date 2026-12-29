@@ -144,7 +144,8 @@ export function StudyTutorChat() {
       });
 
       if (!res.ok || !res.body) {
-        throw new Error("Tutor unavailable");
+        const errJson = (await res.json().catch(() => null)) as { error?: string } | null;
+        throw new Error(errJson?.error || `Tutor API error (${res.status})`);
       }
 
       const reader = res.body.getReader();
@@ -186,11 +187,10 @@ export function StudyTutorChat() {
       }
     } catch (err) {
       if ((err as Error)?.name !== "AbortError") {
+        const msg = (err as Error)?.message || "Could not reach the AI API right now.";
         setMessages((prev) =>
           prev.map((m) =>
-            m.id === botId && !m.content
-              ? { ...m, content: "Could not reach the tutor right now. Please try again." }
-              : m,
+            m.id === botId && !m.content ? { ...m, content: msg } : m,
           ),
         );
       }
