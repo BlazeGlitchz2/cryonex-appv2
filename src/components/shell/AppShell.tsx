@@ -29,6 +29,7 @@ import { cn } from "@/lib/utils";
 import { useCryonexStore } from "@/lib/data/store";
 import { MobileDock, isDockTabActive } from "@/components/shell/MobileDock";
 import CommandPalette from "@/components/shell/CommandPalette";
+import { StudyTutorChat } from "@/components/shell/StudyTutorChat";
 import WelcomeOnboardingModal from "@/components/onboarding/WelcomeOnboardingModal";
 
 interface NavItem {
@@ -474,6 +475,8 @@ export function AppShell({ children, compact: forceCompact = false }: AppShellPr
       </div>
 
       <MobileDock />
+
+      <StudyTutorChat />
 
       <CommandPalette
         open={paletteOpen}
