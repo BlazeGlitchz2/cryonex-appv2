@@ -146,6 +146,7 @@ export function BiologyChapter({ id }: { id: string }) {
 
   const [zoomed, setZoomed] = useState<ZoomFigure | null>(null);
   const [checkedSummary, setCheckedSummary] = useState<Record<number, boolean>>({});
+  const [summaryFilter, setSummaryFilter] = useState<"all" | "core" | "extended" | "todo">("all");
   const [checkedPrep, setCheckedPrep] = useState<Record<number, boolean>>({});
   const [openAnswers, setOpenAnswers] = useState<Record<string, boolean>>({});
 
@@ -214,7 +215,23 @@ export function BiologyChapter({ id }: { id: string }) {
   }
 
   const summaryDone = guide.summaryRows.filter((_, i) => checkedSummary[i]).length;
+  const summaryPct = Math.round((summaryDone / Math.max(1, guide.summaryRows.length)) * 100);
   const prepDone = guide.examPrep.filter((_, i) => checkedPrep[i]).length;
+
+  function markAllSummary(value: boolean) {
+    const next: Record<number, boolean> = {};
+    if (value) {
+      guide.summaryRows.forEach((_, idx) => {
+        next[idx] = true;
+      });
+    }
+    setCheckedSummary(next);
+    try {
+      localStorage.setItem(`cryonex:bio-summary:${id}`, JSON.stringify(next));
+    } catch {
+      // Ignore private browsing storage restrictions.
+    }
+  }
 
   return (
     <section className={s.spread} aria-label={`Chapter ${guide.chapterNumber}: ${guide.title}`}>
@@ -803,8 +820,42 @@ export function BiologyChapter({ id }: { id: string }) {
         <div className={s.summaryBar}>
           <h3 id={`bio-sum-head-${id}`}>Chapter {guide.chapterNumber} Summary</h3>
           <span>
-            {summaryDone} / {guide.summaryRows.length} confident
+            {summaryDone} / {guide.summaryRows.length} confident ({summaryPct}%)
           </span>
+        </div>
+        <div className={s.prepProgress} aria-hidden="true">
+          <div className={s.prepProgressFill} style={{ width: `${summaryPct}%` }} />
+        </div>
+        <div className={s.summaryControls}>
+          <div className={s.summaryFilters} role="group" aria-label="Filter summary checklist">
+            {(
+              [
+                { id: "all", label: "All" },
+                { id: "core", label: "Core" },
+                { id: "extended", label: "Extended" },
+                { id: "todo", label: "To review" },
+              ] as const
+            ).map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                aria-pressed={summaryFilter === f.id}
+                className={s.summaryFilterBtn}
+                onClick={() => setSummaryFilter(f.id)}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+          <div className={s.summaryActions}>
+            <button
+              type="button"
+              className={s.summaryActionBtn}
+              onClick={() => markAllSummary(summaryDone < guide.summaryRows.length)}
+            >
+              {summaryDone < guide.summaryRows.length ? "Mark all confident" : "Reset checklist"}
+            </button>
+          </div>
         </div>
         <p className={s.summaryHint}>
           Tick each statement once you can recall and explain it cleanly without peeking. Soft-teal rows are Extended (Supplement).
@@ -812,6 +863,9 @@ export function BiologyChapter({ id }: { id: string }) {
         <ul className={s.summaryList}>
           {guide.summaryRows.map((row, idx) => {
             const done = Boolean(checkedSummary[idx]);
+            if (summaryFilter === "core" && row.extended) return null;
+            if (summaryFilter === "extended" && !row.extended) return null;
+            if (summaryFilter === "todo" && done) return null;
             return (
               <li
                 key={row.text}

@@ -1,7 +1,17 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Clock, FileText } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  Clock,
+  Eye,
+  EyeOff,
+  FileText,
+  PlayCircle,
+  Sparkles,
+} from "lucide-react";
 import {
   BIOLOGY_CHAPTER_ORDER,
   BIOLOGY_COURSEBOOK_GUIDES,
@@ -67,6 +77,7 @@ export function BiologyStudyRoadmap({
     0,
   );
   const doneCount = BIOLOGY_CHAPTER_ORDER.filter((id) => Boolean(readLessons[id])).length;
+  const pct = Math.round((doneCount / Math.max(1, BIOLOGY_CHAPTER_ORDER.length)) * 100);
 
   return (
     <details className="cram-roadmap">
@@ -76,34 +87,60 @@ export function BiologyStudyRoadmap({
           Grade 9 British Biology Study List Roadmap · Ch. 4–7 (p. 68–142)
         </span>
         <span className="font-mono text-xs text-ink-muted">
-          {doneCount}/4 chapters read · ~{totalMin} min total
+          {doneCount}/4 chapters read ({pct}%) · ~{totalMin} min total
         </span>
       </summary>
       <div className="cram-roadmap-body">
-        <div className="cram-grid">
+        <div className={s.roadmapProgress} aria-hidden="true">
+          <div className={s.roadmapProgressFill} style={{ width: `${pct}%` }} />
+        </div>
+        <div className={s.roadmapGrid}>
           {BIOLOGY_CHAPTER_ORDER.map((id) => {
             const g = BIOLOGY_COURSEBOOK_GUIDES[id];
             if (!g) return null;
             const done = Boolean(readLessons[id]);
+            const hasVideo = g.chapterNumber === 4 || g.chapterNumber === 5 || g.chapterNumber === 6;
             return (
-              <div key={id} className="flex flex-col gap-1">
+              <div
+                key={id}
+                className={s.roadmapCard}
+                data-active={activeId === id ? "true" : undefined}
+                data-done={done ? "true" : undefined}
+              >
                 <button
                   type="button"
-                  className="cram-card"
+                  className={s.roadmapMainBtn}
                   aria-current={activeId === id ? "step" : undefined}
                   onClick={() => onSelect(id)}
                 >
-                  <small>
-                    Ch. {g.chapterNumber} · {g.pages} · {g.studyMinutes} min {done ? "· ✓" : ""}
-                  </small>
-                  <strong>{g.title}</strong>
+                  <div className={s.roadmapMeta}>
+                    <span className={s.roadmapNum}>Ch. {g.chapterNumber}</span>
+                    <span>
+                      {g.pages} · {g.studyMinutes}m
+                    </span>
+                    {done && (
+                      <span className={s.roadmapDone}>
+                        <Check size={12} strokeWidth={2.8} aria-hidden="true" />
+                        Read
+                      </span>
+                    )}
+                  </div>
+                  <strong className={s.roadmapTitle}>{g.title}</strong>
                 </button>
-                <div className="flex items-center gap-3 px-1 text-xs">
+                <div className={s.roadmapFoot}>
+                  {hasVideo && (
+                    <span className={s.roadmapChip}>
+                      <PlayCircle size={12} aria-hidden="true" />
+                      Video
+                    </span>
+                  )}
                   <Link
                     href={`/biology/worksheets#chapter-${g.chapterNumber}`}
-                    className="font-semibold text-[#00747d] hover:underline"
+                    className={s.roadmapWsLink}
                   >
-                    Ch. {g.chapterNumber} Past-Paper Sheet
+                    <FileText size={12} aria-hidden="true" />
+                    Worksheet
+                    <ArrowRight size={11} aria-hidden="true" />
                   </Link>
                 </div>
               </div>
@@ -115,49 +152,254 @@ export function BiologyStudyRoadmap({
   );
 }
 
+interface MasterRow {
+  term: string;
+  answer: string;
+  swatches?: [string, string];
+  extended?: boolean;
+}
+
+interface MasterChapterCard {
+  chapter: 4 | 5 | 6 | 7;
+  title: string;
+  subtitle: string;
+  formula?: string;
+  rows: MasterRow[];
+}
+
+const MASTER_CARDS: MasterChapterCard[] = [
+  {
+    chapter: 4,
+    title: "Ch. 4 · 5 Food Tests & DNA",
+    subtitle: "Elements, polymers, reagents & base pairing",
+    rows: [
+      {
+        term: "Starch",
+        answer: "Iodine (cold): orange-brown → blue-black",
+        swatches: ["#c97a2b", "#1b2559"],
+      },
+      {
+        term: "Reducing sugar",
+        answer: "Benedict's + 80 °C water bath: blue → green/yellow/orange/brick-red ppt.",
+        swatches: ["#2563eb", "#c2410c"],
+      },
+      {
+        term: "Protein",
+        answer: "Biuret (cold): pale blue → lilac / purple",
+        swatches: ["#3b82f6", "#7e22ce"],
+      },
+      {
+        term: "Lipids (fats/oils)",
+        answer: "Shake in ethanol → pour in cold water → cloudy milky-white emulsion",
+        swatches: ["#cbd5e1", "#f8fafc"],
+      },
+      {
+        term: "Vitamin C",
+        answer: "DCPIP: blue → colourless (fewer drops = higher concentration)",
+        swatches: ["#1d4ed8", "#e2e8f0"],
+      },
+      {
+        term: "DNA",
+        answer: "Double helix · complementary base pairs A–T and C–G",
+        extended: true,
+      },
+    ],
+  },
+  {
+    chapter: 5,
+    title: "Ch. 5 · Enzymes & Denaturation",
+    subtitle: "Active sites, collisions, optimum temp & pH",
+    rows: [
+      {
+        term: "Protein catalysts",
+        answer: "Speed up all metabolic reactions without being changed or used up",
+      },
+      {
+        term: "Specificity",
+        answer: "Active site has a complementary shape to one substrate → ES complex",
+      },
+      {
+        term: "Low temperature",
+        answer: "Low kinetic energy → fewer frequent effective collisions (inactive, reversible)",
+      },
+      {
+        term: "High temp / extreme pH",
+        answer: "DENATURES — active site permanently changes shape (NEVER write 'dies'!)",
+      },
+      {
+        term: "Optimum pH",
+        answer: "Pepsin ~pH 2 (stomach), Amylase ~pH 7 (mouth), Trypsin/Lipase ~pH 8 (duodenum)",
+      },
+    ],
+  },
+  {
+    chapter: 6,
+    title: "Ch. 6 · Photosynthesis & Leaf",
+    subtitle: "Equations, mineral ions, leaf layers & limiting factors",
+    formula: "6CO₂ + 6H₂O —(light & chlorophyll)→ C₆H₁₂O₆ + 6O₂",
+    rows: [
+      {
+        term: "Mineral ions",
+        answer: "Nitrate (NO₃⁻) → amino acids/proteins; Magnesium (Mg²⁺) → chlorophyll (yellow if low)",
+      },
+      {
+        term: "Starch leaf test",
+        answer: "Boil water → hot ethanol water bath (flame OFF!) → warm rinse → iodine",
+      },
+      {
+        term: "HC Indicator",
+        answer: "Bright light = Purple (low CO₂) · Normal = Red · Dark = Yellow (high CO₂)",
+        swatches: ["#7e22ce", "#eab308"],
+        extended: true,
+      },
+      {
+        term: "Limiting factors",
+        answer: "Rising slope = x-axis factor limits; Flat plateau = another factor now limits",
+        extended: true,
+      },
+    ],
+  },
+  {
+    chapter: 7,
+    title: "Ch. 7 · Diet, Enzymes & Villi",
+    subtitle: "Deficiencies, bile vs lipase & ileum absorption",
+    rows: [
+      {
+        term: "Deficiencies",
+        answer: "Vit C → Scurvy · Vit D/Ca → Rickets · Iron → Anaemia · Fibre → Constipation",
+      },
+      {
+        term: "Bile (NOT an enzyme!)",
+        answer: "Made in liver, stored in gall bladder; neutralises HCl + emulsifies fats physically",
+      },
+      {
+        term: "Digestive enzymes",
+        answer: "Amylase (starch→maltose), Maltase on epithelium (maltose→glucose), Pepsin/Trypsin (protein→amino acids), Lipase (fats→fatty acids + glycerol)",
+      },
+      {
+        term: "Villus adaptations",
+        answer: "Microvilli (huge SA), 1-cell epithelium (short distance), capillaries (glucose & amino acids → liver), lacteal (fats); most water absorbed in small intestine",
+      },
+    ],
+  },
+];
+
 export function BiologyMasterCheatSheet() {
+  const [filter, setFilter] = useState<0 | 4 | 5 | 6 | 7>(0);
+  const [quizMode, setQuizMode] = useState(false);
+  const [peeked, setPeeked] = useState<Record<string, boolean>>({});
+
+  const visibleCards =
+    filter === 0 ? MASTER_CARDS : MASTER_CARDS.filter((c) => c.chapter === filter);
+
   return (
-    <div className={s.cheatGrid} aria-label="Cambridge IGCSE Biology 0610 master revision sheet">
-      <div className={s.cheatBlock}>
-        <h3>Ch. 4 · 5 Food Tests &amp; DNA</h3>
-        <ul>
-          <li><strong>Starch:</strong> Iodine (orange-brown → blue-black, cold)</li>
-          <li><strong>Reducing sugar:</strong> Benedict&apos;s + 80 °C water bath (blue → brick-red)</li>
-          <li><strong>Protein:</strong> Biuret (blue → lilac/purple, cold)</li>
-          <li><strong>Lipids:</strong> Shake in ethanol → pour in cold water → cloudy white emulsion</li>
-          <li><strong>Vitamin C:</strong> DCPIP (blue/purple → colourless; fewer drops = stronger)</li>
-          <li><strong>DNA (Ext.):</strong> Double helix · A–T and C–G complementary base pairs</li>
-        </ul>
+    <section
+      className={s.masterSheet}
+      aria-label="Cambridge IGCSE Biology 0610 master revision sheet"
+    >
+      <div className={s.masterToolbar}>
+        <div className={s.masterTitleWrap}>
+          <Sparkles size={16} aria-hidden="true" />
+          <div>
+            <strong>Master Biology 0610 Revision Sheet (Ch. 4–7)</strong>
+            <span>Filter by chapter or turn on Quiz Blur to test active recall before exams</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          className={s.masterQuizBtn}
+          aria-pressed={quizMode}
+          onClick={() => {
+            setQuizMode((v) => !v);
+            setPeeked({});
+          }}
+        >
+          {quizMode ? <Eye size={14} aria-hidden="true" /> : <EyeOff size={14} aria-hidden="true" />}
+          <span>{quizMode ? "Reveal all answers" : "Quiz blur mode"}</span>
+        </button>
       </div>
-      <div className={s.cheatBlock}>
-        <h3>Ch. 5 · Enzymes &amp; Denaturation</h3>
-        <ul>
-          <li><strong>Protein catalysts:</strong> speed up all metabolic reactions, unchanged</li>
-          <li><strong>Specificity:</strong> active site has a <em>complementary</em> shape → ES complex</li>
-          <li><strong>Cold:</strong> low kinetic energy, slow collisions (inactive, reversible)</li>
-          <li><strong>Hot / extreme pH:</strong> DENATURES (active site changes shape — NEVER &ldquo;dies&rdquo;!)</li>
-          <li><strong>Optimum pH:</strong> Pepsin ~2 (stomach), Amylase ~7 (mouth), Trypsin ~8 (duodenum)</li>
-        </ul>
+
+      <div className={s.masterPills} role="group" aria-label="Filter master summary by chapter">
+        {(
+          [
+            { id: 0, label: "All (Ch. 4–7)" },
+            { id: 4, label: "Ch. 4 Molecules" },
+            { id: 5, label: "Ch. 5 Enzymes" },
+            { id: 6, label: "Ch. 6 Plants" },
+            { id: 7, label: "Ch. 7 Digestion" },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            aria-pressed={filter === tab.id}
+            className={s.masterPill}
+            onClick={() => setFilter(tab.id)}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
-      <div className={s.cheatBlock}>
-        <h3>Ch. 6 · Photosynthesis &amp; Leaf</h3>
-        <ul>
-          <li><strong>Balanced:</strong> 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (light &amp; chlorophyll)</li>
-          <li><strong>Mineral ions:</strong> Nitrate → amino acids/proteins; Magnesium → chlorophyll</li>
-          <li><strong>Starch leaf test:</strong> Boil → hot ethanol water bath (flame OFF!) → rinse → iodine</li>
-          <li><strong>HC Indicator (Ext.):</strong> Bright light = Purple; Normal = Red; Dark = Yellow</li>
-          <li><strong>Limiting factors:</strong> Rising slope = x-axis limits; Flat plateau = another factor limits</li>
-        </ul>
+
+      <div className={s.masterGrid}>
+        {visibleCards.map((card) => (
+          <article key={card.chapter} className={s.masterCard}>
+            <header className={s.masterCardHead}>
+              <div>
+                <h3>{card.title}</h3>
+                <p>{card.subtitle}</p>
+              </div>
+              <Link
+                href={`/biology/worksheets#chapter-${card.chapter}`}
+                className={s.masterWsBtn}
+              >
+                Ch. {card.chapter} Sheet <ArrowRight size={12} aria-hidden="true" />
+              </Link>
+            </header>
+
+            {card.formula && (
+              <div className={s.masterEqBanner}>{card.formula}</div>
+            )}
+
+            <dl className={s.masterRows}>
+              {card.rows.map((row) => {
+                const key = `${card.chapter}-${row.term}`;
+                const masked = quizMode && !peeked[key];
+                return (
+                  <div
+                    key={row.term}
+                    className={s.masterRow}
+                    data-masked={masked ? "true" : undefined}
+                    onClick={
+                      quizMode
+                        ? () => setPeeked((prev) => ({ ...prev, [key]: !prev[key] }))
+                        : undefined
+                    }
+                  >
+                    <dt>
+                      <span>{row.term}</span>
+                      {row.extended && <span className={s.masterExt}>Ext</span>}
+                    </dt>
+                    <dd>
+                      {row.swatches && !masked && (
+                        <span className={s.masterSwatches} aria-hidden="true">
+                          <span className={s.masterDot} style={{ background: row.swatches[0] }} />
+                          <span>→</span>
+                          <span className={s.masterDot} style={{ background: row.swatches[1] }} />
+                        </span>
+                      )}
+                      <span className={masked ? s.masterBlur : undefined}>
+                        {row.answer}
+                      </span>
+                      {masked && <span className={s.masterTapHint}>Tap to reveal</span>}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </article>
+        ))}
       </div>
-      <div className={s.cheatBlock}>
-        <h3>Ch. 7 · Diet, Enzymes &amp; Villi</h3>
-        <ul>
-          <li><strong>Deficiencies:</strong> Vit C → Scurvy; Vit D/Ca → Rickets; Iron → Anaemia; Fibre → Constipation</li>
-          <li><strong>Bile (NOT an enzyme!):</strong> Made in liver, stored in gall bladder; neutralises HCl + emulsifies fats</li>
-          <li><strong>Enzymes:</strong> Amylase (starch→maltose), Maltase on epithelium (maltose→glucose), Pepsin/Trypsin (protein→amino acids), Lipase (fats→fatty acids + glycerol)</li>
-          <li><strong>Villus:</strong> Microvilli SA, 1-cell wall, capillaries (glucose/amino acids → liver), lacteal (fats); most water absorbed in small intestine</li>
-        </ul>
-      </div>
-    </div>
+    </section>
   );
 }

@@ -2471,3 +2471,415 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Upgraded Biology Study Roadmap */
+.roadmapProgress {
+  height: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.roadmapProgressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: #00747d;
+  transition: width 0.25s ease;
+}
+
+.roadmapGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.65rem;
+}
+
+.roadmapCard {
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.roadmapCard[data-active="true"] {
+  border-color: #00747d;
+  background: color-mix(in srgb, #00747d 5%, var(--color-surface));
+}
+
+.roadmapMainBtn {
+  width: 100%;
+  min-height: 68px;
+  padding: 0.72rem 0.85rem 0.55rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  touch-action: manipulation;
+}
+
+.roadmapMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font: 650 0.72rem var(--font-mono);
+  color: var(--color-ink-muted);
+}
+
+.roadmapNum {
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  background: #00747d;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.roadmapDone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18rem;
+  color: #15803d;
+  font-weight: 800;
+}
+
+:global([data-theme="dark"]) .roadmapDone {
+  color: #6be0a4;
+}
+
+.roadmapTitle {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.roadmapFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.42rem 0.85rem 0.52rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  background: var(--color-surface-subtle);
+}
+
+.roadmapChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font: 700 0.7rem var(--font-mono);
+  color: #00747d;
+}
+
+:global([data-theme="dark"]) .roadmapChip {
+  color: #62dce0;
+}
+
+.roadmapWsLink {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.74rem;
+  font-weight: 750;
+  color: #00747d;
+  text-decoration: none;
+}
+
+:global([data-theme="dark"]) .roadmapWsLink {
+  color: #62dce0;
+}
+
+.roadmapWsLink:hover {
+  text-decoration: underline;
+}
+
+/* Upgraded Master Biology 0610 Revision Sheet */
+.masterSheet {
+  margin: 0.75rem 0 1rem;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, #00747d 30%, var(--color-border, #cbd5e1));
+  background: var(--color-surface);
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.masterToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.masterTitleWrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: #00747d;
+}
+
+:global([data-theme="dark"]) .masterTitleWrap {
+  color: #62dce0;
+}
+
+.masterTitleWrap strong {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.masterTitleWrap span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+
+.masterQuizBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-height: 40px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  background: var(--color-surface-subtle);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 750;
+  touch-action: manipulation;
+}
+
+.masterQuizBtn[aria-pressed="true"] {
+  background: #b32245;
+  border-color: #b32245;
+  color: #ffffff;
+}
+
+.masterPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.masterPill {
+  min-height: 40px;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  background: var(--color-surface-subtle);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+
+.masterPill[aria-pressed="true"] {
+  background: #006d76;
+  border-color: #006d76;
+  color: #ffffff;
+}
+
+.masterGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 0.8rem;
+}
+
+.masterCard {
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--ink) 11%, transparent);
+  background: var(--color-surface-subtle);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.masterCardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.7rem 0.85rem;
+  background: color-mix(in srgb, #00747d 9%, var(--color-surface));
+  border-bottom: 1px solid color-mix(in srgb, #00747d 20%, transparent);
+}
+
+.masterCardHead h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.masterCardHead p {
+  margin: 0.12rem 0 0;
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+}
+
+.masterWsBtn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.28rem 0.58rem;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 1px solid color-mix(in srgb, #00747d 30%, transparent);
+  color: #00747d;
+  font-size: 0.72rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+:global([data-theme="dark"]) .masterWsBtn {
+  color: #62dce0;
+}
+
+.masterEqBanner {
+  padding: 0.5rem 0.85rem;
+  font: 800 0.84rem var(--font-mono);
+  text-align: center;
+  color: #00575f;
+  background: color-mix(in srgb, #00747d 12%, var(--color-surface));
+  border-bottom: 1px solid color-mix(in srgb, #00747d 18%, transparent);
+}
+
+:global([data-theme="dark"]) .masterEqBanner {
+  color: #62dce0;
+}
+
+.masterRows {
+  margin: 0;
+  padding: 0.55rem 0.75rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.masterRow {
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  background: var(--color-surface);
+  padding: 0.5rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.masterRow[data-masked="true"] {
+  cursor: pointer;
+}
+
+.masterRow dt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #00747d;
+}
+
+:global([data-theme="dark"]) .masterRow dt {
+  color: #62dce0;
+}
+
+.masterExt {
+  font: 750 0.66rem var(--font-mono);
+  text-transform: uppercase;
+  padding: 0.08rem 0.38rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, #00747d 14%, var(--color-surface));
+  color: #00747d;
+}
+
+:global([data-theme="dark"]) .masterExt {
+  color: #62dce0;
+}
+
+.masterRow dd {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.46;
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.masterSwatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  font-size: 0.75rem;
+}
+
+.masterDot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  display: inline-block;
+}
+
+.masterBlur {
+  filter: blur(5px);
+  user-select: none;
+  opacity: 0.65;
+}
+
+.masterTapHint {
+  font: 700 0.7rem var(--font-mono);
+  color: #b32245;
+}
+
+/* Chapter Summary Filter & Quick Action Bar */
+.summaryControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--bio-rule) 45%, transparent);
+  background: var(--color-surface-subtle);
+}
+
+.summaryFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.summaryFilterBtn,
+.summaryActionBtn {
+  min-height: 36px;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  background: var(--bio-paper);
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+
+.summaryFilterBtn[aria-pressed="true"] {
+  background: #00747d;
+  border-color: #00747d;
+  color: #ffffff;
+}
+
+.summaryActionBtn:hover {
+  border-color: var(--bio-teal);
+}
