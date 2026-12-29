@@ -467,10 +467,15 @@ function BioMcqCard({
   const isRight = picked === q.correct;
   const audioId = `bio-ws-${chapterNumber}-mcq-${q.number}`;
   const workedAudio = getNarrationText(audioId, "worksheet", 1);
+  const dataHeaders =
+    Array.isArray(q.tableHeaders) && q.tableHeaders.length > 0
+      ? q.tableHeaders[0].toLowerCase() === "row"
+        ? q.tableHeaders.slice(1)
+        : q.tableHeaders
+      : [];
   const isTableMcq =
-    Array.isArray(q.tableHeaders) &&
-    q.tableHeaders.length > 0 &&
-    q.options.every((o) => Array.isArray(o.cols) && o.cols.length === q.tableHeaders!.length);
+    dataHeaders.length > 0 &&
+    q.options.every((o) => Array.isArray(o.cols) && o.cols.length === dataHeaders.length);
 
   return (
     <li className={s.card}>
@@ -498,8 +503,8 @@ function BioMcqCard({
           <table className={s.camTable}>
             <thead>
               <tr>
-                <th scope="col">Option</th>
-                {q.tableHeaders!.map((h) => (
+                <th scope="col">Row</th>
+                {dataHeaders.map((h) => (
                   <th key={h} scope="col">
                     {h}
                   </th>

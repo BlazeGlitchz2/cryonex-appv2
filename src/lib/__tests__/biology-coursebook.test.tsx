@@ -122,6 +122,16 @@ describe("Cambridge IGCSE Biology 4th Edition coursebook, visuals, worksheets & 
         for (const c of chunks) {
           expect(encoder.encode(c).length, `${id} byte limit`).toBeLessThanOrEqual(200);
         }
+        if (/\bwhich row\b/i.test(mcq.prompt) || mcq.tableHeaders) {
+          expect(mcq.tableHeaders?.length, `${id} missing tableHeaders`).toBeGreaterThanOrEqual(2);
+          const dataCols =
+            mcq.tableHeaders![0].toLowerCase() === "row"
+              ? mcq.tableHeaders!.length - 1
+              : mcq.tableHeaders!.length;
+          for (const opt of mcq.options) {
+            expect(opt.cols?.length, `${id} option ${opt.letter} cols mismatch`).toBe(dataCols);
+          }
+        }
       }
 
       for (const sq of ws.structured) {
