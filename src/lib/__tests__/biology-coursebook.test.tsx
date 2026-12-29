@@ -59,7 +59,7 @@ describe("Cambridge IGCSE Biology 4th Edition coursebook, visuals, worksheets & 
       expect(fs.statSync(abs).size, `Empty Biology image: ${src}`).toBeGreaterThan(5_000);
     }
 
-    // Verify Chapter 4 & Chapter 5 video walkthroughs and posters exist on disk
+    // Verify Chapter 4, 5 & 6 video walkthroughs, posters, and English WebVTT subtitles exist on disk
     for (const asset of [
       "study-media/biology/ch4-biological-molecules.mp4",
       "study-media/biology/ch4-biological-molecules-poster.jpg",
@@ -71,6 +71,18 @@ describe("Cambridge IGCSE Biology 4th Edition coursebook, visuals, worksheets & 
       const abs = path.join(PUBLIC_DIR, asset);
       expect(fs.existsSync(abs), `Missing Biology media: ${asset}`).toBe(true);
       expect(fs.statSync(abs).size, `Empty Biology media: ${asset}`).toBeGreaterThan(20_000);
+    }
+
+    for (const vtt of [
+      "study-media/biology/ch4-biological-molecules.vtt",
+      "study-media/biology/ch5-enzymes.vtt",
+      "study-media/biology/ch6-plant-nutrition.vtt",
+    ]) {
+      const abs = path.join(PUBLIC_DIR, vtt);
+      expect(fs.existsSync(abs), `Missing Biology subtitles: ${vtt}`).toBe(true);
+      const raw = fs.readFileSync(abs, "utf8");
+      expect(raw.startsWith("WEBVTT"), `Invalid WebVTT header: ${vtt}`).toBe(true);
+      expect(raw.length, `Too short WebVTT: ${vtt}`).toBeGreaterThan(500);
     }
   });
 
@@ -179,16 +191,20 @@ describe("Cambridge IGCSE Biology 4th Edition coursebook, visuals, worksheets & 
       if (id === "bio-ch4-molecules") {
         expect(html).toContain("ch4-biological-molecules.mp4");
         expect(html).toContain("ch4-biological-molecules-poster.jpg");
+        expect(html).toContain("ch4-biological-molecules.vtt");
       }
       if (id === "bio-ch5-enzymes") {
         expect(html).toContain("ch5-enzymes.mp4");
         expect(html).toContain("ch5-enzymes-poster.jpg");
+        expect(html).toContain("ch5-enzymes.vtt");
       }
       if (id === "bio-ch6-plant") {
         const video = doc.querySelector("video");
         expect(video?.getAttribute("poster")).toBe("/study-media/biology/ch6-plant-nutrition-poster.jpg");
         expect(video?.querySelector("source")?.getAttribute("src")).toBe("/study-media/biology/ch6-plant-nutrition.mp4");
+        expect(video?.querySelector("track")?.getAttribute("src")).toBe("/study-media/biology/ch6-plant-nutrition.vtt");
       }
+      expect(html).not.toMatch(/\b(peptide bonds?|chlorosis|chyme|cellulase|uracil|ATP)\b/i);
       for (const sec of guide.sections) {
         expect(sec.stepChain?.steps.length, `${id} ${sec.section} stepChain`).toBeGreaterThanOrEqual(4);
         const content = doc.getElementById(`bio-sec-${sec.section.replace(".", "-")}`)?.textContent;

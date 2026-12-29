@@ -49,7 +49,7 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
           {
             wrong: "Plants only carry out photosynthesis in the day and only respire at night.",
             right: "Plants respire continuously 24 hours a day, and in bright light the rate of photosynthesis exceeds respiration.",
-            why: "Living plant cells always need ATP from respiration; net gas exchange simply reverses in sunlight.",
+            why: "Living plant cells always need energy from respiration; net gas exchange simply reverses in sunlight.",
           },
           {
             wrong: "Nitrate ions are needed to make chlorophyll.",
@@ -92,7 +92,7 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
         explain: [
           "**Photosynthesis** is the process by which plants **synthesise carbohydrates from raw materials using energy from light**. Inside green plant cells sit tiny organelles called **chloroplasts**, packed with the green pigment **chlorophyll**. In Cambridge mark schemes, describe chlorophyll's job with exact energy language: **chlorophyll transfers energy from light into energy in chemicals (glucose)** for the synthesis of carbohydrates. Never say chlorophyll 'makes' energy — energy is transferred, never created!",
           "A leaf makes far more **glucose** on a sunny afternoon than it can use immediately, so plants convert glucose into **five essential products** (learn all 5!): **(1) Respiration** — glucose is broken down inside cells to release energy; **(2) Starch** — an **insoluble** energy store inside chloroplasts and tubers (insoluble means it stays put and does NOT affect cell water potential/osmosis!); **(3) Cellulose** — tough straight glucose chains that build plant **cell walls**; **(4) Sucrose** — soluble sugar transported through **phloem** vessels to growing roots, seeds, and fruits; **(5) Nectar** — sweet solution in flowers that attracts insects for pollination.",
-          "Glucose contains only **C, H, and O** — so to build proteins and fresh chlorophyll, plants must absorb **mineral ions** from soil water via their roots (often by active transport). Two mineral ions are tested constantly on Cambridge 0610: **(1) Nitrate ions (`NO₃⁻`)** supply nitrogen to make **amino acids**, which link into **proteins** — without nitrate, growth is severely **stunted** (small weak stems and small leaves). **(2) Magnesium ions (`Mg²⁺`)** are an essential building block of **chlorophyll** — without magnesium, the plant cannot build green pigment, so leaves turn **yellow** (chlorosis, Figure 6.7) and photosynthesise slowly!",
+          "Glucose contains only **C, H, and O** — so to build proteins and fresh chlorophyll, plants must absorb **mineral ions** from soil water via their roots (often by active transport). Two mineral ions are tested constantly on Cambridge 0610: **(1) Nitrate ions (`NO₃⁻`)** supply nitrogen to make **amino acids**, which link into **proteins** — without nitrate, growth is severely **stunted** (small weak stems and small leaves). **(2) Magnesium ions (`Mg²⁺`)** are an essential building block of **chlorophyll** — without magnesium, the plant cannot build green pigment, so leaves turn **yellow** (Figure 6.7) and photosynthesise slowly!",
         ],
         comparisonTable: {
           title: "Mineral Ions & Carbohydrate Fates · Zero-Confusion Exam Table",
@@ -102,7 +102,7 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
             ["Sucrose", "Transported in phloem vessels", "Soluble, less reactive sugar moved from leaves to roots/fruits"],
             ["Cellulose", "Builds plant cell walls", "Strong straight chains give structural support and prevent bursting"],
             ["Nitrate ions (NO₃⁻)", "Used to make amino acids → proteins", "Deficiency → stunted growth (cannot make enzymes & new cell proteins)"],
-            ["Magnesium ions (Mg²⁺)", "Used to make chlorophyll", "Deficiency → yellow leaves (chlorosis) → less light absorbed → poor growth"],
+            ["Magnesium ions (Mg²⁺)", "Used to make chlorophyll", "Deficiency → yellowing of leaves → less light absorbed → poor growth"],
           ],
         },
         keyWords: [
@@ -119,7 +119,7 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
           },
           {
             q: "2. A tomato plant has stunted stems and pale yellow leaves. Name BOTH missing mineral ions and explain each symptom.",
-            a: "Lack of **nitrate ions** reduces amino acid & protein synthesis → stunted growth. Lack of **magnesium ions** reduces chlorophyll production → yellow leaves (chlorosis).",
+            a: "Lack of **nitrate ions** reduces amino acid & protein synthesis → stunted growth. Lack of **magnesium ions** reduces chlorophyll production → yellowing of leaves.",
           },
         ],
         examTip:
@@ -423,7 +423,7 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
       "State that nutrients are absorbed in the small intestine and most water is absorbed in the small intestine (with some also in the colon)",
     ],
     extendedObjectives: [
-      "Outline the dual role of bile: (1) physically emulsifying fats/oils into tiny droplets to increase surface area for lipase, and (2) neutralising acidic chyme from the stomach to provide an alkaline pH for small-intestine enzymes",
+      "Outline the dual role of bile: (1) physically emulsifying fats/oils into tiny droplets to increase surface area for lipase, and (2) neutralising the acidic mixture from the stomach to provide an alkaline pH for small-intestine enzymes",
       "Describe starch digestion in two stages: amylase breaks starch → maltose, then maltase on the epithelial membranes of the small intestine breaks maltose → glucose",
       "Distinguish the two proteases: pepsin acts in acidic conditions in the stomach; trypsin acts in alkaline conditions in the small intestine",
       "Describe the structure of a villus and explain how villi, microvilli, one-cell-thick epithelium, blood capillaries (to hepatic portal vein), and lacteals adapt the ileum for rapid absorption",
@@ -454,7 +454,7 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
           {
             wrong: "Dietary fibre is digested to release energy.",
             right: "Dietary fibre (cellulose) is not digested by humans; it adds bulk to stimulate peristalsis and prevent constipation.",
-            why: "Humans lack cellulase, so fibre provides zero energy and acts purely mechanically.",
+            why: "Humans cannot digest cellulose, so fibre provides zero energy and acts purely mechanically.",
           },
         ],
         stepChain: {
@@ -502,7 +502,7 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
           },
         ],
         examTip:
-          "NEVER say fibre gives you energy! Humans lack the enzyme cellulase to digest cellulose — fibre works purely mechanically by stimulating **peristalsis**.",
+          "NEVER say fibre gives you energy! Humans cannot digest cellulose — fibre works purely mechanically by stimulating **peristalsis**.",
       },
       {
         section: "7.2",
@@ -547,7 +547,7 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
           headers: ["Organ", "Food Passes Through?", "Main Function(s)"],
           rows: [
             ["Mouth & Salivary glands", "Mouth: YES · Glands: NO", "Ingestion; teeth chew (physical); salivary amylase starts starch → maltose"],
-            ["Oesophagus", "YES", "Muscular tube carrying swallowed food bolus to stomach by peristalsis"],
+            ["Oesophagus", "YES", "Muscular tube carrying swallowed food down to the stomach"],
             ["Stomach", "YES", "Muscular walls churn food (physical); HCl kills bacteria & gives pH 2 for pepsin (protein digestion)"],
             ["Liver & Gall bladder", "NO (associated organs)", "Liver MAKES bile; gall bladder STORES bile & releases it via bile duct into duodenum"],
             ["Pancreas", "NO (associated organ)", "Secretes alkaline pancreatic juice (amylase, trypsin, lipase) into duodenum via pancreatic duct"],
@@ -579,7 +579,7 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
         section: "7.3",
         title: "Physical & chemical digestion (Teeth, Bile & Enzymes)",
         audioScript:
-          "Section 7.3: Physical and chemical digestion. Physical digestion breaks food into smaller pieces WITHOUT any chemical change to the food molecules. Why? Because chopping big lumps into tiny fragments massively increases the surface area exposed for enzymes in chemical digestion! Three places do physical digestion: first, your four types of human teeth — chisel-shaped incisors bite and cut, pointed canines tear, and wide uneven premolars and molars crush and grind; second, muscular stomach walls churn food into liquid chyme; third, in the Extended syllabus, bile salts emulsify large fat globules into thousands of microscopic fat droplets, boosting surface area for lipase. Also know tooth anatomy from outside in: hard protective enamel, underlying dentine, living central pulp with nerves and blood vessels, plus gum, cement, and anchoring fibres in the jawbone. Now look at chemical digestion: breaking large insoluble molecules into small soluble molecules that can be absorbed. Three chemical families are digested at specific organs and pH values. First, starch: salivary and pancreatic amylase break starch into maltose, and then maltase embedded on the epithelial membranes of the small intestine breaks maltose into glucose. Second, protein: in the stomach, hydrochloric acid kills harmful microorganisms and creates acidic pH 2 for pepsin; then in the duodenum, alkaline bile neutralises stomach acid so pancreatic trypsin digests proteins into amino acids. Third, fats: after bile emulsifies them, pancreatic lipase breaks fats into fatty acids and glycerol. Remember the golden rule: bile is NOT an enzyme!",
+          "Section 7.3: Physical and chemical digestion. Physical digestion breaks food into smaller pieces WITHOUT any chemical change to the food molecules. Why? Because chopping big lumps into tiny fragments massively increases the surface area exposed for enzymes in chemical digestion! Three places do physical digestion: first, your four types of human teeth — chisel-shaped incisors bite and cut, pointed canines tear, and wide uneven premolars and molars crush and grind; second, muscular stomach walls churn food into a liquid mixture; third, in the Extended syllabus, bile emulsifies large fat globules into thousands of microscopic fat droplets, boosting surface area for lipase. Also know tooth anatomy from outside in: hard protective enamel, underlying dentine, living central pulp with nerves and blood vessels, plus gum, cement, and anchoring fibres in the jawbone. Now look at chemical digestion: breaking large insoluble molecules into small soluble molecules that can be absorbed. Three chemical families are digested at specific organs and pH values. First, starch: salivary and pancreatic amylase break starch into maltose, and then maltase embedded on the epithelial membranes of the small intestine breaks maltose into glucose. Second, protein: in the stomach, hydrochloric acid kills harmful microorganisms and creates acidic pH 2 for pepsin; then in the duodenum, alkaline bile neutralises stomach acid so pancreatic trypsin digests proteins into amino acids. Third, fats: after bile emulsifies them, pancreatic lipase breaks fats into fatty acids and glycerol. Remember the golden rule: bile is NOT an enzyme!",
         easyHook:
           "**Physical digestion** = smashing a big LEGO block into tiny separate chunks (bigger surface area, same molecules). **Chemical digestion** = snapping the chemical bonds between the bricks using **enzymes**!",
         analogy:
@@ -605,7 +605,7 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
           title: "Why pH Switches From Acid (pH 2) to Alkali (pH 8) Along Your Gut",
           steps: [
             { label: "Mouth (pH ~7)", detail: "Teeth cut/grind (physical); salivary amylase starts starch → maltose." },
-            { label: "Stomach (pH ~2 via HCl)", detail: "Muscles churn; HCl kills harmful bacteria AND gives acidic optimum pH for pepsin (protein → polypeptides)." },
+            { label: "Stomach (pH ~2 via HCl)", detail: "Muscles churn; HCl kills harmful bacteria AND gives acidic optimum pH for pepsin (protein → amino acids)." },
             { label: "Duodenum (pH ~8 via Bile)", detail: "Alkaline bile neutralises stomach acid AND emulsifies fats (NOT an enzyme!); pancreatic amylase, trypsin & lipase act at peak speed." },
             { label: "Small-Intestine Epithelium", detail: "Membrane-bound maltase completes the final step: maltose → absorbable glucose!" },
           ],
@@ -632,7 +632,7 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
         },
         explain: [
           "**Physical digestion** is the breakdown of food into smaller pieces **without chemical change to the food molecules** — its entire purpose is to **increase the surface area of food** for enzymes in chemical digestion! Start in the mouth with the **four types of human teeth (Figure 7.11)**: sharp chisel-edged **incisors** bite and cut food; pointed **canines** tear and hold food; broad ridged **premolars** and **molars** crush and grind food. Know every label on a **tooth cross-section (Figure 7.10)**: ultra-hard outer **enamel** protects the crown; bone-like **dentine** lies underneath; the hollow centre holds living **pulp** containing **nerves** (pain/temperature sensors) and **blood vessels** (feeding living dentine cells); **gum** surrounds the neck; and **cement** + tough **fibres** anchor the root securely into the **jawbone**!",
-          "Physical digestion continues in two more places: the muscular **stomach** churns and mixes swallowed food with gastric juice, and in the **duodenum**, **bile** performs a vital Extended physical job: **bile salts emulsify** large globs of fat into thousands of microscopic droplets — dramatically increasing **surface area** so lipase works much faster! Meanwhile, check the two pH-control chemicals examiners ALWAYS ask about: **(1) Hydrochloric acid (HCl)** in stomach gastric juice has TWO jobs — **killing harmful microorganisms (bacteria)** swallowed with food, AND providing the **acidic optimum pH (~2)** for the stomach protease **pepsin**. **(2) Bile** (made in the liver, stored in the gall bladder) is an **alkaline mixture** that **neutralises** acidic chyme leaving the stomach, creating the slightly alkaline pH (~8) needed for pancreatic enzymes (**trypsin, amylase, lipase**) in the duodenum!",
+          "Physical digestion continues in two more places: the muscular **stomach** churns and mixes swallowed food with gastric juice, and in the **duodenum**, **bile** performs a vital Extended physical job: **bile emulsifies** large globs of fat into thousands of microscopic droplets — dramatically increasing **surface area** so lipase works much faster! Meanwhile, check the two pH-control chemicals examiners ALWAYS ask about: **(1) Hydrochloric acid (HCl)** in stomach gastric juice has TWO jobs — **killing harmful microorganisms (bacteria)** swallowed with food, AND providing the **acidic optimum pH (~2)** for the stomach protease **pepsin**. **(2) Bile** (made in the liver, stored in the gall bladder) is an **alkaline mixture** that **neutralises** the acidic mixture leaving the stomach, creating the slightly alkaline pH (~8) needed for pancreatic enzymes (**trypsin, amylase, lipase**) in the duodenum!",
           "**Chemical digestion** breaks **large insoluble molecules** into **small soluble molecules** so they can be absorbed (Figure 7.12). Study the master enzyme table below carefully — for Extended 0610, notice TWO high-mark specifics: **(1) Starch takes TWO enzymes** — **amylase** (secreted by salivary glands into the mouth AND by the pancreas into the duodenum) breaks starch into **maltose**, then **maltase** anchored directly on the **membranes of the epithelium lining the small intestine** finishes breaking maltose into **glucose**! **(2) Proteins use TWO pH-matched proteases** — **pepsin** secreted by stomach walls works at acidic pH 2, and **trypsin** secreted by the pancreas works in alkaline conditions in the duodenum, breaking proteins into **amino acids**! And **lipase** (from the pancreas into the duodenum) hydrolyses emulsified fats into **fatty acids and glycerol**.",
         ],
         comparisonTable: {
@@ -642,8 +642,8 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
             ["Salivary amylase", "Salivary glands", "Mouth", "Neutral (~7)", "Starch → Maltose (simple reducing sugar)"],
             ["Pancreatic amylase", "Pancreas", "Small intestine (duodenum)", "Slightly alkaline (~8)", "Starch → Maltose"],
             ["Maltase (Extended)", "Small-intestine epithelial cells", "Membranes of small-intestine epithelium", "Alkaline (~8)", "Maltose → Glucose"],
-            ["Pepsin (protease)", "Stomach wall (gastric glands)", "Stomach", "Acidic (~2, via HCl)", "Protein → Polypeptides / Amino acids"],
-            ["Trypsin (protease, Ext.)", "Pancreas", "Small intestine (duodenum)", "Slightly alkaline (~8)", "Protein → Polypeptides / Amino acids"],
+            ["Pepsin (protease)", "Stomach wall (gastric glands)", "Stomach", "Acidic (~2, via HCl)", "Protein → Amino acids"],
+            ["Trypsin (protease, Ext.)", "Pancreas", "Small intestine (duodenum)", "Slightly alkaline (~8)", "Protein → Amino acids"],
             ["Lipase", "Pancreas", "Small intestine (duodenum)", "Slightly alkaline (~8)", "Fats & oils → Fatty acids + Glycerol"],
             ["Bile (NOT an enzyme!)", "Made in liver · Stored in gall bladder", "Small intestine (duodenum)", "Alkaline", "Physical emulsification of fats + neutralises stomach HCl"],
           ],
@@ -663,7 +663,7 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
           steps: [
             {
               heading: "Step 1 · Bile's alkaline neutralisation role [1 mark]",
-              body: "Bile is alkaline, so it neutralises the acidic mixture (HCl + chyme) arriving from the stomach, providing an optimum alkaline pH for pancreatic lipase.",
+              body: "Bile is alkaline, so it neutralises the acidic mixture arriving from the stomach, providing an optimum alkaline pH for pancreatic lipase.",
             },
             {
               heading: "Step 2 · Bile's physical emulsification role [2 marks]",
@@ -675,7 +675,7 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
             },
           ],
           answer:
-            "Bile neutralises acidic chyme from the stomach to provide optimum alkaline pH for lipase, and emulsifies large fat globules into tiny droplets to increase surface area; lipase then chemically digests fats into fatty acids and glycerol.",
+            "Bile neutralises the acidic mixture from the stomach to provide optimum alkaline pH for lipase, and emulsifies large fat globules into tiny droplets to increase surface area; lipase then chemically digests fats into fatty acids and glycerol.",
         },
         quickQuestions: [
           {
@@ -788,7 +788,7 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
         watchOut: "Writing that starch goes straight to glucose via amylase in an Extended Paper 4 question — always include **maltose** and **maltase**!",
         warmUp: {
           q: "If a gallstone blocks the bile duct, explain TWO reasons why fat digestion slows down in the duodenum.",
-          a: "(1) Fats are not emulsified into small droplets, so surface area for lipase stays low; (2) acidic stomach chyme is not neutralised, so lipase is not at its optimum alkaline pH.",
+          a: "(1) Fats are not emulsified into small droplets, so surface area for lipase stays low; (2) the acidic mixture from the stomach is not neutralised, so lipase is not at its optimum alkaline pH.",
         },
       },
       {

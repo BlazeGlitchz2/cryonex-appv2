@@ -67,7 +67,7 @@ const REAGENTS: Record<
     negHex: "#3B82F6",
     posLabel: "Turns lilac / purple",
     posHex: "#7C3AED",
-    explain: "Biuret reacts cold with peptide bonds in proteins, turning blue → lilac/purple.",
+    explain: "Biuret reacts cold with proteins, turning blue → lilac/purple.",
   },
   ethanol: {
     name: "Ethanol + cold water",
@@ -580,9 +580,9 @@ const GUT_STAGES = [
   {
     name: "2. Stomach",
     ph: "pH ~2 (Acidic HCl)",
-    physical: "Muscular walls churn and mix food with gastric juice into liquid chyme.",
+    physical: "Muscular walls churn and mix food with gastric juice.",
     chemical: "HCl kills harmful bacteria & provides pH 2 for pepsin (protease): protein → polypeptides / amino acids.",
-    absorption: "Minimal — chyme passes through a sphincter into the duodenum.",
+    absorption: "Minimal — the acidic food mixture passes through a sphincter into the duodenum.",
   },
   {
     name: "3. Duodenum",

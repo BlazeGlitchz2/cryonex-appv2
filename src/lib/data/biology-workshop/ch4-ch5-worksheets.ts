@@ -29,7 +29,7 @@ export const CH4_AND_CH5_WORKSHEETS: BioChapterWorksheet[] = [
         frequency: "Very High (90%+)",
         marks: "1–4 marks",
         howToSpot: "Given one strand (A–C–T–T–C–A–G–T–C) or one percentage (e.g. 21% G) and asked for opposite strand or %T.",
-        examinerTrap: "Using Uracil (U) instead of Thymine (T), or forgetting to divide (100 − 2×given) by 2!",
+        examinerTrap: "Swapping A/T with C/G, or forgetting to divide (100 − 2×given) by 2!",
       },
       {
         title: "Energy Reserves Data Table & DCPIP Concentration",
@@ -58,7 +58,7 @@ export const CH4_AND_CH5_WORKSHEETS: BioChapterWorksheet[] = [
           { letter: "D", text: "starch, fats and oils" },
         ],
         correct: "A",
-        explanation: "Cellulose (plant cell walls), glycogen (animal liver/muscle store), and starch (plant store) are all polysaccharides built exclusively from glucose subunits.",
+        explanation: "Cellulose (plant cell walls), glycogen (animal liver/muscle store), and starch (plant store) are all large carbohydrates built exclusively from glucose subunits.",
         deep: {
           inPlainEnglish: "Pick the row that contains ONLY giant carbohydrates (zero fats, zero proteins).",
           conceptFromZero: "Glucose is the monomer for three polymers: starch (plant store), glycogen (animal store), and cellulose (plant cell walls).",
@@ -333,7 +333,7 @@ export const CH4_AND_CH5_WORKSHEETS: BioChapterWorksheet[] = [
             finalAnswer: "Add Biuret reagent at room temperature (no heating) and shake; a colour change from blue to purple/lilac confirms protein.",
             deep: {
               inPlainEnglish: "Name Biuret, specify cold, and state BOTH starting blue and final purple.",
-              conceptFromZero: "Biuret reagent reacts with peptide bonds linking amino acids in proteins.",
+              conceptFromZero: "Biuret reagent turns from blue to purple/lilac when protein is present.",
               steps: [
                 "Name Biuret reagent.",
                 "State no heating needed.",
@@ -525,7 +525,7 @@ export const CH4_AND_CH5_WORKSHEETS: BioChapterWorksheet[] = [
                 "Bonds join pairs of bases between strands.",
                 "A pairs with T; C pairs with G.",
               ],
-              watchOut: "Never write Uracil (U) — DNA uses T, not U.",
+              watchOut: "Always double-check A pairs with T and C pairs with G — never mix the two pairs.",
             },
           },
           {

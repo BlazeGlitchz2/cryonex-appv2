@@ -206,7 +206,7 @@ export const BIOLOGY_BOOK_VISUALS: Record<string, BiologyChapterVisuals> = {
           src: "/books/biology-figures/ch6_61_magnesium.jpg",
           figure: "Figure 6.7",
           caption:
-            "Magnesium deficiency (chlorosis): without Mg²⁺ ions, the plant cannot build green chlorophyll, so leaves turn yellow and photosynthesise poorly.",
+            "Magnesium deficiency: without Mg²⁺ ions, the plant cannot build green chlorophyll, so leaves turn yellow and photosynthesise poorly.",
           afterParagraph: 2,
         },
       ],

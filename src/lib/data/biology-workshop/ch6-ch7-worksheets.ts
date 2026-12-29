@@ -97,7 +97,7 @@ export const CH6_AND_CH7_WORKSHEETS: BioChapterWorksheet[] = [
         paperCode: "0610/23/M/J/23 · Pattern",
         sourceLabel: "Mineral ion deficiencies",
         prompt: "A potted plant develops yellow leaves and very weak, stunted stems. Which two mineral ions are deficient in the soil?",
-        tableHeaders: ["Row", "Yellow leaves (chlorosis)", "Stunted growth"],
+        tableHeaders: ["Row", "Yellow leaves", "Stunted growth"],
         options: [
           { letter: "A", text: "Nitrate ions | Magnesium ions", cols: ["Nitrate ions", "Magnesium ions"] },
           { letter: "B", text: "Magnesium ions | Nitrate ions", cols: ["Magnesium ions", "Nitrate ions"] },
@@ -540,7 +540,7 @@ export const CH6_AND_CH7_WORKSHEETS: BioChapterWorksheet[] = [
               "[B1] Nitrate ions are required to make amino acids / proteins",
               "[B1] Lack of nitrate causes stunted growth (fewer enzymes & new cells)",
               "[B1] Magnesium ions are required to make chlorophyll",
-              "[B1] Lack of magnesium causes yellow leaves (chlorosis) → less light absorbed → less photosynthesis & less glucose for growth",
+              "[B1] Lack of magnesium causes yellowing of leaves → less light absorbed → less photosynthesis & less glucose for growth",
             ],
             finalAnswer: "Nitrate ions are needed to make amino acids and proteins, so deficiency causes stunted growth. Magnesium ions are needed to make chlorophyll, so deficiency causes yellow leaves, less light absorption, and reduced photosynthesis.",
             deep: {
@@ -598,7 +598,7 @@ export const CH6_AND_CH7_WORKSHEETS: BioChapterWorksheet[] = [
     ],
     quickRules: [
       "Deficiencies: Vit C → Scurvy  |  Vit D / Calcium → Rickets  |  Iron → Anaemia  |  No Fibre → Constipation",
-      "Bile (made in LIVER, stored in GALL BLADDER, NOT an enzyme!): (1) emulsifies fats (physical), (2) neutralises acidic chyme",
+      "Bile (made in LIVER, stored in GALL BLADDER, NOT an enzyme!): (1) emulsifies fats (physical), (2) neutralises stomach acid",
       "Extended Enzymes: Amylase (starch→maltose), Maltase on ileum epithelium (maltose→glucose), Pepsin pH 2 & Trypsin pH 8 (protein→amino acids), Lipase (fats→fatty acids + glycerol)",
       "Villi (ileum): microvilli huge SA, 1-cell-thick epithelium, blood capillaries (glucose/amino acids → hepatic portal vein → liver), lacteal (fatty acids + glycerol); MOST water absorbed in small intestine",
     ],
@@ -706,7 +706,7 @@ export const CH6_AND_CH7_WORKSHEETS: BioChapterWorksheet[] = [
           { letter: "D", text: "An enzyme on the ileum wall that breaks maltose into glucose" },
         ],
         correct: "B",
-        explanation: "Bile is made in the liver (stored in the gall bladder), is NOT an enzyme, neutralises acidic chyme from the stomach, and emulsifies large fat droplets into small droplets.",
+        explanation: "Bile is made in the liver (stored in the gall bladder), is NOT an enzyme, neutralises the acidic mixture from the stomach, and emulsifies large fat droplets into small droplets.",
         deep: {
           inPlainEnglish: "Liver MAKES bile · Gall bladder STORES bile · Emulsifies fats + neutralises HCl (NOT an enzyme!).",
           conceptFromZero: "Only lipase breaks fat molecules chemically into fatty acids and glycerol.",
@@ -1005,7 +1005,7 @@ export const CH6_AND_CH7_WORKSHEETS: BioChapterWorksheet[] = [
             prompt: "A gallstone blocks a patient's bile duct. Explain TWO reasons why fat digestion in the duodenum slows down dramatically, and name the enzyme that chemically digests fats.",
             markScheme: [
               "[B1] No bile reaches the duodenum → fats are NOT emulsified into small droplets, so surface area for lipase remains small",
-              "[B1] Acidic chyme from the stomach is NOT neutralised → pH stays too acidic (away from lipase's alkaline optimum, reducing activity / denaturing lipase)",
+              "[B1] Acidic mixture from the stomach is NOT neutralised → pH stays too acidic (away from lipase's alkaline optimum, reducing activity / denaturing lipase)",
               "[B1] Lipase chemically breaks down fats into fatty acids and glycerol",
             ],
             finalAnswer: "Without bile, fats are not emulsified (smaller surface area) and stomach acid is not neutralised (sub-optimal acidic pH for enzymes). Lipase is the enzyme that chemically breaks fats into fatty acids and glycerol.",

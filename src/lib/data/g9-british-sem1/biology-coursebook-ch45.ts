@@ -94,7 +94,7 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
               fromHex: "#3B82F6",
               toColorName: "Lilac / Purple",
               toHex: "#7C3AED",
-              note: "Detects peptide bonds linking amino acids together.",
+              note: "Detects proteins (stays blue if only free amino acids are present).",
             },
             {
               label: "Fats & oils (lipids)",
@@ -130,7 +130,7 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
           "**Glucose** is a small, soluble sugar made of carbon, hydrogen and oxygen (`C₆H₁₂O₆`). Cells use it in respiration to release energy. Many glucose molecules, or **monomers**, can join into a large **polymer**. Plants store glucose as insoluble **starch**. This keeps the concentration of dissolved particles low, so less water enters by osmosis than if the same amount of glucose were free. Animals store **glycogen** in liver and muscle cells. In plant cell walls, straight **cellulose** chains form strong fibres that resist stretching when water enters.",
           "Test separate portions of the food. Add **iodine solution** to one. A change from orange-brown to **blue-black** shows starch is present. Add blue **Benedict’s solution** to the other and heat in a hot water bath. A **reducing sugar**, such as glucose or maltose, reacts with the reagent to form a coloured solid called a **precipitate**. With the same volumes and heating conditions, a green result indicates less reducing sugar than a brick-red result. Starch alone gives a positive iodine test and leaves Benedict’s solution blue.",
           "**Fats and oils** contain carbon, hydrogen and oxygen. Each molecule consists of **one glycerol** joined to **three fatty acids**. Fat stores more energy per gram than carbohydrate. Under a seal’s skin, it also slows heat loss to cold water. To detect fat, shake the food with **ethanol**, which dissolves the fat. Add the clear extract to water. Fat is insoluble in water, so tiny droplets form and scatter light. This produces the **milky-white emulsion** shown below.",
-          "**Amino acids** contain nitrogen as well as carbon, hydrogen and oxygen. Cells select from 20 common types and link them with **peptide bonds**. The order of the amino acids determines how a chain folds. Its shape helps a protein do a particular job, such as binding oxygen in haemoglobin or binding a substrate in an enzyme. **Biuret reagent** detects peptide bonds. It changes from blue to lilac or purple with protein and stays blue with a solution of free amino acids.",
+          "**Amino acids** contain nitrogen as well as carbon, hydrogen and oxygen. Cells select from 20 common types and join them into long chains. The order of the amino acids determines how a chain folds. Its shape helps a protein do a particular job, such as binding oxygen in haemoglobin or binding a substrate in an enzyme. **Biuret reagent** detects proteins: it changes from blue to lilac or purple with protein and stays blue with free amino acids.",
           "Add fruit juice one drop at a time to **DCPIP**. Vitamin C turns the blue dye **colourless**. Use equal volumes of the same DCPIP solution and the same drop size for each juice. The same amount of vitamin C is needed to reach the end point each time. A juice that needs fewer drops supplies that amount in a smaller volume, so its vitamin C concentration is higher.",
           "A **solvent** is a liquid in which other substances dissolve. Glucose dissolved in the water of blood plasma travels from the small intestine to cells. Inside cells, dissolved molecules can move and collide with enzymes, allowing reactions to take place. In plants, water carries dissolved mineral ions from roots to leaves in the xylem.",
         ],
@@ -514,7 +514,7 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
         },
         explain: [
           "A reaction’s **rate** tells you how much substrate is used or how much product forms per unit time. Hydrogen peroxide forms during metabolism and can damage cells if it builds up. It breaks down slowly by itself. **Catalase** speeds up this reaction, producing water and oxygen fast enough to protect the cell. A **catalyst** increases reaction rate and is unchanged at the end. **Enzymes** are proteins that act as biological catalysts.",
-          "Start with **lactose**, the sugar in milk. This is the **substrate**. It moves at random until it collides with a lactase molecule in a suitable orientation. Its shape fits a small region of lactase called the **active site**. The two bind to form a temporary **enzyme–substrate complex**. With the substrate held in position, the reaction needs less energy to get started. Lactose reacts with water to form two **products**, glucose and galactose. Both leave. The same lactase molecule can now bind another lactose molecule.",
+          "Start with **lactose**, the sugar in milk. This is the **substrate**. It moves at random until it collides with a lactase molecule in a suitable orientation. Its shape fits a small region of lactase called the **active site**. The two bind to form a temporary **enzyme–substrate complex**. Lactose is broken down into two smaller simple sugar **products**. Both leave, and the same lactase molecule can now bind another lactose molecule.",
           "Amylase and lactose can collide, but the active site of amylase is **not complementary** to lactose. The substrate cannot bind in the position needed for the reaction. Extra amylase increases the number of collisions without producing the right complex. This is **specificity**. For the same reason, a detergent needs a protease for egg protein and a lipase for grease.",
           "Imagine a fixed amount of lactase in milk at a steady temperature and pH. At first, lactose molecules are plentiful. As more are converted into products, fewer remain to collide with active sites. Fewer complexes form each second, so the reaction slows. If adding more lactose restarts the reaction, you have evidence that **active enzyme remains**.",
         ],
@@ -670,7 +670,7 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
           "For 'pH where BOTH X and Y are active', pick any pH value inside the overlap where BOTH curves are strictly above zero!",
         ],
         modelPhrase:
-          "Enzyme X is pepsin, a protease that breaks proteins into shorter peptides in the acidic stomach (optimum near pH 2). Enzyme Y is salivary amylase, which breaks starch down into maltose.",
+          "Enzyme X is pepsin, a protease that breaks proteins down into amino acids in the acidic stomach (optimum near pH 2). Enzyme Y is salivary amylase, which breaks starch down into maltose.",
         watchOut: "Picking the peak of X when asked where BOTH X and Y are active — check that BOTH curves are above the x-axis at your chosen pH!",
         warmUp: {
           q: "On Fig. 2.1, Enzyme X is active from pH 1 to pH 7 and Enzyme Y is active from pH 4 to pH 10. State one pH where BOTH are active and one pH where Y shows no activity.",

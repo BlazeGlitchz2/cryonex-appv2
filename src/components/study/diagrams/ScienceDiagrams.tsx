@@ -260,7 +260,7 @@ export function FoodTestsDiagram() {
   const tests = [
     { name: "Starch (Iodine)", neg: "Brown", negBg: "#D99B38", pos: "Blue-black", posBg: "#1E293B", heat: "Cold", note: "Drops of iodine turn starch blue-black instantly." },
     { name: "Reducing Sugar (Benedict's)", neg: "Blue", negBg: "#3B82F6", pos: "Brick-red precipitate", posBg: "#DC2626", heat: "Water bath 80°C", note: "A positive test can be green, yellow, orange or brick-red depending on concentration." },
-    { name: "Protein (Biuret)", neg: "Pale Blue", negBg: "#60A5FA", pos: "Lilac / Purple", posBg: "#7E84E4", heat: "Cold", note: "Mix CuSO₄ + NaOH cold — lilac/purple reveals peptide bonds." },
+    { name: "Protein (Biuret)", neg: "Pale Blue", negBg: "#60A5FA", pos: "Lilac / Purple", posBg: "#7E84E4", heat: "Cold", note: "Mix CuSO₄ + NaOH cold — lilac/purple reveals protein." },
     { name: "Lipids (Ethanol Emulsion)", neg: "Clear", negBg: "#E5E7EB", pos: "Cloudy White Emulsion", posBg: "#FFFFFF", heat: "Shake + Cold Water", note: "Dissolve lipid in ethanol first, then pour into cold water." },
     { name: "Vitamin C (DCPIP)", neg: "Blue", negBg: "#3B82F6", pos: "Colourless", posBg: "#FFFFFF", heat: "No heat", note: "Vitamin C reduces blue DCPIP to a colourless form." },
   ];

@@ -39,7 +39,7 @@ const FOOD_TESTS = [
     negHex: "#3b82f6",
     posName: "Purple / lilac",
     posHex: "#7e22ce",
-    examLine: "Biuret reagent changes from blue to purple/lilac when peptide bonds in proteins are present.",
+    examLine: "Biuret reagent changes from blue to purple/lilac when protein is present.",
   },
   {
     id: "lipid",
@@ -462,8 +462,8 @@ const DIGESTION_STOPS = [
     id: "stomach",
     organ: "Stomach (pH 2)",
     enzyme: "Pepsin (protease)",
-    reaction: "Proteins → Amino acids / shorter polypeptides",
-    detail: "HCl kills pathogens in food AND provides the acidic optimum pH (~2) for pepsin. Muscular walls churn food into chyme.",
+    reaction: "Proteins → Amino acids",
+    detail: "HCl kills harmful bacteria in food AND provides the acidic optimum pH (~2) for pepsin. Muscular walls churn and mix food.",
   },
   {
     id: "duodenum",
