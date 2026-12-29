@@ -38,6 +38,25 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
           "Section 6.1: Making carbohydrates using light energy. Photosynthesis is the process by which plants synthesise carbohydrates from raw materials using energy from light. Memorise both equations cold. Word equation: carbon dioxide plus water gives glucose plus oxygen, in the presence of light and chlorophyll. Balanced chemical equation for Extended: six C O two plus six H two O gives C six H twelve O six plus six O two. Notice the energy transfer: green chlorophyll inside chloroplasts absorbs light energy and transfers it into chemical energy stored in glucose. Once a leaf makes glucose, what happens to it? Remember all five fates: first, glucose is used in respiration to release energy; second, it is joined into insoluble starch as an energy store so it does not upset osmosis; third, it builds straight cellulose chains for strong cell walls; fourth, it is converted into sucrose for transport through phloem tubes to roots and fruits; and fifth, flowers turn it into sweet nectar to attract pollinating insects. Plants also combine glucose with mineral ions absorbed from soil water: nitrate ions supply nitrogen to make amino acids and proteins for healthy growth, and magnesium ions are needed to make green chlorophyll — so magnesium deficiency causes yellow leaves.",
         easyHook:
           "Count the atoms in `6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂`: just slap a **6** in front of every small molecule (`CO₂`, `H₂O`, `O₂`) and leave big glucose (`C₆H₁₂O₆`) as **1** — instant perfection!",
+        analogy:
+          "Think of a chloroplast as a solar-powered bakery: sunlight is the electricity, carbon dioxide and water are flour and tap water, glucose is fresh bread, and starch is sliced bread sealed in the freezer so it stays put without dissolving.",
+        markSchemeTraps: [
+          {
+            wrong: "Chlorophyll makes energy for photosynthesis.",
+            right: "Chlorophyll transfers energy from light into chemical energy in carbohydrates (glucose).",
+            why: "Energy cannot be created; Cambridge mark schemes require the exact phrase 'transfers light energy into chemical energy'.",
+          },
+          {
+            wrong: "Plants only carry out photosynthesis in the day and only respire at night.",
+            right: "Plants respire continuously 24 hours a day, and in bright light the rate of photosynthesis exceeds respiration.",
+            why: "Living plant cells always need ATP from respiration; net gas exchange simply reverses in sunlight.",
+          },
+          {
+            wrong: "Nitrate ions are needed to make chlorophyll.",
+            right: "Nitrate ions are needed to make amino acids (for proteins); magnesium ions are needed to make chlorophyll.",
+            why: "Swapping NO₃⁻ and Mg²⁺ is one of the most frequent 1-mark losses on Paper 2 and Paper 4.",
+          },
+        ],
         stepChain: {
           title: "From Sunlight to Stored Plant Food in 4 Clear Steps",
           steps: [
@@ -113,6 +132,20 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
           "Section 6.2: Leaves — structure and adaptations. A leaf is a flat solar collector designed to maximise light capture while shortening gas diffusion paths. Externally, a leaf has a large surface area to absorb as much sunlight as possible, and it is very thin so carbon dioxide diffuses quickly across to every photosynthesising cell. Now trace a dicot leaf cross-section from top to bottom. First, the waxy cuticle on top is transparent and waterproof, cutting water loss by evaporation while letting sunlight pass straight through. Second, the upper epidermis is a single layer of tightly packed transparent cells with no chloroplasts, protecting the leaf while letting light reach the layer beneath. Third, the palisade mesophyll sits directly below the upper epidermis — tall, tightly packed vertical cells crammed with chloroplasts to capture maximum sunlight. Fourth, the spongy mesophyll has loosely packed round cells separated by large interconnected air spaces so carbon dioxide diffuses rapidly from open stomata to every cell. Fifth, the vascular bundle forms veins: xylem vessels bring water and mineral ions up from the roots, and phloem tubes carry sucrose away. Finally, the lower epidermis contains tiny pores called stomata, each flanked by two guard cells that contain chloroplasts and open or close the pore to balance carbon dioxide entry against water loss.",
         easyHook:
           "Read a leaf cross-section like a 5-storey greenhouse building: waterproof glass roof (cuticle + upper epidermis) → solar-panel penthouse (palisade) → airy hallway for CO₂ (spongy) → water & sugar pipes (xylem & phloem) → smart doors underneath (stomata + guard cells)!",
+        analogy:
+          "Picture a leaf as a flat solar greenhouse: a clear glass roof keeps rain from evaporating out, solar panels sit right under the roof, open corridors below let CO₂ breeze in through smart bottom vents, and plumbing pipes bring water in and carry sugar out.",
+        markSchemeTraps: [
+          {
+            wrong: "Upper epidermis cells have lots of chloroplasts to absorb light.",
+            right: "Upper epidermis cells are transparent and contain NO chloroplasts so sunlight passes straight down to the palisade mesophyll.",
+            why: "Only guard cells in the epidermis contain chloroplasts; regular epidermal cells must stay clear like glass.",
+          },
+          {
+            wrong: "Palisade mesophyll is adapted because it has chloroplasts.",
+            right: "Palisade cells are tightly packed near the upper surface with many chloroplasts to absorb maximum light energy.",
+            why: "Cambridge 'Explain how adapted' questions award marks for linking each structural feature to its functional benefit.",
+          },
+        ],
         stepChain: {
           title: "Trace Light, Water & CO₂ Meeting Inside One Leaf",
           steps: [
@@ -175,6 +208,25 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
           "Section 6.3: Investigating photosynthesis and limiting factors. First, how do you test a green leaf for starch? Memorise the four exact steps and why each is done: one, boil the leaf in water for thirty seconds to kill the cells and break down cell membranes so iodine can enter; two, turn OFF the Bunsen burner flame and heat the leaf in a boiling tube of ethanol inside a hot water bath — ethanol dissolves out the green chlorophyll so you can see the colour clearly, and the flame MUST be off because ethanol is flammable; three, dip the brittle leaf briefly in warm water to soften it; four, spread it on a white tile and add iodine solution — blue-black confirms starch. Always destarch plants in darkness for 24 to 48 hours before any starch experiment so all existing starch is used up! Next, learn hydrogencarbonate indicator for Extended exams: it starts red at normal carbon dioxide levels; in bright light, aquatic pondweed photosynthesises faster than it respires, removing carbon dioxide and turning the indicator purple; in the dark, the plant only respires, releasing carbon dioxide and turning the indicator yellow! Finally, a limiting factor is something present in such short supply that it restricts life processes. On any rate graph, wherever the line slopes upward, the factor on the x-axis is limiting; wherever the line flattens into a horizontal plateau, a different factor — such as carbon dioxide concentration or temperature — has become the limiting factor.",
         easyHook:
           "A limiting factor is just the bottleneck in a kitchen: even if you have 100 ovens (bright sunlight!), you can't bake more pizzas if you ran out of dough (`CO₂`) or your chef froze (low temperature)!",
+        analogy:
+          "A limiting factor is the slowest worker on an assembly line: speeding up every other station changes nothing until you fix the bottleneck.",
+        markSchemeTraps: [
+          {
+            wrong: "On the flat plateau of a light-intensity graph, light is still the limiting factor.",
+            right: "On the flat plateau, increasing light intensity does not increase the rate, so another factor (CO₂ concentration or temperature) is now limiting.",
+            why: "A factor is only limiting where increasing it causes the rate to rise.",
+          },
+          {
+            wrong: "Heat the leaf directly in ethanol over a lit Bunsen burner to remove chlorophyll.",
+            right: "Turn off the Bunsen flame and heat the ethanol tube in a hot water bath because ethanol is highly flammable.",
+            why: "Paper 6 safety questions specifically test why direct flames must never be used near ethanol.",
+          },
+          {
+            wrong: "Hydrogencarbonate indicator turns yellow when photosynthesis is fastest.",
+            right: "Hydrogencarbonate indicator turns purple in bright light (net CO₂ uptake → low CO₂) and yellow in darkness (respiration releases CO₂ → high CO₂).",
+            why: "Indicator colour tracks dissolved CO₂ acidity: purple = low CO₂, red = atmospheric, yellow = high CO₂.",
+          },
+        ],
         stepChain: {
           title: "The 3-Second Limiting-Factor Graph Formula (Extended)",
           steps: [
@@ -391,6 +443,20 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
           "Section 7.1: Balanced diet and deficiencies. A balanced diet contains all the essential nutrients — carbohydrates, fats, proteins, vitamins, mineral ions, water, and dietary fibre — in the correct amounts and proportions to keep the body healthy. Daily energy needs depend on age, sex, physical activity, and pregnancy: fast-growing teenagers, physically active workers, and pregnant women carrying a developing fetus need more daily energy and nutrients. Remember the principal food sources and roles: carbohydrates like bread, rice, and pasta provide quick energy; fats and oils like butter, cheese, and olive oil provide dense energy and thermal insulation; proteins like meat, fish, eggs, and beans provide amino acids for growth and repair. Now memorise the exact Cambridge vitamins and mineral ions. Vitamin C from citrus fruits and fresh vegetables keeps skin and blood vessels healthy — a lack of vitamin C causes scurvy, with bleeding gums and poor wound healing. Vitamin D from oily fish, eggs, and sunlight on skin helps the gut absorb calcium, and calcium from milk and dairy builds strong bones and teeth — a lack of vitamin D or calcium causes rickets, producing soft, bowed leg bones in children. Iron from red meat, liver, and dark green vegetables builds haemoglobin inside red blood cells to carry oxygen — lack of iron causes anaemia and fatigue. Finally, dietary fibre from plant cell walls is not digested for energy, but adds bulk to stimulate peristalsis and prevent constipation.",
         easyHook:
           "A balanced diet isn't 'equal amounts of everything' — it's the **right proportions** of all 7 components matched to your **age, activity level, sex, and pregnancy**!",
+        analogy:
+          "Fueling a body is like packing for a trip: an athlete climbing a mountain needs far more fuel (carbohydrates/lipids) and repair gear (protein) than someone resting at a desk.",
+        markSchemeTraps: [
+          {
+            wrong: "A balanced diet means eating equal amounts of all seven food groups.",
+            right: "A balanced diet provides all seven nutrients in the correct proportions to meet a person's energy and growth needs.",
+            why: "You need much more carbohydrate and water than vitamins or minerals — never write 'equal amounts'.",
+          },
+          {
+            wrong: "Dietary fibre is digested to release energy.",
+            right: "Dietary fibre (cellulose) is not digested by humans; it adds bulk to stimulate peristalsis and prevent constipation.",
+            why: "Humans lack cellulase, so fibre provides zero energy and acts purely mechanically.",
+          },
+        ],
         stepChain: {
           title: "Deficiency Diseases & Dietary Jobs in 10 Seconds",
           steps: [
@@ -445,6 +511,20 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
           "Section 7.2: The human digestive system. First, separate two terms examiners love to test: the alimentary canal is the continuous hollow tube that food actually passes through — mouth, oesophagus, stomach, duodenum and ileum of the small intestine, and colon, rectum, and anus of the large intestine. The full digestive system includes that tube PLUS four associated organs that food NEVER enters: salivary glands, liver, gall bladder, and pancreas. Those four glands make digestive secretions and deliver them into the canal through narrow ducts. Now learn the exact five definitions in order. One, ingestion is taking substances like food and drink into the body through the mouth. Two, digestion is breaking down food — physically into smaller pieces and chemically into small soluble molecules. Three, absorption is the movement of small soluble nutrients from the small intestine across the gut wall into the blood and lymph. Four, assimilation is the uptake and use of absorbed nutrients by body cells — like liver and muscle cells turning amino acids into proteins. Five, egestion is the removal of undigested food from the body as faeces through the anus. Never confuse egestion with excretion!",
         easyHook:
           "Imagine a river highway (**alimentary canal**) fed by four side factories (**salivary glands, liver, gall bladder, pancreas**) pouring helpful liquids into the river through pipes (ducts)!",
+        analogy:
+          "The alimentary canal is a one-way factory conveyor belt; the liver, gall bladder, pancreas, and salivary glands are side workshops piping reagents onto the belt without food ever entering them.",
+        markSchemeTraps: [
+          {
+            wrong: "The gall bladder makes bile.",
+            right: "The liver produces bile, and the gall bladder stores and releases it into the duodenum via the bile duct.",
+            why: "Examiners test this distinction constantly on diagram-labelling questions.",
+          },
+          {
+            wrong: "Egestion and excretion are the same process.",
+            right: "Egestion removes undigested food (faeces) through the anus; excretion removes metabolic waste products (like urea and CO₂) made inside cells.",
+            why: "Undigested fibre never entered body cells, so passing faeces is egestion, never excretion.",
+          },
+        ],
         stepChain: {
           title: "Follow a Cheese & Bread Sandwich Through the 5 Stages",
           steps: [
@@ -502,6 +582,25 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
           "Section 7.3: Physical and chemical digestion. Physical digestion breaks food into smaller pieces WITHOUT any chemical change to the food molecules. Why? Because chopping big lumps into tiny fragments massively increases the surface area exposed for enzymes in chemical digestion! Three places do physical digestion: first, your four types of human teeth — chisel-shaped incisors bite and cut, pointed canines tear, and wide uneven premolars and molars crush and grind; second, muscular stomach walls churn food into liquid chyme; third, in the Extended syllabus, bile salts emulsify large fat globules into thousands of microscopic fat droplets, boosting surface area for lipase. Also know tooth anatomy from outside in: hard protective enamel, underlying dentine, living central pulp with nerves and blood vessels, plus gum, cement, and anchoring fibres in the jawbone. Now look at chemical digestion: breaking large insoluble molecules into small soluble molecules that can be absorbed. Three chemical families are digested at specific organs and pH values. First, starch: salivary and pancreatic amylase break starch into maltose, and then maltase embedded on the epithelial membranes of the small intestine breaks maltose into glucose. Second, protein: in the stomach, hydrochloric acid kills harmful microorganisms and creates acidic pH 2 for pepsin; then in the duodenum, alkaline bile neutralises stomach acid so pancreatic trypsin digests proteins into amino acids. Third, fats: after bile emulsifies them, pancreatic lipase breaks fats into fatty acids and glycerol. Remember the golden rule: bile is NOT an enzyme!",
         easyHook:
           "**Physical digestion** = smashing a big LEGO block into tiny separate chunks (bigger surface area, same molecules). **Chemical digestion** = snapping the chemical bonds between the bricks using **enzymes**!",
+        analogy:
+          "Physical digestion is chopping a whole chocolate bar into crumbs so more surface is exposed; chemical digestion is melting the bonds so individual molecules can pass through a sieve into the blood.",
+        markSchemeTraps: [
+          {
+            wrong: "Bile is an enzyme that digests fats into fatty acids and glycerol.",
+            right: "Bile contains NO enzymes; it emulsifies large fat droplets into smaller droplets (physical digestion) to increase surface area for lipase, and neutralises stomach acid.",
+            why: "Calling bile an enzyme is the #1 mark-losing mistake in Chapter 7.",
+          },
+          {
+            wrong: "Amylase breaks starch all the way down into glucose.",
+            right: "Amylase breaks starch into maltose, and maltase (on the small intestine epithelium) breaks maltose into glucose.",
+            why: "Extended 0610 requires the two-step carbohydrate digestion pathway: starch → maltose → glucose.",
+          },
+          {
+            wrong: "Hydrochloric acid in the stomach digests protein.",
+            right: "Hydrochloric acid kills pathogens in food and provides the acidic optimum pH (~2) for the protease enzyme pepsin.",
+            why: "Pepsin performs the chemical digestion of protein; HCl only creates its optimal pH and kills bacteria.",
+          },
+        ],
         stepChain: {
           title: "Why pH Switches From Acid (pH 2) to Alkali (pH 8) Along Your Gut",
           steps: [
@@ -598,6 +697,20 @@ export const BIOLOGY_CH6_AND_CH7: Record<string, BioChapterGuide> = {
           "Section 7.4: Absorption and assimilation. Once large food molecules have been broken down into small soluble glucose, amino acids, fatty acids, and glycerol, they must cross into the bloodstream. Absorption of nutrients happens in the small intestine, especially the ileum. To absorb nutrients at lightning speed, the inner lining of the ileum is folded into millions of tiny finger-like projections called villi — and the surface membrane of each epithelial cell is folded even further into microscopic microvilli. Memorise all four villus adaptations for guaranteed Paper 4 marks. First, villi and microvilli create an enormous internal surface area for rapid diffusion and active transport. Second, the epithelium covering each villus is only one cell thick, giving a very short diffusion distance. Third, each villus contains a dense network of blood capillaries that rapidly carry absorbed glucose, amino acids, vitamins, mineral ions, and water away into the hepatic portal vein to the liver — maintaining a steep concentration gradient. Fourth, a central vessel called a lacteal absorbs fatty acids and glycerol into the lymphatic system. Finally, remember two water facts: MOST water is absorbed in the small intestine, while the remaining water is absorbed in the colon before faeces are stored in the rectum and egested.",
         easyHook:
           "Picture the inside of your small intestine like a plush bath towel instead of a smooth plastic pipe: millions of tiny finger-like loops (**villi**) covered in even tinier bristles (**microvilli**) pack the surface area of a tennis court inside your belly!",
+        analogy:
+          "A villus works like a microscopic sponge with built-in express pipes: microvilli maximise contact area, a one-cell wall keeps the crossing instant, and flowing blood plus a central lacteal sweep nutrients away so diffusion never stalls.",
+        markSchemeTraps: [
+          {
+            wrong: "All digested food molecules are absorbed into blood capillaries.",
+            right: "Glucose and amino acids are absorbed into blood capillaries, while fatty acids and glycerol enter the central lacteal.",
+            why: "Cambridge mark schemes explicitly separate the capillary route from the lacteal route.",
+          },
+          {
+            wrong: "Villi have a thin cell wall for faster diffusion.",
+            right: "The epithelium of a villus is one cell thick, giving a very short diffusion distance for faster absorption.",
+            why: "Animal cells do NOT have cell walls! Always say 'wall of the villus is one cell thick' or 'thin epithelium', never 'thin cell wall'.",
+          },
+        ],
         stepChain: {
           title: "The 4 Diffusion Superpowers of Every Ileum Villus",
           steps: [

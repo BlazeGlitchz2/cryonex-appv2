@@ -20,11 +20,11 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
       "State the complementary base-pairing rule: A always pairs with T, and C always pairs with G (and calculate missing base percentages from one given base)",
     ],
     gettingStarted: {
-      hookTitle: "You are 70% water — so what makes up the rest of a living organism?",
+      hookTitle: "Why can a slice of bread give more than one positive food test?",
       story:
-        "If you dried out every drop of water in your body, almost everything left behind belongs to just three organic families: **carbohydrates** (quick fuel and plant walls), **lipids** (dense energy reserves and cell membranes), and **proteins** (muscles, enzymes, haemoglobin, and antibodies) — plus **DNA**, the master recipe book tucked inside every nucleus. Even better: you don't need an electron microscope to find these molecules inside real food — five simple chemical colour tests reveal them in seconds!",
+        "Bread starts with flour. A grain stores starch for the growing seedling, but it also contains proteins. Milling the grain mixes these substances together. You can test separate crumbs from the same slice to find evidence for each.",
       takeaway:
-        "Master two things in Chapter 4 and you lock in almost every mark: (1) Which elements and tiny monomers build each big molecule, and (2) All 5 food-test reagents, heating rules, and exact starting-to-final colour changes.",
+        "For each molecule, ask what it is made of, how its structure helps it work and which observation would show that it is present.",
     },
     sections: [
       {
@@ -33,13 +33,32 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
         audioScript:
           "Section 4.1: Carbohydrates, fats, and proteins. First, carbohydrates contain carbon, hydrogen, and oxygen. Simple sugars like glucose are small hexagonal rings that dissolve in water and release energy in respiration. Plants link thousands of glucose rings into coiled chains of starch to store energy, and into straight tough chains of cellulose to build cell walls. Animals link glucose into glycogen, stored in the liver and muscles. Test for starch with orange-brown iodine solution, which turns blue-black immediately. Test for reducing sugars like glucose by adding blue Benedict's solution and heating in an 80 degrees Celsius water bath: a positive result shifts through green, yellow, and orange to a brick-red precipitate. Second, fats and oils are lipids, also made of carbon, hydrogen, and oxygen, with much less oxygen than carbohydrates. One fat molecule joins one glycerol to three fatty acids. Lipids do not dissolve in water, so for the ethanol emulsion test, shake the food with ethanol first, then pour the liquid into cold distilled water — a cloudy white emulsion shows lipid is present. Third, proteins contain carbon, hydrogen, oxygen, and nitrogen, built from long chains of twenty different amino acids folded into unique 3D shapes. Add cold blue Biuret reagent to test for protein — it turns lilac or purple. Finally, test for vitamin C using blue-purple DCPIP solution: vitamin C decolourises DCPIP until it turns completely colourless.",
         easyHook:
-          "Think of large biological molecules like LEGO models: glucose, fatty acids, glycerol, and amino acids are the tiny bricks, and cells snap them together into starch, fats, and proteins — all floating inside water, life's universal solvent.",
+          "A potato stores starch in its cells and builds their walls from cellulose. Both start with glucose. How does the same small sugar do two different jobs?",
+        analogy:
+          "Take a length of yarn. Wind it into a compact ball to store it, or lay many lengths side by side and weave a strong fabric. Plants link glucose in different ways. Some starch chains coil, while straight cellulose chains line up to make strong fibres.",
+        markSchemeTraps: [
+          {
+            wrong: "Starch is made of carbon, hydrogen and oxygen atoms.",
+            right: "Many glucose molecules join to form starch.",
+            why: "A question about smaller molecules asks for the repeating unit. The elements alone also describe fats and oils.",
+          },
+          {
+            wrong: "Fat is a chain of fatty acids.",
+            right: "One glycerol molecule joins to three fatty acid molecules to form a fat molecule.",
+            why: "Both building blocks matter. This fixed arrangement differs from a chain of repeating units.",
+          },
+          {
+            wrong: "Add water and look for a white solid.",
+            right: "Shake the food with ethanol, then add the clear extract to water. A white emulsion forms if fat is present.",
+            why: "Ethanol extracts the lipid. Water makes it separate into droplets that scatter light. A precipitate would be a solid.",
+          },
+        ],
         stepChain: {
-          title: "Monomer → Polymer Map · Memorise in 10 Seconds",
+          title: "From small molecules to cell structures",
           steps: [
-            { label: "Carbohydrates (C, H, O)", detail: "Many hexagonal glucose rings → Starch (plant store), Glycogen (animal liver store), Cellulose (straight plant cell walls)." },
-            { label: "Lipids / Fats & Oils (C, H, O)", detail: "1 Glycerol + 3 Fatty acids → energy reserve, cell membranes & thermal insulation (insoluble in water, dissolves in ethanol)." },
-            { label: "Proteins (C, H, O, N)", detail: "Long folded chains of 20 different amino acids → enzymes, antibodies, haemoglobin & keratin." },
+            { label: "Carbohydrates (C, H, O)", detail: "Glucose units form starch in plant stores, glycogen in liver and muscles, and cellulose in plant cell walls." },
+            { label: "Lipids / Fats & Oils (C, H, O)", detail: "One glycerol and three fatty acids form a fat molecule. Fat stores energy and reduces heat loss." },
+            { label: "Proteins (C, H, O, N)", detail: "Amino acids join in a particular order. Chains fold to form proteins such as antibodies and enzymes." },
             { label: "Water (H₂O · ~70% of cells)", detail: "Solvent so reactants dissolve and collide inside cytoplasm, blood plasma, and plant xylem." },
           ],
         },
@@ -55,7 +74,7 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
               fromHex: "#B45309",
               toColorName: "Blue-black",
               toHex: "#172038",
-              note: "Instant colour change on potato, bread, or boiled destarched leaves.",
+              note: "Try potato or bread. A fully destarched leaf leaves iodine orange-brown.",
             },
             {
               label: "Reducing sugars (glucose)",
@@ -100,27 +119,29 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
           ],
         },
         subheadings: {
-          0: "Carbohydrates: simple sugars (glucose) vs giant chains (starch, glycogen, cellulose)",
-          1: "Testing for carbohydrates: Iodine (starch) & Benedict's (reducing sugars)",
-          2: "Fats and oils (lipids): structure, insulation & the ethanol emulsion test",
-          3: "Proteins (C, H, O, N): 20 amino acids, Biuret test & DCPIP for vitamin C",
-          4: "Why Water (70% of your body) is essential for every reaction",
+          0: "How can glucose form both a store and a wall?",
+          1: "Two carbohydrates, two tests",
+          2: "Why does fat make water look cloudy?",
+          3: "How a chain becomes a working protein",
+          4: "What does the number of drops tell you?",
+          5: "Why cells need a solvent",
         },
         explain: [
-          "**Carbohydrates** are built from just three chemical elements: **carbon (C), hydrogen (H), and oxygen (O)**. The simplest carbohydrates are **sugars** such as **glucose** (`C₆H₁₂O₆`), which are small hexagonal molecules that dissolve in water, taste sweet, and are used directly in **respiration** to release energy. Cells join hundreds of glucose hexagons end-to-end into three huge insoluble polysaccharides: **(1) Starch** (coiled spiral energy store inside plant cells), **(2) Glycogen** (energy store inside animal liver and muscle cells), and **(3) Cellulose** (straight tough chains forming plant cell walls). Notice **WHY** storage carbs must be **insoluble**: if a potato stored soluble glucose instead of insoluble starch, water would rush in by osmosis and burst the cells — and glucose would diffuse away!",
-          "Because starch and glucose look identical when dissolved or mashed in food, biologists use two separate chemical tests. For **starch**, add a few drops of **iodine solution** (cold): if starch is present, the **orange-brown** iodine turns **blue-black** immediately. For **reducing sugars** (such as glucose or maltose), add **blue Benedict's solution** and **heat in a hot water bath at about 80 °C** for 2–3 minutes. If no reducing sugar is present, it stays clear **blue**. If reducing sugar is present, an insoluble precipitate forms in a gradual colour ladder: **green** (tiny amount) → **yellow** → **orange** → **brick-red** (lots of sugar)!",
-          "**Fats and oils** are grouped together as **lipids** — fats are solid at room temperature (butter, lard) and oils are liquid (olive oil). Like carbohydrates, lipids contain **C, H, and O** (with much less oxygen). Each fat molecule is built from **one glycerol molecule** attached to **three fatty acid chains**. Lipids pack more than twice as much energy per gram as carbohydrates, build **cell membranes**, and form a thick **heat-insulating** layer under the skin of cold-water mammals like Arctic bearded seals. Because lipids **do not dissolve in water** but **do dissolve in ethanol**, you test for them using the **ethanol emulsion test**: cut up the food, shake thoroughly with **ethanol**, then pour the clear ethanol extract into a clean tube of **cold distilled water** — a **cloudy, milky-white emulsion** proves fats or oils are present.",
-          "**Proteins** contain four core elements: **carbon (C), hydrogen (H), oxygen (O), and nitrogen (N)** (many also contain sulfur). Every protein is a long chain assembled from **20 different kinds of amino acids**. Changing even one amino acid alters how the chain folds into its 3D shape — which is why proteins can perform so many jobs: **enzymes** (catalysts), **antibodies** (fight pathogens), **haemoglobin** (carries oxygen in red blood cells), cell membranes, and tough **keratin** in hair and nails. To test for protein, add **Biuret reagent** (no heating!): a negative test stays **blue**, while a positive test turns **lilac / purple (violet)**. Finally, test for **vitamin C** (not a carb, fat, or protein) by adding juice drop-by-drop to blue/purple **DCPIP solution** — vitamin C makes DCPIP turn **colourless**!",
-          "**Water (`H₂O`) is the quiet hero of Chapter 4:** about **70–80%** of every living cell is water. Why do examiners ask about water's role as a **solvent**? Because solid molecules locked in crystals cannot bump into each other! Water dissolves enzymes, substrates, glucose, amino acids, mineral ions, and urea so **(1) metabolic reactions** can happen in cell cytoplasm, **(2) digestion** can dissolve nutrients in the gut, **(3) blood plasma and plant xylem/phloem** can transport substances around the body, and **(4) kidneys** can flush away dissolved urea in urine!",
+          "**Glucose** is a small, soluble sugar made of carbon, hydrogen and oxygen (`C₆H₁₂O₆`). Cells use it in respiration to release energy. Many glucose molecules, or **monomers**, can join into a large **polymer**. Plants store glucose as insoluble **starch**. This keeps the concentration of dissolved particles low, so less water enters by osmosis than if the same amount of glucose were free. Animals store **glycogen** in liver and muscle cells. In plant cell walls, straight **cellulose** chains form strong fibres that resist stretching when water enters.",
+          "Test separate portions of the food. Add **iodine solution** to one. A change from orange-brown to **blue-black** shows starch is present. Add blue **Benedict’s solution** to the other and heat in a hot water bath. A **reducing sugar**, such as glucose or maltose, reacts with the reagent to form a coloured solid called a **precipitate**. With the same volumes and heating conditions, a green result indicates less reducing sugar than a brick-red result. Starch alone gives a positive iodine test and leaves Benedict’s solution blue.",
+          "**Fats and oils** contain carbon, hydrogen and oxygen. Each molecule consists of **one glycerol** joined to **three fatty acids**. Fat stores more energy per gram than carbohydrate. Under a seal’s skin, it also slows heat loss to cold water. To detect fat, shake the food with **ethanol**, which dissolves the fat. Add the clear extract to water. Fat is insoluble in water, so tiny droplets form and scatter light. This produces the **milky-white emulsion** shown below.",
+          "**Amino acids** contain nitrogen as well as carbon, hydrogen and oxygen. Cells select from 20 common types and link them with **peptide bonds**. The order of the amino acids determines how a chain folds. Its shape helps a protein do a particular job, such as binding oxygen in haemoglobin or binding a substrate in an enzyme. **Biuret reagent** detects peptide bonds. It changes from blue to lilac or purple with protein and stays blue with a solution of free amino acids.",
+          "Add fruit juice one drop at a time to **DCPIP**. Vitamin C turns the blue dye **colourless**. Use equal volumes of the same DCPIP solution and the same drop size for each juice. The same amount of vitamin C is needed to reach the end point each time. A juice that needs fewer drops supplies that amount in a smaller volume, so its vitamin C concentration is higher.",
+          "A **solvent** is a liquid in which other substances dissolve. Glucose dissolved in the water of blood plasma travels from the small intestine to cells. Inside cells, dissolved molecules can move and collide with enzymes, allowing reactions to take place. In plants, water carries dissolved mineral ions from roots to leaves in the xylem.",
         ],
         comparisonTable: {
           title: "Master Summary: Elements, Building Blocks & Roles of Biological Molecules",
-          headers: ["Molecule", "Chemical Elements", "Smaller Subunits (Monomers)", "Main Biological Functions", "Chemical Test & Positive Colour"],
+          headers: ["Molecule", "Chemical Elements", "Smaller molecules", "Main Biological Functions", "Chemical Test & Positive Colour"],
           rows: [
             ["Carbohydrates (Starch / Glycogen / Cellulose)", "C, H, O", "Many glucose molecules", "Glucose: respiration; Starch: plant store; Glycogen: animal store (liver); Cellulose: plant cell walls", "Starch: Iodine → blue-black; Reducing sugar: Benedict's + heat → brick-red"],
-            ["Fats & oils (Lipids)", "C, H, O (less O)", "1 glycerol + 3 fatty acids", "Dense long-term energy store, cell membranes, thermal insulation under skin", "Ethanol + shake → pour into cold water → cloudy white emulsion"],
-            ["Proteins", "C, H, O, N (+ some S)", "Long chains of 20 amino acids", "Growth & repair, enzymes, antibodies, haemoglobin, cell membranes, keratin", "Biuret reagent (cold) → lilac / purple"],
-            ["Water (solvent)", "H, O (H₂O)", "Small inorganic molecules (~70% of cell mass)", "Solvent for metabolic reactions, transports dissolved nutrients in blood & xylem, cools body", "Not tested via food tests (needed as solvent for all reactions)"],
+            ["Fats & oils (Lipids)", "C, H, O (less O)", "1 glycerol + 3 fatty acids", "Long-term energy store and insulation under the skin", "Ethanol + shake → pour into cold water → cloudy white emulsion"],
+            ["Proteins", "C, H, O, N (+ some S)", "Amino acids joined in a chain", "Growth & repair, enzymes, antibodies, haemoglobin, cell membranes, keratin", "Biuret reagent (cold) → lilac / purple"],
+            ["Water (solvent)", "H, O (H₂O)", "Water is itself a small molecule", "Solvent for metabolic reactions, transports dissolved nutrients in blood & xylem, cools body", "Not tested via food tests (needed as solvent for all reactions)"],
           ],
         },
         keyWords: [
@@ -162,11 +183,11 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
           },
           {
             q: "3. Juice A takes 4 drops to decolourise 1 cm³ of DCPIP; Juice B takes 12 drops. Which juice has more vitamin C — and by what factor?",
-            a: "Juice A contains 3 times higher concentration of vitamin C than Juice B (fewer drops needed = more concentrated vitamin C).",
+            a: "Juice A contains about three times the concentration of vitamin C in juice B. With equal drops, the ratio is 12 ÷ 4 = 3.",
           },
         ],
         examTip:
-          "NEVER write 'no change' in a food-test observation table — write the actual colour you see ('remains blue', 'stays orange-brown'). And NEVER say 'clear' when you mean 'colourless' (blue copper sulfate is clear, NOT colourless!).",
+          "Read the noun in the question. For the **elements** in a protein give carbon, hydrogen, oxygen and nitrogen. For the **smaller molecules** that form it give amino acids.",
       },
       {
         section: "4.2",
@@ -174,7 +195,26 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
         audioScript:
           "Section 4.2: The structure of DNA. This is an Extended syllabus topic and a guaranteed source of easy marks once you learn its rules. DNA sits inside the nucleus of almost every cell and acts as a chemical instruction code telling the cell the exact order in which to link amino acids together into proteins. A DNA molecule is made of smaller subunits called nucleotides. Each nucleotide carries one of four nitrogenous bases: A, T, C, or G — you do not need to memorise their full chemical names for IGCSE. Two long chains of nucleotides wind around each other like a twisted ladder to form a double helix. Across the middle of the ladder, chemical bonds join pairs of bases together using complementary base pairing: A always pairs with T, and C always pairs with G. Because A equals T and C equals G, if an exam tells you a DNA sample has 22 percent A, then T must also be 22 percent. Together they make 44 percent, leaving 56 percent split equally between C and G — giving 28 percent C and 28 percent G.",
         easyHook:
-          "Picture DNA as a twisted zipper: the two fabric side rails are chains of nucleotides, and every tooth locking across the middle snaps together strictly as A–T or C–G.",
+          "If one DNA strand reads A–C–C–T, you can work out every base opposite it. What makes that possible?",
+        analogy:
+          "Imagine a zip with two kinds of teeth. A round peg fits only a round socket, and a square peg fits only a square socket. If you lose one half, each tooth on the remaining half tells you exactly which partner to put back. One DNA strand guides the assembly of the other in the same way.",
+        markSchemeTraps: [
+          {
+            wrong: "DNA is a spiral strand.",
+            right: "Two strands coil around each other to form a double helix.",
+            why: "A spiral could be a single coil. A double helix requires two strands.",
+          },
+          {
+            wrong: "The bases hold the DNA together.",
+            right: "Bonds between pairs of bases hold the two strands together.",
+            why: "Identify what links the bases and where those links act. Each pair spans the gap between the strands.",
+          },
+          {
+            wrong: "If A is 30%, C must be 40%.",
+            right: "In double-stranded DNA, C is (100% − 30% − 30%) ÷ 2 = 20%.",
+            why: "T accounts for another 30%. The remaining 40% is shared equally by C and G.",
+          },
+        ],
         stepChain: {
           title: "DNA Structure in 4 Exam-Ready Steps (Extended)",
           steps: [
@@ -196,18 +236,22 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
               "The exact **sequence of bases** along a gene codes for the exact **sequence of amino acids** joined to make a specific protein.",
             ],
             whyItMatters:
-              "Every time a cell divides, unwinding the two strands lets each half serve as a perfect template because A only fits T and C only fits G.",
+              "Before a cell divides, complementary pairing allows each existing strand to guide the formation of a new one.",
             tinyExample:
               "If a DNA sample contains 18% A: then T = 18%, so A + T = 36%. Remaining C + G = 100% − 36% = 64% → divide by 2 → C = 32% and G = 32%!",
           },
         ],
         subheadings: {
-          0: "Double helix, nucleotides & complementary base pairing (A–T, C–G)",
-          1: "Why DNA base sequence controls every protein in your body",
+          0: "Look along a strand, then across the gap",
+          1: "How does a strand guide copying?",
+          2: "Why the order of the letters matters",
+          3: "Count both strands before using percentages",
         },
         explain: [
-          "**DNA** (deoxyribonucleic acid — you don't have to memorise the full spelling!) is stored inside the **nucleus** of almost every living cell (red blood cells are an exception because they have no nucleus). DNA is built from smaller units called **nucleotides**, linked into **two long strands** that coil around each other to form a **double helix**. Each nucleotide carries one of four chemical **bases**: **A, T, C, or G**. Chemical **bonds between pairs of bases** act like cross-links holding the two strands together — and they follow one strict rule called **complementary base pairing**: **A always pairs with T**, and **C always pairs with G**.",
-          "Why does DNA determine almost everything about how an organism looks and works? Because the **sequence of bases** along a DNA strand acts as a digital code instructing the cell which **sequence of amino acids** to assemble to build each **protein** — including every enzyme, antibody, receptor, and structural protein in the organism!",
+          "Most DNA in a typical plant or animal cell is in its nucleus. Each **strand** is a chain of small units called **nucleotides**. Each nucleotide carries one base, A, T, C or G. The sides of the ladder in the diagram represent the two chains. Each rung contains a pair of bases. **Bonds between paired bases** hold the two strands together. The ladder twists into a **double helix**.",
+          "Pair each letter with its partner directly across the gap. **A pairs with T** and **C pairs with G**. Opposite A–C–C–T you would place **T–G–G–A**. Before cell division the strands separate. Free nucleotides pair with the exposed bases, then join into new strands. Each original strand provides a pattern, or **template**, for its new partner.",
+          "A **gene** is a length of DNA. In a gene that codes for a protein, the order of bases determines the order in which amino acids join. Changing one base can change an amino acid. That can alter the way the protein folds and, in an enzyme, whether a substrate still fits its active site.",
+          "One strand might contain **A–A–A–C** and no T at all. Its partner must read **T–T–T–G**. Count all eight bases and you find three A and three T, one C and one G. Every pair contributes one of each partner. This is why the percentage rule works for a **whole double-stranded molecule**, even when it fails for one strand alone.",
         ],
         keyWords: [
           { term: "Double helix", meaning: "The twisted-ladder 3D shape formed by two coiled nucleotide strands in a DNA molecule." },
@@ -247,7 +291,78 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
           },
         ],
         examTip:
-          "Never write Uracil (U) in IGCSE 0610 DNA base-pairing questions — Cambridge tests DNA strictly with A–T and C–G. And you do NOT lose marks for writing just the letters A, T, C, G!",
+          "For a sequence question, match each letter across the gap. For a percentage question, first check whether the data describe **both strands together**.",
+      },
+      {
+        section: "4.3",
+        title: "Interpreting food test results",
+        audioScript:
+          "Section 4.3. Interpreting food test results. You have a crushed biscuit and want to know what it contains. Use a fresh portion for each test. First check the method. Heat a known glucose solution with Benedict's solution in a water bath. This positive control should give a coloured precipitate. Treat distilled water in exactly the same way. This negative control should stay blue. If both controls work, look at the biscuit extract. An orange precipitate shows that a reducing sugar is present. It cannot tell you which reducing sugar. If iodine turns blue-black in a separate portion, the biscuit also contains starch. In an exam, record the colour you saw in the observations column. Put the name of the substance you detected in the conclusion column.",
+        easyHook:
+          "A biscuit extract stays blue after heating with Benedict’s solution. Does that settle whether it contains reducing sugar? Look at the other tubes first.",
+        analogy:
+          "Imagine trying a new battery tester. Check it with a fresh battery and a flat one. If both readings say flat, you would question the tester before throwing away your batteries. Known samples do the same job for a food test.",
+        markSchemeTraps: [
+          {
+            wrong: "Observation: reducing sugar present.",
+            right: "The blue solution formed an orange precipitate on heating.",
+            why: "An observation reports what you saw. The nutrient you identify from that change belongs in the conclusion.",
+          },
+          {
+            wrong: "A positive Benedict’s test proves the biscuit contains glucose.",
+            right: "The biscuit contains a reducing sugar.",
+            why: "Maltose would give a positive result too. This test cannot distinguish between the two sugars.",
+          },
+          {
+            wrong: "Distilled water proves the reagent works.",
+            right: "Heat Benedict’s solution with a known glucose solution as a positive control.",
+            why: "A failed reagent could also stay blue in water. A known reducing sugar should produce a visible change.",
+          },
+        ],
+        stepChain: {
+          title: "How to check an unknown food",
+          steps: [
+            { label: "Separate", detail: "Use a fresh portion and a clean tube for each test so reagents cannot interfere." },
+            { label: "Check", detail: "Run known positive and negative samples under the same conditions." },
+            { label: "Observe", detail: "Record the starting colour, final colour and any solid or cloudiness." },
+            { label: "Conclude", detail: "Use each result to name the substance detected. A mixed food can give several positive results." },
+          ],
+        },
+        subheadings: {
+          0: "What if all three tubes stay blue?",
+          1: "Can a biscuit contain starch and reducing sugar?",
+        },
+        explain: [
+          "Use three labelled tubes containing equal volumes of **glucose solution**, **distilled water** and **biscuit extract**. Add equal volumes of Benedict’s solution and heat together for the same time in a hot water bath. Glucose should give a coloured precipitate. If even the glucose tube stays blue, check the reagent and bath temperature, then repeat the test. You cannot yet draw a conclusion about the biscuit.",
+          "Suppose both controls give the expected results and the biscuit extract forms an orange precipitate. You have detected **reducing sugar**. Now add iodine solution to a fresh portion of crushed biscuit. A blue-black colour shows **starch** is present too. Each test detects a different substance, so both conclusions can be true.",
+        ],
+        comparisonTable: {
+          title: "A valid set of results for one biscuit",
+          headers: ["Sample", "Test", "Observation", "Conclusion"],
+          rows: [
+            ["Glucose solution", "Benedict’s and heat", "Blue to brick-red precipitate", "Positive control worked"],
+            ["Distilled water", "Benedict’s and heat", "Remained blue", "Negative control worked"],
+            ["Biscuit extract", "Benedict’s and heat", "Blue to orange precipitate", "Reducing sugar detected"],
+            ["Fresh biscuit sample", "Iodine solution", "Orange-brown to blue-black", "Starch detected"],
+          ],
+        },
+        keyWords: [
+          { term: "Positive control", meaning: "A sample known to contain the substance being tested for. It checks that the method can detect it." },
+          { term: "Negative control", meaning: "A sample known to lack the substance. An unexpected positive result can reveal contamination." },
+          { term: "Precipitate", meaning: "An insoluble solid that forms in a solution during a chemical reaction." },
+        ],
+        quickQuestions: [
+          {
+            q: "6. The water control forms a red precipitate. Can you trust a red result in the biscuit tube?",
+            a: "No. The negative control should remain blue. Contamination could explain both results. Repeat with clean apparatus and fresh solutions.",
+          },
+          {
+            q: "7. Both controls worked. Another food gave an orange-brown iodine result and a purple Biuret result. What can you conclude?",
+            a: "Protein was detected. No starch was detected. The iodine result tells you nothing about reducing sugars.",
+          },
+        ],
+        examTip:
+          "Use **no reducing sugar detected** for a valid negative result. A small amount could be below the level this test can detect.",
       },
     ],
     examPrep: [
@@ -256,15 +371,15 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
         pattern: "Identify nutrients in an unknown meal from a reagent results table",
         steps: [
           "Match each reagent row cleanly: Iodine = starch; Benedict's (+ heat!) = reducing sugar; Biuret = protein; Ethanol + water = lipid; DCPIP = vitamin C.",
-          "Check whether the colour CHANGED from the starting reagent colour (blue Biuret = NO protein; purple Biuret = protein present).",
+          "Check whether the colour CHANGED from the starting reagent colour (blue Biuret = no protein detected, purple Biuret = protein detected).",
           "Quote BOTH starting and ending colours if asked to describe how to carry out the test.",
         ],
         modelPhrase:
           "Add Benedict's solution and heat in a water bath at 80 °C; a colour change from blue to green, yellow, orange, or brick-red precipitate indicates reducing sugar is present.",
         watchOut: "Forgetting HEAT for Benedict's test or adding water BEFORE ethanol in the lipid emulsion test.",
         warmUp: {
-          q: "A food extract turns blue-black with iodine, stays blue with Biuret, and turns brick-red with heated Benedict's. Which nutrients are present and which is absent?",
-          a: "Starch AND reducing sugar are present; protein is absent.",
+          q: "A food extract turns blue-black with iodine, stays blue with Biuret, and turns brick-red with heated Benedict's. Which nutrients were detected?",
+          a: "Starch and reducing sugar were detected. No protein was detected.",
         },
       },
       {
@@ -272,7 +387,7 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
         pattern: "Link chemical elements (C, H, O, N) and monomers to polymers & root-nodule/plant protein questions",
         steps: [
           "Carbohydrates & lipids: C, H, O only. Proteins: C, H, O, N (plus sometimes sulfur S).",
-          "State exact monomers: glucose → starch/glycogen/cellulose; 1 glycerol + 3 fatty acids → fat; amino acids → protein.",
+          "Name the building blocks: glucose → starch/glycogen/cellulose; 1 glycerol + 3 fatty acids → fat; amino acids → protein.",
           "Notice that plants get N from soil nitrate ions (NO₃⁻) to assemble amino acids into proteins!",
         ],
         modelPhrase:
@@ -305,7 +420,7 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
       { text: "Starch turns orange-brown iodine solution blue-black (cold); reducing sugars turn blue Benedict's solution green/yellow/orange/brick-red when heated in a water bath." },
       { text: "Fats and oils (lipids) contain C, H, and O and are built from one glycerol molecule and three fatty acids." },
       { text: "Lipids are detected by the ethanol emulsion test: dissolve in ethanol, pour into cold water → cloudy white emulsion." },
-      { text: "Proteins contain C, H, O, and N and are built from long chains of 20 different amino acids; cold Biuret reagent turns blue → lilac/purple." },
+      { text: "Proteins contain C, H, O and N. Chains of amino acids fold into specific shapes. Biuret reagent turns from blue to lilac or purple." },
       { text: "Vitamin C decolourises purple/blue DCPIP solution to colourless (fewer drops = higher concentration)." },
       { text: "DNA is made of two strands coiled into a double helix, held together by bonds between complementary base pairs: A–T and C–G.", extended: true },
     ],
@@ -336,9 +451,9 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
     gettingStarted: {
       hookTitle: "Why can a baby mammal digest milk effortlessly — while millions of adults get stomach cramps from a single glass?",
       story:
-        "Milk contains a sugar called **lactose**. Baby mammals produce huge amounts of a single specialist protein called **lactase** that snaps lactose apart into smaller absorbable sugars in milliseconds. In many adults, cells stop making lactase — and without that one enzyme, breaking down lactose is far too slow. Every single reaction inside your body — from digesting lunch to respiring glucose and building DNA — relies on its own custom-shaped **enzyme**!",
+        "The sugar in milk is **lactose**. Cells lining the small intestine make **lactase**, an enzyme that splits lactose into two smaller sugars that can be absorbed. Many people make less lactase as they grow older. More lactose then reaches the large intestine, where bacteria break it down and produce gas.",
       takeaway:
-        "Every 4-mark Cambridge enzyme question boils down to ONE 3-part chain: **kinetic energy & effective collisions** (rising slope) → **optimum** (peak) → **denatured active site changes shape & is no longer complementary** (sharp drop to zero).",
+        "Trace what happens to one substrate molecule. Then ask how changing conditions affect the number of molecules converted each second.",
     },
     sections: [
       {
@@ -347,14 +462,33 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
         audioScript:
           "Section 5.1: Biological catalysts and specificity. A catalyst is a substance that increases the rate of a chemical reaction and is not changed by the reaction. Inside living organisms, catalysts are made of folded protein molecules called enzymes. Because cells carry out thousands of metabolic reactions at body temperature, enzymes are essential to keep reaction rates fast enough to sustain life. How does an enzyme work? Folded into its 3D surface is a special dent called the active site. A substrate molecule with a complementary shape slots perfectly into the active site like a key fitting a lock, creating a temporary enzyme-substrate complex. Inside that pocket, the enzyme converts the substrate into new product molecules. The products break away, leaving the active site completely unchanged and ready for the next substrate molecule — thousands of times every second. Because every enzyme's active site has a unique 3D shape, each enzyme acts on only one specific complementary substrate. For instance, amylase only fits starch and cannot break down proteins or fats.",
         easyHook:
-          "Think of an enzyme like a precision molecular lock: only one key with the exact **complementary shape** can slot in, turn, and unlock the reaction — and the lock is never used up!",
+          "A drop of lactase can break down many molecules of milk sugar. Why does the lactase last while the sugar disappears?",
+        analogy:
+          "Think of a pencil sharpener. A pencil slides into its shaped opening, but a broad marker cannot. The pencil changes and the shavings fall away. The sharpener is ready for another pencil. An enzyme also selects what fits and releases the products, but the change it makes is chemical.",
+        markSchemeTraps: [
+          {
+            wrong: "The enzyme is used up as it reacts.",
+            right: "The enzyme remains unchanged at the end of the reaction.",
+            why: "The substrate is converted into products. Once they leave, the active site can bind another substrate.",
+          },
+          {
+            wrong: "The substrate and enzyme have the same shape.",
+            right: "The active site has a shape complementary to the substrate.",
+            why: "Specificity depends on the fit between the substrate and one part of the enzyme.",
+          },
+          {
+            wrong: "The substrate collides and becomes a product.",
+            right: "The substrate binds to the active site to form an enzyme–substrate complex.",
+            why: "A collision can end with the molecules bouncing apart. Binding explains the temporary step before products form.",
+          },
+        ],
         stepChain: {
           title: "How Every Enzyme Catalyses a Reaction (Break Down OR Build Up)",
           steps: [
             { label: "1. Random collision", detail: "Substrate molecule collides with the enzyme's uniquely shaped 3D pocket (the active site)." },
             { label: "2. Complementary fit", detail: "Because their shapes are complementary (like puzzle pieces), they lock together into an enzyme–substrate complex." },
             { label: "3. Chemical change", detail: "The enzyme converts the substrate into new product(s) — either splitting a big molecule apart (e.g. starch → maltose) or joining small ones together!" },
-            { label: "4. Release & reuse", detail: "Products break away; the unchanged enzyme immediately binds the next substrate thousands of times per second." },
+            { label: "4. Release & reuse", detail: "Products leave the active site. The unchanged enzyme can bind another substrate." },
           ],
         },
         reactionCards: [
@@ -373,16 +507,20 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
           },
         ],
         subheadings: {
-          0: "Catalysts, proteins & why life would stop without enzymes",
-          1: "Active site, enzyme–substrate complex & lock-and-key specificity",
+          0: "Why do cells need catalysts?",
+          1: "Follow one molecule through the active site",
+          2: "Why would adding more amylase make no difference?",
+          3: "What makes the reaction slow down?",
         },
         explain: [
-          "A **catalyst** is a substance that **increases the rate of a chemical reaction and is not changed by the reaction**. Inside living organisms, biological catalysts are folded **protein** molecules called **enzymes**. Enzymes are involved in **all metabolic reactions** (every chemical reaction inside a cell — digestion, respiration, photosynthesis, DNA synthesis). Without enzymes, reactions at body temperature (37 °C) would run millions of times too slowly to sustain life. Notice how most enzyme names end in **`-ase`** and often tell you their substrate: **amyl**ase acts on starch (amylose), **lip**ase acts on lipids, **prote**ase acts on proteins, and **catal**ase breaks down toxic hydrogen peroxide (`H₂O₂ → H₂O + O₂`)!",
-          "How does one protein speed up ONE exact reaction without touching anything else? Folded into each enzyme molecule is a precision 3D groove called the **active site**. Only a **substrate** molecule with a **complementary shape** can slot snugly into that active site, forming a temporary **enzyme–substrate complex**. While bound, chemical bonds are stressed so the substrate converts cleanly into **product** molecules. The products leave the active site, and the **unchanged** enzyme immediately grabs another substrate. This exact **complementary shape and fit** explains **enzyme specificity** — why washing powder needs protease for blood/egg stains AND lipase for grease stains, because protease's active site is NOT complementary to fat!",
+          "A reaction’s **rate** tells you how much substrate is used or how much product forms per unit time. Hydrogen peroxide forms during metabolism and can damage cells if it builds up. It breaks down slowly by itself. **Catalase** speeds up this reaction, producing water and oxygen fast enough to protect the cell. A **catalyst** increases reaction rate and is unchanged at the end. **Enzymes** are proteins that act as biological catalysts.",
+          "Start with **lactose**, the sugar in milk. This is the **substrate**. It moves at random until it collides with a lactase molecule in a suitable orientation. Its shape fits a small region of lactase called the **active site**. The two bind to form a temporary **enzyme–substrate complex**. With the substrate held in position, the reaction needs less energy to get started. Lactose reacts with water to form two **products**, glucose and galactose. Both leave. The same lactase molecule can now bind another lactose molecule.",
+          "Amylase and lactose can collide, but the active site of amylase is **not complementary** to lactose. The substrate cannot bind in the position needed for the reaction. Extra amylase increases the number of collisions without producing the right complex. This is **specificity**. For the same reason, a detergent needs a protease for egg protein and a lipase for grease.",
+          "Imagine a fixed amount of lactase in milk at a steady temperature and pH. At first, lactose molecules are plentiful. As more are converted into products, fewer remain to collide with active sites. Fewer complexes form each second, so the reaction slows. If adding more lactose restarts the reaction, you have evidence that **active enzyme remains**.",
         ],
         keyWords: [
           { term: "Catalyst", meaning: "A substance that increases the rate of a chemical reaction without being permanently changed by it." },
-          { term: "Enzyme", meaning: "A protein molecule involved in all metabolic reactions that functions as a biological catalyst." },
+          { term: "Enzyme", meaning: "A protein that acts as a biological catalyst. Metabolism depends on many different enzymes." },
           { term: "Substrate", meaning: "The specific starting molecule upon which an enzyme acts." },
           { term: "Active site", meaning: "The specific 3D pocket on an enzyme whose shape is complementary to its substrate." },
           { term: "Enzyme–substrate complex", meaning: "The temporary structure formed when a substrate binds into the enzyme's active site." },
@@ -391,7 +529,7 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
         quickQuestions: [
           {
             q: "1. Explain why removing both fat stains and protein stains from clothes requires a washing powder containing TWO different enzymes.",
-            a: "Enzymes are specific because each has an active site with a unique shape complementary to only ONE substrate. Lipase has an active site complementary to fats (not proteins), while protease has an active site complementary to proteins (not fats).",
+            a: "A lipase active site is complementary to fat molecules. Protein molecules cannot bind there. A protease has a differently shaped active site that binds the protein and helps break it down.",
           },
           {
             q: "2. Why does a student lose marks if they write 'the enzyme and substrate have the same shape'?",
@@ -399,7 +537,7 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
           },
         ],
         examTip:
-          "Look at the naming trap: NEVER say the substrate has the 'same shape' as the active site — always write **complementary shape** and mention **enzyme–substrate complex** for Extended marks!",
+          "For a question about **specificity**, name the substrate, identify the active site and describe their fit. For a question about **reuse**, explain what happens after the products leave.",
       },
       {
         section: "5.2",
@@ -407,25 +545,48 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
         audioScript:
           "Section 5.2: Factors that affect enzymes — temperature and pH. Picture the temperature graph as an asymmetric hill: it rises steadily to a peak, then plunges steeply down to zero. At low temperatures near zero degrees Celsius, molecules have very little kinetic energy, so enzymes and substrates move slowly and rarely collide — the enzyme is inactive, NOT denatured, and warming it back up restores activity. As temperature increases toward the optimum, molecules gain kinetic energy, move faster, and make more frequent effective collisions, forming more enzyme-substrate complexes per second. At the optimum temperature — around 37 degrees Celsius for human enzymes, or 75 degrees Celsius for hot-spring bacteria — reaction rate hits its maximum. Above the optimum, excessive thermal vibrations snap the bonds holding the enzyme's 3D shape. The enzyme denatures: its active site permanently changes shape so the substrate no longer fits, and reaction rate crashes to zero. Now look at pH: each enzyme works best at its own optimum pH — acidic pH 2 for stomach pepsin, neutral pH 7 for salivary amylase, and alkaline pH 8 to 9 for intestinal enzymes. Moving pH too high or too low disrupts bonds in the protein, changes the shape of the active site, and denatures the enzyme. Never write that enzymes die — always write that they denature!",
         easyHook:
-          "Cold slows molecules down like traffic in snow (reversible!). Too much heat or wrong pH melts the shape of the keyhole itself (**denaturation** — permanent!).",
+          "Two tubes of amylase work slowly. One has been chilled and the other boiled. If both return to 37 °C, which one can digest starch again?",
+        analogy:
+          "Imagine a sorting machine that takes coins through a narrow slot. A slow conveyor delivers few coins each minute. Speeding it up helps, until heat warps the slot. Now even a stream of coins cannot pass through. Temperature affects both how often molecules meet and how well they fit.",
+        markSchemeTraps: [
+          {
+            wrong: "The cold has denatured the enzyme.",
+            right: "At low temperatures, molecules have less kinetic energy and collide less frequently.",
+            why: "Cooling usually leaves the active site intact. Warming can restore the rate.",
+          },
+          {
+            wrong: "Heat kills the enzyme.",
+            right: "The enzyme denatures and its active site loses its complementary shape.",
+            why: "An enzyme is a protein. Even frequent collisions produce fewer complexes when the substrate no longer fits.",
+          },
+          {
+            wrong: "An enzyme always works best at pH 7.",
+            right: "Pepsin has an optimum near pH 2 in the stomach.",
+            why: "Read the peak for the enzyme shown. Acidic conditions favour pepsin but reduce salivary amylase activity.",
+          },
+        ],
         stepChain: {
           title: "The 3-Zone Temperature Story + pH Rule",
           steps: [
-            { label: "Zone 1 · Cold (0–15 °C)", detail: "Low kinetic energy → slow movement → rare collisions. Active site is STILL INTACT (inactive, NOT denatured!)." },
+            { label: "Zone 1 · Cold (0–15 °C)", detail: "Less kinetic energy means fewer effective collisions per second. Active sites keep their shape." },
             { label: "Zone 2 · Warming to Optimum (~37 °C)", detail: "More kinetic energy → faster movement → higher frequency of effective collisions → maximum enzyme–substrate complexes/sec." },
-            { label: "Zone 3 · Too Hot (> Optimum)", detail: "Violent vibrations snap protein bonds → DENATURED: active site permanently changes shape, no longer complementary → rate crashes to 0." },
-            { label: "pH Shift (Too Acidic / Alkaline)", detail: "Moving away from optimum pH (pepsin pH 2, amylase pH 7, trypsin pH 8.5) disrupts charges → active site changes shape (denatures)." },
+            { label: "Zone 3 · Too Hot (> Optimum)", detail: "As more enzyme molecules denature, fewer active sites fit the substrate. The rate falls." },
+            { label: "pH Shift (Too Acidic / Alkaline)", detail: "Each enzyme has an optimum pH. Extremes can disrupt the bonds that maintain the shape of its active site." },
           ],
         },
         subheadings: {
-          0: "Effect of temperature: kinetic energy, collisions, optimum & denaturation",
-          1: "Effect of pH: why stomach pepsin loves pH 2 while amylase prefers pH 7",
-          2: "Investigating enzymes in Paper 6: catalase discs, lipase & buffers",
+          0: "Why the temperature curve rises and then falls",
+          1: "Why pepsin and amylase peak at different pH values",
+          2: "How to measure the effect of pH",
+          3: "Why a low point can show the fastest rate",
+          4: "How to tell slowing from denaturation",
         },
         explain: [
-          "**Temperature controls BOTH speed and shape (Figure 5.4):** Notice the classic asymmetric curve — a gradual slope UP, then a cliff-edge drop DOWN! **(1) Low temperature (0–15 °C):** molecules have very little **kinetic energy**, moving sluggishly with few collisions per second. Crucially, the enzyme is **NOT denatured** — it is just slow (inactive), so warming it back up works fine! **(2) Rising to the optimum:** higher temperature gives enzyme and substrate molecules **more kinetic energy**, so they move faster and undergo a higher **frequency of effective collisions**, forming more **enzyme–substrate complexes** per second. **(3) Optimum temperature:** maximum rate of reaction (~37 °C for human enzymes, though hot-spring bacteria enzymes can peak at 75 °C!). **(4) Above the optimum:** strong heat vibrations break bonds holding the enzyme's delicate 3D shape. The enzyme **denatures** — its **active site permanently changes shape** so the substrate is **no longer complementary** and cannot fit, crashing the rate to zero!",
-          "**pH controls active-site shape too (Figure 5.5):** Most enzymes have a sharp, roughly symmetrical bell curve centred on their **optimum pH** — usually around neutral **pH 7** (e.g. salivary amylase). However, specialist digestive enzymes evolved for extreme organs: stomach protease (**pepsin**) has an optimum near **pH 2** (hydrochloric acid!), whereas small-intestine enzymes like **trypsin** and **lipase** peak in slightly alkaline **pH 8–9**. Moving pH too far above OR below an enzyme's optimum disrupts chemical attractions holding the protein folds in place, causing the **active site to change shape (denature)** so the substrate no longer fits.",
-          "**Reading Paper 6 & Past-Paper Enzyme Graphs (WATCH THE Y-AXIS!):** Sometimes Cambridge plots **Rate of reaction** on the y-axis (peak = highest point = optimum!), while other times they plot **Time taken for stain/starch to disappear** on the y-axis (like biological washing powder graphs!). When the y-axis is **TIME TAKEN**, the **LOWEST valley** on the graph is the FASTEST reaction (= the optimum temperature!). And in practicals like catalase (which decomposes `2H₂O₂ → 2H₂O + O₂`, making foam and lifting soaked filter-paper discs) or lipase (which makes **fatty acids** that lower pH and turn alkaline blue **thymolphthalein** colourless), use a **buffer solution** to hold pH constant and a **thermostatically controlled water bath** to hold temperature constant!",
+          "Below the **optimum**, warming gives enzyme and substrate molecules more **kinetic energy**. They move faster and collide more frequently. More collisions lead to binding, so more **enzyme–substrate complexes** form per second. The rate reaches a maximum at the optimum temperature. With further heating, bonds maintaining the folded protein shape break. More enzyme molecules **denature**. Their active sites change shape and no longer fit the substrate. Molecules still move rapidly, but fewer collisions lead to binding. The rate falls.",
+          "A pH below 7 is acidic, 7 is neutral and above 7 is alkaline. **Pepsin** works fastest in acidic stomach contents near pH 2. **Salivary amylase** works fastest near pH 7. Moving away from an enzyme’s optimum can alter the charges in its active site, reducing binding. An **extreme pH** can disrupt bonds that maintain the protein’s shape and denature the enzyme. A small fall in activity alone does not show permanent damage.",
+          "**Catalase** breaks down hydrogen peroxide (`2H₂O₂ → 2H₂O + O₂`). Oxygen bubbles attach to a disc soaked in catalase and lift it to the surface. Compare discs of the same size at the same depth, temperature and peroxide concentration. Use a different **buffer** to maintain each chosen pH. Where oxygen forms fastest, the disc rises soonest. Repeat each measurement to see how much the times vary.",
+          "Read the vertical axis first. If it shows **rate**, find the highest point. If it shows **time to reach the same end point**, find the lowest point. For example, two discs take 20 s and 40 s to rise. Their relative rates are `1 ÷ 20 = 0.050 s⁻¹` and `1 ÷ 40 = 0.025 s⁻¹`. The first reaction is twice as fast. A short time means the same change happened more quickly.",
+          "Bring the chilled and previously boiled amylase samples to the same temperature and pH. Give each an equal amount of fresh starch. The chilled sample should recover because its active sites retained their shape. The boiled sample should show little or no activity because its active sites have changed shape. Cooling it again does not restore their fit.",
         ],
         comparisonTable: {
           title: "Cold vs Too Hot vs Extreme pH · Never Confuse Them in an Exam!",
@@ -441,7 +602,7 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
           { term: "Optimum temperature / pH", meaning: "The exact temperature or pH at which an enzyme works at its maximum reaction rate." },
           { term: "Effective collisions", meaning: "Collisions between enzyme and substrate with enough energy and correct alignment to bind at the active site." },
           { term: "Denatured", meaning: "Permanent loss of an enzyme's 3D shape so its active site changes shape and is no longer complementary to its substrate." },
-          { term: "Buffer solution", meaning: "A solution that keeps pH constant even when acidic or alkaline products are formed." },
+          { term: "Buffer solution", meaning: "A solution that resists changes in pH when small amounts of acid or alkali are added." },
         ],
         workedExample: {
           number: "5.1",
@@ -454,7 +615,7 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
               body: "As temperature increases up to 37 °C, enzyme and substrate molecules gain more kinetic energy and move faster. This increases the frequency of effective collisions, forming more enzyme–substrate complexes per second.",
             },
             {
-              heading: "Step 2 · Identify the peak (Optimum) [1 mark]",
+              heading: "Read the peak before explaining the fall",
               body: "37 °C is the optimum temperature where reaction rate is highest.",
             },
             {
@@ -492,11 +653,11 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
           },
           {
             q: "4. Why does boiling an enzyme solution before an experiment act as a valid control?",
-            a: "Boiling permanently denatures the enzyme, proving that any reaction seen in the unboiled tube was caused by active enzyme action rather than by heat or chemicals alone.",
+            a: "Boiling denatures the enzyme. Cool the boiled sample to the test temperature before adding substrate. Comparing it with an unboiled sample under identical conditions shows how much reaction occurs without active enzyme.",
           },
         ],
         examTip:
-          "ABSOLUTE BAN: NEVER write 'enzymes die' or 'enzymes get killed'! Enzymes are non-living protein molecules — they **denature** (active site changes shape, no longer complementary).",
+          "Quote the optimum **from the graph** with the correct units. Explain the rising slope using effective collisions per second and the falling slope using the loss of active sites that fit the substrate.",
       },
     ],
     examPrep: [
@@ -509,11 +670,11 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
           "For 'pH where BOTH X and Y are active', pick any pH value inside the overlap where BOTH curves are strictly above zero!",
         ],
         modelPhrase:
-          "Enzyme X is pepsin (protease) acting in the acidic stomach (optimum pH 2) to break down proteins into amino acids; enzyme Y is amylase from salivary glands breaking starch into maltose.",
+          "Enzyme X is pepsin, a protease that breaks proteins into shorter peptides in the acidic stomach (optimum near pH 2). Enzyme Y is salivary amylase, which breaks starch down into maltose.",
         watchOut: "Picking the peak of X when asked where BOTH X and Y are active — check that BOTH curves are above the x-axis at your chosen pH!",
         warmUp: {
-          q: "On Fig. 2.1, Enzyme X is active from pH 1 to pH 7 and Enzyme Y is active from pH 4 to pH 10. State one pH where BOTH are active and one pH where Y is completely denatured.",
-          a: "Both active: any value between pH 4.5 and 6.5 (e.g. pH 5.5). Y completely denatured: pH 0–3 or pH 11–12 (where Y's curve hits 0).",
+          q: "On Fig. 2.1, Enzyme X is active from pH 1 to pH 7 and Enzyme Y is active from pH 4 to pH 10. State one pH where BOTH are active and one pH where Y shows no activity.",
+          a: "Both enzymes are active at pH 5.5. Y shows no activity at pH 2. A rate of zero alone cannot establish whether the change is permanent.",
         },
       },
       {
@@ -554,8 +715,8 @@ export const BIOLOGY_CH4_AND_CH5: Record<string, BioChapterGuide> = {
       { text: "Enzymes are proteins that act as biological catalysts in all metabolic reactions, keeping reaction rates fast enough to sustain life." },
       { text: "Each enzyme has a uniquely shaped active site complementary to its specific substrate; binding forms an enzyme–substrate complex and releases products.", extended: true },
       { text: "Increasing temperature up to the optimum raises kinetic energy → more frequent effective collisions → more enzyme–substrate complexes per second.", extended: true },
-      { text: "Above the optimum temperature or at extreme pH, enzymes denature: the active site permanently changes shape and is no longer complementary to the substrate.", extended: true },
-      { text: "Low temperature makes enzymes inactive (slow collisions, reversible) — it does NOT denature them, and enzymes NEVER 'die'." },
+      { text: "High temperatures and extreme pH can denature an enzyme. Its active site changes shape so the substrate no longer fits.", extended: true },
+      { text: "Cooling reduces the frequency of effective collisions. Warming can restore activity because the active site has kept its shape." },
     ],
   },
 };

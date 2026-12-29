@@ -19,7 +19,8 @@ import {
 import { MathText } from "@/components/math/MathText";
 import { LessonAudio } from "./StudyAudio";
 import { BiologyChapterLab } from "./BiologyLabs";
-import { BiologyChapterVideo } from "./BiologyVideo";
+import { BiologyChapterVideo, type BioVideoChapter } from "./BiologyVideo";
+import { BiologyChapterDiagram } from "./BiologyDiagrams";
 import { getNarrationText } from "@/lib/study-narration";
 import { BIOLOGY_COURSEBOOK_GUIDES } from "@/lib/data/g9-british-sem1/biology-coursebook-guide";
 import {
@@ -234,9 +235,10 @@ export function BiologyChapter({ id }: { id: string }) {
           </div>
           <h2 className={s.openerTitle}>{guide.title}</h2>
           <nav className={s.openerJumps} aria-label={`Jump to sections in Chapter ${guide.chapterNumber}`}>
-            {(guide.chapterNumber === 4 || guide.chapterNumber === 5) && (
+            {(guide.chapterNumber === 4 || guide.chapterNumber === 5 || guide.chapterNumber === 6) && (
               <a href={`#bio-video-${guide.chapterNumber}`}>Video Masterclass</a>
             )}
+            <a href={`#bio-diagram-${guide.chapterNumber}`}>Visual Diagrams</a>
             {guide.sections.map((sec) => (
               <a key={sec.section} href={`#bio-sec-${sec.section.replace(".", "-")}`}>
                 <b>{sec.section}</b> {sec.title}
@@ -301,10 +303,13 @@ export function BiologyChapter({ id }: { id: string }) {
         </div>
       </section>
 
-      {/* DEDICATED VIDEO EXPLANATION MASTERCLASS (Ch. 4 & Ch. 5) */}
-      {(guide.chapterNumber === 4 || guide.chapterNumber === 5) && (
-        <BiologyChapterVideo chapter={guide.chapterNumber} />
+      {/* DEDICATED VIDEO EXPLANATION MASTERCLASS (Ch. 4, Ch. 5 & Ch. 6) */}
+      {(guide.chapterNumber === 4 || guide.chapterNumber === 5 || guide.chapterNumber === 6) && (
+        <BiologyChapterVideo chapter={guide.chapterNumber as BioVideoChapter} />
       )}
+
+      {/* INTERACTIVE CAMBRIDGE VISUAL DIAGRAMS */}
+      <BiologyChapterDiagram chapterNumber={guide.chapterNumber} />
 
       {/* NUMBERED COURSEBOOK SECTIONS WITH PER-SECTION FISH AUDIO + 2-COL SPREAD */}
       {guide.sections.map((sec, secIdx) => {
@@ -354,9 +359,14 @@ export function BiologyChapter({ id }: { id: string }) {
             <div className={s.twoCol}>
               {/* MAIN TEXTBOOK COLUMN */}
               <div className={s.mainCol}>
-                <p className={s.easyHook}>
-                  <RichBioText text={sec.easyHook} />
-                </p>
+                <div className={s.easyHook}>
+                  <p><RichBioText text={sec.easyHook} /></p>
+                  {sec.analogy && (
+                    <p className={s.analogy}>
+                      <strong>Analogy</strong> <RichBioText text={sec.analogy} />
+                    </p>
+                  )}
+                </div>
 
                 {/* Plain-English Step-by-Step Visual Mental Model */}
                 {sec.stepChain && (
@@ -583,6 +593,19 @@ export function BiologyChapter({ id }: { id: string }) {
                       </p>
                     </div>
                   </div>
+                )}
+
+                {sec.markSchemeTraps && sec.markSchemeTraps.length > 0 && (
+                  <section className={s.traps} aria-label={`Mark scheme traps for section ${sec.section}`}>
+                    <h4>Mark scheme traps <span>One-mark practice</span></h4>
+                    {sec.markSchemeTraps.map(({ wrong, right, why }) => (
+                      <div key={wrong} className={s.trap}>
+                        <p><strong>Don’t write</strong> {wrong}</p>
+                        <p><strong>Write [B1]</strong> {right}</p>
+                        <p><strong>Why</strong> {why}</p>
+                      </div>
+                    ))}
+                  </section>
                 )}
 
                 {/* Cambridge Blue Self-Check Questions */}

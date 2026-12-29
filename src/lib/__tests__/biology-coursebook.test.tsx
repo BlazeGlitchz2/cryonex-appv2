@@ -65,6 +65,8 @@ describe("Cambridge IGCSE Biology 4th Edition coursebook, visuals, worksheets & 
       "study-media/biology/ch4-biological-molecules-poster.jpg",
       "study-media/biology/ch5-enzymes.mp4",
       "study-media/biology/ch5-enzymes-poster.jpg",
+      "study-media/biology/ch6-plant-nutrition.mp4",
+      "study-media/biology/ch6-plant-nutrition-poster.jpg",
     ]) {
       const abs = path.join(PUBLIC_DIR, asset);
       expect(fs.existsSync(abs), `Missing Biology media: ${asset}`).toBe(true);
@@ -72,7 +74,7 @@ describe("Cambridge IGCSE Biology 4th Edition coursebook, visuals, worksheets & 
     }
   });
 
-  it("wires Fish Audio cleanly across all 4 chapters, all 11 sections, and all worksheet items within 64 chunks", () => {
+  it("keeps every chapter, section and worksheet narration within 65 chunks of 200 UTF-8 bytes", () => {
     const encoder = new TextEncoder();
 
     for (const id of BIOLOGY_CHAPTER_ORDER) {
@@ -140,6 +142,10 @@ describe("Cambridge IGCSE Biology 4th Edition coursebook, visuals, worksheets & 
   });
 
   it("renders all 4 Cambridge Biology 4th Edition chapters and Master Cheat Sheet cleanly", () => {
+    const sectionNumbers = BIOLOGY_CHAPTER_ORDER.flatMap(id =>
+      BIOLOGY_COURSEBOOK_GUIDES[id].sections.map(sec => sec.section),
+    );
+    expect(sectionNumbers).toEqual(["4.1", "4.2", "4.3", "5.1", "5.2", "6.1", "6.2", "6.3", "7.1", "7.2", "7.3", "7.4"]);
     for (const id of BIOLOGY_CHAPTER_ORDER) {
       const guide = BIOLOGY_COURSEBOOK_GUIDES[id];
       const html = renderToStaticMarkup(
@@ -155,6 +161,11 @@ describe("Cambridge IGCSE Biology 4th Edition coursebook, visuals, worksheets & 
       expect(html).toContain("Listen to Section");
       expect(html).toContain(`Chapter ${guide.chapterNumber} Summary`);
       expect(html).toContain(`/biology/worksheets#chapter-${guide.chapterNumber}`);
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const diagrams = doc.getElementById(`bio-diagram-${guide.chapterNumber}`);
+      expect(diagrams?.querySelector("h3")?.textContent).toContain("Interactive Visual Diagrams");
+      expect(diagrams?.querySelectorAll('svg[role="img"]').length).toBeGreaterThanOrEqual(2);
+      expect(diagrams?.querySelector('button[aria-pressed="true"]')).toBeTruthy();
       if (id === "bio-ch4-molecules") {
         expect(html).toContain("ch4-biological-molecules.mp4");
         expect(html).toContain("ch4-biological-molecules-poster.jpg");
@@ -163,8 +174,24 @@ describe("Cambridge IGCSE Biology 4th Edition coursebook, visuals, worksheets & 
         expect(html).toContain("ch5-enzymes.mp4");
         expect(html).toContain("ch5-enzymes-poster.jpg");
       }
+      if (id === "bio-ch6-plant") {
+        const video = doc.querySelector("video");
+        expect(video?.getAttribute("poster")).toBe("/study-media/biology/ch6-plant-nutrition-poster.jpg");
+        expect(video?.querySelector("source")?.getAttribute("src")).toBe("/study-media/biology/ch6-plant-nutrition.mp4");
+      }
       for (const sec of guide.sections) {
         expect(sec.stepChain?.steps.length, `${id} ${sec.section} stepChain`).toBeGreaterThanOrEqual(4);
+        const content = doc.getElementById(`bio-sec-${sec.section.replace(".", "-")}`)?.textContent;
+        expect(sec.analogy?.trim(), sec.section).toBeTruthy();
+        expect(content).toContain(sec.analogy);
+        expect(sec.markSchemeTraps?.length, sec.section).toBeGreaterThanOrEqual(2);
+        expect(content).toContain("Write [B1]");
+        for (const { wrong, right, why } of sec.markSchemeTraps ?? []) {
+          for (const phrase of [wrong, right, why]) {
+            expect(phrase.trim(), sec.section).toBeTruthy();
+            expect(content).toContain(phrase);
+          }
+        }
       }
       expect(html).not.toMatch(/NaN|undefined/);
     }

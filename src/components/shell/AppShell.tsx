@@ -97,13 +97,13 @@ function SprintTimer({ compact = false }: { compact?: boolean }) {
 
   if (compact) {
     return (
-      <div className="rounded-2xl border border-black/[0.07] bg-surface p-1.5">
+      <div className="rounded-2xl border border-black/[0.07] bg-surface p-1">
         <button
           type="button"
           onClick={() => selectMode(mode === "study" ? "reset" : "study")}
           title={`Sprint timer — switch to ${mode === "study" ? "10:00 Screen-Free Reset" : "40:00 Study"}`}
           aria-label={`Sprint timer ${formatClock(remaining)}. Switch to ${mode === "study" ? "screen-free reset" : "study"}`}
-          className="w-full rounded-lg py-0.5 font-mono text-[11px] font-semibold tabular-nums text-ink transition-colors hover:bg-black/[0.04]"
+          className="h-11 w-full rounded-lg font-mono text-xs font-semibold tabular-nums text-ink transition-colors hover:bg-black/[0.04]"
         >
           {formatClock(remaining)}
         </button>
@@ -112,7 +112,7 @@ function SprintTimer({ compact = false }: { compact?: boolean }) {
             type="button"
             onClick={() => setRunning((previous) => !previous)}
             aria-label={running ? "Pause sprint timer" : "Start sprint timer"}
-            className="grid h-7 w-7 place-items-center rounded-full bg-ink text-surface transition-colors hover:bg-ink/90"
+            className="grid size-11 place-items-center rounded-full bg-ink text-surface transition-colors hover:bg-ink/90"
           >
             {running ? (
               <Pause className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
@@ -124,7 +124,7 @@ function SprintTimer({ compact = false }: { compact?: boolean }) {
             type="button"
             onClick={reset}
             aria-label="Reset sprint timer"
-            className="grid h-6 w-6 place-items-center rounded-full text-ink-muted transition-colors hover:bg-black/[0.04] hover:text-ink"
+            className="grid size-11 place-items-center rounded-full text-ink-muted transition-colors hover:bg-black/[0.04] hover:text-ink"
           >
             <RotateCcw className="h-3 w-3" strokeWidth={2} aria-hidden="true" />
           </button>
@@ -225,11 +225,11 @@ function RailHeader({
 
   if (compact) {
     return (
-      <div className="flex flex-col items-center gap-2.5">
+      <div className="flex flex-col items-center gap-1">
         <Link
           href="/dashboard"
           aria-label="My study plan"
-          className="grid h-9 w-9 place-items-center"
+          className="grid size-11 place-items-center"
         >
           <Wordmark symbolOnly />
         </Link>
@@ -238,7 +238,7 @@ function RailHeader({
           title={`${campusLabel} `}
           aria-label={`Campus ${campusLabel}. Change campus.`}
           aria-current={campusActive ? "page" : undefined}
-          className="relative grid h-9 w-9 place-items-center rounded-full border border-black/[0.07] bg-surface text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink"
+          className="relative grid size-11 place-items-center rounded-full border border-black/[0.07] bg-surface text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink"
         >
           <GraduationCap className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           <span
@@ -251,7 +251,7 @@ function RailHeader({
           onClick={onOpenSearch}
           title="Quick Jump (⌘K)"
           aria-label="Open quick search"
-          className="grid h-9 w-9 place-items-center rounded-full border border-black/[0.07] bg-surface text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink"
+          className="grid size-11 place-items-center rounded-full border border-black/[0.07] bg-surface text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink"
         >
           <Search className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
         </button>
@@ -352,11 +352,20 @@ export interface AppShellProps {
   compact?: boolean;
 }
 
-export function AppShell({ children, compact = false }: AppShellProps) {
+const desktopRail = () => window.matchMedia("(min-width: 80rem)");
+function subscribeRail(onChange: () => void) {
+  const media = desktopRail();
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+export function AppShell({ children, compact: forceCompact = false }: AppShellProps) {
   const pathname = usePathname() ?? "/";
   const { profile, campuses, hydrated, tourSeen, markTourSeen, reopenTour } = useCryonexStore();
   const [paletteOpen, setPaletteOpen] = React.useState(false);
   const { prefs } = useStudyPreferences();
+  const desktop = React.useSyncExternalStore(subscribeRail, () => desktopRail().matches, () => false);
+  const compact = forceCompact || !desktop;
   const grid = prefs.style === "grid" && !compact;
 
   const campusName = React.useMemo(() => {
@@ -374,7 +383,7 @@ export function AppShell({ children, compact = false }: AppShellProps) {
     <div
       className={cn(
         "cx-app min-h-screen bg-canvas", grid && "cx-grid-rail", compact && "cx-compact",
-        compact ? "md:pl-[72px]" : "md:pl-[240px]",
+        "md:pl-[72px]", !forceCompact && "xl:pl-[240px]",
       )}
     >
       <a
@@ -386,8 +395,8 @@ export function AppShell({ children, compact = false }: AppShellProps) {
 
       <aside
         className={cn(
-          "cx-rail fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-black/[0.07] bg-rail md:flex",
-          compact ? "w-[72px] px-2 py-4" : "w-[240px] px-3 py-4",
+          "cx-rail fixed inset-y-0 left-0 z-30 hidden flex-col overflow-y-auto border-r border-black/[0.07] bg-rail md:flex md:w-[72px]",
+          !forceCompact && "xl:w-[240px]",
         )}
       >
         <RailHeader
@@ -399,7 +408,7 @@ export function AppShell({ children, compact = false }: AppShellProps) {
 
         <nav
           aria-label="Primary"
-          className={cn("mt-4 flex flex-1 flex-col gap-1 overflow-y-auto", compact && "items-center")}
+          className={cn("flex min-h-24 flex-1 flex-col gap-1 overflow-y-auto", compact && "items-center")}
         >
           {NAV_ITEMS.map(({ href, label, Icon }) => {
             const active = isDockTabActive(pathname, href);
@@ -411,8 +420,8 @@ export function AppShell({ children, compact = false }: AppShellProps) {
                 title={compact ? label : undefined}
                 aria-label={label}
                 className={cn(
-                  "flex h-10 shrink-0 items-center gap-2.5 rounded-full text-sm font-medium transition-colors",
-                  compact ? "w-10 justify-center" : "px-3",
+                  "flex h-11 shrink-0 items-center gap-2.5 rounded-full text-sm font-medium transition-colors",
+                  compact ? "w-11 justify-center" : "px-3",
                   active
                     ? "bg-ink text-surface"
                     : "text-ink-muted hover:bg-black/[0.04] hover:text-ink",
@@ -433,7 +442,7 @@ export function AppShell({ children, compact = false }: AppShellProps) {
           <div className="rail-settings">
             <FocusAudioButton />
             <SettingsButton label={!compact && !grid} />
-            {!compact ? (
+            {!forceCompact ? (
             <button
               type="button"
               aria-label="Study tour"
@@ -442,7 +451,7 @@ export function AppShell({ children, compact = false }: AppShellProps) {
               className="settings-trigger"
             >
               <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              {!grid && <span className="truncate">Study tour</span>}
+              {!compact && !grid && <span className="truncate">Study tour</span>}
             </button>
             ) : null}
           </div>

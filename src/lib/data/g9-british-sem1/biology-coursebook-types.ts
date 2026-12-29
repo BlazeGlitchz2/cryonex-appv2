@@ -59,6 +59,8 @@ export interface BioSectionGuide {
   /** Concise natural spoken narration script for Fish Audio (Adam & Sarah), strictly <= 64 chunks */
   audioScript: string;
   easyHook: string;
+  analogy?: string;
+  markSchemeTraps?: Array<{ wrong: string; right: string; why: string }>;
   /** Plain-English 3–4 step causal chain so a beginner sees the whole mechanism in one glance */
   stepChain?: {
     title: string;

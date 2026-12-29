@@ -241,7 +241,7 @@ export default function BookStudioPage() {
     <AppShell compact={focusMode}>
       <div className="mx-auto max-w-[1360px] space-y-3">
         {/* Top Utility Navigation */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="book-toolbar flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5">
             <Link
               href="/books"
@@ -271,7 +271,8 @@ export default function BookStudioPage() {
               {focusMode ? (
                 <>
                   <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  Show outline
+                  <span className="xl:hidden">Exit focus</span>
+                  <span className="hidden xl:inline">Show outline</span>
                 </>
               ) : (
                 <>
@@ -413,9 +414,9 @@ export default function BookStudioPage() {
           </div>
         </details>
 
-        <label className={cn("flex items-center gap-3", !splitPdf && "lg:hidden")}>
+        <label className={cn("flex min-h-11 items-center gap-3", !splitPdf && "xl:hidden")}>
           <span className="shrink-0 text-sm font-semibold">{physics || biology ? "Chapter" : "Lesson"}</span>
-          <select className="min-w-0 flex-1 rounded-xl border border-ink/15 bg-white p-2.5 text-sm"
+          <select className="min-h-11 min-w-0 flex-1 truncate rounded-xl border border-ink/15 bg-surface p-2.5 text-base font-medium text-ink"
             value={activeObj?.id} onChange={(e) => goToLesson(e.currentTarget.value)}>
             {lessonList.map(({objective: o}, i) => (
               <option key={o.id} value={o.id}>{readLessons[o.id] ? "✓ " : ""}{physics && chapterOpenings[o.id] ? chapterOpenings[o.id].number + ". " + chapterOpenings[o.id].title : biology && BIOLOGY_COURSEBOOK_GUIDES[o.id] ? BIOLOGY_COURSEBOOK_GUIDES[o.id].chapterNumber + ". " + BIOLOGY_COURSEBOOK_GUIDES[o.id].title : (i+1) + ". " + o.title}</option>
@@ -430,13 +431,13 @@ export default function BookStudioPage() {
             focusMode || splitPdf
               ? ""
               : physics || biology
-                ? "lg:grid-cols-[224px_minmax(0,1fr)]"
-                : "lg:grid-cols-[minmax(225px,29%)_minmax(0,1fr)]",
+                ? "xl:grid-cols-[224px_minmax(0,1fr)]"
+                : "xl:grid-cols-[minmax(225px,29%)_minmax(0,1fr)]",
           )}
         >
           {/* Left Sticky Lesson Outline Rail (hidden in Focus Mode) */}
           {!focusMode && !splitPdf ? (
-            <aside className="hidden min-w-0 lg:block">
+            <aside className="hidden min-w-0 xl:block">
               {book.subjectCode === "physics_0625" ? (
                 <div className="sticky top-5 max-h-[calc(100dvh-40px)] overflow-y-auto">
                   <PhysicsBookContents lessons={lessonList.map(({ objective }) => ({ id: objective.id, read: Boolean(readLessons[objective.id]) }))}

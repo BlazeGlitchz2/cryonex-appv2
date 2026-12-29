@@ -4,8 +4,10 @@ import { useId } from "react";
 import { Download, PlayCircle } from "lucide-react";
 import s from "./BiologyChapter.module.css";
 
+export type BioVideoChapter = 4 | 5 | 6;
+
 interface BioVideoMeta {
-  chapter: 4 | 5;
+  chapter: BioVideoChapter;
   duration: string;
   title: string;
   summary: string;
@@ -16,13 +18,13 @@ interface BioVideoMeta {
   takeaways: string[];
 }
 
-const BIO_VIDEOS: Record<4 | 5, BioVideoMeta> = {
+const BIO_VIDEOS: Record<BioVideoChapter, BioVideoMeta> = {
   4: {
     chapter: 4,
     duration: "5 min 03 sec",
     title: "Chapter 4 Video Masterclass — Biological Molecules & Food Tests",
     summary:
-      "Watch this 5-minute visual walkthrough before revising Section 4.1–4.2: covers C/H/O/N elements, glucose → starch/glycogen/cellulose, fats (glycerol + 3 fatty acids), proteins (20 amino acids), all 5 biochemical food tests, and DNA A–T / C–G base pairing.",
+      "Review how small molecules build carbohydrates, fats and proteins, then follow the five food tests and DNA base pairing. Use the colour changes to interpret the samples in Section 4.3.",
     src: "/study-media/biology/ch4-biological-molecules.mp4",
     poster: "/study-media/biology/ch4-biological-molecules-poster.jpg",
     downloadName: "IGCSE_Biology_Chapter_4_Biological_Molecules_and_Food_Tests.mp4",
@@ -49,9 +51,26 @@ const BIO_VIDEOS: Record<4 | 5, BioVideoMeta> = {
       "Above optimum or at extreme pH, bonds break and the enzyme DENATURES (active site changes shape, no longer complementary — NEVER say it 'dies'!).",
     ],
   },
+  6: {
+    chapter: 6,
+    duration: "6 min 01 sec",
+    title: "Chapter 6 Video Masterclass — Plant Nutrition, Starch Test & Limiting Factors",
+    summary:
+      "Watch this 6-minute exam-mastery walkthrough covering all 4 high-yield Chapter 6 pillars: the balanced photosynthesis equation (6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂), nitrate & magnesium mineral deficiencies, the ethanol starch-test safety protocol, and reading limiting-factor plateau graphs.",
+    src: "/study-media/biology/ch6-plant-nutrition.mp4",
+    poster: "/study-media/biology/ch6-plant-nutrition-poster.jpg",
+    downloadName: "IGCSE_Biology_Chapter_6_Plant_Nutrition_Exam_Mastery.mp4",
+    ariaLabel: "Chapter 6 Plant Nutrition Exam Mastery video masterclass",
+    takeaways: [
+      "Equation rule: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (light & chlorophyll). Chlorophyll transfers light energy into chemical energy in carbohydrates.",
+      "Mineral ions: Magnesium (Mg²⁺) makes chlorophyll (lack → yellow chlorosis); Nitrate (NO₃⁻) makes amino acids & proteins (lack → stunted growth).",
+      "Starch test protocol: boil leaf in water (kill & soften) → hot ethanol in a water bath with flame OFF (remove chlorophyll safely) → warm water rinse → iodine turns brown → blue-black.",
+      "Limiting factor graphs: where the curve rises, the x-axis factor is limiting; where it plateaus flat, a different factor (CO₂ or temperature) is now limiting.",
+    ],
+  },
 };
 
-export function BiologyChapterVideo({ chapter }: { chapter: 4 | 5 }) {
+export function BiologyChapterVideo({ chapter }: { chapter: BioVideoChapter }) {
   const titleId = useId();
   const meta = BIO_VIDEOS[chapter];
 
