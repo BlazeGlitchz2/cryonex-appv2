@@ -42,28 +42,48 @@ function sseEncode(data: Record<string, unknown>): Uint8Array {
   return new TextEncoder().encode(`data: ${JSON.stringify(data)}\n\n`);
 }
 
+const GEMINI_MODEL_CANDIDATES = [
+  "gemini-3.8-flash",
+  "gemini-flash-latest",
+  "gemini-2.5-flash",
+] as const;
+
 async function streamGemini(
   apiKey: string,
   systemPrompt: string,
   messages: Array<{ role: "user" | "assistant"; content: string }>,
   controller: ReadableStreamDefaultController<Uint8Array>,
 ): Promise<boolean> {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      system_instruction: { parts: [{ text: systemPrompt }] },
-      contents: messages.map((m) => ({
-        role: m.role === "assistant" ? "model" : "user",
-        parts: [{ text: m.content }],
-      })),
-      generationConfig: { temperature: 0.35, maxOutputTokens: 900 },
-    }),
-  });
-  if (!res.ok || !res.body) return false;
+  const custom = process.env.GEMINI_MODEL?.trim();
+  const models = custom
+    ? [custom, ...GEMINI_MODEL_CANDIDATES.filter((m) => m !== custom)]
+    : [...GEMINI_MODEL_CANDIDATES];
 
-  controller.enqueue(sseEncode({ mode: "live", provider: "Gemini" }));
+  let res: Response | null = null;
+  let activeModel = models[0];
+  for (const model of models) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
+    const attempt = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: systemPrompt }] },
+        contents: messages.map((m) => ({
+          role: m.role === "assistant" ? "model" : "user",
+          parts: [{ text: m.content }],
+        })),
+        generationConfig: { temperature: 0.35, maxOutputTokens: 900 },
+      }),
+    });
+    if (attempt.ok && attempt.body) {
+      res = attempt;
+      activeModel = model;
+      break;
+    }
+  }
+  if (!res || !res.body) return false;
+
+  controller.enqueue(sseEncode({ mode: "live", provider: activeModel }));
   const reader = res.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
