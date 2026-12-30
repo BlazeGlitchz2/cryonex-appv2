@@ -3221,3 +3221,179 @@
   line-height: 1.44;
   color: var(--color-ink-muted);
 }
+
+
+/* ============================================================================
+   Formula-by-Formula Deep Explainer Deck
+   ============================================================================ */
+.formulaDeck {
+  margin: 1.6rem 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid #0e5081;
+  background: var(--bio-paper);
+  scroll-margin-top: 1.5rem;
+}
+
+.formulaDeckBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding: 0.78rem 1rem;
+  background: linear-gradient(135deg, #0e5081 0%, #09375a 100%);
+  color: #ffffff;
+}
+
+.formulaDeckTitle {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.formulaDeckTitle svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+.formulaDeckTitle h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 850;
+  color: #ffffff;
+}
+
+.formulaDeckTitle p {
+  margin: 0.14rem 0 0;
+  font-size: 0.8rem;
+  opacity: 0.92;
+  color: #ffffff;
+}
+
+.formulaList {
+  padding: 0.95rem 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.formulaCard {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--bio-blue) 30%, var(--bio-rule));
+  background: color-mix(in srgb, var(--bio-blue) 2.5%, var(--bio-paper));
+}
+
+.formulaCardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.56rem 0.9rem;
+  background: color-mix(in srgb, var(--bio-blue) 10%, var(--bio-paper));
+  border-bottom: 1px solid color-mix(in srgb, var(--bio-blue) 22%, var(--bio-rule));
+}
+
+.formulaCardHead h4 {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--bio-blue);
+}
+
+.formulaTier {
+  font: 750 0.7rem var(--font-mono);
+  text-transform: uppercase;
+  padding: 0.14rem 0.52rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bio-blue) 16%, var(--bio-paper));
+  color: var(--bio-blue);
+}
+
+.formulaEqBox {
+  padding: 0.65rem 0.95rem;
+  text-align: center;
+  background: var(--bio-paper);
+  border-bottom: 1px solid color-mix(in srgb, var(--bio-rule) 45%, transparent);
+  overflow-x: auto;
+}
+
+.formulaPlain {
+  margin: 0.2rem 0 0;
+  font: 700 0.8rem var(--font-mono);
+  color: var(--color-ink-muted);
+}
+
+.formulaTwoCol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.85rem;
+  padding: 0.78rem 0.92rem;
+}
+
+.formulaSub {
+  margin: 0 0 0.42rem;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--bio-teal);
+}
+
+.formulaSymList,
+.formulaRearrList {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  font-size: 0.85rem;
+  line-height: 1.48;
+}
+
+.formulaUnit {
+  font-style: normal;
+  font: 700 0.76rem var(--font-mono);
+  color: var(--bio-teal);
+}
+
+.formulaMetaGrid {
+  padding: 0 0.92rem 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.formulaWhen,
+.formulaWorked,
+.formulaTrap {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  line-height: 1.48;
+}
+
+.formulaWhen {
+  background: color-mix(in srgb, var(--bio-teal) 8%, var(--bio-paper));
+}
+
+.formulaWorked {
+  background: color-mix(in srgb, var(--bio-green) 9%, var(--bio-paper));
+}
+
+.formulaTrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.42rem;
+  background: color-mix(in srgb, var(--bio-crimson) 9%, var(--bio-paper));
+  color: var(--ink);
+}
+
+.formulaTrap svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--bio-crimson);
+}

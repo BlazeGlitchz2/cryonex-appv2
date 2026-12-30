@@ -72,6 +72,18 @@ export interface MustMemoriseGroup {
   items: MustMemoriseItem[];
 }
 
+export interface FormulaDeepDiveItem {
+  name: string;
+  tier: "Core" | "Extended" | "Core & Extended";
+  latex: string;
+  plainEquation: string;
+  symbols: Array<{ symbol: string; meaning: string; unit: string }>;
+  rearrangements: string[];
+  whenToUse: string;
+  workedMini: string;
+  trap: string;
+}
+
 export interface ChapterSummaryOverview {
   bigPicture: string;
   keyEquations?: string[];
@@ -141,6 +153,8 @@ export interface BioChapterGuide {
   examPrep: BioExamPrepCard[];
   /** 100% high-yield exam memorisation vault grouped by topic */
   mustMemorise?: MustMemoriseGroup[];
+  /** Full formula-by-formula symbol, rearrangement, unit & worked-example breakdowns */
+  formulaDeepDive?: FormulaDeepDiveItem[];
   /** One-page chapter summary overview connecting all lessons */
   chapterSummaryCard?: ChapterSummaryOverview;
   summaryRows: Array<{ text: string; extended?: boolean }>;

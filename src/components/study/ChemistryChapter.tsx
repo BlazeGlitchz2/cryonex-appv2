@@ -6,6 +6,7 @@ import {
   AlertTriangle,
   ArrowRight,
   BookmarkCheck,
+  Calculator,
   Check,
   ChevronDown,
   ClipboardCheck,
@@ -155,6 +156,9 @@ export function ChemistryChapter({ id }: { id: string }) {
                 <b>{sec.section}</b> {sec.title}
               </a>
             ))}
+            {guide.formulaDeepDive && guide.formulaDeepDive.length > 0 && (
+              <a href={`#chem-formulas-${guide.chapterNumber}`}>Formula Breakdown</a>
+            )}
             {guide.mustMemorise && guide.mustMemorise.length > 0 && (
               <a href={`#chem-memorise-${guide.chapterNumber}`}>100% Exam Memorise</a>
             )}
@@ -460,6 +464,83 @@ export function ChemistryChapter({ id }: { id: string }) {
           </section>
         );
       })}
+
+      {/* FULL FORMULA-BY-FORMULA EXPLAINER */}
+      {guide.formulaDeepDive && guide.formulaDeepDive.length > 0 && (
+        <section
+          id={`chem-formulas-${guide.chapterNumber}`}
+          className={s.formulaDeck}
+          aria-labelledby={`chem-form-head-${id}`}
+        >
+          <div className={s.formulaDeckBar}>
+            <div className={s.formulaDeckTitle}>
+              <Calculator size={17} aria-hidden="true" />
+              <div>
+                <h3 id={`chem-form-head-${id}`}>
+                  Every Formula &amp; Rule Explained Fully · Chapter {guide.chapterNumber}
+                </h3>
+                <p>
+                  Every symbol, exact unit, algebraic rearrangement, when to use it, worked example, and #1 exam trap.
+                </p>
+              </div>
+            </div>
+            <span className={s.pill}>{guide.formulaDeepDive.length} formulas decoded</span>
+          </div>
+
+          <div className={s.formulaList}>
+            {guide.formulaDeepDive.map((item) => (
+              <article key={item.name} className={s.formulaCard}>
+                <header className={s.formulaCardHead}>
+                  <h4>{item.name}</h4>
+                  <span className={s.formulaTier}>{item.tier}</span>
+                </header>
+
+                <div className={s.formulaEqBox}>
+                  <MathText text={item.latex} />
+                  <p className={s.formulaPlain}>{item.plainEquation}</p>
+                </div>
+
+                <div className={s.formulaTwoCol}>
+                  <div>
+                    <h5 className={s.formulaSub}>What every symbol means</h5>
+                    <ul className={s.formulaSymList}>
+                      {item.symbols.map((sym) => (
+                        <li key={sym.symbol}>
+                          <code className={s.code}>{sym.symbol}</code>{" "}
+                          <span>{sym.meaning}</span>{" "}
+                          <em className={s.formulaUnit}>({sym.unit})</em>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h5 className={s.formulaSub}>Rearrangements &amp; shortcuts</h5>
+                    <ul className={s.formulaRearrList}>
+                      {item.rearrangements.map((r) => (
+                        <li key={r}>{r}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className={s.formulaMetaGrid}>
+                  <p className={s.formulaWhen}>
+                    <strong>When to use:</strong> {item.whenToUse}
+                  </p>
+                  <p className={s.formulaWorked}>
+                    <strong>Worked example:</strong> {item.workedMini}
+                  </p>
+                  <p className={s.formulaTrap}>
+                    <AlertTriangle size={14} aria-hidden="true" />
+                    <span><strong>Exam trap:</strong> {item.trap}</span>
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 100% ON THE EXAM · MUST-MEMORISE VAULT (WITH ACTIVE-RECALL QUIZ BLUR) */}
       {guide.mustMemorise && guide.mustMemorise.length > 0 && (

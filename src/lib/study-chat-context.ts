@@ -115,6 +115,15 @@ function serializeGuide(guide: BioChapterGuide): string {
     lines.push(`Exam tip: ${sec.examTip}`);
   }
 
+  if (guide.formulaDeepDive?.length) {
+    lines.push("\nFormula Deep-Dive Reference:");
+    for (const f of guide.formulaDeepDive) {
+      lines.push(
+        `- ${f.name} (${f.tier}): ${f.plainEquation} | When: ${f.whenToUse} | Example: ${f.workedMini} | Trap: ${f.trap}`,
+      );
+    }
+  }
+
   if (guide.mustMemorise?.length) {
     lines.push("\n100% Must-Memorise Exam Facts:");
     for (const grp of guide.mustMemorise) {

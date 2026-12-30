@@ -117,6 +117,7 @@ describe("Cambridge IGCSE Chemistry 5th Edition coursebook, visuals, worksheets 
     for (const id of CHEMISTRY_CHAPTER_ORDER) {
       const guide = CHEMISTRY_COURSEBOOK_GUIDES[id];
       expect(guide.mustMemorise?.length, `${id} mustMemorise`).toBeGreaterThanOrEqual(3);
+      expect(guide.formulaDeepDive?.length, `${id} formulaDeepDive`).toBeGreaterThanOrEqual(3);
       expect(guide.chapterSummaryCard?.lessonLinks.length, `${id} chapterSummaryCard`).toBe(3);
       expect(guide.examPrep.length, `${id} examPrep`).toBeGreaterThanOrEqual(3);
       for (const sec of guide.sections) {
@@ -134,6 +135,7 @@ describe("Cambridge IGCSE Chemistry 5th Edition coursebook, visuals, worksheets 
       expect(html).toContain(".vtt");
       expect(html).toContain("Interactive Visual Diagrams");
       expect(html).toContain("Visual Concept");
+      expect(html).toContain("Every Formula &amp; Rule Explained Fully");
       expect(html).toContain("100% On the Exam");
       expect(html).toContain("Exam Golden Rule:");
       expect(html).toContain("Write [B1]");
