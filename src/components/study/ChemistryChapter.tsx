@@ -5,17 +5,21 @@ import Link from "next/link";
 import {
   AlertTriangle,
   ArrowRight,
+  BookmarkCheck,
   Check,
   ChevronDown,
   ClipboardCheck,
+  Eye,
+  EyeOff,
   FileText,
+  Flame,
   Headphones,
   HelpCircle,
   Lightbulb,
 } from "lucide-react";
 import { MathText } from "@/components/math/MathText";
 import { LessonAudio } from "./StudyAudio";
-import { ChemistryChapterDiagram } from "./ChemistryDiagrams";
+import { ChemistryChapterDiagram, ChemistrySectionDiagram } from "./ChemistryDiagrams";
 import { ChemistryChapterLab } from "./ChemistryLabs";
 import { ChemistryChapterVideo, type ChemVideoChapter } from "./ChemistryVideo";
 import { getNarrationText } from "@/lib/study-narration";
@@ -59,9 +63,13 @@ export function ChemistryChapter({ id }: { id: string }) {
   const [summaryFilter, setSummaryFilter] = useState<"all" | "core" | "extended" | "todo">("all");
   const [checkedPrep, setCheckedPrep] = useState<Record<number, boolean>>({});
   const [openAnswers, setOpenAnswers] = useState<Record<string, boolean>>({});
+  const [memQuizMode, setMemQuizMode] = useState(false);
+  const [memPeeked, setMemPeeked] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     setOpenAnswers({});
+    setMemQuizMode(false);
+    setMemPeeked({});
     try {
       const saved = localStorage.getItem(`cryonex:chem-summary:${id}`);
       setCheckedSummary(saved ? JSON.parse(saved) : {});
@@ -147,9 +155,12 @@ export function ChemistryChapter({ id }: { id: string }) {
                 <b>{sec.section}</b> {sec.title}
               </a>
             ))}
+            {guide.mustMemorise && guide.mustMemorise.length > 0 && (
+              <a href={`#chem-memorise-${guide.chapterNumber}`}>100% Exam Memorise</a>
+            )}
             <a href={`#chem-lab-${guide.chapterNumber}`}>Interactive Lab</a>
             <a href={`#chem-prep-${guide.chapterNumber}`}>Exam Readiness</a>
-            <a href={`#chem-summary-${guide.chapterNumber}`}>Summary</a>
+            <a href={`#chem-summary-${guide.chapterNumber}`}>Chapter Summary</a>
           </nav>
         </div>
       </header>
@@ -204,7 +215,7 @@ export function ChemistryChapter({ id }: { id: string }) {
       {/* INTERACTIVE CAMBRIDGE VISUAL DIAGRAMS */}
       <ChemistryChapterDiagram chapterNumber={guide.chapterNumber} />
 
-      {/* NUMBERED COURSEBOOK SECTIONS WITH PER-SECTION FISH AUDIO */}
+      {/* NUMBERED COURSEBOOK SECTIONS WITH PER-SECTION FISH AUDIO + INLINE VISUALS + LESSON SUMMARY */}
       {guide.sections.map((sec, secIdx) => {
         const sectionAudioText = getNarrationText(id, "chapter", secIdx + 1);
         return (
@@ -246,6 +257,9 @@ export function ChemistryChapter({ id }: { id: string }) {
                   )}
                 </div>
 
+                {/* Per-Section Dedicated Visual Micro-Diagram */}
+                <ChemistrySectionDiagram section={sec.section} />
+
                 {sec.stepChain && (
                   <div className={s.chainCard} role="region" aria-label={sec.stepChain.title}>
                     <div className={s.chainHead}>{sec.stepChain.title}</div>
@@ -273,7 +287,7 @@ export function ChemistryChapter({ id }: { id: string }) {
                           <MathText text={card.latex} />
                         </div>
                       )}
-                      <ul className={s.reactionDecoder}>
+                      <ul className={s.reactionList}>
                         {card.decoder.map((d) => (
                           <li key={d}><RichChemText text={d} /></li>
                         ))}
@@ -285,16 +299,19 @@ export function ChemistryChapter({ id }: { id: string }) {
                   </div>
                 ))}
 
-                {sec.explain.map((para, pi) => (
-                  <div key={pi}>
-                    {sec.subheadings?.[pi] && (
-                      <h4 className={s.subhead}>{sec.subheadings[pi]}</h4>
-                    )}
-                    <p className={s.bodyPara}>
-                      <RichChemText text={para} />
-                    </p>
-                  </div>
-                ))}
+                {/* Subheaded Explanation Beats */}
+                <div className={s.beats}>
+                  {sec.explain.map((para, pi) => (
+                    <div key={pi} className={s.beat}>
+                      {sec.subheadings?.[pi] && (
+                        <h4 className={s.subheading}>{sec.subheadings[pi]}</h4>
+                      )}
+                      <p className={s.para}>
+                        <RichChemText text={para} />
+                      </p>
+                    </div>
+                  ))}
+                </div>
 
                 {sec.comparisonTable && (
                   <div className={s.tableCard}>
@@ -317,7 +334,7 @@ export function ChemistryChapter({ id }: { id: string }) {
                           {sec.comparisonTable.rows.map((row, ri) => (
                             <tr key={ri}>
                               {row.map((cell, ci) => (
-                                <td key={ci}>{cell}</td>
+                                <td key={ci}>{ci === 0 ? <strong>{cell}</strong> : cell}</td>
                               ))}
                             </tr>
                           ))}
@@ -329,23 +346,25 @@ export function ChemistryChapter({ id }: { id: string }) {
 
                 {sec.workedExample && (
                   <div className={s.worked}>
-                    <div className={s.workedBar}>
-                      Worked Example {sec.workedExample.number} · {sec.workedExample.title}
+                    <div className={s.workedTab}>
+                      Worked example {sec.workedExample.number} · {sec.workedExample.title}
                     </div>
                     <div className={s.workedBody}>
-                      <p className={s.workedProb}>
+                      <p className={s.workedProblem}>
                         <RichChemText text={sec.workedExample.problem} />
                       </p>
                       <ol className={s.workedSteps}>
                         {sec.workedExample.steps.map((st) => (
                           <li key={st.heading}>
-                            <strong>{st.heading}:</strong> <RichChemText text={st.body} />
+                            <strong>{st.heading}</strong>
+                            <p><RichChemText text={st.body} /></p>
                           </li>
                         ))}
                       </ol>
-                      <p className={s.workedAns}>
-                        <strong>Answer:</strong> {sec.workedExample.answer}
-                      </p>
+                      <div className={s.workedAnswer}>
+                        <strong>Model Mark-Scheme Answer</strong>
+                        <p>{sec.workedExample.answer}</p>
+                      </div>
                     </div>
                   </div>
                 )}
@@ -365,17 +384,17 @@ export function ChemistryChapter({ id }: { id: string }) {
 
                 {sec.quickQuestions && sec.quickQuestions.length > 0 && (
                   <section className={s.questions} aria-label={`Quick questions for section ${sec.section}`}>
-                    <div className={s.qBar}>
+                    <h4 className={s.questionsHead}>
                       <HelpCircle size={15} aria-hidden="true" />
-                      <span>Questions · Section {sec.section}</span>
-                    </div>
-                    <ul className={s.qList}>
+                      <span>Questions · Check your understanding (Section {sec.section})</span>
+                    </h4>
+                    <ol className={s.questionsList}>
                       {sec.quickQuestions.map((qq, qi) => {
                         const qKey = `${sec.section}-${qi}`;
                         const isOpen = Boolean(openAnswers[qKey]);
                         return (
-                          <li key={qKey} className={s.qItem}>
-                            <p className={s.qText}><RichChemText text={qq.q} /></p>
+                          <li key={qKey}>
+                            <p className={s.qPrompt}><RichChemText text={qq.q} /></p>
                             <button
                               type="button"
                               className={s.qToggle}
@@ -393,18 +412,36 @@ export function ChemistryChapter({ id }: { id: string }) {
                           </li>
                         );
                       })}
-                    </ul>
+                    </ol>
                   </section>
+                )}
+
+                {/* Per-Lesson 30-Second Summary Card */}
+                {sec.lessonSummary && (
+                  <aside className={s.lessonSumCard} aria-label={`Lesson ${sec.section} summary`}>
+                    <div className={s.lessonSumHead}>
+                      <BookmarkCheck size={15} aria-hidden="true" />
+                      <span>{sec.lessonSummary.title ?? `Lesson ${sec.section} Summary`}</span>
+                    </div>
+                    <ul className={s.lessonSumList}>
+                      {sec.lessonSummary.bullets.map((bullet) => (
+                        <li key={bullet}><RichChemText text={bullet} /></li>
+                      ))}
+                    </ul>
+                    <p className={s.lessonSumGold}>
+                      <strong>Exam Golden Rule:</strong> <RichChemText text={sec.lessonSummary.goldenRule} />
+                    </p>
+                  </aside>
                 )}
               </div>
 
-              {/* SIDEBAR: KEY WORDS + EXAMINER TIP */}
-              <aside className={s.sideCol}>
+              {/* STICKY MARGIN RAIL: Burnt-Orange Key Words + Examiner Tip */}
+              <aside className={s.marginRail} aria-label={`Margin notes for section ${sec.section}`}>
                 <div className={s.keywords}>
-                  <div className={s.kwBar}>Key words</div>
-                  <dl className={s.kwList}>
+                  <div className={s.keywordsHead}>Key words</div>
+                  <dl>
                     {sec.keyWords.map((kw) => (
-                      <div key={kw.term} className={s.kwItem}>
+                      <div key={kw.term}>
                         <dt>{kw.term}</dt>
                         <dd>{kw.meaning}</dd>
                       </div>
@@ -423,6 +460,95 @@ export function ChemistryChapter({ id }: { id: string }) {
           </section>
         );
       })}
+
+      {/* 100% ON THE EXAM · MUST-MEMORISE VAULT (WITH ACTIVE-RECALL QUIZ BLUR) */}
+      {guide.mustMemorise && guide.mustMemorise.length > 0 && (
+        <section
+          id={`chem-memorise-${guide.chapterNumber}`}
+          className={s.memVault}
+          aria-labelledby={`chem-mem-head-${id}`}
+        >
+          <div className={s.memVaultBar}>
+            <div className={s.memVaultTitle}>
+              <Flame size={17} aria-hidden="true" />
+              <div>
+                <h3 id={`chem-mem-head-${id}`}>
+                  100% On the Exam · Must-Memorise Vault (Chapter {guide.chapterNumber})
+                </h3>
+                <p>
+                  Exact Cambridge 0620 definitions, ions, equations &amp; traps that appear on almost every past paper — drill with Quiz Blur!
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              className={s.memQuizBtn}
+              aria-pressed={memQuizMode}
+              onClick={() => {
+                setMemQuizMode((v) => !v);
+                setMemPeeked({});
+              }}
+            >
+              {memQuizMode ? <Eye size={14} aria-hidden="true" /> : <EyeOff size={14} aria-hidden="true" />}
+              <span>{memQuizMode ? "Reveal all facts" : "Quiz blur mode"}</span>
+            </button>
+          </div>
+
+          <div className={s.memVaultBody}>
+            {guide.mustMemorise.map((group) => (
+              <div key={group.category} className={s.memGroup}>
+                <div className={s.memGroupHead}>
+                  <h4>{group.category}</h4>
+                  <span className={s.memGroupBadge}>{group.badge}</span>
+                </div>
+                <div className={s.memGrid}>
+                  {group.items.map((item) => {
+                    const key = `${group.category}-${item.label}`;
+                    const masked = memQuizMode && !memPeeked[key];
+                    return (
+                      <div
+                        key={key}
+                        className={s.memCard}
+                        data-masked={masked ? "true" : undefined}
+                        role={memQuizMode ? "button" : undefined}
+                        tabIndex={memQuizMode ? 0 : undefined}
+                        aria-expanded={memQuizMode ? !masked : undefined}
+                        onClick={
+                          memQuizMode
+                            ? () => setMemPeeked((prev) => ({ ...prev, [key]: !prev[key] }))
+                            : undefined
+                        }
+                        onKeyDown={
+                          memQuizMode
+                            ? (e) => {
+                                if (e.key === "Enter" || e.key === " ") {
+                                  e.preventDefault();
+                                  setMemPeeked((prev) => ({ ...prev, [key]: !prev[key] }));
+                                }
+                              }
+                            : undefined
+                        }
+                      >
+                        <div className={s.memCardHead}>
+                          <strong>{item.label}</strong>
+                          {item.extended && <span className={s.masterExt}>Ext</span>}
+                        </div>
+                        <p className={masked ? `${s.memFact} ${s.memBlur}` : s.memFact}>
+                          <RichChemText text={item.fact} />
+                        </p>
+                        {item.hint && !masked && (
+                          <p className={s.memHint}><RichChemText text={item.hint} /></p>
+                        )}
+                        {masked && <span className={s.memTapHint}>Tap to reveal</span>}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* INTERACTIVE CHEMISTRY LAB */}
       <section id={`chem-lab-${guide.chapterNumber}`} className={s.labSection}>
@@ -448,6 +574,9 @@ export function ChemistryChapter({ id }: { id: string }) {
         <div className={s.prepProgress} aria-hidden="true">
           <div className={s.prepProgressFill} style={{ width: `${Math.round((prepDone / Math.max(1, guide.examPrep.length)) * 100)}%` }} />
         </div>
+        <p className={s.prepIntro}>
+          Each mastery card below maps directly to real Cambridge 0620 Paper 2 &amp; Paper 4 Extended questions for Chapter {guide.chapterNumber}. Walk through the mark-scheme recipe, test yourself on the warm-up, and tick <strong>Got it</strong>.
+        </p>
         <div className={s.prepList}>
           {guide.examPrep.map((item, idx) => {
             const done = Boolean(checkedPrep[idx]);
@@ -493,7 +622,7 @@ export function ChemistryChapter({ id }: { id: string }) {
         </div>
       </section>
 
-      {/* INTERACTIVE CHAPTER SUMMARY CHECKLIST */}
+      {/* ONE-PAGE CHAPTER SUMMARY OVERVIEW + INTERACTIVE CHECKLIST */}
       <section id={`chem-summary-${guide.chapterNumber}`} className={s.summary} aria-labelledby={`chem-sum-head-${id}`}>
         <div className={s.summaryBar}>
           <h3 id={`chem-sum-head-${id}`}>Chapter {guide.chapterNumber} Summary</h3>
@@ -502,6 +631,37 @@ export function ChemistryChapter({ id }: { id: string }) {
         <div className={s.prepProgress} aria-hidden="true">
           <div className={s.prepProgressFill} style={{ width: `${summaryPct}%` }} />
         </div>
+
+        {guide.chapterSummaryCard && (
+          <div className={s.chapOverview}>
+            <p className={s.chapOverviewBig}>
+              <RichChemText text={guide.chapterSummaryCard.bigPicture} />
+            </p>
+            {guide.chapterSummaryCard.keyEquations && guide.chapterSummaryCard.keyEquations.length > 0 && (
+              <div className={s.chapOverviewEqs}>
+                {guide.chapterSummaryCard.keyEquations.map((eq) => (
+                  <span key={eq}>{eq}</span>
+                ))}
+              </div>
+            )}
+            <div className={s.chapOverviewGrid}>
+              {guide.chapterSummaryCard.lessonLinks.map((ll) => (
+                <a
+                  key={ll.section}
+                  href={`#chem-sec-${ll.section.replace(".", "-")}`}
+                  className={s.chapOverviewItem}
+                >
+                  <div>
+                    <span className={s.chapOverviewSec}>{ll.section}</span>
+                    <strong>{ll.title}</strong>
+                  </div>
+                  <p>{ll.takeaway}</p>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div className={s.summaryControls}>
           <div className={s.summaryFilters} role="group" aria-label="Filter summary checklist">
             {(

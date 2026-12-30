@@ -53,6 +53,35 @@ export interface BioQuickQuestion {
   a: string;
 }
 
+export interface LessonSummaryBox {
+  title?: string;
+  bullets: string[];
+  goldenRule: string;
+}
+
+export interface MustMemoriseItem {
+  label: string;
+  fact: string;
+  hint?: string;
+  extended?: boolean;
+}
+
+export interface MustMemoriseGroup {
+  category: string;
+  badge: string;
+  items: MustMemoriseItem[];
+}
+
+export interface ChapterSummaryOverview {
+  bigPicture: string;
+  keyEquations?: string[];
+  lessonLinks: Array<{
+    section: string;
+    title: string;
+    takeaway: string;
+  }>;
+}
+
 export interface BioSectionGuide {
   section: string;
   title: string;
@@ -78,6 +107,8 @@ export interface BioSectionGuide {
   workedExample?: BioWorkedExample;
   practicalBox?: BioPracticalBox;
   quickQuestions?: BioQuickQuestion[];
+  /** Concise per-lesson 30-second recap card */
+  lessonSummary?: LessonSummaryBox;
   examTip: string;
 }
 
@@ -108,5 +139,9 @@ export interface BioChapterGuide {
   };
   sections: BioSectionGuide[];
   examPrep: BioExamPrepCard[];
+  /** 100% high-yield exam memorisation vault grouped by topic */
+  mustMemorise?: MustMemoriseGroup[];
+  /** One-page chapter summary overview connecting all lessons */
+  chapterSummaryCard?: ChapterSummaryOverview;
   summaryRows: Array<{ text: string; extended?: boolean }>;
 }

@@ -129,7 +129,7 @@ export function ChemistryStudyRoadmap({
                 <div className={s.roadmapFoot}>
                   <span className={s.roadmapChip}>
                     <PlayCircle size={12} aria-hidden="true" />
-                    Video
+                    Video + Diagrams
                   </span>
                   <Link
                     href={`/chemistry/worksheets#chapter-${g.chapterNumber}`}
@@ -149,51 +149,85 @@ export function ChemistryStudyRoadmap({
   );
 }
 
-const CHEM_MASTER_CARDS = [
+interface ChemMasterRow {
+  term: string;
+  answer: string;
+  extended?: boolean;
+}
+
+interface ChemMasterCard {
+  id: 3 | 4 | 5 | 99;
+  chapterLink?: 3 | 4 | 5;
+  title: string;
+  subtitle: string;
+  formula?: string;
+  rows: ChemMasterRow[];
+}
+
+const CHEM_MASTER_CARDS: ChemMasterCard[] = [
   {
-    chapter: 3 as const,
+    id: 3,
+    chapterLink: 3,
     title: "Ch. 3 · Chemical Bonding & Structures",
     subtitle: "Covalent, ionic, giant covalent & metallic properties",
+    formula: "Share (Cov.) · Transfer (Ionic) · Sea of e⁻ (Metal)",
     rows: [
-      { term: "Simple covalent", answer: "Shared electron pairs; weak intermolecular forces → low MP/BP, never conducts" },
-      { term: "Giant ionic lattice", answer: "Electrostatic attraction (+ ↔ −); high MP; conducts molten or (aq) via mobile IONS" },
-      { term: "Diamond vs Graphite", answer: "Diamond: 4 bonds/C (hard insulator). Graphite: 3 bonds/C, sliding layers + delocalised e⁻" },
-      { term: "SiO₂ & Metals", answer: "SiO₂ = tetrahedral like diamond. Metals = positive ions + sea of delocalised e⁻ (malleable & conducts)", extended: true },
+      { term: "Simple covalent", answer: "Shared electron pairs; weak intermolecular forces → low MP/BP, never conducts (NEVER say 'covalent bonds are weak'!)" },
+      { term: "Giant ionic lattice", answer: "Strong electrostatic attraction (+ ↔ −); high MP; conducts molten or (aq) via MOBILE IONS (never electrons!)" },
+      { term: "Dot-and-cross rules", answer: "Covalent = overlapping circles + lone pairs (2 for H, 8 for C/N/O/Cl); Ionic = separate square brackets + charges ([Na]⁺[Cl]⁻)", extended: true },
+      { term: "Diamond vs Graphite", answer: "Diamond: 4 bonds/C (hard insulator). Graphite: 3 bonds/C, weak forces between sliding layers + delocalised e⁻" },
+      { term: "SiO₂ & Metals", answer: "SiO₂: each Si→4 O, each O→2 Si (like diamond). Metals: regular + ion layers (slide = malleable) + sea of delocalised e⁻", extended: true },
     ],
   },
   {
-    chapter: 4 as const,
+    id: 4,
+    chapterLink: 4,
     title: "Ch. 4 · Formulae, Equations & Mᵣ",
-    subtitle: "5 compound ions, balancing, ionic equations & Mᵣ",
+    subtitle: "5 compound ions, 7 diatomics, balancing, ionic eq. & Mᵣ",
     formula: "OH⁻ · NO₃⁻ · CO₃²⁻ · SO₄²⁻ · NH₄⁺",
     rows: [
-      { term: "Ionic formulae", answer: "Balance charges to zero; use brackets for >1 compound ion (Ca(OH)₂, Al₂(SO₄)₃)", extended: true },
-      { term: "Balancing & states", answer: "Big coefficients in front ONLY; (s), (l), (g), (aq) — pure H₂O is (l)!" },
-      { term: "Ionic equations", answer: "Split ONLY (aq) ionic compounds; cancel unchanged spectator ions (H⁺ + OH⁻ → H₂O)", extended: true },
-      { term: "Aᵣ & Mᵣ", answer: "Sum all Aᵣ values (no units); hydrated dot `·5H₂O` means ADD + 5×18" },
+      { term: "Ionic formulae", answer: "Balance charges to zero; simplify (MgO); bracket >1 compound ion (Ca(OH)₂, Al₂(SO₄)₃); Roman numeral = charge (Fe(III)=Fe³⁺)", extended: true },
+      { term: "7 Diatomic elements", answer: "H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂ ('Have No Fear Of Ice Cold Beer') — always pairs when alone!" },
+      { term: "Balancing & states", answer: "Big front coefficients ONLY (never touch subscripts); (s), (l), (g), (aq) — pure H₂O is ALWAYS (l)!" },
+      { term: "Ionic equations", answer: "Split ONLY (aq) ionic compounds; keep (s)/(l)/(g) whole; cancel spectator ions (H⁺+OH⁻→H₂O(l); Ag⁺+Cl⁻→AgCl(s))", extended: true },
+      { term: "Aᵣ, Mᵣ & Hydrates", answer: "Aᵣ vs 1/12 of ¹²C; Mᵣ = sum of all Aᵣ (NO units!); hydrated dot `·5H₂O` means ADD + 5×18!" },
     ],
   },
   {
-    chapter: 5 as const,
+    id: 5,
+    chapterLink: 5,
     title: "Ch. 5 · Chemical Calculations (Moles)",
-    subtitle: "Avogadro, gas volume, limiting reactants & titrations",
+    subtitle: "Avogadro, empirical, gas volume, limiting & titrations",
     formula: "n = m/Mᵣ  ·  V_gas = n × 24 dm³  ·  n = c × V(dm³)",
     rows: [
-      { term: "Avogadro's constant", answer: "1 mole = 6.02 × 10²³ particles = Mᵣ in grams", extended: true },
-      { term: "Empirical formula", answer: "Mass/% → ÷ Aᵣ → ÷ smallest → whole ratio (×2 if .5); Molecular = ×(Mᵣ ÷ emp mass)", extended: true },
-      { term: "Molar gas volume", answer: "1 mole of ANY gas at r.t.p. = 24 dm³ (24 000 cm³)", extended: true },
-      { term: "Titration & % Yield", answer: "Divide cm³ ÷ 1000 FIRST! % yield = (actual ÷ theoretical) × 100", extended: true },
+      { term: "Avogadro's constant", answer: "1 mole = 6.02 × 10²³ particles = Mᵣ in grams (mass MUST be in grams: kg × 1000!)", extended: true },
+      { term: "Empirical → Molecular", answer: "Mass/% → ÷ Aᵣ (O=16, NOT 32!) → ÷ smallest → whole ratio (.5 → ×2, .33 → ×3); Molecular = ×(Mᵣ ÷ emp mass)", extended: true },
+      { term: "Molar gas volume", answer: "1 mole of ANY gas at r.t.p. = 24 dm³ (24 000 cm³) — never use Mᵣ for gas volume!", extended: true },
+      { term: "Limiting reactant", answer: "Convert BOTH reactants to moles, check equation ratio — ONLY the limiting reactant controls product yield!", extended: true },
+      { term: "Titration, Yield & Purity", answer: "Divide cm³ ÷ 1000 FIRST! mol/dm³ × Mᵣ = g/dm³; % yield = (actual÷theoretical)×100; % purity = (pure÷impure)×100", extended: true },
+    ],
+  },
+  {
+    id: 99,
+    title: "100% Coming in the Exam · Zero-Mark Trap Shield",
+    subtitle: "Verbatim Cambridge 0620 mark-scheme phrases & guaranteed marks",
+    formula: "Exact Words = Full Marks · Zero-Mark Traps Eliminated",
+    rows: [
+      { term: "Ionic bond (verbatim)", answer: "A strong electrostatic attraction between oppositely charged ions." },
+      { term: "Metallic bond (verbatim)", answer: "Electrostatic attraction between positive ions in a giant metallic lattice and a sea of delocalised electrons.", extended: true },
+      { term: "Aᵣ definition (verbatim)", answer: "Average mass of the isotopes of an element compared to 1/12th of the mass of an atom of ¹²C." },
+      { term: "Top 3 Zero-Mark Traps", answer: "NEVER write: (1) 'covalent bonds are weak', (2) 'molten salt conducts via electrons', (3) 'H₂O(aq)' or forgetting cm³ ÷ 1000!" },
     ],
   },
 ];
 
 export function ChemistryMasterCheatSheet() {
-  const [filter, setFilter] = useState<0 | 3 | 4 | 5>(0);
+  const [filter, setFilter] = useState<0 | 3 | 4 | 5 | 99>(0);
   const [quizMode, setQuizMode] = useState(false);
   const [peeked, setPeeked] = useState<Record<string, boolean>>({});
 
   const visibleCards =
-    filter === 0 ? CHEM_MASTER_CARDS : CHEM_MASTER_CARDS.filter((c) => c.chapter === filter);
+    filter === 0 ? CHEM_MASTER_CARDS : CHEM_MASTER_CARDS.filter((c) => c.id === filter);
 
   return (
     <section className={s.masterSheet} aria-label="Cambridge IGCSE Chemistry 0620 master revision sheet">
@@ -201,7 +235,7 @@ export function ChemistryMasterCheatSheet() {
         <div className={s.masterTitleWrap}>
           <Sparkles size={16} aria-hidden="true" />
           <div>
-            <strong>Master Chemistry 0620 Revision Sheet (Ch. 3–5)</strong>
+            <strong>Master Chemistry 0620 Revision Sheet (Ch. 3–5 + 100% Exam Vault)</strong>
             <span>Filter by chapter or turn on Quiz Blur to drill active recall before exams</span>
           </div>
         </div>
@@ -222,10 +256,11 @@ export function ChemistryMasterCheatSheet() {
       <div className={s.masterPills} role="group" aria-label="Filter Chemistry master summary by chapter">
         {(
           [
-            { id: 0, label: "All (Ch. 3–5)" },
+            { id: 0, label: "All (Ch. 3–5 + Exam Vault)" },
             { id: 3, label: "Ch. 3 Bonding" },
             { id: 4, label: "Ch. 4 Formulae" },
             { id: 5, label: "Ch. 5 Moles" },
+            { id: 99, label: "100% Exam Must-Know" },
           ] as const
         ).map((tab) => (
           <button
@@ -242,22 +277,24 @@ export function ChemistryMasterCheatSheet() {
 
       <div className={s.masterGrid}>
         {visibleCards.map((card) => (
-          <article key={card.chapter} className={s.masterCard}>
+          <article key={card.id} className={s.masterCard}>
             <header className={s.masterCardHead}>
               <div>
                 <h3>{card.title}</h3>
                 <p>{card.subtitle}</p>
               </div>
-              <Link href={`/chemistry/worksheets#chapter-${card.chapter}`} className={s.masterWsBtn}>
-                Ch. {card.chapter} Sheet <ArrowRight size={12} aria-hidden="true" />
-              </Link>
+              {card.chapterLink && (
+                <Link href={`/chemistry/worksheets#chapter-${card.chapterLink}`} className={s.masterWsBtn}>
+                  Ch. {card.chapterLink} Sheet <ArrowRight size={12} aria-hidden="true" />
+                </Link>
+              )}
             </header>
 
             {card.formula && <div className={s.masterEqBanner}>{card.formula}</div>}
 
             <dl className={s.masterRows}>
               {card.rows.map((row) => {
-                const key = `${card.chapter}-${row.term}`;
+                const key = `${card.id}-${row.term}`;
                 const masked = quizMode && !peeked[key];
                 return (
                   <div

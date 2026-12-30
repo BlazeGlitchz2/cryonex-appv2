@@ -116,6 +116,14 @@ describe("Cambridge IGCSE Chemistry 5th Edition coursebook, visuals, worksheets 
 
     for (const id of CHEMISTRY_CHAPTER_ORDER) {
       const guide = CHEMISTRY_COURSEBOOK_GUIDES[id];
+      expect(guide.mustMemorise?.length, `${id} mustMemorise`).toBeGreaterThanOrEqual(3);
+      expect(guide.chapterSummaryCard?.lessonLinks.length, `${id} chapterSummaryCard`).toBe(3);
+      expect(guide.examPrep.length, `${id} examPrep`).toBeGreaterThanOrEqual(3);
+      for (const sec of guide.sections) {
+        expect(sec.lessonSummary?.bullets.length, `${id} ${sec.section} lessonSummary`).toBeGreaterThanOrEqual(3);
+        expect(sec.workedExample?.answer, `${id} ${sec.section} workedExample`).toBeTruthy();
+      }
+
       const html = renderToStaticMarkup(
         <StudyAudioProvider>
           <ChemistryChapter id={id} />
@@ -125,6 +133,9 @@ describe("Cambridge IGCSE Chemistry 5th Edition coursebook, visuals, worksheets 
       expect(html).toContain("Video Explanation");
       expect(html).toContain(".vtt");
       expect(html).toContain("Interactive Visual Diagrams");
+      expect(html).toContain("Visual Concept");
+      expect(html).toContain("100% On the Exam");
+      expect(html).toContain("Exam Golden Rule:");
       expect(html).toContain("Write [B1]");
       expect(html).toContain(`/chemistry/worksheets#chapter-${guide.chapterNumber}`);
       expect(html).not.toMatch(/\b(NaN|undefined)\b/);
@@ -132,6 +143,7 @@ describe("Cambridge IGCSE Chemistry 5th Edition coursebook, visuals, worksheets 
 
     const cheatHtml = renderToStaticMarkup(<ChemistryMasterCheatSheet />);
     expect(cheatHtml).toContain("Master Chemistry 0620 Revision Sheet");
+    expect(cheatHtml).toContain("100% Exam Must-Know");
     expect(cheatHtml).toContain("Quiz blur mode");
 
     const ctx = resolveStudyContext({
@@ -141,5 +153,7 @@ describe("Cambridge IGCSE Chemistry 5th Edition coursebook, visuals, worksheets 
     expect(ctx.subject).toBe("chemistry");
     expect(ctx.chapterNumber).toBe(5);
     expect(ctx.systemContext).toContain("WORKSHEET: Chapter 5");
+    expect(ctx.systemContext).toContain("Cambridge IGCSE Chemistry 0620");
+    expect(ctx.systemContext).toContain("100% Must-Memorise Exam Facts");
   });
 });

@@ -83,8 +83,11 @@ function parseBiologyChapter(input: StudyChatContextInput): number | undefined {
 }
 
 function serializeGuide(guide: BioChapterGuide): string {
+  const courseLabel = guide.id.startsWith("chem-")
+    ? "Cambridge IGCSE Chemistry 0620"
+    : "Cambridge IGCSE Biology 0610";
   const lines: string[] = [
-    `CHAPTER ${guide.chapterNumber}: ${guide.title} (Cambridge IGCSE Biology 0610, ${guide.syllabusCode}, ${guide.pages})`,
+    `CHAPTER ${guide.chapterNumber}: ${guide.title} (${courseLabel}, ${guide.syllabusCode}, ${guide.pages})`,
     `Core objectives: ${guide.coreObjectives.join(" | ")}`,
     `Extended objectives: ${guide.extendedObjectives.join(" | ")}`,
   ];
@@ -101,10 +104,24 @@ function serializeGuide(guide: BioChapterGuide): string {
           .join(" ; ")}`,
       );
     }
+    if (sec.lessonSummary) {
+      lines.push(
+        `Lesson summary: ${sec.lessonSummary.bullets.join(" | ")} | Golden rule: ${sec.lessonSummary.goldenRule}`,
+      );
+    }
     lines.push(
       `Key words: ${sec.keyWords.map((k) => `${k.term}: ${k.meaning}`).join(" ; ")}`,
     );
     lines.push(`Exam tip: ${sec.examTip}`);
+  }
+
+  if (guide.mustMemorise?.length) {
+    lines.push("\n100% Must-Memorise Exam Facts:");
+    for (const grp of guide.mustMemorise) {
+      lines.push(
+        `[${grp.category}] ${grp.items.map((it) => `${it.label}: ${it.fact}`).join(" ; ")}`,
+      );
+    }
   }
 
   lines.push(
