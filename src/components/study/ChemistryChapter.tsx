@@ -17,6 +17,7 @@ import { MathText } from "@/components/math/MathText";
 import { LessonAudio } from "./StudyAudio";
 import { ChemistryChapterDiagram } from "./ChemistryDiagrams";
 import { ChemistryChapterLab } from "./ChemistryLabs";
+import { ChemistryChapterVideo, type ChemVideoChapter } from "./ChemistryVideo";
 import { getNarrationText } from "@/lib/study-narration";
 import { CHEMISTRY_COURSEBOOK_GUIDES } from "@/lib/data/g9-british-sem1/chemistry-coursebook-guide";
 import { CHEMISTRY_BOOK_VISUALS } from "@/lib/data/g9-british-sem1/chemistry-book-visuals";
@@ -139,6 +140,7 @@ export function ChemistryChapter({ id }: { id: string }) {
           </div>
           <h2 className={s.openerTitle}>{guide.title}</h2>
           <nav className={s.openerJumps} aria-label={`Jump to sections in Chapter ${guide.chapterNumber}`}>
+            <a href={`#chem-video-${guide.chapterNumber}`}>Video Masterclass</a>
             <a href={`#chem-diagram-${guide.chapterNumber}`}>Visual Diagrams</a>
             {guide.sections.map((sec) => (
               <a key={sec.section} href={`#chem-sec-${sec.section.replace(".", "-")}`}>
@@ -193,6 +195,11 @@ export function ChemistryChapter({ id }: { id: string }) {
           </p>
         </div>
       </section>
+
+      {/* DEDICATED VIDEO EXPLANATION MASTERCLASS (Ch. 3, 4 & 5) */}
+      {(guide.chapterNumber === 3 || guide.chapterNumber === 4 || guide.chapterNumber === 5) && (
+        <ChemistryChapterVideo chapter={guide.chapterNumber as ChemVideoChapter} />
+      )}
 
       {/* INTERACTIVE CAMBRIDGE VISUAL DIAGRAMS */}
       <ChemistryChapterDiagram chapterNumber={guide.chapterNumber} />

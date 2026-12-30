@@ -21,13 +21,38 @@ import { resolveStudyContext } from "@/lib/study-chat-context";
 const PUBLIC_DIR = path.resolve(process.cwd(), "public");
 
 describe("Cambridge IGCSE Chemistry 5th Edition coursebook, visuals, worksheets & Fish Audio", () => {
-  it("verifies all Chemistry hero images exist on disk", () => {
+  it("verifies all Chemistry hero images, videos, posters, and WebVTT subtitles exist on disk", () => {
     for (const id of CHEMISTRY_CHAPTER_ORDER) {
       const visuals = CHEMISTRY_BOOK_VISUALS[id];
       expect(visuals?.hero?.src, `Missing hero for ${id}`).toBeTruthy();
       const abs = path.join(PUBLIC_DIR, visuals.hero.src.replace(/^\//, ""));
       expect(fs.existsSync(abs), `Missing Chemistry image: ${visuals.hero.src}`).toBe(true);
       expect(fs.statSync(abs).size).toBeGreaterThan(5_000);
+    }
+
+    for (const media of [
+      "study-media/chemistry/ch3-chemical-bonding.mp4",
+      "study-media/chemistry/ch3-chemical-bonding-poster.jpg",
+      "study-media/chemistry/ch4-chemical-formulae.mp4",
+      "study-media/chemistry/ch4-chemical-formulae-poster.jpg",
+      "study-media/chemistry/ch5-chemical-calculations.mp4",
+      "study-media/chemistry/ch5-chemical-calculations-poster.jpg",
+    ]) {
+      const abs = path.join(PUBLIC_DIR, media);
+      expect(fs.existsSync(abs), `Missing Chemistry media: ${media}`).toBe(true);
+      expect(fs.statSync(abs).size, `Empty Chemistry media: ${media}`).toBeGreaterThan(15_000);
+    }
+
+    for (const vtt of [
+      "study-media/chemistry/ch3-chemical-bonding.vtt",
+      "study-media/chemistry/ch4-chemical-formulae.vtt",
+      "study-media/chemistry/ch5-chemical-calculations.vtt",
+    ]) {
+      const abs = path.join(PUBLIC_DIR, vtt);
+      expect(fs.existsSync(abs), `Missing Chemistry subtitles: ${vtt}`).toBe(true);
+      const raw = fs.readFileSync(abs, "utf8");
+      expect(raw.startsWith("WEBVTT"), `Invalid WebVTT header: ${vtt}`).toBe(true);
+      expect(raw.length, `Too short WebVTT: ${vtt}`).toBeGreaterThan(500);
     }
   });
 
@@ -97,6 +122,8 @@ describe("Cambridge IGCSE Chemistry 5th Edition coursebook, visuals, worksheets 
         </StudyAudioProvider>,
       );
       expect(html).toContain(`Chapter ${guide.chapterNumber}`);
+      expect(html).toContain("Video Explanation");
+      expect(html).toContain(".vtt");
       expect(html).toContain("Interactive Visual Diagrams");
       expect(html).toContain("Write [B1]");
       expect(html).toContain(`/chemistry/worksheets#chapter-${guide.chapterNumber}`);

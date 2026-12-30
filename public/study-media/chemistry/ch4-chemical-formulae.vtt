@@ -1,0 +1,299 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.600
+ Look at a piece of potassium metal dropped into water.
+
+00:00:03.600 --> 00:00:10.500
+ It skidders across the surface, generating intense heat and ignites into a vivid purple flame.
+
+00:00:10.500 --> 00:00:14.500
+ To the naked eye, this looks like pure, unpredictable chaos.
+
+00:00:14.500 --> 00:00:19.000
+ But beneath this violent display is a strict accounting system.
+
+00:00:19.000 --> 00:00:24.300
+ Every single atom present before the ignition is still there after the flame dies down.
+
+00:00:24.300 --> 00:00:27.300
+ Nothing is created and nothing is destroyed.
+
+00:00:27.300 --> 00:00:31.300
+ We track this atomic survival using a specific notation.
+
+00:00:31.300 --> 00:00:36.300
+ Two atoms of solid potassium plus two molecules of liquid water
+
+00:00:36.300 --> 00:00:42.300
+ yield two molecules of aqueous potassium hydroxide and one molecule of hydrogen gas.
+
+00:00:42.300 --> 00:00:45.300
+ If you are studying for the IGCSE chemistry exam,
+
+00:00:45.300 --> 00:00:49.800
+ Chapter 4 demands that you master this exact system of notation.
+
+00:00:49.800 --> 00:00:52.800
+ These letters and numbers are highly engineered syntax.
+
+00:00:52.800 --> 00:00:58.300
+ They form a predictive language built to perfectly model the physical conservation of mass.
+
+00:00:58.300 --> 00:01:00.800
+ We are going to build this language from scratch.
+
+00:01:00.800 --> 00:01:03.800
+ We will start by combining individual elements,
+
+00:01:03.800 --> 00:01:10.800
+ move up to writing balanced symbol equations, and finish by calculating the precise mass of the resulting molecules.
+
+00:01:10.800 --> 00:01:15.800
+ Fluency in this grammar is the strict prerequisite for analyzing any chemical system.
+
+00:01:15.800 --> 00:01:21.800
+ It is how you transition from watching an explosion to calculating exactly how much gas it will produce.
+
+00:01:21.800 --> 00:01:24.800
+ The foundation of this language is the chemical symbol.
+
+00:01:24.800 --> 00:01:27.800
+ One or two letters, often pulled from Latin,
+
+00:01:27.800 --> 00:01:30.800
+ standardizing the identity of every known element.
+
+00:01:30.800 --> 00:01:35.800
+ But elements don't connect at random. They combine based on their valency.
+
+00:01:35.800 --> 00:01:43.800
+ Valency is an atom's combining power, the exact number of bonds it must form to reach structural stability.
+
+00:01:43.800 --> 00:01:48.800
+ For the main groups, you can deduce this combining power directly from the periodic table.
+
+00:01:48.800 --> 00:01:52.800
+ The valency rises from 1 to 4 across groups i through 4,
+
+00:01:52.800 --> 00:01:56.800
+ and then decreases back to 0 as you move through group 8.
+
+00:01:56.800 --> 00:02:00.800
+ This diagram shows the crossover method for covalent compounds.
+
+00:02:00.800 --> 00:02:03.800
+ Write the symbols and their valencies below them.
+
+00:02:03.800 --> 00:02:06.800
+ Carbon in group 4 gets a 4.
+
+00:02:06.800 --> 00:02:09.800
+ Oxygen in group 6 gets a 2.
+
+00:02:09.800 --> 00:02:10.800
+ Cross them over.
+
+00:02:10.800 --> 00:02:12.800
+ Carbon's 4 moves to oxygen.
+
+00:02:12.800 --> 00:02:14.800
+ Oxygen's 2 moves to carbon.
+
+00:02:14.800 --> 00:02:19.800
+ C2O4 simplifies mathematically to CO2.
+
+00:02:19.800 --> 00:02:25.800
+ Those small subscript numbers are strictly dictated by the physical laws of valency,
+
+00:02:25.800 --> 00:02:28.800
+ locking the atomic ratio permanently in place.
+
+00:02:28.800 --> 00:02:32.800
+ When we deal with ionic compounds, the rules shift.
+
+00:02:32.800 --> 00:02:38.800
+ Instead of sharing bonds, these atoms possess distinct positive or negative electrical charges.
+
+00:02:38.800 --> 00:02:43.800
+ Sometimes these are single atoms, but we also encounter compound ions.
+
+00:02:43.800 --> 00:02:49.800
+ These are clusters of atoms covalently bonded together that still carry an overall net electrical charge,
+
+00:02:49.800 --> 00:02:52.800
+ like sulfate or carbonate.
+
+00:02:52.800 --> 00:02:59.800
+ To form a stable ionic compound, the total positive charge must perfectly cancel out the total negative charge,
+
+00:02:59.800 --> 00:03:02.800
+ resulting in a neutral structure.
+
+00:03:02.800 --> 00:03:06.800
+ This jigsaw visualization helps match ionic charges.
+
+00:03:06.800 --> 00:03:10.800
+ Positive charges act as tabs, negative as slots.
+
+00:03:10.800 --> 00:03:14.800
+ A sulfate ion has a negative 2 charge, with 2 open slots.
+
+00:03:14.800 --> 00:03:23.800
+ It requires exactly 2 sodium ions, each with a positive 1 charge, to snap into place and complete the rectangle.
+
+00:03:23.800 --> 00:03:29.800
+ Whether you use the jigsaw pieces for ions or the crossover method for covalent molecules,
+
+00:03:29.800 --> 00:03:37.800
+ you are doing the exact same thing, calculating the strict ratio of atoms required by physics to achieve stability.
+
+00:03:37.800 --> 00:03:43.800
+ Once we know the true formulae of our substances, we write equations for how they interact.
+
+00:03:43.800 --> 00:03:50.800
+ A word equation simply lists the starting reactants and the final products, but word equations are incomplete.
+
+00:03:50.800 --> 00:03:57.800
+ They tell you what is reacting, but they fail to account for the actual quantities of atoms changing hands.
+
+00:03:57.800 --> 00:04:04.800
+ The law of conservation of mass dictates that atoms cannot be created from nothing, nor can they be destroyed.
+
+00:04:04.800 --> 00:04:08.800
+ A chemical reaction is merely a rearrangement of existing bonds.
+
+00:04:08.800 --> 00:04:12.800
+ Look at this raw symbol equation for potassium and water.
+
+00:04:12.800 --> 00:04:15.800
+ The scale tilts heavily to the product side.
+
+00:04:15.800 --> 00:04:20.800
+ We have two hydrogen atoms entering the reaction, but three hydrogen atoms exiting.
+
+00:04:20.800 --> 00:04:23.800
+ This violates the law of conservation.
+
+00:04:23.800 --> 00:04:28.800
+ You cannot alter the small subscript numbers to fix this imbalance.
+
+00:04:28.800 --> 00:04:30.800
+ Those are locked by valency.
+
+00:04:30.800 --> 00:04:36.800
+ Changing H2O to H0 to balance the hydrogen would mean you're no longer using water.
+
+00:04:36.800 --> 00:04:43.800
+ The only tool you can use is the coefficient, a large number indicating how many molecules react.
+
+00:04:43.800 --> 00:04:50.800
+ By placing a two in front of potassium, water, and potassium hydroxide, we multiply the atomic counts,
+
+00:04:50.800 --> 00:04:53.800
+ bringing the scale into perfect equilibrium.
+
+00:04:53.800 --> 00:05:02.800
+ A balanced symbol equation is a strict mathematical mirror of physical reality, accounting for every single atom before and after the interaction.
+
+00:05:02.800 --> 00:05:10.800
+ To make this accounting completely accurate, we must also specify the physical environment of the substances using state symbols,
+
+00:05:10.800 --> 00:05:13.800
+ solid, liquid, gas, and aqueous.
+
+00:05:13.800 --> 00:05:21.800
+ The aqueous state, marked with an Aq, specifically means that the ions are freely dissolved and floating in water.
+
+00:05:21.800 --> 00:05:28.800
+ This diagram shows a precipitation reaction, where two clear aqueous solutions mix to form a solid mass.
+
+00:05:28.800 --> 00:05:33.800
+ When written out as a full equation, the transfer of ions looks chaotic.
+
+00:05:33.800 --> 00:05:38.800
+ However, many of those dissolved ions do not actually participate in forming the new solid.
+
+00:05:38.800 --> 00:05:41.800
+ They simply float idle in the water the entire time.
+
+00:05:41.800 --> 00:05:46.800
+ We call these non-participating elements spectator ions.
+
+00:05:46.800 --> 00:05:50.800
+ You identify them by checking if they remain perfectly unchanged.
+
+00:05:50.800 --> 00:05:58.800
+ Here, the sodium and chloride ions have the exact same formula and state symbol before and after, so they get crossed out.
+
+00:05:58.800 --> 00:06:04.800
+ Once you strip away the spectator ions, the remaining components form the net ionic equation.
+
+00:06:04.800 --> 00:06:08.800
+ The net ionic equation cuts through the visual noise of the solution.
+
+00:06:08.800 --> 00:06:15.800
+ It isolates the chemically active atoms and shows you the exact physical transaction that occurred to build the new product.
+
+00:06:15.800 --> 00:06:20.800
+ Even a perfectly balanced equation has a practical limitation.
+
+00:06:20.800 --> 00:06:24.800
+ You cannot place a single atom on a laboratory scale.
+
+00:06:24.800 --> 00:06:28.800
+ We need a way to weigh these precise ratios in measurable grams.
+
+00:06:28.800 --> 00:06:35.800
+ Because individual atoms are unfathomably small, chemists established a relative scale, weighing atoms not in absolute terms,
+
+00:06:35.800 --> 00:06:38.800
+ but by comparing them directly to one another.
+
+00:06:38.800 --> 00:06:44.800
+ Look at this illustration from the textbook showing the universal anchor for this system, the carbon-12 isotope.
+
+00:06:44.800 --> 00:06:47.800
+ It is assigned a mass value of exactly 12 units.
+
+00:06:47.800 --> 00:06:51.800
+ Every other element on the periodic table is weighed against this standard.
+
+00:06:51.800 --> 00:06:56.800
+ This comparative value is known as the relative atomic mass, or AR.
+
+00:06:56.800 --> 00:07:05.800
+ To translate this to complex compounds, we calculate the relative molecular mass, or MR, by adding together the mass of every atom inside the molecule.
+
+00:07:05.800 --> 00:07:13.800
+ This table demonstrates calculating molecular mass for ammonium sulfate, break the formula down, identify atomic mass, and multiply by quantity.
+
+00:07:13.800 --> 00:07:25.800
+ The brackets dictate the two multiplies everything inside, two nitrogens at 14, eight hydrogens at 1, one sulfur at 32, and four oxygens at 16.
+
+00:07:25.800 --> 00:07:29.800
+ Total relative mass is 132.
+
+00:07:29.800 --> 00:07:41.800
+ Calculating molecular mass bridges the gap between the invisible theoretical realm of atomic equations and the macroscopic reality of measuring chemical powders on a balanced scale.
+
+00:07:41.800 --> 00:07:49.800
+ When we observe a violent reaction, like a metal combusting in water, we can now translate it through a complete grammatical pipeline.
+
+00:07:49.800 --> 00:07:58.800
+ First, we define the reactants and products using precise molecular formulae, strictly governed by the physical rules of valency and charge balancing.
+
+00:07:58.800 --> 00:08:09.800
+ Next, we enforce the law of conservation of mass by balancing the equation with numerical coefficients, and we apply state symbols to reflect the environmental reality of the reaction.
+
+00:08:09.800 --> 00:08:16.800
+ This split screen visualization shows the final step, pulling the balanced equation into the real world.
+
+00:08:16.800 --> 00:08:26.800
+ By calculating the relative molecular mass on both sides, we prove mathematically that the mass of the starting materials matches the mass of the final products exactly.
+
+00:08:26.800 --> 00:08:36.800
+ Road memorization of chemical reactions will not carry you through Chapter 4. Success depends entirely on absolute fluency in this engineered syntax.
+
+00:08:36.800 --> 00:08:47.800
+ Once you understand how to write and balance these chemical equations, you possess the analytical tools to dissect, predict, and quantify every physical reaction in the universe.
+

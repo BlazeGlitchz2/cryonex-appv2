@@ -1,0 +1,221 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.560
+ Today, we are going to conquer the entirety of Chapter 5, Chemical Calculations, also
+
+00:00:05.560 --> 00:00:09.660
+ known as Stoichiometry, in a single video.
+
+00:00:09.660 --> 00:00:13.320
+ Every problem in this chapter falls into one of four pathways.
+
+00:00:13.320 --> 00:00:18.720
+ You will learn to navigate calculations involving mass, chemical formulas, gas volumes, and
+
+00:00:18.720 --> 00:00:20.520
+ liquid solutions.
+
+00:00:20.520 --> 00:00:25.360
+ While these four calculation types look completely different on an exam paper, they all rely
+
+00:00:25.360 --> 00:00:29.760
+ on one central concept to make chemical accountancy possible.
+
+00:00:29.760 --> 00:00:36.160
+ That central hub is the mole, accounting number of 6.02 x 10^23 particles.
+
+00:00:36.160 --> 00:00:40.880
+ Since counting atoms is impossible, chemists need this practical batch size.
+
+00:00:40.880 --> 00:00:45.840
+ To find moles, divide mass in grams by molar mass, MR.
+
+00:00:45.840 --> 00:00:49.120
+ When given mass, always convert to moles first.
+
+00:00:49.120 --> 00:00:52.600
+ Real chemical reactions are rarely 100% efficient.
+
+00:00:52.600 --> 00:00:55.920
+ Material gets lost, or reactions fail to complete.
+
+00:00:55.920 --> 00:01:01.400
+ This creates a gap between your theoretical, predicted yield, and your actual yield.
+
+00:01:01.400 --> 00:01:03.720
+ This example calculates that gap.
+
+00:01:03.720 --> 00:01:09.560
+ Heating 12.4 grams of copper to carbonate yields 7.0 grams, actually.
+
+00:01:09.560 --> 00:01:15.800
+ Dividing starting mass by molar mass gives 0.1 moles, predicting 8.0 grams of product.
+
+00:01:15.800 --> 00:01:21.240
+ 7 actual, divided by 8, predicted, gives 87.5% efficiency.
+
+00:01:21.240 --> 00:01:23.680
+ Keep your definitions strict here.
+
+00:01:23.680 --> 00:01:27.840
+ High energy yield tells you how efficient a reaction is at creating a product, while
+
+00:01:27.840 --> 00:01:33.080
+ percentage purity tells you how uncontaminated your starting material was before the reaction
+
+00:01:33.080 --> 00:01:35.160
+ even began.
+
+00:01:35.160 --> 00:01:39.320
+ Moles also allow us to work backward to find the chemical formula of a compound.
+
+00:01:39.320 --> 00:01:43.680
+ We frequently do this to determine the amount of water trapped inside a salt, known as the
+
+00:01:43.680 --> 00:01:46.280
+ water of crystallization.
+
+00:01:46.280 --> 00:01:52.120
+ This table outlines the grid method for calculating hydrated copper to sulfate's formula.
+
+00:01:52.120 --> 00:01:54.360
+ Start with the mass of the salt and water.
+
+00:01:54.360 --> 00:01:57.400
+ Divide each by their molar masses to get the number of moles.
+
+00:01:57.400 --> 00:02:02.440
+ Finally, divide those mole values by the smallest number, giving a whole number ratio
+
+00:02:02.440 --> 00:02:05.320
+ of 1 to 5.
+
+00:02:05.320 --> 00:02:10.000
+ Calculating the moles strips away the arbitrary mass values and reveals the exact whole number
+
+00:02:10.000 --> 00:02:15.120
+ stoichiometric ratio of elements bound together inside the compound.
+
+00:02:15.120 --> 00:02:18.440
+ Moving to our third pathway, gases.
+
+00:02:18.440 --> 00:02:23.320
+ Making a gas on a scale is impractical, so chemists measure volume instead.
+
+00:02:23.320 --> 00:02:26.600
+ This calculation triangle illustrates Avogadro's law.
+
+00:02:26.600 --> 00:02:32.520
+ At room temperature and pressure, one mole of any gas occupies 24 cubic decimeters.
+
+00:02:32.520 --> 00:02:36.320
+ Using this triangle, you easily convert between gas volume and moles.
+
+00:02:36.320 --> 00:02:41.760
+ Just remember, 24 cubic decimeters equals 24,000 cubic centimeters.
+
+00:02:41.760 --> 00:02:46.920
+ Because this molar volume is a universal constant at RTP, the actual identity and mass of the
+
+00:02:46.920 --> 00:02:50.440
+ gas are completely irrelevant to your volume calculations.
+
+00:02:50.440 --> 00:02:55.800
+ Our final calculation pathway deals with finding moles in liquid solutions, using concentration
+
+00:02:55.800 --> 00:02:57.360
+ and volume.
+
+00:02:57.360 --> 00:03:02.640
+ Look at this worked example for a titration between hydrochloric acid and sodium hydroxide.
+
+00:03:02.640 --> 00:03:04.800
+ There is a major trap here.
+
+00:03:04.800 --> 00:03:10.240
+ You absolutely must convert your solution volume from cubic centimeters to cubic decimeters
+
+00:03:10.240 --> 00:03:14.360
+ by dividing by 1,000, before multiplying by concentration.
+
+00:03:14.360 --> 00:03:19.640
+ Ultimately, concentration, measured in moles per cubic decimeter, is simply a measure of
+
+00:03:19.640 --> 00:03:23.160
+ mole density within a given liquid space.
+
+00:03:23.160 --> 00:03:27.840
+ Here is exam style question 4C covering the combustion of methane.
+
+00:03:27.840 --> 00:03:31.240
+ Pause the video and test your new knowledge by solving it.
+
+00:03:31.240 --> 00:03:33.080
+ Let's walk through the solution.
+
+00:03:33.080 --> 00:03:37.640
+ We compare 50 cubic centimeters of methane to 150 of oxygen.
+
+00:03:37.640 --> 00:03:42.800
+ The equation dictates a 1 to 2 ratio, proving oxygen is in excess.
+
+00:03:42.800 --> 00:03:48.400
+ The reaction consumes 100 cubic centimeters of oxygen, leaving 50 unreacted, and produces
+
+00:03:48.400 --> 00:03:51.960
+ 50 cubic centimeters of carbon dioxide.
+
+00:03:51.960 --> 00:03:56.260
+ Identifying the limiting reactant is the mandatory first step before you can calculate the final
+
+00:03:56.260 --> 00:03:58.600
+ volume of any product.
+
+00:03:58.600 --> 00:04:02.520
+ Every pathway we have covered connects through a single master concept.
+
+00:04:02.520 --> 00:04:06.820
+ You treat the balanced chemical equation as a footbridge to get from a known reactant
+
+00:04:06.820 --> 00:04:08.680
+ to an unknown product.
+
+00:04:08.680 --> 00:04:11.080
+ This diagram maps out the paths.
+
+00:04:11.080 --> 00:04:16.440
+ This gas volume and solution concentration all feed into the starting side of the bridge
+
+00:04:16.440 --> 00:04:18.600
+ as reactant moles.
+
+00:04:18.600 --> 00:04:22.920
+ The critical rule is that you cannot cross to the other side without applying the molar
+
+00:04:22.920 --> 00:04:25.880
+ ratio from your balanced equation.
+
+00:04:25.880 --> 00:04:31.320
+ Once you cross over, you convert those newly found product moles back outward into mass,
+
+00:04:31.320 --> 00:04:36.600
+ volume, or concentration, depending exactly on what the question asks.
+
+00:04:36.600 --> 00:04:41.960
+ Every stoichiometry calculation is just a variation of this exact three-step journey.
+
+00:04:41.960 --> 00:04:47.640
+ Convert to moles, cross the ratio bridge, and convert to your target units.
+
+00:04:47.640 --> 00:04:50.400
+ Here is a consolidated mind map of Chapter 5.
+
+00:04:50.400 --> 00:04:53.720
+ Take a screenshot now to keep as your ultimate study guide.
+
+00:04:53.720 --> 00:04:58.320
+ Mastering this singular map guarantees you can navigate any stoichiometry problem Cambridge
+
+00:04:58.320 --> 00:04:59.040
+ throws at you.
+

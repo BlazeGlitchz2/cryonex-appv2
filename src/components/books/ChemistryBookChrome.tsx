@@ -9,6 +9,7 @@ import {
   Eye,
   EyeOff,
   FileText,
+  PlayCircle,
   Sparkles,
 } from "lucide-react";
 import {
@@ -126,6 +127,10 @@ export function ChemistryStudyRoadmap({
                   <strong className={s.roadmapTitle}>{g.title}</strong>
                 </button>
                 <div className={s.roadmapFoot}>
+                  <span className={s.roadmapChip}>
+                    <PlayCircle size={12} aria-hidden="true" />
+                    Video
+                  </span>
                   <Link
                     href={`/chemistry/worksheets#chapter-${g.chapterNumber}`}
                     className={s.roadmapWsLink}
