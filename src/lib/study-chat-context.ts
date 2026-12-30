@@ -6,6 +6,8 @@ import {
   BIOLOGY_CHAPTER_WORKSHEETS,
   getBiologyChapterWorksheet,
 } from "@/lib/data/biology-workshop/chapter-worksheets";
+import { CHEMISTRY_COURSEBOOK_GUIDES } from "@/lib/data/g9-british-sem1/chemistry-coursebook-guide";
+import { getChemistryChapterWorksheet } from "@/lib/data/chemistry-workshop/chapter-worksheets";
 import type { BioChapterGuide } from "@/lib/data/g9-british-sem1/biology-coursebook-types";
 import type { BioChapterWorksheet } from "@/lib/data/biology-workshop/types";
 
@@ -18,7 +20,7 @@ export interface StudyChatContextInput {
 
 export interface ResolvedStudyContext {
   label: string;
-  subject: "biology" | "physics" | "general";
+  subject: "biology" | "chemistry" | "physics" | "general";
   chapterNumber?: number;
   isWorksheet: boolean;
   guide?: BioChapterGuide;
@@ -33,6 +35,29 @@ const BIO_CHAPTER_TO_ID: Record<number, string> = {
   6: "bio-ch6-plant",
   7: "bio-ch7-human",
 };
+
+const CHEM_CHAPTER_TO_ID: Record<number, string> = {
+  3: "chem-ch3-bonding",
+  4: "chem-ch4-formulae",
+  5: "chem-ch5-calc",
+};
+
+function parseChemistryChapter(input: StudyChatContextInput): number | undefined {
+  if (input.pathname.startsWith("/chemistry/worksheets")) {
+    const hm = /chapter-([3-5])/i.exec(input.hash ?? "");
+    return hm ? Number(hm[1]) : 3;
+  }
+  if (input.search) {
+    const params = new URLSearchParams(input.search.replace(/^\?/, ""));
+    const lesson = params.get("lesson") ?? "";
+    const cm = /^chem-ch([3-5])-/i.exec(lesson);
+    if (cm) return Number(cm[1]);
+  }
+  const pm = /chem-ch([3-5])-/i.exec(input.pathname);
+  if (pm) return Number(pm[1]);
+  if (input.pathname.includes("chem-5e")) return 3;
+  return undefined;
+}
 
 function parseBiologyChapter(input: StudyChatContextInput): number | undefined {
   const hashMatch = /chapter-([4-7])/i.exec(input.hash ?? "");
@@ -117,6 +142,46 @@ function serializeWorksheet(ws: BioChapterWorksheet): string {
 }
 
 export function resolveStudyContext(input: StudyChatContextInput): ResolvedStudyContext {
+  const chemCh = parseChemistryChapter(input);
+  const isChemWs = input.pathname.startsWith("/chemistry/worksheets");
+  if (chemCh) {
+    const guide = CHEMISTRY_COURSEBOOK_GUIDES[CHEM_CHAPTER_TO_ID[chemCh]];
+    const worksheet = getChemistryChapterWorksheet(chemCh);
+    const label = isChemWs
+      ? `Chem Ch. ${chemCh} Worksheet · ${guide?.title ?? ""}`.trim()
+      : `Chem Ch. ${chemCh} · ${guide?.title ?? ""}`.trim();
+    const parts: string[] = [];
+    if (isChemWs && worksheet) {
+      parts.push(serializeWorksheet(worksheet));
+      if (guide) parts.push(`\nReference chapter notes:\n${serializeGuide(guide)}`);
+    } else {
+      if (guide) parts.push(serializeGuide(guide));
+      if (worksheet) parts.push(serializeWorksheet(worksheet));
+    }
+    return {
+      label,
+      subject: "chemistry",
+      chapterNumber: chemCh,
+      isWorksheet: isChemWs,
+      guide,
+      worksheet,
+      systemContext: parts.join("\n"),
+      starters: isChemWs
+        ? [
+            "Explain Q1 step-by-step",
+            "How do I get full marks on Structured Q1?",
+            "Top exam traps in this worksheet",
+            "Quiz me on this chapter",
+          ]
+        : [
+            `Explain Chemistry Chapter ${chemCh} simply`,
+            "What are the top examiner traps here?",
+            "Quiz me with 3 quick exam questions",
+            "Give me a 30-second cram summary",
+          ],
+    };
+  }
+
   const bioCh = parseBiologyChapter(input);
   const isBioWs = input.pathname.startsWith("/biology/worksheets");
 

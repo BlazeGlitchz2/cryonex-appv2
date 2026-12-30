@@ -1,0 +1,281 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Check,
+  Clock,
+  Eye,
+  EyeOff,
+  FileText,
+  Sparkles,
+} from "lucide-react";
+import {
+  CHEMISTRY_CHAPTER_ORDER,
+  CHEMISTRY_COURSEBOOK_GUIDES,
+} from "@/lib/data/g9-british-sem1/chemistry-coursebook-guide";
+import s from "@/components/study/BiologyChapter.module.css";
+
+type OutlineItem = { id: string; read: boolean };
+
+export function ChemistryBookContents({
+  lessons,
+  active,
+  go,
+}: {
+  lessons: OutlineItem[];
+  active?: string;
+  go: (id: string) => void;
+}) {
+  return (
+    <nav aria-label="Chemistry book chapters" className={s.contents}>
+      <h2>Chemistry 0620</h2>
+      <p className={s.contentsScope}>Cambridge 5th Ed. · Study List Ch. 3–5 (p. 49–123)</p>
+      <ol>
+        {lessons.map((l) => {
+          const g = CHEMISTRY_COURSEBOOK_GUIDES[l.id];
+          if (!g) return null;
+          return (
+            <li key={l.id}>
+              <button
+                type="button"
+                aria-current={l.id === active ? "step" : undefined}
+                onClick={() => go(l.id)}
+              >
+                <span>0{g.chapterNumber}</span>
+                <strong>
+                  {g.title} ({g.studyMinutes}m)
+                </strong>
+                {l.read && <Check size={15} aria-label="Read" />}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <Link href="/chemistry/worksheets#chapter-3" className={s.contentsLink}>
+        <FileText size={15} aria-hidden="true" />
+        <span>3 Past-Paper Worksheets (Ch. 3–5)</span>
+        <ArrowRight size={14} aria-hidden="true" />
+      </Link>
+    </nav>
+  );
+}
+
+export function ChemistryStudyRoadmap({
+  activeId,
+  readLessons,
+  onSelect,
+}: {
+  activeId?: string;
+  readLessons: Record<string, boolean>;
+  onSelect: (id: string) => void;
+}) {
+  const totalMin = CHEMISTRY_CHAPTER_ORDER.reduce(
+    (sum, id) => sum + (CHEMISTRY_COURSEBOOK_GUIDES[id]?.studyMinutes ?? 0),
+    0,
+  );
+  const doneCount = CHEMISTRY_CHAPTER_ORDER.filter((id) => Boolean(readLessons[id])).length;
+  const pct = Math.round((doneCount / Math.max(1, CHEMISTRY_CHAPTER_ORDER.length)) * 100);
+
+  return (
+    <details className="cram-roadmap">
+      <summary>
+        <span className="inline-flex items-center gap-2">
+          <Clock size={15} aria-hidden="true" />
+          Grade 9 British Chemistry Study List Roadmap · Ch. 3–5 (p. 49–123)
+        </span>
+        <span className="font-mono text-xs text-ink-muted">
+          {doneCount}/3 chapters read ({pct}%) · ~{totalMin} min total
+        </span>
+      </summary>
+      <div className="cram-roadmap-body">
+        <div className={s.roadmapProgress} aria-hidden="true">
+          <div className={s.roadmapProgressFill} style={{ width: `${pct}%` }} />
+        </div>
+        <div className={s.roadmapGrid}>
+          {CHEMISTRY_CHAPTER_ORDER.map((id) => {
+            const g = CHEMISTRY_COURSEBOOK_GUIDES[id];
+            if (!g) return null;
+            const done = Boolean(readLessons[id]);
+            return (
+              <div
+                key={id}
+                className={s.roadmapCard}
+                data-active={activeId === id ? "true" : undefined}
+                data-done={done ? "true" : undefined}
+              >
+                <button
+                  type="button"
+                  className={s.roadmapMainBtn}
+                  aria-current={activeId === id ? "step" : undefined}
+                  onClick={() => onSelect(id)}
+                >
+                  <div className={s.roadmapMeta}>
+                    <span className={s.roadmapNum}>Ch. {g.chapterNumber}</span>
+                    <span>
+                      {g.pages} · {g.studyMinutes}m
+                    </span>
+                    {done && (
+                      <span className={s.roadmapDone}>
+                        <Check size={12} strokeWidth={2.8} aria-hidden="true" />
+                        Read
+                      </span>
+                    )}
+                  </div>
+                  <strong className={s.roadmapTitle}>{g.title}</strong>
+                </button>
+                <div className={s.roadmapFoot}>
+                  <Link
+                    href={`/chemistry/worksheets#chapter-${g.chapterNumber}`}
+                    className={s.roadmapWsLink}
+                  >
+                    <FileText size={12} aria-hidden="true" />
+                    Worksheet
+                    <ArrowRight size={11} aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </details>
+  );
+}
+
+const CHEM_MASTER_CARDS = [
+  {
+    chapter: 3 as const,
+    title: "Ch. 3 · Chemical Bonding & Structures",
+    subtitle: "Covalent, ionic, giant covalent & metallic properties",
+    rows: [
+      { term: "Simple covalent", answer: "Shared electron pairs; weak intermolecular forces → low MP/BP, never conducts" },
+      { term: "Giant ionic lattice", answer: "Electrostatic attraction (+ ↔ −); high MP; conducts molten or (aq) via mobile IONS" },
+      { term: "Diamond vs Graphite", answer: "Diamond: 4 bonds/C (hard insulator). Graphite: 3 bonds/C, sliding layers + delocalised e⁻" },
+      { term: "SiO₂ & Metals", answer: "SiO₂ = tetrahedral like diamond. Metals = positive ions + sea of delocalised e⁻ (malleable & conducts)", extended: true },
+    ],
+  },
+  {
+    chapter: 4 as const,
+    title: "Ch. 4 · Formulae, Equations & Mᵣ",
+    subtitle: "5 compound ions, balancing, ionic equations & Mᵣ",
+    formula: "OH⁻ · NO₃⁻ · CO₃²⁻ · SO₄²⁻ · NH₄⁺",
+    rows: [
+      { term: "Ionic formulae", answer: "Balance charges to zero; use brackets for >1 compound ion (Ca(OH)₂, Al₂(SO₄)₃)", extended: true },
+      { term: "Balancing & states", answer: "Big coefficients in front ONLY; (s), (l), (g), (aq) — pure H₂O is (l)!" },
+      { term: "Ionic equations", answer: "Split ONLY (aq) ionic compounds; cancel unchanged spectator ions (H⁺ + OH⁻ → H₂O)", extended: true },
+      { term: "Aᵣ & Mᵣ", answer: "Sum all Aᵣ values (no units); hydrated dot `·5H₂O` means ADD + 5×18" },
+    ],
+  },
+  {
+    chapter: 5 as const,
+    title: "Ch. 5 · Chemical Calculations (Moles)",
+    subtitle: "Avogadro, gas volume, limiting reactants & titrations",
+    formula: "n = m/Mᵣ  ·  V_gas = n × 24 dm³  ·  n = c × V(dm³)",
+    rows: [
+      { term: "Avogadro's constant", answer: "1 mole = 6.02 × 10²³ particles = Mᵣ in grams", extended: true },
+      { term: "Empirical formula", answer: "Mass/% → ÷ Aᵣ → ÷ smallest → whole ratio (×2 if .5); Molecular = ×(Mᵣ ÷ emp mass)", extended: true },
+      { term: "Molar gas volume", answer: "1 mole of ANY gas at r.t.p. = 24 dm³ (24 000 cm³)", extended: true },
+      { term: "Titration & % Yield", answer: "Divide cm³ ÷ 1000 FIRST! % yield = (actual ÷ theoretical) × 100", extended: true },
+    ],
+  },
+];
+
+export function ChemistryMasterCheatSheet() {
+  const [filter, setFilter] = useState<0 | 3 | 4 | 5>(0);
+  const [quizMode, setQuizMode] = useState(false);
+  const [peeked, setPeeked] = useState<Record<string, boolean>>({});
+
+  const visibleCards =
+    filter === 0 ? CHEM_MASTER_CARDS : CHEM_MASTER_CARDS.filter((c) => c.chapter === filter);
+
+  return (
+    <section className={s.masterSheet} aria-label="Cambridge IGCSE Chemistry 0620 master revision sheet">
+      <div className={s.masterToolbar}>
+        <div className={s.masterTitleWrap}>
+          <Sparkles size={16} aria-hidden="true" />
+          <div>
+            <strong>Master Chemistry 0620 Revision Sheet (Ch. 3–5)</strong>
+            <span>Filter by chapter or turn on Quiz Blur to drill active recall before exams</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          className={s.masterQuizBtn}
+          aria-pressed={quizMode}
+          onClick={() => {
+            setQuizMode((v) => !v);
+            setPeeked({});
+          }}
+        >
+          {quizMode ? <Eye size={14} aria-hidden="true" /> : <EyeOff size={14} aria-hidden="true" />}
+          <span>{quizMode ? "Reveal all answers" : "Quiz blur mode"}</span>
+        </button>
+      </div>
+
+      <div className={s.masterPills} role="group" aria-label="Filter Chemistry master summary by chapter">
+        {(
+          [
+            { id: 0, label: "All (Ch. 3–5)" },
+            { id: 3, label: "Ch. 3 Bonding" },
+            { id: 4, label: "Ch. 4 Formulae" },
+            { id: 5, label: "Ch. 5 Moles" },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            aria-pressed={filter === tab.id}
+            className={s.masterPill}
+            onClick={() => setFilter(tab.id)}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <div className={s.masterGrid}>
+        {visibleCards.map((card) => (
+          <article key={card.chapter} className={s.masterCard}>
+            <header className={s.masterCardHead}>
+              <div>
+                <h3>{card.title}</h3>
+                <p>{card.subtitle}</p>
+              </div>
+              <Link href={`/chemistry/worksheets#chapter-${card.chapter}`} className={s.masterWsBtn}>
+                Ch. {card.chapter} Sheet <ArrowRight size={12} aria-hidden="true" />
+              </Link>
+            </header>
+
+            {card.formula && <div className={s.masterEqBanner}>{card.formula}</div>}
+
+            <dl className={s.masterRows}>
+              {card.rows.map((row) => {
+                const key = `${card.chapter}-${row.term}`;
+                const masked = quizMode && !peeked[key];
+                return (
+                  <div
+                    key={row.term}
+                    className={s.masterRow}
+                    data-masked={masked ? "true" : undefined}
+                    onClick={quizMode ? () => setPeeked((prev) => ({ ...prev, [key]: !prev[key] })) : undefined}
+                  >
+                    <dt>
+                      <span>{row.term}</span>
+                      {row.extended && <span className={s.masterExt}>Ext</span>}
+                    </dt>
+                    <dd>
+                      <span className={masked ? s.masterBlur : undefined}>{row.answer}</span>
+                      {masked && <span className={s.masterTapHint}>Tap to reveal</span>}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

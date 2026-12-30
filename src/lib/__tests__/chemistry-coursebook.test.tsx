@@ -1,0 +1,118 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { StudyAudioProvider } from "@/components/study/StudyAudio";
+import { ChemistryChapter } from "@/components/study/ChemistryChapter";
+import { ChemistryMasterCheatSheet } from "@/components/books/ChemistryBookChrome";
+import {
+  CHEMISTRY_CHAPTER_ORDER,
+  CHEMISTRY_COURSEBOOK_GUIDES,
+} from "@/lib/data/g9-british-sem1/chemistry-coursebook-guide";
+import { CHEMISTRY_BOOK_VISUALS } from "@/lib/data/g9-british-sem1/chemistry-book-visuals";
+import {
+  CHEMISTRY_CHAPTER_WORKSHEETS,
+  chemistryWorksheetTotalMarks,
+} from "@/lib/data/chemistry-workshop/chapter-worksheets";
+import { getNarrationText } from "@/lib/study-narration";
+import { narrationChunks } from "@/lib/study-audio";
+import { resolveStudyContext } from "@/lib/study-chat-context";
+
+const PUBLIC_DIR = path.resolve(process.cwd(), "public");
+
+describe("Cambridge IGCSE Chemistry 5th Edition coursebook, visuals, worksheets & Fish Audio", () => {
+  it("verifies all Chemistry hero images exist on disk", () => {
+    for (const id of CHEMISTRY_CHAPTER_ORDER) {
+      const visuals = CHEMISTRY_BOOK_VISUALS[id];
+      expect(visuals?.hero?.src, `Missing hero for ${id}`).toBeTruthy();
+      const abs = path.join(PUBLIC_DIR, visuals.hero.src.replace(/^\//, ""));
+      expect(fs.existsSync(abs), `Missing Chemistry image: ${visuals.hero.src}`).toBe(true);
+      expect(fs.statSync(abs).size).toBeGreaterThan(5_000);
+    }
+  });
+
+  it("keeps every Chemistry chapter, section, and worksheet Fish Audio narration within 65 chunks of 200 UTF-8 bytes", () => {
+    const encoder = new TextEncoder();
+
+    for (const id of CHEMISTRY_CHAPTER_ORDER) {
+      const guide = CHEMISTRY_COURSEBOOK_GUIDES[id];
+      const overview = getNarrationText(id, "chapter", 0);
+      expect(overview.length, `${id} overview`).toBeGreaterThan(200);
+      expect(overview).not.toMatch(/\*\*|\$/);
+      const ovChunks = narrationChunks(overview);
+      expect(ovChunks.length, `${id} overview chunks`).toBeLessThanOrEqual(65);
+      for (const c of ovChunks) {
+        expect(encoder.encode(c).length).toBeLessThanOrEqual(200);
+      }
+
+      guide.sections.forEach((sec, idx) => {
+        const text = getNarrationText(id, "chapter", idx + 1);
+        expect(text.length, `${id} sec ${sec.section}`).toBeGreaterThan(200);
+        expect(text).not.toMatch(/\*\*|\$/);
+        const chunks = narrationChunks(text);
+        expect(chunks.length, `${id} sec ${sec.section} chunks`).toBeLessThanOrEqual(65);
+        for (const c of chunks) {
+          expect(encoder.encode(c).length).toBeLessThanOrEqual(200);
+        }
+      });
+    }
+
+    for (const ws of CHEMISTRY_CHAPTER_WORKSHEETS) {
+      expect(ws.mcqs.length).toBe(8);
+      expect(ws.structured.length).toBe(3);
+      expect(chemistryWorksheetTotalMarks(ws)).toBeGreaterThanOrEqual(24);
+      for (const mcq of ws.mcqs) {
+        const id = `chem-ws-${ws.chapterNumber}-mcq-${mcq.number}`;
+        const sol = getNarrationText(id, "worksheet", 1);
+        expect(sol.length, id).toBeGreaterThan(50);
+        expect(narrationChunks(sol).length, id).toBeLessThanOrEqual(65);
+        if (/\bwhich row\b/i.test(mcq.prompt) || mcq.tableHeaders) {
+          expect(mcq.tableHeaders?.length, `${id} tableHeaders`).toBeGreaterThanOrEqual(2);
+          const dataCols =
+            mcq.tableHeaders![0].toLowerCase() === "row"
+              ? mcq.tableHeaders!.length - 1
+              : mcq.tableHeaders!.length;
+          for (const opt of mcq.options) {
+            expect(opt.cols?.length, `${id} ${opt.letter} cols`).toBe(dataCols);
+          }
+        }
+      }
+      for (const sq of ws.structured) {
+        expect(sq.parts.reduce((a, p) => a + p.marks, 0)).toBe(sq.totalMarks);
+      }
+    }
+  });
+
+  it("renders all 3 Chemistry chapters, interactive diagrams, Master Cheat Sheet, and AI Tutor context cleanly", () => {
+    const sections = CHEMISTRY_CHAPTER_ORDER.flatMap((id) =>
+      CHEMISTRY_COURSEBOOK_GUIDES[id].sections.map((sec) => sec.section),
+    );
+    expect(sections).toEqual(["3.1", "3.2", "3.3", "4.1", "4.2", "4.3", "5.1", "5.2", "5.3"]);
+
+    for (const id of CHEMISTRY_CHAPTER_ORDER) {
+      const guide = CHEMISTRY_COURSEBOOK_GUIDES[id];
+      const html = renderToStaticMarkup(
+        <StudyAudioProvider>
+          <ChemistryChapter id={id} />
+        </StudyAudioProvider>,
+      );
+      expect(html).toContain(`Chapter ${guide.chapterNumber}`);
+      expect(html).toContain("Interactive Visual Diagrams");
+      expect(html).toContain("Write [B1]");
+      expect(html).toContain(`/chemistry/worksheets#chapter-${guide.chapterNumber}`);
+      expect(html).not.toMatch(/\b(NaN|undefined)\b/);
+    }
+
+    const cheatHtml = renderToStaticMarkup(<ChemistryMasterCheatSheet />);
+    expect(cheatHtml).toContain("Master Chemistry 0620 Revision Sheet");
+    expect(cheatHtml).toContain("Quiz blur mode");
+
+    const ctx = resolveStudyContext({
+      pathname: "/chemistry/worksheets",
+      hash: "#chapter-5",
+    });
+    expect(ctx.subject).toBe("chemistry");
+    expect(ctx.chapterNumber).toBe(5);
+    expect(ctx.systemContext).toContain("WORKSHEET: Chapter 5");
+  });
+});
