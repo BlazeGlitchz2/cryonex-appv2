@@ -51,6 +51,9 @@ const MATH_CHAPTER_TO_ID: Record<number, string> = {
 
 function parseMathContext(input: StudyChatContextInput): { chapter: number; guideId: string } | undefined {
   if (input.pathname.startsWith("/math/worksheets")) {
+    if (input.hash === "#unit-5-school" || input.hash === "#chapter-51") {
+      return { chapter: 51, guideId: "math-ch5-fractions" };
+    }
     const hm = /chapter-(3|5)/i.exec(input.hash ?? "");
     const ch = hm ? Number(hm[1]) : 3;
     return { chapter: ch, guideId: MATH_CHAPTER_TO_ID[ch] ?? "math-ch3-angles" };

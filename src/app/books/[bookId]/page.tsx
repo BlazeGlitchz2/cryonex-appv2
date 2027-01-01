@@ -270,6 +270,7 @@ export default function BookStudioPage() {
             {biology && <Link href={`/biology/worksheets#chapter-${BIOLOGY_COURSEBOOK_GUIDES[activeObj?.id ?? ""]?.chapterNumber ?? 4}`} className="text-sm font-semibold text-[#00747d] underline underline-offset-4">Past-Paper Worksheets (Ch 4–7)</Link>}
             {chemistry && <Link href={`/chemistry/worksheets#chapter-${CHEMISTRY_COURSEBOOK_GUIDES[activeObj?.id ?? ""]?.chapterNumber ?? 3}`} className="text-sm font-semibold text-[#00747d] underline underline-offset-4">Past-Paper Worksheets (Ch 3–5)</Link>}
             {math && <Link href={`/math/worksheets#chapter-${MATH_COURSEBOOK_GUIDES[activeObj?.id ?? ""]?.chapterNumber ?? 3}`} className="text-sm font-semibold text-[#00747d] underline underline-offset-4">Past-Paper Worksheets (Ch 3 &amp; 5)</Link>}
+            {math && <Link href="/math/worksheets#unit-5-school" className="text-sm font-semibold text-[#b32245] underline underline-offset-4">Unit 5 School WS (Q1–Q19)</Link>}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">

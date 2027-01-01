@@ -210,6 +210,113 @@ export function MathWorksheetFigure({
         </svg>,
       );
 
+    case "ch51-structured-5":
+      return wrap(
+        "Visual Bar Model · 12 m Ribbon Split into 8 Equal Eighths",
+        false,
+        <svg viewBox="0 0 460 88" style={{ width: "100%", maxWidth: 460, height: "auto", display: "block", margin: "0 auto" }} role="img" aria-label="12 metre ribbon split into 8 equal parts: 3 parts used first, 2 of remaining 5 parts used second, leaving 3 parts equal to 4.5 metres">
+          {Array.from({ length: 8 }, (_, i) => {
+            const fill = i < 3 ? "#b32245" : i < 5 ? "#d97724" : "#1e7a4c";
+            return (
+              <g key={i}>
+                <rect x={16 + i * 54} y="14" width="50" height="32" rx="5" fill={fill} fillOpacity="0.22" stroke={fill} strokeWidth="1.8" />
+                <text x={41 + i * 54} y="34" textAnchor="middle" fontSize="10" fontWeight="900" fill={fill}>1/8</text>
+              </g>
+            );
+          })}
+          <text x="97" y="64" textAnchor="middle" fontSize="10" fontWeight="900" fill="#b32245">1st cut: 3/8</text>
+          <text x="232" y="64" textAnchor="middle" fontSize="10" fontWeight="900" fill="#d97724">2nd: 2/5 of 5/8 = 2/8</text>
+          <text x="367" y="64" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#1e7a4c">LEFT: 3/8 of 12 m = 4.5 m</text>
+          <text x="230" y="82" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#475569">Notice: 2/5 of the remaining 5 eighths is literally 2 eighths!</text>
+        </svg>,
+      );
+
+    case "ch51-structured-9":
+      return wrap(
+        "Unitary Non-Calc Bar Model · Q9a (80% = SAR 144 → 100% = ?)",
+        false,
+        <svg viewBox="0 0 460 76" style={{ width: "100%", maxWidth: 460, height: "auto", display: "block", margin: "0 auto" }} role="img" aria-label="Reverse percentage bar model showing 80 percent equals SAR 144, dividing by 8 gives 10 percent equals SAR 18, so 100 percent equals SAR 180">
+          <rect x="14" y="10" width="432" height="22" rx="5" fill="#00747d" fillOpacity="0.14" stroke="var(--bio-teal)" strokeWidth="1.6" />
+          <text x="230" y="25" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="var(--bio-teal)">100% Original = 10 × SAR 18 = SAR 180</text>
+          <rect x="14" y="40" width="346" height="22" rx="5" fill="#1e7a4c" fillOpacity="0.22" stroke="#1e7a4c" strokeWidth="1.6" />
+          <text x="187" y="55" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#1e7a4c">80% = SAR 144  (÷8 → 10% = SAR 18)</text>
+          <rect x="360" y="40" width="86" height="22" rx="5" fill="#b32245" fillOpacity="0.18" stroke="#b32245" strokeWidth="1.5" strokeDasharray="3 2" />
+          <text x="403" y="55" textAnchor="middle" fontSize="10" fontWeight="900" fill="#b32245">−20%</text>
+        </svg>,
+      );
+
+    case "ch51-structured-10":
+      return wrap(
+        "Multiplier Cascade · Q10c (−20% then −15% = −32%, NOT −35%!)",
+        false,
+        <svg viewBox="0 0 460 88" style={{ width: "100%", maxWidth: 460, height: "auto", display: "block", margin: "0 auto" }} role="img" aria-label="100 reduced by 20 percent becomes 80, then reduced by 15 percent becomes 68, giving 32 percent overall decrease">
+          <rect x="14" y="10" width="320" height="18" rx="4" fill="#64748b" fillOpacity="0.25" stroke="#475569" strokeWidth="1.4" />
+          <text x="344" y="23" fontSize="10.5" fontWeight="900" fill="#0f172a">Start = 100</text>
+          <rect x="14" y="34" width="256" height="18" rx="4" fill="#00747d" fillOpacity="0.25" stroke="var(--bio-teal)" strokeWidth="1.5" />
+          <text x="280" y="47" fontSize="10.5" fontWeight="900" fill="var(--bio-teal)">−20% → 80</text>
+          <rect x="14" y="58" width="218" height="18" rx="4" fill="#b32245" fillOpacity="0.24" stroke="var(--bio-crimson)" strokeWidth="1.6" />
+          <text x="242" y="71" fontSize="10.5" fontWeight="900" fill="var(--bio-crimson)">−15% of 80 (−12) → 68  (−32% total!)</text>
+        </svg>,
+      );
+
+    case "ch51-structured-16":
+      return wrap(
+        "8-Block Tank Model · Reverse Remaining Fraction (3 blocks = 45 L)",
+        false,
+        <svg viewBox="0 0 460 92" style={{ width: "100%", maxWidth: 460, height: "auto", display: "block", margin: "0 auto" }} role="img" aria-label="Water tank split into 8 equal blocks: 3 drained first, 2 of remaining 5 drained second, leaving 3 blocks equal to 45 litres so 1 block equals 15 litres and 8 blocks equal 120 litres">
+          {Array.from({ length: 8 }, (_, i) => {
+            const fill = i < 3 ? "#b32245" : i < 5 ? "#d97724" : "#00747d";
+            return (
+              <g key={i}>
+                <rect x={16 + i * 54} y="14" width="50" height="34" rx="5" fill={fill} fillOpacity="0.22" stroke={fill} strokeWidth="1.8" />
+                <text x={41 + i * 54} y="35" textAnchor="middle" fontSize="10" fontWeight="900" fill={fill}>{i >= 5 ? "15 L" : "out"}</text>
+              </g>
+            );
+          })}
+          <text x="97" y="66" textAnchor="middle" fontSize="10" fontWeight="900" fill="#b32245">1st drain: 3/8</text>
+          <text x="232" y="66" textAnchor="middle" fontSize="10" fontWeight="900" fill="#d97724">2nd: 2/5 of 5 = 2/8</text>
+          <text x="367" y="66" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="var(--bio-teal)">LEFT: 3/8 = 45 L</text>
+          <text x="230" y="84" textAnchor="middle" fontSize="10" fontWeight="900" fill="#1e7a4c">3 blocks = 45 L  ⇒  1 block = 15 L  ⇒  Full 8 blocks = 8 × 15 = 120 L!</text>
+        </svg>,
+      );
+
+    case "ch51-structured-17":
+      return wrap(
+        "Reverse Successive Multipliers Flow · Original ? → SAR 180",
+        false,
+        <svg viewBox="0 0 460 80" style={{ width: "100%", maxWidth: 460, height: "auto", display: "block", margin: "0 auto" }} role="img" aria-label="Original price multiplied by 0.75 then 1.20 equals combined 0.90 times original equals SAR 180, so original equals SAR 200">
+          <rect x="14" y="18" width="110" height="42" rx="8" fill="#00747d" fillOpacity="0.16" stroke="var(--bio-teal)" strokeWidth="1.8" />
+          <text x="69" y="36" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="var(--bio-teal)">ORIGINAL</text>
+          <text x="69" y="52" textAnchor="middle" fontSize="12" fontWeight="900" fill="#0f172a">? (SAR 200)</text>
+
+          <line x1="128" y1="32" x2="328" y2="32" stroke="#1e7a4c" strokeWidth="2.4" />
+          <polygon points="324,27 334,32 324,37" fill="#1e7a4c" />
+          <text x="230" y="23" textAnchor="middle" fontSize="10" fontWeight="900" fill="#1e7a4c">× 0.75 × 1.20 = × 0.90 (90%)</text>
+
+          <line x1="330" y1="48" x2="132" y2="48" stroke="#b32245" strokeWidth="2.4" />
+          <polygon points="136,43 126,48 136,53" fill="#b32245" />
+          <text x="230" y="66" textAnchor="middle" fontSize="10" fontWeight="900" fill="#b32245">REVERSE: ÷ 0.90  (180 ÷ 0.9 = 200)</text>
+
+          <rect x="336" y="18" width="110" height="42" rx="8" fill="#fef2f2" stroke="var(--bio-crimson)" strokeWidth="1.8" />
+          <text x="391" y="36" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="var(--bio-crimson)">FINAL (90%)</text>
+          <text x="391" y="52" textAnchor="middle" fontSize="12" fontWeight="900" fill="#0f172a">SAR 180</text>
+        </svg>,
+      );
+
+    case "ch51-structured-18":
+      return wrap(
+        "Watch Price Undo-Discount Visual · Q18b (80 → 100 needs +25%, NOT +20%!)",
+        false,
+        <svg viewBox="0 0 460 76" style={{ width: "100%", maxWidth: 460, height: "auto", display: "block", margin: "0 auto" }} role="img" aria-label="Watch reduced from 100 to 80 must rise by 20 on base 80, which is 20 over 80 equals 25 percent">
+          <rect x="14" y="10" width="400" height="20" rx="5" fill="#00747d" fillOpacity="0.16" stroke="var(--bio-teal)" strokeWidth="1.6" />
+          <text x="214" y="24" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="var(--bio-teal)">Original Price = 100</text>
+          <rect x="14" y="38" width="320" height="22" rx="5" fill="#d97724" fillOpacity="0.22" stroke="#d97724" strokeWidth="1.6" />
+          <text x="174" y="53" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#b45309">Reduced Base = 80</text>
+          <rect x="334" y="38" width="80" height="22" rx="5" fill="#1e7a4c" fillOpacity="0.22" stroke="#1e7a4c" strokeWidth="1.6" />
+          <text x="374" y="53" textAnchor="middle" fontSize="10" fontWeight="900" fill="#1e7a4c">+20 (25%)</text>
+        </svg>,
+      );
+
     default:
       void s;
       return null;

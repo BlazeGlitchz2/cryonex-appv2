@@ -20,6 +20,7 @@ import { LessonAudio } from "@/components/study/StudyAudio";
 import { MathWorksheetFigure } from "@/components/study/MathWorksheetFigures";
 import {
   MATH_CHAPTER_WORKSHEETS,
+  UNIT5_SCHOOL_WORKSHEET,
   mathWorksheetTotalMarks,
 } from "@/lib/data/math-workshop/chapter-worksheets";
 import { MATH_COURSEBOOK_GUIDES } from "@/lib/data/g9-british-sem1/math-coursebook-guide";
@@ -27,9 +28,12 @@ import type { BioMcqQuestion, BioStructuredQuestion } from "@/lib/data/biology-w
 import { getNarrationText } from "@/lib/study-narration";
 import s from "@/app/biology/worksheets/biology-worksheets.module.css";
 
+const ALL_MATH_WORKSHEETS = [...MATH_CHAPTER_WORKSHEETS, UNIT5_SCHOOL_WORKSHEET];
+
 const TAB_LABELS: Record<number, string> = {
   3: "Lines, Angles, Circles & Construction",
   5: "Fractions, Percentages & Standard Form",
+  51: "Jubail Unit 5 Revision WS (Q1–Q19)",
 };
 
 interface ChapterProgress {
@@ -92,15 +96,20 @@ export function MathWorksheetDesk() {
   const [revealAll, setRevealAll] = useState(false);
 
   const ws =
-    MATH_CHAPTER_WORKSHEETS.find((item) => item.chapterNumber === chapter) ??
-    MATH_CHAPTER_WORKSHEETS[0];
+    ALL_MATH_WORKSHEETS.find((item) => item.chapterNumber === chapter) ??
+    ALL_MATH_WORKSHEETS[0];
 
   const [secondsLeft, setSecondsLeft] = useState<number>(ws.recommendedMinutes * 60);
   const [timerRunning, setTimerRunning] = useState<boolean>(false);
 
   useEffect(() => {
     const syncHash = () => {
-      const m = /^#chapter-(3|5)$/.exec(window.location.hash);
+      const h = window.location.hash;
+      if (h === "#unit-5-school" || h === "#chapter-51") {
+        setChapter(51);
+        return;
+      }
+      const m = /^#chapter-(3|5)$/.exec(h);
       if (m) setChapter(Number(m[1]));
     };
     syncHash();
@@ -164,9 +173,11 @@ export function MathWorksheetDesk() {
   function selectChapter(ch: number) {
     setChapter(ch);
     if (typeof window !== "undefined") {
-      window.history.replaceState(null, "", `#chapter-${ch}`);
+      window.history.replaceState(null, "", ch === 51 ? "#unit-5-school" : `#chapter-${ch}`);
     }
   }
+
+  const displayChapter = ws.chapterNumber === 51 ? 5 : ws.chapterNumber;
 
   return (
     <AppShell>
@@ -174,13 +185,13 @@ export function MathWorksheetDesk() {
         <div className={s.topBar}>
           <Link href={`/books/math-core-extended?lesson=${ws.objectiveId}`} className={s.backLink}>
             <ArrowLeft size={15} aria-hidden="true" />
-            Back to Mathematics Coursebook (Ch. {ws.chapterNumber})
+            Back to Mathematics Coursebook (Ch. {displayChapter})
           </Link>
           <span className={s.localHint}>Progress saves locally in this browser</span>
         </div>
 
         <div className={s.tablist} role="tablist" aria-label="Mathematics chapter past-paper worksheets">
-          {MATH_CHAPTER_WORKSHEETS.map((item) => {
+          {ALL_MATH_WORKSHEETS.map((item) => {
             const selected = item.chapterNumber === ws.chapterNumber;
             return (
               <button
@@ -191,7 +202,7 @@ export function MathWorksheetDesk() {
                 className={s.tab}
                 onClick={() => selectChapter(item.chapterNumber)}
               >
-                <span className={s.tabNum}>Ch. {item.chapterNumber}</span>
+                <span className={s.tabNum}>{item.chapterNumber === 51 ? "School WS" : `Ch. ${item.chapterNumber}`}</span>
                 <span className={s.tabTitle}>{TAB_LABELS[item.chapterNumber]}</span>
               </button>
             );
@@ -209,13 +220,17 @@ export function MathWorksheetDesk() {
             </div>
             <Link href={`/books/math-core-extended?lesson=${ws.objectiveId}`} className={s.notesBtn}>
               <BookOpen size={15} aria-hidden="true" />
-              Read Ch. {ws.chapterNumber} Coursebook
+              Read Ch. {displayChapter} Coursebook
             </Link>
           </div>
 
           <div className={s.badges}>
             <span>{ws.syllabusCodes}</span>
-            <span>{ws.mcqs.length} Quick-Checks + {ws.structured.length} Extended Structured</span>
+            <span>
+              {ws.mcqs.length > 0
+                ? `${ws.mcqs.length} Quick-Checks + ${ws.structured.length} Extended Structured`
+                : `${ws.structured.length} Official School Questions (${ws.structured.reduce((a, q) => a + q.parts.length, 0)} parts)`}
+            </span>
             <span>Total: {totalMarks} marks</span>
             <span>Exam time: {ws.recommendedMinutes} min</span>
             <span>Fish Audio Linked</span>
@@ -223,12 +238,14 @@ export function MathWorksheetDesk() {
 
           <div className={s.examBar} aria-label="Exam score and timer">
             <div className={s.scoreStrip} aria-live="polite">
+              {ws.mcqs.length > 0 && (
+                <div className={s.scoreCell}>
+                  <span className={s.scoreLabel}>Section A (Quick-Check)</span>
+                  <strong className={s.scoreVal}>{correctMcqs} / {ws.mcqs.length}</strong>
+                </div>
+              )}
               <div className={s.scoreCell}>
-                <span className={s.scoreLabel}>Section A (Quick-Check)</span>
-                <strong className={s.scoreVal}>{correctMcqs} / {ws.mcqs.length}</strong>
-              </div>
-              <div className={s.scoreCell}>
-                <span className={s.scoreLabel}>Section B (Self-Marked)</span>
+                <span className={s.scoreLabel}>{ws.mcqs.length > 0 ? "Section B (Self-Marked)" : "Questions Self-Marked"}</span>
                 <strong className={s.scoreVal}>{structEarned} / {structMarks}</strong>
               </div>
               <div className={s.scoreCell}>
@@ -295,7 +312,7 @@ export function MathWorksheetDesk() {
           <details className={s.patternDetails} open>
             <summary>
               <Target size={15} aria-hidden="true" />
-              High-Yield 0580 Exam Patterns for Chapter {ws.chapterNumber} ({ws.examPatterns.length} recurring patterns)
+              High-Yield 0580 Exam Patterns for Chapter {displayChapter} ({ws.examPatterns.length} recurring patterns)
             </summary>
             <div className={s.patternGrid}>
               {ws.examPatterns.map((pat) => (
@@ -313,7 +330,7 @@ export function MathWorksheetDesk() {
           </details>
 
           <details className={s.rulesDetails} open>
-            <summary>Chapter {ws.chapterNumber} Summary, Every Formula &amp; Must-Know Rules</summary>
+            <summary>Chapter {displayChapter} Summary, Every Formula &amp; Must-Know Rules</summary>
             <div style={{ display: "grid", gap: "0.75rem", marginTop: "0.5rem" }}>
               {(ws.chapterNumber === 3
                 ? [MATH_COURSEBOOK_GUIDES["math-ch3-angles"], MATH_COURSEBOOK_GUIDES["math-ch3-circles"]]
@@ -392,54 +409,60 @@ export function MathWorksheetDesk() {
           </details>
         </section>
 
-        <section className={s.section} aria-labelledby="math-ws-sec-a">
-          <header className={s.sectionHeader}>
-            <div>
-              <h2 id="math-ws-sec-a">Section A — Non-Calculator Concept Drills (Paper 2 Core &amp; Extended)</h2>
-              <p className={s.scoreLine} aria-live="polite">
-                {answeredMcqs} / {ws.mcqs.length} answered · <strong>{correctMcqs} correct</strong>
-              </p>
-            </div>
-            <div className={s.tools}>
-              <button type="button" className={s.toolBtn} aria-pressed={revealAll} onClick={() => setRevealAll((v) => !v)}>
-                {revealAll ? "Hide answer key" : "Show all answers"}
-              </button>
-              {(answeredMcqs > 0 || revealAll) && (
-                <button
-                  type="button"
-                  className={s.toolBtn}
-                  onClick={() => {
-                    setProgress((prev) => ({ ...prev, picks: {} }));
-                    setRevealAll(false);
-                  }}
-                >
-                  <RotateCcw size={14} aria-hidden="true" />
-                  Reset MCQs
+        {ws.mcqs.length > 0 && (
+          <section className={s.section} aria-labelledby="math-ws-sec-a">
+            <header className={s.sectionHeader}>
+              <div>
+                <h2 id="math-ws-sec-a">Section A — Non-Calculator Concept Drills (Paper 2 Core &amp; Extended)</h2>
+                <p className={s.scoreLine} aria-live="polite">
+                  {answeredMcqs} / {ws.mcqs.length} answered · <strong>{correctMcqs} correct</strong>
+                </p>
+              </div>
+              <div className={s.tools}>
+                <button type="button" className={s.toolBtn} aria-pressed={revealAll} onClick={() => setRevealAll((v) => !v)}>
+                  {revealAll ? "Hide answer key" : "Show all answers"}
                 </button>
-              )}
-            </div>
-          </header>
+                {(answeredMcqs > 0 || revealAll) && (
+                  <button
+                    type="button"
+                    className={s.toolBtn}
+                    onClick={() => {
+                      setProgress((prev) => ({ ...prev, picks: {} }));
+                      setRevealAll(false);
+                    }}
+                  >
+                    <RotateCcw size={14} aria-hidden="true" />
+                    Reset MCQs
+                  </button>
+                )}
+              </div>
+            </header>
 
-          <ol className={s.list}>
-            {ws.mcqs.map((q) => (
-              <MathMcqCard
-                key={`${ws.chapterNumber}-mcq-${q.number}`}
-                chapterNumber={ws.chapterNumber}
-                question={q}
-                picked={progress.picks[q.number] ?? null}
-                forceReveal={revealAll}
-                onPick={(letter) =>
-                  setProgress((prev) => ({ ...prev, picks: { ...prev.picks, [q.number]: letter } }))
-                }
-              />
-            ))}
-          </ol>
-        </section>
+            <ol className={s.list}>
+              {ws.mcqs.map((q) => (
+                <MathMcqCard
+                  key={`${ws.chapterNumber}-mcq-${q.number}`}
+                  chapterNumber={ws.chapterNumber}
+                  question={q}
+                  picked={progress.picks[q.number] ?? null}
+                  forceReveal={revealAll}
+                  onPick={(letter) =>
+                    setProgress((prev) => ({ ...prev, picks: { ...prev.picks, [q.number]: letter } }))
+                  }
+                />
+              ))}
+            </ol>
+          </section>
+        )}
 
         <section className={s.section} aria-labelledby="math-ws-sec-b">
           <header className={s.sectionHeader}>
             <div>
-              <h2 id="math-ws-sec-b">Section B — Structured Past-Paper Questions (Paper 2 &amp; Paper 4 Extended)</h2>
+              <h2 id="math-ws-sec-b">
+                {ws.mcqs.length > 0
+                  ? "Section B — Structured Past-Paper Questions (Paper 2 & Paper 4 Extended)"
+                  : "All 19 Official Questions — Step-by-Step Guidance, Non-Calculator Solutions & Self-Mark Rubrics"}
+              </h2>
               <p className={s.scoreLine}>
                 {ws.structured.length} multi-part exam questions · <strong>{structEarned} / {structMarks} marks self-marked</strong>
               </p>
@@ -615,7 +638,7 @@ function MathStructuredCard({
   return (
     <article className={s.card}>
       <div className={s.qTop}>
-        <span className={s.qBadge}>Structured Q{sq.number}</span>
+        <span className={s.qBadge}>{chapterNumber === 51 ? `Question ${sq.number}` : `Structured Q${sq.number}`}</span>
         <span className={s.paperCode}>{sq.paperCode}</span>
         <span className={s.sourceTag}>[{sq.totalMarks} marks total]</span>
       </div>
@@ -656,6 +679,7 @@ function MathStructuredCard({
               </summary>
               <div className={s.workedBody}>
                 <p><strong>In plain English:</strong> {part.deep.inPlainEnglish}</p>
+                <p><strong>Guidance from zero:</strong> {part.deep.conceptFromZero}</p>
                 <ol>{part.deep.steps.map((st) => <li key={st}>{st}</li>)}</ol>
                 <div className={s.selfMarkBox}>
                   <div className={s.selfMarkHead}>

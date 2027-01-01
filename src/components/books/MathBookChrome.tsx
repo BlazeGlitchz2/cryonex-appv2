@@ -67,6 +67,11 @@ export function MathBookContents({
         <span>Past-Paper Worksheets (Ch. 3 &amp; 5)</span>
         <ArrowRight size={14} aria-hidden="true" />
       </Link>
+      <Link href="/math/worksheets#unit-5-school" className={s.contentsLink} style={{ marginTop: "0.45rem" }}>
+        <FileText size={15} aria-hidden="true" />
+        <span>Jubail Unit 5 School WS (Q1–Q19)</span>
+        <ArrowRight size={14} aria-hidden="true" />
+      </Link>
     </nav>
   );
 }

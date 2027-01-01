@@ -1,5 +1,10 @@
 import type { BioChapterWorksheet } from "@/lib/data/biology-workshop/types";
+import {
+  UNIT5_SCHOOL_WORKSHEET,
+  unit5SchoolWorksheetPassage,
+} from "./unit5-school-worksheet";
 
+export { UNIT5_SCHOOL_WORKSHEET };
 export type MathChapterWorksheet = BioChapterWorksheet;
 
 export const MATH_CHAPTER_WORKSHEETS: MathChapterWorksheet[] = [
@@ -998,6 +1003,7 @@ export const MATH_CHAPTER_WORKSHEETS: MathChapterWorksheet[] = [
 ];
 
 export function getMathChapterWorksheet(chapterNumber: number): MathChapterWorksheet | undefined {
+  if (chapterNumber === 51) return UNIT5_SCHOOL_WORKSHEET;
   return MATH_CHAPTER_WORKSHEETS.find((w) => w.chapterNumber === chapterNumber);
 }
 
@@ -1010,6 +1016,9 @@ export function mathWorksheetTotalMarks(ws: MathChapterWorksheet): number {
  * Matches lessonId format `math-ws-<chapter>-mcq-<num>` or `math-ws-<chapter>-s-<num>`.
  */
 export function mathWorksheetPassage(lessonId: string, step = 0): string {
+  if (lessonId.startsWith("math-ws-51-")) {
+    return unit5SchoolWorksheetPassage(lessonId, step);
+  }
   const mcqMatch = /^math-ws-(\d+)-mcq-(\d+)$/.exec(lessonId);
   if (mcqMatch) {
     const ws = getMathChapterWorksheet(Number(mcqMatch[1]));

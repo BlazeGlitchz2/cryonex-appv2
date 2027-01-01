@@ -13,6 +13,7 @@ import {
 import { MATH_BOOK_VISUALS } from "@/lib/data/g9-british-sem1/math-book-visuals";
 import {
   MATH_CHAPTER_WORKSHEETS,
+  UNIT5_SCHOOL_WORKSHEET,
   mathWorksheetTotalMarks,
 } from "@/lib/data/math-workshop/chapter-worksheets";
 import { getNarrationText } from "@/lib/study-narration";
@@ -82,6 +83,21 @@ describe("Cambridge IGCSE Mathematics 0580 3rd Edition coursebook, visuals, work
         expect(sq.parts.reduce((a, p) => a + p.marks, 0)).toBe(sq.totalMarks);
       }
     }
+
+    // Verify official Jubail International School Unit 5 Revision Worksheet (Q1-Q19, 43 parts)
+    expect(UNIT5_SCHOOL_WORKSHEET.structured.length).toBe(19);
+    const totalParts = UNIT5_SCHOOL_WORKSHEET.structured.reduce((a, q) => a + q.parts.length, 0);
+    expect(totalParts).toBe(45);
+    expect(mathWorksheetTotalMarks(UNIT5_SCHOOL_WORKSHEET)).toBeGreaterThanOrEqual(80);
+    for (const sq of UNIT5_SCHOOL_WORKSHEET.structured) {
+      expect(sq.parts.reduce((a, p) => a + p.marks, 0), `Unit 5 WS Q${sq.number}`).toBe(sq.totalMarks);
+      const id = `math-ws-51-s-${sq.number}`;
+      sq.parts.forEach((_, idx) => {
+        const text = getNarrationText(id, "worksheet", idx + 1);
+        expect(text.length, `${id} part ${idx + 1}`).toBeGreaterThan(40);
+        expect(narrationChunks(text).length, `${id} part ${idx + 1}`).toBeLessThanOrEqual(65);
+      });
+    }
   });
 
   it("renders all 4 Mathematics modules, interactive diagrams, Master Cheat Sheet, and AI Tutor context cleanly", () => {
@@ -127,6 +143,21 @@ describe("Cambridge IGCSE Mathematics 0580 3rd Edition coursebook, visuals, work
     );
     expect(figHtml).toContain("<svg");
     expect(figHtml).toContain("NOT TO SCALE");
+
+    const tankFigHtml = renderToStaticMarkup(
+      <MathWorksheetFigure chapterNumber={51} kind="structured" number={16} />,
+    );
+    expect(tankFigHtml).toContain("<svg");
+    expect(tankFigHtml).toContain("120 L");
+
+    const schoolWsCtx = resolveStudyContext({
+      pathname: "/math/worksheets",
+      hash: "#unit-5-school",
+    });
+    expect(schoolWsCtx.subject).toBe("math");
+    expect(schoolWsCtx.chapterNumber).toBe(51);
+    expect(schoolWsCtx.systemContext).toContain("Jubail International School");
+    expect(schoolWsCtx.systemContext).toContain("120 litres");
 
     const wsCtx = resolveStudyContext({
       pathname: "/math/worksheets",
