@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { StudyAudioProvider } from "@/components/study/StudyAudio";
 import { MathChapter } from "@/components/study/MathChapter";
+import { MathWorksheetFigure } from "@/components/study/MathWorksheetFigures";
 import { MathMasterCheatSheet } from "@/components/books/MathBookChrome";
 import {
   MATH_CHAPTER_ORDER,
@@ -58,9 +59,9 @@ describe("Cambridge IGCSE Mathematics 0580 3rd Edition coursebook, visuals, work
     }
 
     for (const ws of MATH_CHAPTER_WORKSHEETS) {
-      expect(ws.mcqs.length).toBe(8);
-      expect(ws.structured.length).toBe(3);
-      expect(mathWorksheetTotalMarks(ws)).toBeGreaterThanOrEqual(24);
+      expect(ws.mcqs.length).toBe(10);
+      expect(ws.structured.length).toBe(4);
+      expect(mathWorksheetTotalMarks(ws)).toBeGreaterThanOrEqual(36);
       for (const mcq of ws.mcqs) {
         const id = `math-ws-${ws.chapterNumber}-mcq-${mcq.number}`;
         const sol = getNarrationText(id, "worksheet", 1);
@@ -108,6 +109,7 @@ describe("Cambridge IGCSE Mathematics 0580 3rd Edition coursebook, visuals, work
       expect(html).toContain(`Chapter ${guide.chapterNumber}`);
       expect(html).toContain("Interactive Visual Diagrams");
       expect(html).toContain("Visual Concept");
+      expect(html).toContain("<svg");
       expect(html).toContain("Every Formula &amp; Rule Explained Fully");
       expect(html).toContain("100% On the Exam");
       expect(html).toContain("Exam Golden Rule:");
@@ -119,6 +121,12 @@ describe("Cambridge IGCSE Mathematics 0580 3rd Edition coursebook, visuals, work
     const cheatHtml = renderToStaticMarkup(<MathMasterCheatSheet />);
     expect(cheatHtml).toContain("Master Mathematics 0580 Revision Sheet");
     expect(cheatHtml).toContain("Quiz blur mode");
+
+    const figHtml = renderToStaticMarkup(
+      <MathWorksheetFigure chapterNumber={3} kind="structured" number={1} />,
+    );
+    expect(figHtml).toContain("<svg");
+    expect(figHtml).toContain("NOT TO SCALE");
 
     const wsCtx = resolveStudyContext({
       pathname: "/math/worksheets",

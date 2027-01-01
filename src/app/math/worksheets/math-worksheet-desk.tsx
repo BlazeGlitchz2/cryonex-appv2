@@ -17,10 +17,12 @@ import {
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { LessonAudio } from "@/components/study/StudyAudio";
+import { MathWorksheetFigure } from "@/components/study/MathWorksheetFigures";
 import {
   MATH_CHAPTER_WORKSHEETS,
   mathWorksheetTotalMarks,
 } from "@/lib/data/math-workshop/chapter-worksheets";
+import { MATH_COURSEBOOK_GUIDES } from "@/lib/data/g9-british-sem1/math-coursebook-guide";
 import type { BioMcqQuestion, BioStructuredQuestion } from "@/lib/data/biology-workshop/types";
 import { getNarrationText } from "@/lib/study-narration";
 import s from "@/app/biology/worksheets/biology-worksheets.module.css";
@@ -310,9 +312,81 @@ export function MathWorksheetDesk() {
             </div>
           </details>
 
-          <details className={s.rulesDetails}>
-            <summary>Quick Exam Rules for Chapter {ws.chapterNumber}</summary>
-            <ul className={s.rulesList}>
+          <details className={s.rulesDetails} open>
+            <summary>Chapter {ws.chapterNumber} Summary, Every Formula &amp; Must-Know Rules</summary>
+            <div style={{ display: "grid", gap: "0.75rem", marginTop: "0.5rem" }}>
+              {(ws.chapterNumber === 3
+                ? [MATH_COURSEBOOK_GUIDES["math-ch3-angles"], MATH_COURSEBOOK_GUIDES["math-ch3-circles"]]
+                : [MATH_COURSEBOOK_GUIDES["math-ch5-fractions"], MATH_COURSEBOOK_GUIDES["math-ch5-stdform"]]
+              )
+                .filter(Boolean)
+                .map((g) => (
+                  <div
+                    key={g.id}
+                    style={{
+                      padding: "0.85rem 1rem",
+                      borderRadius: "10px",
+                      border: "1px solid color-mix(in srgb, var(--bio-teal) 28%, var(--bio-rule))",
+                      background: "var(--color-surface-subtle)",
+                    }}
+                  >
+                    <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "0.4rem", marginBottom: "0.35rem" }}>
+                      <strong style={{ fontSize: "0.9rem", color: "var(--bio-teal)" }}>
+                        Ch. {g.chapterNumber} · {g.title} ({g.pages})
+                      </strong>
+                      <Link href={`/books/math-core-extended?lesson=${g.id}`} style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--bio-teal)", textDecoration: "underline" }}>
+                        Open full notes →
+                      </Link>
+                    </div>
+                    {g.chapterSummaryCard && (
+                      <>
+                        <p style={{ margin: "0 0 0.5rem", fontSize: "0.82rem", lineHeight: 1.5 }}>
+                          {g.chapterSummaryCard.bigPicture.replace(/\*\*|\$/g, "")}
+                        </p>
+                        {g.chapterSummaryCard.keyEquations && (
+                          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem", marginBottom: "0.55rem" }}>
+                            {g.chapterSummaryCard.keyEquations.map((eq) => (
+                              <span
+                                key={eq}
+                                style={{
+                                  padding: "0.2rem 0.55rem",
+                                  borderRadius: "999px",
+                                  background: "var(--color-surface)",
+                                  border: "1px solid color-mix(in srgb, var(--bio-teal) 35%, transparent)",
+                                  fontFamily: "var(--font-mono)",
+                                  fontSize: "0.72rem",
+                                  fontWeight: 750,
+                                  color: "var(--bio-teal)",
+                                }}
+                              >
+                                {eq}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                        <div style={{ display: "grid", gap: "0.35rem", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+                          {g.chapterSummaryCard.lessonLinks.map((ll) => (
+                            <div
+                              key={ll.section}
+                              style={{
+                                padding: "0.45rem 0.6rem",
+                                borderRadius: "8px",
+                                background: "var(--color-surface)",
+                                fontSize: "0.78rem",
+                                lineHeight: 1.4,
+                              }}
+                            >
+                              <strong style={{ color: "var(--bio-crimson)" }}>{ll.section} {ll.title}:</strong>{" "}
+                              <span>{ll.takeaway}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </>
+                    )}
+                  </div>
+                ))}
+            </div>
+            <ul className={s.rulesList} style={{ marginTop: "0.65rem" }}>
               {ws.quickRules.map((line) => <li key={line}>{line}</li>)}
             </ul>
           </details>
@@ -428,6 +502,7 @@ function MathMcqCard({
         <span className={s.sourceTag}>{q.sourceLabel}</span>
       </div>
       <p className={s.prompt}>{q.prompt}</p>
+      <MathWorksheetFigure chapterNumber={chapterNumber} kind="mcq" number={q.number} />
 
       {isTableMcq ? (
         <div className={s.tableWrap} tabIndex={0} role="region" aria-label={`Cambridge table options for question ${q.number}`}>
@@ -546,6 +621,7 @@ function MathStructuredCard({
       </div>
       <h3 className={s.structTitle}>{sq.title}</h3>
       <p className={s.prompt}>{sq.stem}</p>
+      <MathWorksheetFigure chapterNumber={chapterNumber} kind="structured" number={sq.number} />
 
       {sq.parts.map((part, idx) => {
         const partKey = `${sq.number}-${part.label}`;
