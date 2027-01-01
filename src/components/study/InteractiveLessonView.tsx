@@ -26,6 +26,8 @@ import { BiologyChapter } from "./BiologyChapter";
 import { BIOLOGY_COURSEBOOK_GUIDES } from "@/lib/data/g9-british-sem1/biology-coursebook-guide";
 import { ChemistryChapter } from "./ChemistryChapter";
 import { CHEMISTRY_COURSEBOOK_GUIDES } from "@/lib/data/g9-british-sem1/chemistry-coursebook-guide";
+import { MathChapter } from "./MathChapter";
+import { MATH_COURSEBOOK_GUIDES } from "@/lib/data/g9-british-sem1/math-coursebook-guide";
 import GuidedLessonView from "./GuidedLessonView";
 import { CHALLENGE_CHECKS } from "@/lib/data/g9-british-sem1/challenge-checks";
 import { GUIDED_LESSONS } from "@/lib/data/g9-british-sem1/guided-lessons";
@@ -200,7 +202,8 @@ export default function InteractiveLessonView({
   const physics = PHYSICS_PATHS[objective.id];
   const biology = BIOLOGY_COURSEBOOK_GUIDES[objective.id];
   const chemistry = CHEMISTRY_COURSEBOOK_GUIDES[objective.id];
-  const cambridgeRich = Boolean(biology || chemistry);
+  const math = MATH_COURSEBOOK_GUIDES[objective.id];
+  const cambridgeRich = Boolean(biology || chemistry || math);
   const visuals = chapterVisuals[objective.id];
   const [part, setPart] = useState(0);
   const enhancement = getLessonEnhancement(objective.id);
@@ -341,6 +344,11 @@ export default function InteractiveLessonView({
       {chemistry && showLearn && (
         <div className="mb-6">
           <ChemistryChapter id={objective.id} />
+        </div>
+      )}
+      {math && showLearn && (
+        <div className="mb-6">
+          <MathChapter id={objective.id} />
         </div>
       )}
       {physics && showLearn && (

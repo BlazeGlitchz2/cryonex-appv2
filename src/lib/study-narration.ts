@@ -2,6 +2,7 @@ import { guidePassage } from "./data/physics-workshop/guided-notes";
 import { worksheetPassage } from "./data/physics-workshop";
 import { biologyWorksheetPassage } from "./data/biology-workshop/chapter-worksheets";
 import { chemistryWorksheetPassage } from "./data/chemistry-workshop/chapter-worksheets";
+import { mathWorksheetPassage } from "./data/math-workshop/chapter-worksheets";
 import { SEED_OBJECTIVES } from "@/lib/data/alhussan-seed";
 import { getBookWalkthrough } from "@/lib/data/g9-british-sem1/book-walkthroughs";
 import { FIRST_STEPS } from "@/lib/data/g9-british-sem1/first-steps";
@@ -11,6 +12,7 @@ import { getLessonEnhancement } from "@/lib/data/g9-british-sem1/lesson-enhancem
 import { chapterTopics } from "./data/g9-british-sem1/physics-chapter-topics";
 import { BIOLOGY_COURSEBOOK_GUIDES } from "./data/g9-british-sem1/biology-coursebook-guide";
 import { CHEMISTRY_COURSEBOOK_GUIDES } from "./data/g9-british-sem1/chemistry-coursebook-guide";
+import { MATH_COURSEBOOK_GUIDES } from "./data/g9-british-sem1/math-coursebook-guide";
 import { PHYSICS_PATHS } from "@/lib/data/g9-british-sem1/physics-path";
 import { VOICE_SAMPLE, type NarrationSection } from "./study-audio";
 export type { NarrationSection } from "./study-audio";
@@ -29,6 +31,7 @@ export function getNarrationText(lessonId: string, section: NarrationSection, st
   if (section === "worksheet") {
     if (lessonId.startsWith("bio-ws-")) return speakNotation(biologyWorksheetPassage(lessonId, step));
     if (lessonId.startsWith("chem-ws-")) return speakNotation(chemistryWorksheetPassage(lessonId, step));
+    if (lessonId.startsWith("math-ws-")) return speakNotation(mathWorksheetPassage(lessonId, step));
     return speakNotation(worksheetPassage(lessonId, step));
   }
   const obj = SEED_OBJECTIVES.find(o => o.id === lessonId);
@@ -39,7 +42,10 @@ export function getNarrationText(lessonId: string, section: NarrationSection, st
   let text = "";
   switch (section) {
     case "chapter": {
-      const bioGuide = BIOLOGY_COURSEBOOK_GUIDES[lessonId] ?? CHEMISTRY_COURSEBOOK_GUIDES[lessonId];
+      const bioGuide =
+        BIOLOGY_COURSEBOOK_GUIDES[lessonId] ??
+        CHEMISTRY_COURSEBOOK_GUIDES[lessonId] ??
+        MATH_COURSEBOOK_GUIDES[lessonId];
       if (bioGuide) {
         if (step === 0) {
           text = bioGuide.chapterAudioScript;

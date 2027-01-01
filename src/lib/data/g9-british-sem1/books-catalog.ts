@@ -62,8 +62,8 @@ export const G9_BOOKS_CATALOG: BookCatalogEntry[] = [
     id: "math-core-extended",
     subjectCode: "math_0580",
     title: "Cambridge IGCSE Mathematics Core and Extended",
-    authorOrPublisher: "Ric Pimentel / Cambridge University Press",
-    edition: "Core & Extended",
+    authorOrPublisher: "Karen Morrison & Nick Hamshaw · Cambridge University Press",
+    edition: "3rd Edition (2023) · Core & Extended",
     syllabusCode: "0580",
     officialSyllabusUrl: `${CAMBRIDGE}cambridge-igcse-mathematics-0580/`,
     freeResources: [

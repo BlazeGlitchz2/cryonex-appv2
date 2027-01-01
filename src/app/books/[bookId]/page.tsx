@@ -38,6 +38,12 @@ import {
   ChemistryStudyRoadmap,
 } from "@/components/books/ChemistryBookChrome";
 import { CHEMISTRY_COURSEBOOK_GUIDES } from "@/lib/data/g9-british-sem1/chemistry-coursebook-guide";
+import {
+  MathBookContents,
+  MathMasterCheatSheet,
+  MathStudyRoadmap,
+} from "@/components/books/MathBookChrome";
+import { MATH_COURSEBOOK_GUIDES } from "@/lib/data/g9-british-sem1/math-coursebook-guide";
 import { PhysicsWorksheet } from "@/components/study/PhysicsWorksheet";
 import { PhysicsCramSheet } from "@/components/study/PhysicsCramSheet";
 import { type StatusTone } from "@/components/ui/PillPrimitives";
@@ -234,11 +240,12 @@ export default function BookStudioPage() {
   const physics = book.subjectCode === "physics_0625";
   const biology = book.subjectCode === "biology_0610";
   const chemistry = book.subjectCode === "chemistry_0620";
+  const math = book.subjectCode === "math_0580";
   const bookReadCount = lessonList.filter((l) => Boolean(readLessons[l.objective.id])).length;
   const bookReadPct =
     lessonList.length === 0 ? 0 : Math.round((bookReadCount / lessonList.length) * 100);
 
-  const ReadingTitle = (physics || biology || chemistry) && !focusMode ? "h2" : "h1";
+  const ReadingTitle = (physics || biology || chemistry || math) && !focusMode ? "h2" : "h1";
 
   if (!bookExists) {
     return <AppShell><div role="alert" className="mx-auto max-w-[900px] rounded-3xl border border-black/[0.08] bg-surface p-8"><h1 className="text-xl font-semibold">Book not found.</h1><p className="mt-2 text-sm text-ink-muted">This link does not match a book in the study catalog.</p><Link className="mt-4 inline-flex underline" href="/books">Browse books</Link></div></AppShell>;
@@ -262,6 +269,7 @@ export default function BookStudioPage() {
             {physics && <Link href="/physics/worksheets#chapter-4" className="text-sm font-semibold underline underline-offset-4">Chapter Worksheets (Ch 4–8)</Link>}
             {biology && <Link href={`/biology/worksheets#chapter-${BIOLOGY_COURSEBOOK_GUIDES[activeObj?.id ?? ""]?.chapterNumber ?? 4}`} className="text-sm font-semibold text-[#00747d] underline underline-offset-4">Past-Paper Worksheets (Ch 4–7)</Link>}
             {chemistry && <Link href={`/chemistry/worksheets#chapter-${CHEMISTRY_COURSEBOOK_GUIDES[activeObj?.id ?? ""]?.chapterNumber ?? 3}`} className="text-sm font-semibold text-[#00747d] underline underline-offset-4">Past-Paper Worksheets (Ch 3–5)</Link>}
+            {math && <Link href={`/math/worksheets#chapter-${MATH_COURSEBOOK_GUIDES[activeObj?.id ?? ""]?.chapterNumber ?? 3}`} className="text-sm font-semibold text-[#00747d] underline underline-offset-4">Past-Paper Worksheets (Ch 3 &amp; 5)</Link>}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -343,6 +351,13 @@ export default function BookStudioPage() {
             onSelect={goToLesson}
           />
         )}
+        {math && !focusMode && (
+          <MathStudyRoadmap
+            activeId={activeObj?.id}
+            readLessons={readLessons}
+            onSelect={goToLesson}
+          />
+        )}
         <details className="book-resources">
           <summary>
             {book.subjectCode === "physics_0625"
@@ -351,7 +366,9 @@ export default function BookStudioPage() {
                 ? "Master Biology cheat sheet, worksheets, textbook & syllabus"
                 : chemistry
                   ? "Master Chemistry cheat sheet, worksheets, textbook & syllabus"
-                  : "Textbook, PDF & syllabus"}
+                  : math
+                    ? "Master Mathematics cheat sheet, worksheets, textbook & syllabus"
+                    : "Textbook, PDF & syllabus"}
           </summary>
           {book.subjectCode === "physics_0625" ? <>
             <Link href="/physics/worksheets#s4-q1" className="inline-flex items-center gap-2 py-2 text-sm font-semibold underline underline-offset-4">Physics exam worksheets 4–13 <ArrowRight size={14} aria-hidden/></Link>
@@ -362,6 +379,9 @@ export default function BookStudioPage() {
           </> : chemistry ? <>
             <Link href="/chemistry/worksheets#chapter-3" className="inline-flex items-center gap-2 py-2 text-sm font-semibold text-[#00747d] underline underline-offset-4">Chemistry Past-Paper Worksheets (Ch. 3–5) <ArrowRight size={14} aria-hidden/></Link>
             <ChemistryMasterCheatSheet />
+          </> : math ? <>
+            <Link href="/math/worksheets#chapter-3" className="inline-flex items-center gap-2 py-2 text-sm font-semibold text-[#00747d] underline underline-offset-4">Mathematics Past-Paper Worksheets (Ch. 3 &amp; 5) <ArrowRight size={14} aria-hidden/></Link>
+            <MathMasterCheatSheet />
           </> : null}
           <div className="flex flex-col gap-4 pl-2 lg:flex-row lg:items-center lg:justify-between">
             <div className="min-w-0">
@@ -435,11 +455,11 @@ export default function BookStudioPage() {
         </details>
 
         <label className={cn("flex min-h-11 items-center gap-3", !splitPdf && "xl:hidden")}>
-          <span className="shrink-0 text-sm font-semibold">{physics || biology || chemistry ? "Chapter" : "Lesson"}</span>
+          <span className="shrink-0 text-sm font-semibold">{physics || biology || chemistry || math ? "Chapter" : "Lesson"}</span>
           <select className="min-h-11 min-w-0 flex-1 truncate rounded-xl border border-ink/15 bg-surface p-2.5 text-base font-medium text-ink"
             value={activeObj?.id} onChange={(e) => goToLesson(e.currentTarget.value)}>
             {lessonList.map(({objective: o}, i) => (
-              <option key={o.id} value={o.id}>{readLessons[o.id] ? "✓ " : ""}{physics && chapterOpenings[o.id] ? chapterOpenings[o.id].number + ". " + chapterOpenings[o.id].title : biology && BIOLOGY_COURSEBOOK_GUIDES[o.id] ? BIOLOGY_COURSEBOOK_GUIDES[o.id].chapterNumber + ". " + BIOLOGY_COURSEBOOK_GUIDES[o.id].title : chemistry && CHEMISTRY_COURSEBOOK_GUIDES[o.id] ? CHEMISTRY_COURSEBOOK_GUIDES[o.id].chapterNumber + ". " + CHEMISTRY_COURSEBOOK_GUIDES[o.id].title : (i+1) + ". " + o.title}</option>
+              <option key={o.id} value={o.id}>{readLessons[o.id] ? "✓ " : ""}{physics && chapterOpenings[o.id] ? chapterOpenings[o.id].number + ". " + chapterOpenings[o.id].title : biology && BIOLOGY_COURSEBOOK_GUIDES[o.id] ? BIOLOGY_COURSEBOOK_GUIDES[o.id].chapterNumber + ". " + BIOLOGY_COURSEBOOK_GUIDES[o.id].title : chemistry && CHEMISTRY_COURSEBOOK_GUIDES[o.id] ? CHEMISTRY_COURSEBOOK_GUIDES[o.id].chapterNumber + ". " + CHEMISTRY_COURSEBOOK_GUIDES[o.id].title : math && MATH_COURSEBOOK_GUIDES[o.id] ? "Ch. " + MATH_COURSEBOOK_GUIDES[o.id].chapterNumber + ": " + MATH_COURSEBOOK_GUIDES[o.id].title : (i+1) + ". " + o.title}</option>
             ))}
           </select>
         </label>
@@ -450,7 +470,7 @@ export default function BookStudioPage() {
             "grid grid-cols-1 gap-5",
             focusMode || splitPdf
               ? ""
-              : physics || biology || chemistry
+              : physics || biology || chemistry || math
                 ? "xl:grid-cols-[224px_minmax(0,1fr)]"
                 : "xl:grid-cols-[minmax(225px,29%)_minmax(0,1fr)]",
           )}
@@ -471,6 +491,11 @@ export default function BookStudioPage() {
               ) : chemistry ? (
                 <div className="sticky top-5 max-h-[calc(100dvh-40px)] overflow-y-auto">
                   <ChemistryBookContents lessons={lessonList.map(({ objective }) => ({ id: objective.id, read: Boolean(readLessons[objective.id]) }))}
+                    active={activeObj?.id} go={goToLesson} />
+                </div>
+              ) : math ? (
+                <div className="sticky top-5 max-h-[calc(100dvh-40px)] overflow-y-auto">
+                  <MathBookContents lessons={lessonList.map(({ objective }) => ({ id: objective.id, read: Boolean(readLessons[objective.id]) }))}
                     active={activeObj?.id} go={goToLesson} />
                 </div>
               ) : <div className="sticky top-5 max-h-[calc(100dvh-40px)] overflow-y-auto rounded-2xl border border-ink/10 bg-white p-3">
@@ -558,7 +583,7 @@ export default function BookStudioPage() {
                   tabIndex={-1}
                   className={cn(
                     "scroll-mt-20 font-bold leading-tight tracking-tight",
-                    (physics || biology || chemistry) && activeTab === "explanation"
+                    (physics || biology || chemistry || math) && activeTab === "explanation"
                       ? "sr-only"
                       : "mt-4 text-2xl sm:text-[29px]",
                   )}
@@ -643,6 +668,20 @@ export default function BookStudioPage() {
                             </p>
                             <Link
                               href={`/chemistry/worksheets#chapter-${CHEMISTRY_COURSEBOOK_GUIDES[activeObj.id]?.chapterNumber ?? 3}`}
+                              className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-surface transition hover:bg-[#00747d]"
+                            >
+                              Open Worksheet
+                              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            </Link>
+                          </div>
+                        )}
+                        {math && (
+                          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#00747d]/25 bg-[#00747d]/[0.06] px-4 py-3">
+                            <p className="text-sm font-semibold text-ink">
+                              Chapter {MATH_COURSEBOOK_GUIDES[activeObj.id]?.chapterNumber ?? 3} Past-Paper Worksheet (Paper 2 Non-Calc + Paper 4 Extended + Fish Audio)
+                            </p>
+                            <Link
+                              href={`/math/worksheets#chapter-${MATH_COURSEBOOK_GUIDES[activeObj.id]?.chapterNumber ?? 3}`}
                               className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-surface transition hover:bg-[#00747d]"
                             >
                               Open Worksheet
