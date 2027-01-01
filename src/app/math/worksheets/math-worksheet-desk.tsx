@@ -678,9 +678,28 @@ function MathStructuredCard({
                 Cambridge Worked Solution &amp; Self-Mark Checklist · {part.label}
               </summary>
               <div className={s.workedBody}>
-                <p><strong>In plain English:</strong> {part.deep.inPlainEnglish}</p>
-                <p><strong>Guidance from zero:</strong> {part.deep.conceptFromZero}</p>
-                <ol>{part.deep.steps.map((st) => <li key={st}>{st}</li>)}</ol>
+                <div
+                  style={{
+                    padding: "0.65rem 0.85rem",
+                    borderRadius: "9px",
+                    background: "color-mix(in srgb, var(--bio-teal) 8%, var(--color-surface))",
+                    borderLeft: "3px solid var(--bio-teal)",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "0.35rem",
+                  }}
+                >
+                  <p><strong>Start from absolute zero (the big idea):</strong> {part.deep.conceptFromZero}</p>
+                  <p><strong>Quick summary in plain English:</strong> {part.deep.inPlainEnglish}</p>
+                </div>
+                <div>
+                  <p style={{ fontWeight: 800, marginBottom: "0.35rem", color: "var(--bio-teal)" }}>
+                    Step-by-step walkthrough (every single tiny step):
+                  </p>
+                  <ol style={{ display: "flex", flexDirection: "column", gap: "0.42rem" }}>
+                    {part.deep.steps.map((st) => <li key={st}>{st}</li>)}
+                  </ol>
+                </div>
                 <div className={s.selfMarkBox}>
                   <div className={s.selfMarkHead}>
                     <strong>Mark Scheme Checklist — tick each point you wrote</strong>
